@@ -7,25 +7,6 @@ tags: ["ai", "multi-agent", "cowork-pro", "crewai"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Cowork Pro vs CrewAI: Choosing the Right Multi-Agent Framework in 2026",
-  "author": {
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  },
-  "datePublished": "2026-08-07",
-  "description": "A detailed comparison of Cowork Pro vs CrewAI. Learn which multi-agent AI framework is best for automating your digital business in 2026."
-}
-</script>
 
 # Cowork Pro vs CrewAI: Choosing the Right Multi-Agent Framework in 2026
 

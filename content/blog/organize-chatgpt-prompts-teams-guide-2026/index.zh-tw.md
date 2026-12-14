@@ -7,25 +7,6 @@ tags: ["ai", "prompts", "chatgpt", "productivity"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "How to Organize ChatGPT Prompts for Teams (2026 Guide)",
-  "author": {
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  },
-  "datePublished": "2026-08-07",
-  "description": "Discover the best strategies to organize ChatGPT prompts for teams. Improve your organization's AI productivity with a centralized prompt library."
-}
-</script>
 
 # How to Organize ChatGPT Prompts for Teams (2026 Guide)
 

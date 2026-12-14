@@ -7,25 +7,6 @@ tags: ["ai", "automation", "reporting", "workflows"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "How to Automate Your Weekly Report with AI (No Code)",
-  "author": {
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  },
-  "datePublished": "2026-08-07",
-  "description": "Learn how to automate your weekly report with AI using no-code workflow builders. Save hours every week by letting AI agents aggregate data and write summaries."
-}
-</script>
 
 # How to Automate Your Weekly Report with AI (No Code)
 

@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "From Zero to 10 Products: How AI Agents Built a $2500/mo Business",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-04",
-  "description": "Comprehensive guide about AI Developer Stack."
-}
-</script>
 
 # From Zero to 10 Products: How AI Agents Built a $2500/mo Business
 

@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Cowork Pro vs CrewAI vs AutoGen: Which AI Agent Framework Wins in 2026?",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-06",
-  "description": "Comprehensive guide about Cowork Pro."
-}
-</script>
 
 # Cowork Pro vs CrewAI vs AutoGen: Which AI Agent Framework Wins in 2026?
 

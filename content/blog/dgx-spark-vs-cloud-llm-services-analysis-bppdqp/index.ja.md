@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "DGX Spark vs Cloud LLM Services: A Complete Cost and Performance Analysis",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-06",
-  "description": "Comprehensive guide about DGX Spark Kit."
-}
-</script>
 
 # DGX Spark vs Cloud LLM Services: A Complete Cost and Performance Analysis
 

@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "7 Cowork Pro Tips Every User Should Know (Lessons from 100+ Workflows)",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-08",
-  "description": "Comprehensive guide about Cowork Pro."
-}
-</script>
 
 # 7 Cowork Pro Tips Every User Should Know (Lessons from 100+ Workflows)
 

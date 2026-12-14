@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "AI Agent Trends 2026: What Is Working, What Is Fading, and What Is Next",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-07",
-  "description": "Comprehensive guide about AI Developer Stack."
-}
-</script>
 
 # AI Agent Trends 2026: What Is Working, What Is Fading, and What Is Next
 

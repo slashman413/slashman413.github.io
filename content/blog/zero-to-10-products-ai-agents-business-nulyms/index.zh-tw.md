@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "從零到十款產品：AI 代理如何建構月收 2500 美元的生意",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-04",
-  "description": "關於 AI 開發者工具集的完整指南。"
-}
-</script>
 
 # 從零到十款產品：AI 代理如何建構月收 2500 美元的生意
 

@@ -7,25 +7,6 @@ tags: ["ai", "prompts", "productivity"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "AI Prompt Library Usage Guide: Maximize Your AI Output",
-  "author": {
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  },
-  "datePublished": "2026-08-07",
-  "description": "Discover how to effectively use an AI prompt library to streamline your workflows, improve output quality, and scale your digital business in 2026."
-}
-</script>
 
 # AI Prompt Library Usage Guide: Maximize Your AI Output
 

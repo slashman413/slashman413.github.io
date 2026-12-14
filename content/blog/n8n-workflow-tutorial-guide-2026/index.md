@@ -7,25 +7,6 @@ tags: ["ai", "automation", "n8n", "workflows"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "n8n Workflow Tutorial: Building AI Automations in 2026",
-  "author": {
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  },
-  "datePublished": "2026-08-07",
-  "description": "A complete n8n workflow tutorial for 2026. Learn how to automate your business processes using AI and visual builders."
-}
-</script>
 
 # n8n Workflow Tutorial: Building AI Automations in 2026
 

@@ -7,25 +7,6 @@ tags: ["ai", "local-llm", "dgx-spark", "deployment"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Local LLM Deployment Guide: Running AI Models on DGX Spark in 2026",
-  "author": {
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  },
-  "datePublished": "2026-08-07",
-  "description": "A complete guide to local LLM deployment in 2026. Learn how to securely run open-source AI models using the DGX Spark Kit for maximum privacy and performance."
-}
-</script>
 
 ## Why Deploy LLMs Locally?
 

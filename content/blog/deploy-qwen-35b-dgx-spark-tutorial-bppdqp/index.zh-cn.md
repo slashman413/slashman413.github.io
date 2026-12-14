@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Deploy Qwen 35B on DGX Spark: Complete Step-by-Step Tutorial (2026)",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-05",
-  "description": "Comprehensive guide about DGX Spark Kit."
-}
-</script>
 
 # Deploy Qwen 35B on DGX Spark: Complete Step-by-Step Tutorial (2026)
 

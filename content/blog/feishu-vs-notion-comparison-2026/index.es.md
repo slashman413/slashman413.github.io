@@ -7,25 +7,6 @@ tags: ["productivity", "tools", "feishu", "notion"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Feishu vs Notion: Which Tool is Best for Your Team in 2026?",
-  "author": {
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  },
-  "datePublished": "2026-08-07",
-  "description": "An in-depth comparison of Feishu vs Notion for knowledge management, team collaboration, and productivity."
-}
-</script>
 
 # Feishu vs Notion: Which Tool is Best for Your Team in 2026?
 

@@ -5,6 +5,7 @@ date: 2026-07-29T14:57:11+08:00
 lastmod: 2026-11-03T10:00:00+08:00
 description: "50 battle-tested AI productivity prompts for 2026 organized into copy-to-clipboard workflow cards (coding, research synthesis, executive reporting, email triage) plus 10 prompting techniques."
 draft: false
+aliases: ["/blog/50-ai-productivity-prompts-2026/"]
 slug: "50-ai-productivity-prompts-you-must-know-in-2026"
 tags: [prompts, productivity, ai, writing, chatgpt, claude]
 faq:

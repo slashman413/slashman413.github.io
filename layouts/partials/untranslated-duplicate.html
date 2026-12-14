@@ -1,0 +1,14 @@
+{{- /* Returns true when a non-English regular page's raw content is byte-identical
+       to its English translation (an untranslated copy). Such pages are duplicate
+       content: meta.html noindexes them, hreflang.html omits them, and
+       sitemap.xml excludes them. Translating the body re-enables indexing
+       automatically. */ -}}
+{{- $dup := false -}}
+{{- if and (eq .Kind "page") (ne .Language.Lang "en") -}}
+  {{- range .AllTranslations -}}
+    {{- if and (eq .Language.Lang "en") (eq .RawContent $.RawContent) -}}
+      {{- $dup = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $dup -}}

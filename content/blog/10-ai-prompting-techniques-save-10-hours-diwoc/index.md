@@ -7,25 +7,6 @@ tags: ["ai", "automation", "business"]
 author: "Wayne Chang"
 ---
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "10 AI Prompting Techniques That Save Me 10+ Hours Every Week",
-  "author": {{
-    "@type": "Person",
-    "name": "Wayne Chang",
-    "url": "https://slashmantools.us/"
-  }},
-  "publisher": {{
-    "@type": "Organization",
-    "name": "Slashman413",
-    "url": "https://slashmantools.us/"
-  }},
-  "datePublished": "2026-08-08",
-  "description": "Comprehensive guide about AI Prompt Library."
-}
-</script>
 
 # 10 AI Prompting Techniques That Save Me 10+ Hours Every Week
 
