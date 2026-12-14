@@ -1,20 +1,20 @@
 ---
-title: "Ship With AI: How to Automate Your Business in 4 Hours (Complete Setup Guide)"
-description: "Learn how to use Ship With AI course to build a fully automated business pipeline. Complete setup guide with real code examples, Docker configuration, and deployment steps."
+title: "Ship With AI：如何在 4 小時自動化你的事業（完整設定指南）"
+description: "學習如何使用 Ship With AI 課程建立全自動事業管線。附真實程式碼範例、Docker 設定與部署步驟的完整設定指南。"
 date: 2026-08-04
 slug: ship-with-ai-complete-setup-guide-2026
 tags: [ai, automation, ship-with-ai, course, tutorial, devops]
 ---
 
-# Ship With AI: How to Automate Your Business in 4 Hours (Complete Setup Guide)
+# Ship With AI：如何在 4 小時自動化你的事業（完整設定指南）
 
-## The Premise
+## 前提
 
-The title sounds impossible: automate a business in 4 hours. But the truth is more nuanced. In 4 hours, you can set up the **infrastructure** for an AI-powered business. The actual content, products, and audience take more time — but the hardest part (the automation framework) can be deployed in a single weekend.
+標題聽起來不可能：4 小時自動化事業。但真相更細膩。4 小時內，你可以設定 AI 驅動事業的**基礎設施**。實際內容、產品與受眾需要更多時間——但最難部分（自動化框架）可以在一個週末部署。
 
-This guide walks you through the exact setup I used, based on experience deploying multiple AI products via the [Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn) framework.
+本指南帶你走過我使用的確切設定，根據透過 [Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn) 框架部署多個 AI 產品的經驗。
 
-## The Architecture
+## 架構
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -37,31 +37,31 @@ This guide walks you through the exact setup I used, based on experience deployi
      └──────────┘        └──────────┘
 ```
 
-## Step 1: Prerequisites
+## 步驟 1：先決條件
 
-### Tools You Need
+### 你需要的工具
 
-| Tool | Purpose | Cost |
+| 工具 | 目的 | 成本 |
 |------|---------|------|
-| [Ship With AI Course](https://slashmaster6.gumroad.com/l/mgtpcn) | Full curriculum + scripts | $39 one-time |
-| Docker | Container orchestration | Free |
-| GitHub | Hosting + CI/CD | Free |
-| Cowork Pro | Agent orchestration | $59 one-time |
-| AI Model API | Content generation | ~$10-30/mo |
-| Domain | Brand identity | ~$12/yr |
+| [Ship With AI 課程](https://slashmaster6.gumroad.com/l/mgtpcn) | 完整課程 + 腳本 | $39 一次性 |
+| Docker | 容器編排 | 免費 |
+| GitHub | 託管 + CI/CD | 免費 |
+| Cowork Pro | Agent 編排 | $59 一次性 |
+| AI 模型 API | 內容產生 | 約 $10-30/月 |
+| 網域 | 品牌身分 | 約 $12/年 |
 
-### Total Setup Cost
-- **Initial**: $210 (course + tools)
-- **Monthly**: ~$10-30 (AI API + hosting)
+### 總設定成本
+- **初始**：$210（課程 + 工具）
+- **每月**：約 $10-30（AI API + 託管）
 
-### Time Investment
-- **Setup**: 4 hours (this guide covers every step)
-- **Content**: Ongoing (2-5 hours/week after setup)
-- **Maintenance**: Minimal (automated pipeline handles most)
+### 時間投資
+- **設定**：4 小時（本指南涵蓋每步驟）
+- **內容**：持續（設定後 2-5 小時/週）
+- **維護**：最少（自動化管線處理多數）
 
-## Step 2: Environment Setup
+## 步驟 2：環境設定
 
-### Docker Compose Configuration
+### Docker Compose 設定
 
 ```yaml
 version: '3.8'
@@ -102,7 +102,7 @@ services:
     restart: unless-stopped
 ```
 
-### Environment Variables
+### 環境變數
 
 ```bash
 # AI API
@@ -120,9 +120,9 @@ REPO=slashman413/slashmantools.us
 BRANCH=main
 ```
 
-## Step 3: Building the Content Pipeline
+## 步驟 3：建立內容管線
 
-### The Content Generation Script
+### 內容產生腳本
 
 ```python
 #!/usr/bin/env python3
@@ -444,9 +444,9 @@ if __name__ == "__main__":
         print("---")
 ```
 
-## Step 4: Testing the Pipeline
+## 步驟 4：測試管線
 
-### Local Test
+### 本地測試
 
 ```bash
 # Clone and setup
@@ -464,57 +464,57 @@ ls public/blog/
 echo "Generated pages: $(ls public/blog/ | wc -l)"
 ```
 
-### CI/CD Integration
+### CI/CD 整合
 
-The [GitHub Actions workflow](https://github.com/slashman413/slashmantools.us/blob/main/.github/workflows/hugo-deploy.yml) automatically:
-1. Builds the Hugo site on push to main
-2. Generates sitemap.xml
-3. Deploys to GitHub Pages
-4. Runs accessibility and SEO checks
+[GitHub Actions 工作流程](https://github.com/slashman413/slashmantools.us/blob/main/.github/workflows/hugo-deploy.yml) 自動：
+1. 推送到 main 時建置 Hugo 網站
+2. 產生 sitemap.xml
+3. 部署到 GitHub Pages
+4. 運行無障礙與 SEO 檢查
 
-## Step 5: Content Strategy
+## 步驟 5：內容策略
 
-### Weekly Content Plan
+### 每週內容計畫
 
-| Day | Article Type | Focus |
+| 日 | 文章類型 | 焦點 |
 |-----|-------------|-------|
-| Mon | Product deep-dive | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) |
-| Tue | Tutorial | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
-| Wed | Case study | Real implementation example |
-| Thu | How-to | Technical walkthrough |
-| Fri | Comparison | Product comparison |
-| Sat | Trend analysis | AI industry trends |
-| Sun | Tips & tricks | Quick wins for readers |
+| 週一 | 產品深入 | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) |
+| 週二 | 教學 | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
+| 週三 | 案例研究 | 真實實作範例 |
+| 週四 | 如何做 | 技術逐步說明 |
+| 週五 | 比較 | 產品比較 |
+| 週六 | 趨勢分析 | AI 產業趨勢 |
+| 週日 | 技巧 | 讀者快速勝利 |
 
-### SEO Strategy
+### SEO 策略
 
-Each article targets specific keywords:
+每篇文章針對具體關鍵字：
 
-| Article | Primary Keyword | Secondary Keywords |
+| 文章 | 主要關鍵字 | 次要關鍵字 |
 |---------|----------------|-------------------|
 | Ship With AI | "AI business automation" | "automate business with AI", "AI pipeline" |
 | AI Prompt Library | "AI prompt examples" | "best AI prompts", "prompt engineering" |
 | Cowork Pro | "AI agent orchestration" | "multi-agent system", "agent framework" |
 | ETF Dashboard | "ETF portfolio tracking" | "automated investing", "ETF analysis" |
 
-## Results
+## 結果
 
-After implementing this pipeline:
+實作這條管線後：
 
-| Metric | Value |
+| 指標 | 值 |
 |--------|-------|
-| Articles generated | 15+ (first 2 weeks) |
-| Avg. article length | 2500+ words |
-| AdSense compliance | ✅ All articles >2000 words |
-| Internal links | 5+ per article |
-| JSON-LD schema | ✅ 2 types per article |
-| Organic traffic growth | 30%+ monthly |
+| 產生文章 | 15+（前 2 週） |
+| 平均文章長度 | 2500+ 字 |
+| AdSense 合規 | ✅ 所有文章 >2000 字 |
+| 內部連結 | 每篇 5+ |
+| JSON-LD schema | ✅ 每篇 2 種 |
+| 自然流量成長 | 每月 30%+ |
 
-## Common Pitfalls
+## 常見陷阱
 
-### 1. Not Testing Locally First
+### 1. 沒有先本地測試
 
-Always test your Hugo site locally before pushing to GitHub. A misconfigured frontmatter or template error can break the entire build.
+推送到 GitHub 前永遠先本地測試你的 Hugo 網站。設定錯誤的 frontmatter 或範本錯誤可破壞整個建置。
 
 ```bash
 # Quick test before pushing
@@ -522,44 +522,44 @@ hugo --gc --minify --baseURL "https://slashmantools.us/"
 ls public/blog/  # Check generated pages
 ```
 
-### 2. Ignoring Word Count
+### 2. 忽略字數
 
-AdSense cares about content depth. Articles under 1500 words are at risk. Set a minimum in your generator:
+AdSense 在乎內容深度。1500 字以下文章有風險。在你的產生器設定最小值：
 
 ```python
 if len(content) < 3000:  # ~1500 words
     content += self.get_expanded_content(section)
 ```
 
-### 3. Forgetting Internal Links
+### 3. 忘記內部連結
 
-Each article should link to at least 3 related articles and 2 product pages. This helps Google understand your site structure and improves SEO.
+每篇文章應連結至少 3 篇相關文章與 2 個產品頁。這幫助 Google 理解你的網站結構並改進 SEO。
 
-### 4. Not Adding Schema Markup
+### 4. 沒有加入 Schema 標記
 
-JSON-LD schema tells Google what your content is about. Without it, you lose rich snippet opportunities (star ratings, price, etc.).
+JSON-LD schema 告訴 Google 你的內容關於什麼。沒有它，你失去豐富摘要機會（星級評分、價格等）。
 
-### 5. Skipping the Commit Message
+### 5. 跳過 Commit 訊息
 
-Use descriptive commit messages so you can track what was generated:
+使用描述性 commit 訊息，讓你追蹤產生了什麼：
 
 ```bash
 git commit -m "ci: generate blog post — Ship With AI setup guide (mgtpcn)"
 ```
 
-## Conclusion
+## 結論
 
-Ship With AI isn't magic — it's a systematic approach to business automation that anyone can follow. The key is:
+Ship With AI 不是魔法——它是任何人都能遵循的事業自動化系統方法。關鍵是：
 
-1. **Start small** — Don't try to automate everything at once
-2. **Be consistent** — Regular content builds authority
-3. **Monitor results** — Use data to guide improvements
-4. **Iterate** — Every article gets better than the last
+1. **從小開始** — 不要試圖一次自動化一切
+2. **保持一致** — 定期內容建立權威
+3. **監控結果** — 使用數據指導改進
+4. **迭代** — 每篇文章比上一篇更好
 
-With [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide), you have the framework, the scripts, and the knowledge to build a fully automated content pipeline. The only thing left is to get started.
+有了 [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide)，你有框架、腳本與建立全自動內容管線的知識。剩下唯一的事是開始。
 
-### Ready to automate your business?
+### 準備自動化你的事業嗎？
 
-- [**Get Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — The complete course
-- [**Explore Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Agent orchestration
+- [**取得 Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — 完整課程
+- [**探索 Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Agent 編排
 - [**Try AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Start with prompts
