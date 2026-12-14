@@ -1,6 +1,6 @@
 ---
-title: "Content Map"
-description: "A complete map of everything on slashmantools.us — the four topic pillars (AI Automation, Investment, Developer Tools, Productivity), every deep guide, and every tool."
+title: "內容地圖"
+description: "slashmantools.us 的完整地圖 — 四大主題支柱（AI 自動化、投資、開發者工具、生產力）、每一篇深度指南，以及每一個工具。"
 ---
 
-This page maps the entire site: four topic pillars, the guides inside each one, and the tools that support them. It is the fastest way to find what you are looking for — and a full index of every article is at the bottom.
+這一頁整理了整個網站：四大主題支柱、每個支柱底下的指南，以及支援它們的工具。這是找到你所需內容最快的方式——頁面最下方還有每一篇文章的完整索引。

@@ -1,50 +1,48 @@
 ---
-title: "Terms of Service"
-description: "Terms of Service for the free online tools at slashmantools.us."
+title: "服務條款"
+description: "slashmantools.us 免費線上工具的服務條款。"
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
-<nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav><a href="/">首頁</a> · <a href="/about/">關於我們</a> · <a href="/contact/">聯絡我們</a> · <a href="/privacy/">隱私權</a> · <a href="/terms/">服務條款</a></nav>
 
-<p class="muted">Last updated: 2026-06-28</p>
+<p class="muted">最後更新：2026-06-28</p>
 
-<p>These Terms govern your use of the free online tools and dashboards published at
-<a href="https://slashmantools.us/">slashmantools.us</a> ("the site", "we", "us"). By using the
-site you agree to these Terms.</p>
+<p>本條款規範你使用發布於
+<a href="https://slashmantools.us/">slashmantools.us</a>（「本站」、「我們」）的免費線上工具與儀表板。
+使用本站即表示你同意本條款。</p>
 
-<h2>1. The Service</h2>
-<p>The site provides free, browser-based utilities — calculators, converters, developer tools, AI helper
-tools, and finance/data dashboards. The tools are provided for general informational and convenience
-purposes. No account or payment is required.</p>
+<h2>1. 服務內容</h2>
+<p>本站提供免費、以瀏覽器為基礎的實用工具——計算機、換算工具、開發者工具、AI 助手
+工具，以及財經／資料儀表板。這些工具僅供一般資訊與便利用途，不需要帳號或付費。</p>
 
-<h2>2. Acceptable Use</h2>
-<p>You agree to use the site lawfully and not to attempt to disrupt, overload, scrape abusively, or
-reverse-engineer the site, nor to use it for any unlawful or harmful purpose.</p>
+<h2>2. 可接受的使用方式</h2>
+<p>你同意合法使用本站，不得試圖干擾、過載、濫用爬取或
+逆向工程本站，也不得將本站用於任何違法或有害的目的。</p>
 
-<h2>3. No Professional Advice</h2>
-<p>Outputs from the tools and dashboards (including financial, investment, health/BMI, or technical
-calculations) are provided "as is" for general reference only and are <strong>not</strong> professional,
-financial, medical, or legal advice. Always verify important results independently.</p>
+<h2>3. 非專業建議</h2>
+<p>工具與儀表板的輸出（包括財務、投資、健康／BMI 或技術
+計算）均以「現況」提供，僅供一般參考，<strong>不是</strong>專業、
+財務、醫療或法律建議。重要結果請務必自行查證。</p>
 
-<h2>4. Advertising &amp; Affiliate Links</h2>
-<p>The site is supported by advertising (e.g. Google AdSense) and affiliate links (e.g. the Amazon
-Associates Program). As an Amazon Associate we earn from qualifying purchases. See our
-<a href="/privacy/">Privacy Policy</a> for details on cookies and advertising.</p>
+<h2>4. 廣告與聯盟連結</h2>
+<p>本站由廣告（例如 Google AdSense）與聯盟連結（例如 Amazon
+Associates Program）支持。作為 Amazon Associate，我們會從符合資格的購買中獲得收益。關於 cookie 與廣告的詳情，
+見我們的<a href="/privacy/">隱私權政策</a>。</p>
 
-<h2>5. Intellectual Property</h2>
-<p>Site content and code are owned by the operator unless otherwise noted. Third-party trademarks belong to
-their respective owners. You may use the tools for personal and commercial purposes; you may not
-redistribute the site itself as your own.</p>
+<h2>5. 智慧財產權</h2>
+<p>除另有註明外，本站內容與程式碼為經營者所有。第三方商標屬於
+其各自的權利人。你可將工具用於個人與商業用途；但不得
+將本站本身重新散布為你自己的網站。</p>
 
-<h2>6. Disclaimer &amp; Limitation of Liability</h2>
-<p>The site is provided "as is" without warranties of any kind. To the maximum extent permitted by law, we
-are not liable for any direct, indirect, or consequential damages arising from use of the site or reliance
-on its outputs.</p>
+<h2>6. 免責聲明與責任限制</h2>
+<p>本站以「現況」提供，不附任何形式的保證。在法律允許的最大範圍內，
+我們不對因使用本站或依賴其輸出而產生的任何直接、間接或衍生損害負責。</p>
 
-<h2>7. Changes</h2>
-<p>We may update these Terms from time to time. Continued use after changes constitutes acceptance.</p>
+<h2>7. 條款變更</h2>
+<p>我們可能不時更新本條款。變更後繼續使用即視為接受。</p>
 
-<h2>8. Contact</h2>
-<p>Questions about these Terms: <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
+<h2>8. 聯絡方式</h2>
+<p>關於本條款的問題：<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
 
-<p class="muted"><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p>
+<p class="muted"><a href="/">首頁</a> · <a href="/about/">關於我們</a> · <a href="/contact/">聯絡我們</a> · <a href="/privacy/">隱私權政策</a></p>

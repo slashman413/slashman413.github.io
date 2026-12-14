@@ -1,64 +1,62 @@
 ---
-title: "About"
-description: "About intelligent agents — a growing collection of free, privacy-friendly, browser-based tools, calculators, AI helpers and finance dashboards."
+title: "關於我們"
+description: "關於 intelligent agents — 一套持續擴充的免費、重視隱私、以瀏覽器為基礎的工具、計算機、AI 助手與財經儀表板。"
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
-<nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav><a href="/">首頁</a> · <a href="/about/">關於我們</a> · <a href="/contact/">聯絡我們</a> · <a href="/privacy/">隱私權</a> · <a href="/terms/">服務條款</a></nav>
 
 
-<p><strong>intelligent agents</strong> (<a href="https://slashmantools.us/">slashmantools.us</a>) is an independent,
-one-person project run under the handle <strong>slashman413</strong> — also known as
-<strong>「intelligent agents」</strong>. It is built and maintained by a single developer who works in software and
-enjoys automating tedious tasks. The site combines two things I use every day: a growing collection of
-<strong>free, fast, privacy-first web tools</strong>, and a small library of <strong>practical, hands-on
-guides</strong> on AI, development, and personal finance.</p>
+<p><strong>intelligent agents</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）是一個獨立的
+一人專案，由 <strong>slashman413</strong> 經營——也就是
+<strong>「intelligent agents」</strong>。本站由一位從事軟體開發、喜歡把繁瑣工作自動化的開發者
+獨自建立與維護，結合了我每天都在用的兩樣東西：一套持續擴充的
+<strong>免費、快速、隱私優先的線上工具</strong>，以及一小批關於 AI、開發與個人理財的
+<strong>實用、動手做導向指南</strong>。</p>
 
-<h2>Our mission</h2>
-<p>Most online utilities are cluttered with pop-ups, demand file uploads to a server, or hide basic features
-behind a sign-up wall. The goal here is the opposite: clean, single-purpose tools that load instantly, work
-on mobile, support multiple languages, and respect your privacy by doing the work locally in your browser
-whenever it is technically possible. No account is ever required to use a tool.</p>
+<h2>我們的使命</h2>
+<p>大多數線上工具充斥著彈出視窗、要求把檔案上傳到伺服器，或把基本功能藏在註冊牆後面。
+本站的目標正好相反：乾淨、單一用途的工具，開啟即用、支援手機與多種語言，
+並在技術上可行的情況下，直接在你的瀏覽器本機完成運算，尊重你的隱私。
+使用任何工具都不需要註冊帳號。</p>
 
-<h2>What we cover</h2>
+<h2>本站涵蓋的內容</h2>
 <ul>
-  <li><strong>AI helpers</strong> — LLM VRAM calculator, token &amp; API-cost calculator, AI image-size
-      calculator, and a prompt library.</li>
-  <li><strong>Developer tools</strong> — JSON formatter &amp; regex tester, Base64/JWT/UUID/hash utilities,
-      and color tools.</li>
-  <li><strong>Everyday utilities</strong> — password generator, word counter, unit converter, QR code
-      generator, image compressor, PDF tools, calculators, and a Pomodoro timer.</li>
-  <li><strong>Finance &amp; data dashboards</strong> — Taiwan ETF analysis, a stock screener with
-      backtesting, a compound-interest calculator, and a 3D global-events tracker.</li>
-  <li><strong>Guides &amp; articles</strong> — short, practical explainers (for example, how to estimate LLM
-      token cost) written to answer a specific question and then get out of your way.</li>
+  <li><strong>AI 助手</strong> — LLM VRAM 計算機、token 與 API 成本計算機、AI 圖片尺寸
+      計算機，以及提示詞庫。</li>
+  <li><strong>開發者工具</strong> — JSON 格式化與 regex 測試、Base64/JWT/UUID/hash 工具，
+      以及色彩工具。</li>
+  <li><strong>日常實用工具</strong> — 密碼產生器、字數計算、單位換算、QR code
+      產生器、圖片壓縮、PDF 工具、各種計算機，以及番茄鐘計時器。</li>
+  <li><strong>財經與資料儀表板</strong> — 台灣 ETF 分析、附回測的選股工具、
+      複利計算機，以及 3D 全球事件追蹤器。</li>
+  <li><strong>指南與文章</strong> — 簡短實用的說明（例如如何估算 LLM
+      token 成本），寫來回答一個具體問題，然後不耽誤你的時間。</li>
 </ul>
 
-<h2>How the tools work</h2>
-<p>The tools are hand-built static web apps. Where a tool processes your input — text, files, or images —
-that processing happens <strong>client-side in your browser</strong>, so the data you enter never leaves
-your device. The finance dashboards are generated from publicly available market data and refreshed
-automatically. Because there is no server-side storage of your inputs, there is nothing for us to see, sell,
-or lose.</p>
+<h2>工具如何運作</h2>
+<p>這些工具都是手工打造的靜態網頁應用。凡是會處理你輸入的工具——文字、檔案或圖片——
+處理都在<strong>你的瀏覽器端（client-side）</strong>完成，你輸入的資料不會離開
+你的裝置。財經儀表板則由公開的市場資料產生並自動更新。因為伺服器端不儲存你的輸入，
+我們沒有任何東西可以查看、販售或遺失。</p>
 
-<h2>Editorial approach</h2>
-<p>I write the guides from first-hand experience — I build the tool, use it on my own projects, and only
-then document what actually worked. Where numbers or prices change over time (such as API rates), the goal
-is to explain the method so you can re-check current figures yourself, rather than trusting a stale table.
-Nothing on this site is professional financial, medical, or legal advice; the finance dashboards are
-research aids, not recommendations (see the <a href="/terms/">Terms of Service</a>). When I get something
-wrong, I'd genuinely like to hear about it so it can be fixed.</p>
+<h2>編輯方針</h2>
+<p>我寫的指南都來自第一手經驗——我先做出工具、用在自己的專案上，
+然後才記錄真正有效的做法。當數字或價格會隨時間變動（例如 API 費率）時，
+目標是說明方法，讓你能自己查證最新數字，而不是相信一張過期的表格。
+本站內容不是專業的財務、醫療或法律建議；財經儀表板是研究輔助工具，不是投資推薦
+（見<a href="/terms/">服務條款</a>）。如果我寫錯了什麼，真心希望你告訴我，讓我能修正。</p>
 
-<h2>How the site is funded</h2>
-<p>The site is kept free with the help of advertising and affiliate links (see our
-<a href="/privacy/">Privacy Policy</a> for exactly what that involves). This funding never changes which
-tools I build or the results a tool produces. If a tool saved you time, you can also
-<a href="https://ko-fi.com/ytstories0413" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a> —
-thank you!</p>
+<h2>網站如何維持營運</h2>
+<p>本站靠廣告與聯盟連結維持免費（詳情見我們的
+<a href="/privacy/">隱私權政策</a>）。這筆收入從不影響我決定做哪些
+工具，也不影響工具產出的結果。如果某個工具幫你省了時間，你也可以
+<a href="https://ko-fi.com/ytstories0413" target="_blank" rel="noopener">在 Ko-fi 上請我喝杯咖啡</a>——
+謝謝你！</p>
 
-<h2>Contact</h2>
-<p>Feedback, bug reports, corrections, or suggestions for new tools are always welcome. Please
-<a href="/contact/">get in touch</a> or email
-<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a> — I read every message.</p>
+<h2>聯絡我們</h2>
+<p>歡迎提供意見、回報錯誤、指正內容，或建議新工具。請
+<a href="/contact/">與我們聯絡</a>，或寄信到
+<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a>——每一封信我都會看。</p>
 
-<p class="muted"><a href="/">Home</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+<p class="muted"><a href="/">首頁</a> · <a href="/contact/">聯絡我們</a> · <a href="/privacy/">隱私權</a> · <a href="/terms/">服務條款</a></p>

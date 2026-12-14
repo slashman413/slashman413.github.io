@@ -1,6 +1,6 @@
 ---
-title: "All Guides"
-description: "Explore every topic hub on slashmantools.us: AI Automation, Investment, Developer Tools, and Productivity. Each hub collects the deep guides, tools, and products for its topic."
+title: "所有指南"
+description: "探索 slashmantools.us 的每個主題中心：AI 自動化、投資、開發者工具與生產力。每個中心都彙整了該主題的深度指南、工具與產品。"
 ---
 
-Four pillars organize everything on this site. Each hub links every guide and tool in its topic — start with the pillar that matches what you are trying to build.
+四大支柱組織了本站的一切。每個中心都連結了該主題的每一篇指南與每一個工具——從最符合你想打造的東西的那個支柱開始吧。
