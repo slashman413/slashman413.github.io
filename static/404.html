@@ -9,6 +9,15 @@
 <!-- Google Analytics (matches site-wide G-MY95FHB8JG) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MY95FHB8JG"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MY95FHB8JG');</script>
+<script>
+(function(){var p=location.pathname;
+var m={'/blogs.html':'/blog/','/blog.html':'/blog/','/index.html':'/'};
+var lang=p.match(/^\/(zh-tw|zh-cn|ja|es|en)\/(index\.html|blog\/?)$/);
+if(m[p]){location.replace(m[p]);return}
+if(p.indexOf('/hermes-seo-farm')===0){location.replace('/');return}
+if(lang){location.replace('/'+lang[1]+(lang[2].indexOf('blog')===0?'/blog/':'/'));return}
+})();
+</script>
 <meta http-equiv="refresh" content="5; url=/tools/">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
