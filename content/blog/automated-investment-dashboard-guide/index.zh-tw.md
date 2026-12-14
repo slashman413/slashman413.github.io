@@ -1,61 +1,61 @@
 ---
-title: "Automated Investment Dashboards — Track Your Portfolio in Real Time"
-description: "How to build and run an automated investment dashboard: data sources, the metrics that matter, drift alerts, and a no-code architecture that updates itself."
+title: "自動化投資儀表板 — 即時追蹤你的投資組合"
+description: "如何打造並運作自動化投資儀表板：數據來源、真正重要的指標、偏離警示，以及一套會自行更新的免寫程式架構。"
 date: 2026-08-03
 slug: automated-investment-dashboard-guide
 tags: [investment, etf, dashboard, automation, portfolio, tracking]
 ---
 
-# Automated Investment Dashboards — Track Your Portfolio in Real Time
+# 自動化投資儀表板 — 即時追蹤你的投資組合
 
-## The Problem With Manual Tracking
+## 手動追蹤的問題
 
-Most investors track their portfolios the same way their grandparents did: a spreadsheet they update when they remember, prices they check when the market moves, and a vague sense of "I think I'm up this year." This approach has three structural flaws:
+多數投資人追蹤投資組合的方式，和祖父母那一輩沒什麼兩樣：一份想起來才更新的試算表、市場有動靜時才看的價格，還有一種模糊的感覺——「我今年應該是賺的吧。」這種做法有三個結構性缺陷：
 
-1. **It is stale** — a spreadsheet updated weekly cannot show you the drift that matters daily.
-2. **It is emotional** — checking prices reactively means checking them exactly when you are most likely to make a bad decision.
-3. **It hides the system** — if you cannot see your target allocation and your actual allocation side by side, rebalancing rules are theoretical.
+1. **數據過時** — 每週才更新的試算表，無法呈現每天真正重要的偏離。
+2. **受情緒驅動** — 被動地查價格，意味著你查的時點，恰好是你最可能做出錯誤決策的時刻。
+3. **看不見系統全貌** — 如果你無法把目標配置與實際配置並排比較，再平衡規則就只是理論。
 
-An automated dashboard fixes all three: data arrives without you, drift is visible on one screen, and alerts fire on rules you set in advance — not on feelings.
+自動化儀表板能一次解決這三個問題：數據不用你動手就會進來、偏離在一個畫面上就看得見、警示依你事先設定的規則觸發——而不是依感覺。
 
-## Chapter 1: What an Investment Dashboard Actually Needs
+## 第 1 章：投資儀表板真正需要什麼
 
-A dashboard is not a price ticker. A ticker tells you what happened; a dashboard tells you what it means. The five panels that matter:
+儀表板不是報價機。報價機告訴你發生了什麼事；儀表板告訴你那代表什麼意義。真正重要的五個面板是：
 
-1. **Holdings overview** — every position, current value, and weight in the portfolio.
-2. **Allocation vs target** — your actual allocation compared to your target, with drift in percentage points.
-3. **Performance** — total return, by holding, over 1M/3M/1Y/all time.
-4. **Dividend & income** — upcoming and received distributions.
-5. **Alerts log** — threshold breaches (drift, price, yield changes) with timestamps.
+1. **持倉總覽** — 每一個部位、目前價值，以及在投資組合中的權重。
+2. **配置與目標的對照** — 你的實際配置與目標配置的比較，並以百分點呈現偏離程度。
+3. **績效** — 總報酬，以及各持倉在 1M/3M/1Y/全期間的報酬。
+4. **股息與收入** — 即將到來與已收到的配息。
+5. **警示紀錄** — 超過門檻的事件（偏離、價格、殖利率變化）及其時間戳記。
 
-If a panel does not drive a decision — buy, sell, rebalance, or hold — it is decoration. Cut it.
+如果一個面板無法驅動決策——買進、賣出、再平衡或續抱——它就只是裝飾。把它砍掉。
 
-### The Metric Hierarchy
+### 指標的優先順序
 
-| Priority | Metric | Why it matters |
-|----------|--------|----------------|
-| 1 | Drift from target | Triggers your rebalancing rule |
-| 2 | Total return (not price) | Includes dividends — the real number |
-| 3 | Max drawdown | Calibrates your risk expectations |
-| 4 | Expense drag | The quiet compounding killer |
-| 5 | Live price | Needed to compute everything else — not to stare at |
+| 優先順序 | 指標 | 為什麼重要 |
+|----------|--------|------------|
+| 1 | 與目標的偏離 | 觸發你的再平衡規則 |
+| 2 | 總報酬（而非價格） | 包含股息——這才是真實的數字 |
+| 3 | 最大回撤 | 校準你對風險的預期 |
+| 4 | 費用拖累 | 安靜的複利殺手 |
+| 5 | 即時價格 | 計算其他一切所需——不是用來盯著看的 |
 
-Notice that live price is last. Most retail dashboards invert this hierarchy and become gambling screens.
+請注意，即時價格排在最後。多數散戶儀表板把這個順序倒過來，於是變成了賭博畫面。
 
-## Chapter 2: Data Sources — Garbage In, Garbage Out
+## 第 2 章：數據來源 — 垃圾進，垃圾出
 
-The quality of your dashboard is bounded by the quality of its data. For ETF portfolios you need four data categories:
+你的儀表板品質，受限於它的數據品質。對於 ETF 投資組合，你需要四類數據：
 
-1. **Price/NAV data** — daily close, and ideally intraday for the assets you trade actively.
-2. **Corporate actions** — dividends, splits, and index changes; these silently change your holdings' behavior.
-3. **Benchmark data** — index levels for the benchmarks your ETFs track, so you can separate market beta from your strategy's alpha.
-4. **Portfolio transactions** — buys, sells, and contributions, so performance math is correct.
+1. **價格／淨值數據** — 每日收盤價，理想情況下，對於你積極交易的資產還要有盤中數據。
+2. **公司行動** — 股息、分割與指數成分變化；這些會悄悄改變你持倉的行為。
+3. **基準數據** — 你的 ETF 所追蹤指數的點位，讓你能區分市場的 beta 與你策略的 alpha。
+4. **投資組合交易紀錄** — 買進、賣出與投入金額，讓績效計算正確無誤。
 
-Public sources cover most of this. The practical question is freshness and reliability: a source that is 24 hours stale is fine for drift monitoring but useless for alerting. Decide your latency budget per metric — daily batch updates are enough for 90% of individual investors.
+公開來源能涵蓋其中大部分。實務上的問題是新鮮度與可靠性：延遲 24 小時的來源，用於監控偏離沒問題，但用於警示就毫無用處。依每個指標決定你的延遲預算——每日批次更新，對 90% 的個人投資人來說已經足夠。
 
-## Chapter 3: Architecture — From Spreadsheet to Autopilot
+## 第 3 章：架構 — 從試算表到自動駕駛
 
-You do not need a Bloomberg terminal. A robust individual-investor stack has four layers:
+你不需要彭博終端機。一套穩健的個人投資人技術堆疊有四層：
 
 ```
 Data layer   → scheduled fetches (ETF prices, NAVs, dividends)
@@ -64,45 +64,45 @@ Logic layer  → allocation math, drift calculation, alert rules
 Display      → a web dashboard (or even a static HTML page regenerated nightly)
 ```
 
-### The No-Code Route
+### 免寫程式的路線
 
-If you want results this week, not a project this month:
+如果你想這週就看到成果，而不是這個月做一個專案：
 
-1. **Collect** — use a scheduled cloud function or cron job to pull ETF data nightly.
-2. **Compute** — a small script calculates weights, drift, and returns.
-3. **Display** — render a static HTML dashboard and host it anywhere (GitHub Pages works fine).
-4. **Alert** — email or messaging notifications when drift crosses your threshold.
+1. **蒐集** — 用排程的雲端函式或 cron 工作，每晚抓取 ETF 數據。
+2. **計算** — 一支小程式計算權重、偏離與報酬。
+3. **顯示** — 產生靜態 HTML 儀表板，託管在任何地方（GitHub Pages 就很好用）。
+4. **警示** — 當偏離超過你的門檻時，透過電子郵件或訊息通知。
 
-This is precisely the architecture our [ETF Dashboard](/blog/etf-dashboard/) runs on: automated data updates, technical indicators, and portfolio tracking without manual maintenance — which is why we open-sourced the workflow rather than the data.
+這正是我們的 [ETF Dashboard](/blog/etf-dashboard/) 所採用的架構：自動更新數據、技術指標與投資組合追蹤，無需手動維護——這也是我們把工作流程開源、而不是把數據開源的原因。
 
-### The Code Route
+### 寫程式的路線
 
-If you build it yourself, keep the pipeline idempotent (re-running it produces the same result) and logged (every run's output stored, so you can audit data quality). The two most common failure modes are silent data gaps and timezone bugs around market close — schedule your runs in exchange time, not your local time.
+如果你自己打造，請讓管線具備冪等性（重跑會產生相同結果）並留下紀錄（儲存每次執行的輸出，讓你能稽核數據品質）。最常見的兩種失敗模式，是無聲的數據缺口，以及圍繞收盤時間的時區錯誤——請依交易所時間排程執行，而不是你的當地時間。
 
-## Chapter 4: Alerts That Respect Your Attention
+## 第 4 章：尊重你注意力的警示
 
-An alert that fires daily becomes noise, and noise gets ignored — right when it matters. Design alerts around actions:
+每天都觸發的警示會變成噪音，而噪音會被忽略——恰恰在它重要的時候。以行動為核心來設計警示：
 
-- **Drift alert** — asset class more than X percentage points from target → time to rebalance.
-- **Dividend alert** — distribution announced/paid → update cash-flow expectations.
-- **Drawdown alert** — portfolio down more than X% from peak → review, do not panic.
-- **Data-quality alert** — fetch failed or value implausible → fix the pipeline, not the portfolio.
+- **偏離警示** — 資產類別偏離目標超過 X 個百分點 → 該再平衡了。
+- **股息警示** — 配息公布／發放 → 更新現金流預期。
+- **回撤警示** — 投資組合自高點下跌超過 X% → 檢視，不要恐慌。
+- **數據品質警示** — 抓取失敗或數值不合理 → 修管線，不是修投資組合。
 
-Set the threshold once, at the same time you write your rebalancing rule. If you change the threshold every month, you have not automated anything — you have built an expensive mood ring.
+門檻只設定一次，就在你寫下再平衡規則的同時。如果你每個月都改門檻，你什麼都沒有自動化——你只是做了一個昂貴的情緒戒指。
 
-## Chapter 5: Turning Data Into Decisions
+## 第 5 章：把數據轉化為決策
 
-The dashboard's real job is decision support. A weekly 10-minute review beats a daily hour of staring. Suggested rhythm:
+儀表板真正的工作是支援決策。每週 10 分鐘的檢視，勝過每天盯一小時。建議的節奏：
 
-1. **Monday** — check alerts, review drift, note anything that crossed a threshold.
-2. **Quarterly** — run the rebalancing rule; execute if triggered; log the trade and reason.
-3. **Annually** — full strategy review: did the satellites earn their risk? Are the funds still the cheapest way to hold those markets?
+1. **週一** — 查看警示、檢視偏離、記錄任何超過門檻的項目。
+2. **每季** — 執行再平衡規則；若觸發就執行；記錄交易與理由。
+3. **每年** — 完整檢視策略：衛星部位賺到它所承擔的風險了嗎？這些基金仍是持有那些市場最便宜的方式嗎？
 
-Each decision should trace back to a rule you wrote when you were calm. The dashboard exists to make rule-following easy and rule-breaking visible.
+每個決策都應能追溯到一條你在冷靜時寫下的規則。儀表板的存在，是為了讓遵守規則變得容易、讓違反規則變得可見。
 
-## Putting It Together: A Reference Dashboard Layout
+## 整合起來：參考儀表板版面
 
-Theory is cheap; layout is where dashboards succeed or die. Here is the reference layout we use — five panels, one screen, no scrolling:
+理論很便宜；版面才是儀表板成敗之所在。以下是我們使用的參考版面——五個面板、一個畫面、不用捲動：
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -116,44 +116,44 @@ Theory is cheap; layout is where dashboards succeed or die. Here is the referenc
 └──────────────────────────────────────────────────────────────┘
 ```
 
-Three design rules make this work:
+三條設計規則讓它奏效：
 
-1. **Decision info above the fold** — drift and total return live at the top; everything else is secondary. If the most important number is below a scroll, you will not look at it.
-2. **One number per panel** — a panel that mixes prices, yields, and charts communicates nothing. Each panel answers exactly one question.
-3. **Alerts are a panel, not a sidebar** — threshold breaches deserve the same visual weight as the portfolio value, because they are the only part of the screen that should make you act.
+1. **決策資訊放在第一屏** — 偏離與總報酬位於頂部；其他一切都是次要的。如果最重要的數字在捲動之下，你就不會去看它。
+2. **每個面板一個數字** — 把價格、殖利率與圖表混在一起的面板，什麼都傳達不了。每個面板恰好回答一個問題。
+3. **警示是一個面板，不是側邊欄** — 超過門檻的事件值得與投資組合價值相同的視覺權重，因為它們是畫面上唯一應該讓你採取行動的部分。
 
-### The Data Flow, End to End
+### 數據流，端到端
 
-A robust setup runs on a daily cadence: a scheduled job (cron or a cloud function) pulls closing prices and NAVs at market close, reconciles against your transaction log, recomputes weights and drift, and regenerates the page — then, only if a threshold is breached, sends one alert. The whole pipeline is four small pieces, and each piece is independently testable. When something looks wrong, you check the log of the fetch step first; nine times out of ten, it is a data source hiccup, not your portfolio.
+一套穩健的設定以每日節奏運作：排程工作（cron 或雲端函式）在收盤時抓取收盤價與淨值、與你的交易紀錄核對、重新計算權重與偏離、重新產生頁面——然後，只有在超過門檻時，才寄出一則警示。整條管線由四個小部分組成，每個部分都能獨立測試。當某個地方看起來不對勁時，先檢查抓取步驟的紀錄；十次有九次是數據來源的小狀況，而不是你的投資組合出了問題。
 
-### The 10-Minute Weekly Review Checklist
+### 10 分鐘每週檢視清單
 
-The dashboard's payoff is a review you can do in ten minutes, every week, without fail. The checklist:
+儀表板的回報，是一次每週都能在十分鐘內完成、從不缺席的檢視。清單如下：
 
-- [ ] **Alerts reviewed** — every alert this week was either acted on or consciously deferred.
-- [ ] **Drift checked** — any asset class past your rebalancing threshold? If yes, the rule says trade; log the reason either way.
-- [ ] **Dividends recorded** — distributions received matched what the data predicted.
-- [ ] **Data sanity** — any implausible values? A 40% single-day move on a broad ETF is a data bug, not a market event.
-- [ ] **One decision made** — even if the decision is "no action," write it down. A portfolio managed by written decisions is a portfolio with a strategy.
+- [ ] **已檢視警示** — 本週的每則警示，要嘛已處理，要嘛有意識地延後。
+- [ ] **已檢查偏離** — 有資產類別超過你的再平衡門檻嗎？如果有，規則說要交易；無論如何都記錄理由。
+- [ ] **已記錄股息** — 收到的配息與數據預測相符。
+- [ ] **數據合理性** — 有不合理的數值嗎？寬基 ETF 單日變動 40% 是數據錯誤，不是市場事件。
+- [ ] **已做出一個決策** — 即使決策是「不採取行動」，也要寫下來。由書面決策管理的投資組合，才是有策略的投資組合。
 
-The ten-minute rhythm is what separates a dashboard from a screensaver: the tool does the data work so your weekly review is decisions, not data entry. And when the review takes longer than ten minutes, that is a dashboard bug — fix the layout, not your routine.
+十分鐘的節奏，是區分儀表板與螢幕保護程式的關鍵：工具負責數據工作，讓你的每週檢視專注於決策，而不是輸入數據。而當檢視花費超過十分鐘時，那是儀表板的錯誤——修版面，不要修你的日常習慣。
 
-## Chapter 6: Common Dashboard Mistakes
+## 第 6 章：常見的儀表板錯誤
 
-- **Over-engineering** — a dashboard you spend weekends maintaining is a hobby, not a system. If a panel needs manual fixing weekly, delete it.
-- **Ignoring dividends** — tracking price only understates returns for income funds by the entire distribution yield.
-- **No history** — a dashboard that only shows today cannot show drift over time. Store your data from day one.
-- **Alert fatigue** — too many alerts, too tight thresholds, and the system teaches you to ignore it.
-- **Automating decisions instead of data** — automating trades on unverified data is how accounts get drained. Automate the monitoring; keep the execution manual until you trust the pipeline for months.
+- **過度設計** — 一個要你花週末維護的儀表板是嗜好，不是系統。如果一個面板每週都需要手動修復，就刪掉它。
+- **忽略股息** — 只追蹤價格，會把收入型基金的報酬低估了整個配息殖利率。
+- **沒有歷史數據** — 只顯示今天的儀表板，無法呈現偏離隨時間的變化。從第一天就儲存你的數據。
+- **警示疲勞** — 警示太多、門檻太緊，系統就會教你忽略它。
+- **自動化決策而非數據** — 依未經驗證的數據自動交易，是帳戶被掏空的方式。自動化監控；在你信任這條管線數個月之前，讓執行保持手動。
 
-## Conclusion
+## 結論
 
-An automated investment dashboard turns portfolio management from a chore into a review. Data updates itself, drift surfaces itself, and alerts fire on rules you wrote in advance. The result is not just less work — it is better decisions, because you see the system, not the noise.
+自動化投資儀表板把投資組合管理從雜務變成了檢視。數據自行更新、偏離自行浮現、警示依你事先寫下的規則觸發。結果不只是更少的工作——而是更好的決策，因為你看到的是系統，而不是噪音。
 
-Start with one panel (allocation vs target), add alerts, and let it run for a month before adding anything else. Discipline compounds exactly like returns do.
+從一個面板開始（配置與目標的對照），加上警示，讓它運作一個月，再添加其他東西。紀律的複利方式，和報酬一模一樣。
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Automated Taiwan ETF analysis and portfolio tracking
-- [ETF Investment Strategy 2026](/blog/etf-investment-strategy-2026/) — The allocation framework this dashboard monitors
-- [The Complete Guide to ETF Automated Investment](/blog/complete-etf-automated-investment-guide/) — Step-by-step dashboard construction
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
+**相關文章：**
+- [ETF Dashboard](/blog/etf-dashboard/) — 自動化的台灣 ETF 分析與投資組合追蹤
+- [2026 年 ETF 投資策略](/blog/etf-investment-strategy-2026/) — 這個儀表板所監控的配置框架
+- [ETF 自動化投資完整指南](/blog/complete-etf-automated-investment-guide/) — 逐步打造儀表板
+- [投資主題中心](/categories/investment/) — 所有投資指南與工具

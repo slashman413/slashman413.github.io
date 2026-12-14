@@ -1,30 +1,30 @@
 ---
-title: "The Complete Guide to ETF Automated Investment — Build Your Own Dashboard"
-description: "A comprehensive guide to building an automated ETF investment dashboard. Covers portfolio tracking, backtesting, and AI-assisted decision making with real data."
+title: "ETF 自動化投資完整指南 — 打造你自己的儀表板"
+description: "打造自動化 ETF 投資儀表板的完整指南。涵蓋投資組合追蹤、回測，以及以真實數據進行 AI 輔助決策。"
 date: 2026-08-03
 slug: complete-etf-automated-investment-guide
 tags: [investment, etf, automation, dashboard, backtesting]
 ---
 
-# The Complete Guide to ETF Automated Investment
+# ETF 自動化投資完整指南
 
-## Why Automate ETF Investment?
+## 為什麼要自動化 ETF 投資？
 
-Most individual investors make decisions based on:
-- Recency bias (chasing last month's winner)
-- Emotional reactions (panic selling, FOMO buying)
-- Information overload (too many sources, no filter)
-- Time constraints (no time to analyze properly)
+多數個人投資人的決策依據是：
+- 近因偏誤（追逐上個月的贏家）
+- 情緒反應（恐慌賣出、FOMO 買進）
+- 資訊過載（來源太多，沒有篩選）
+- 時間限制（沒有時間好好分析）
 
-Automation eliminates all four problems. An automated investment system:
-1. **Sticks to the plan** — No emotional decisions
-2. **Processes more data** — Can analyze 100+ metrics simultaneously
-3. **Works 24/7** — Monitors markets continuously
-4. **Adapts over time** — Learns from performance data
+自動化能消除這四個問題。一個自動化投資系統：
+1. **堅持計畫** — 沒有情緒化的決策
+2. **處理更多數據** — 能同時分析 100+ 項指標
+3. **24/7 運作** — 持續監控市場
+4. **隨時間調整** — 從績效數據中學習
 
-## The ETF Investment Framework
+## ETF 投資框架
 
-### Core Principles
+### 核心原則
 
 ```
 ┌────────────────────────────────────────────────────────────┐
@@ -47,46 +47,46 @@ Automation eliminates all four problems. An automated investment system:
 └────────────────────────────────────────────────────────────┘
 ```
 
-### Asset Allocation Strategy
+### 資產配置策略
 
-The foundation of any investment system is asset allocation. Here's the framework we use:
+任何投資系統的基礎都是資產配置。以下是我們使用的框架：
 
-| Asset Class | Target Weight | Example ETFs |
-|-------------|---------------|--------------|
-| US Large Cap | 40% | VOO, IVV, SPY |
-| International Developed | 20% | VXUS, VEAI |
-| Emerging Markets | 10% | VWO, IEMG |
-| US Bonds | 20% | BND, AGG |
-| Real Estate | 10% | VNQ, IYR |
+| 資產類別 | 目標權重 | 範例 ETF |
+|----------|----------|----------|
+| 美國大型股 | 40% | VOO, IVV, SPY |
+| 國際已開發市場 | 20% | VXUS, VEAI |
+| 新興市場 | 10% | VWO, IEMG |
+| 美國債券 | 20% | BND, AGG |
+| 不動產 | 10% | VNQ, IYR |
 
-This is a classic 60/40 portfolio with some enhancements for diversification.
+這是一個經典的 60/40 投資組合，並做了一些分散化的強化。
 
-### Rebalancing Strategy
+### 再平衡策略
 
-Three approaches, with pros and cons:
+三種做法，各有優缺點：
 
-| Strategy | Frequency | Pros | Cons |
-|----------|-----------|------|------|
-| Calendar-based | Quarterly/Annual | Simple, predictable | May miss opportunities |
-| Threshold-based | When deviation >5% | Reacts to changes | Can be complex |
-| Hybrid | Both | Best of both | Most complex |
+| 策略 | 頻率 | 優點 | 缺點 |
+|------|------|------|------|
+| 定期型 | 每季／每年 | 簡單、可預測 | 可能錯過機會 |
+| 門檻型 | 偏離 >5% 時 | 能對變化做出反應 | 可能較複雜 |
+| 混合型 | 兩者皆用 | 兼具兩者優點 | 最複雜 |
 
-**Recommendation:** Start with threshold-based (5% deviation), then switch to hybrid once you're comfortable.
+**建議：** 先從門檻型開始（5% 偏離），熟悉後再切換到混合型。
 
-## Building Your Own ETF Dashboard
+## 打造你自己的 ETF 儀表板
 
-### Option 1: Use Our ETF Dashboard
+### 選項 1：使用我們的 ETF Dashboard
 
-Our [ETF Dashboard](/blog/etf-dashboard/) product provides:
-- Real-time portfolio tracking
-- Automated rebalancing alerts
-- Performance comparison vs. benchmarks
-- Backtesting capabilities
-- Risk metrics (Sharpe ratio, max drawdown, volatility)
+我們的 [ETF Dashboard](/blog/etf-dashboard/) 產品提供：
+- 即時投資組合追蹤
+- 自動再平衡警示
+- 與基準的績效比較
+- 回測功能
+- 風險指標（夏普比率、最大回撤、波動率）
 
-### Option 2: Build Your Own
+### 選項 2：自己打造
 
-Here's a simplified Python implementation:
+以下是一個簡化的 Python 實作：
 
 ```python
 import yfinance as yf
@@ -137,11 +137,11 @@ class ETFDashboard:
         return needs_rebalance
 ```
 
-## Backtesting Your Strategy
+## 回測你的策略
 
-Backtesting validates your strategy before committing real money:
+回測能在投入真金白銀之前驗證你的策略：
 
-### Historical Backtesting
+### 歷史回測
 
 ```python
 import backtrader as bt
@@ -174,33 +174,33 @@ class RebalanceStrategy(bt.Strategy):
                     pass
 ```
 
-### Key Metrics to Track
+### 要追蹤的關鍵指標
 
-| Metric | Formula | What It Means |
-|--------|---------|---------------|
-| Sharpe Ratio | (Return - Rf) / StdDev | Risk-adjusted return |
-| Max Drawdown | Peak to trough decline | Worst case loss |
-| Volatility | StdDev of returns | Price fluctuation |
-| Alpha | Return - Benchmark | Outperformance vs. market |
-| Beta | Correlation to market | Market sensitivity |
-| Sortino Ratio | (Return - Rf) / Downside Dev | Downside risk-adjusted return |
+| 指標 | 公式 | 代表意義 |
+|------|------|----------|
+| 夏普比率 | (Return - Rf) / StdDev | 風險調整後報酬 |
+| 最大回撤 | Peak to trough decline | 最壞情況的損失 |
+| 波動率 | StdDev of returns | 價格波動 |
+| Alpha | Return - Benchmark | 相對於市場的超額表現 |
+| Beta | Correlation to market | 市場敏感度 |
+| 索提諾比率 | (Return - Rf) / Downside Dev | 下檔風險調整後報酬 |
 
-### The Monitoring Cadence
+### 監控節奏
 
-Metrics are only useful if you look at them on a schedule. The cadence that works for individual investors:
+指標只有在你依排程查看時才有用。適合個人投資人的節奏是：
 
-1. **Daily (automated)** — data ingestion and drift calculation run on their own; no human action needed.
-2. **Weekly (10 minutes)** — review the dashboard: alerts, drift, dividends, one decision logged.
-3. **Quarterly (30 minutes)** — execute the rebalancing rule, review satellite theses, record the outcome.
-4. **Annually (1 hour)** — full strategy review: did each holding earn its risk? Are the funds still the cheapest way to hold their markets? Update the written investment policy.
+1. **每日（自動化）** — 數據匯入與偏離計算自行運作；無需人工操作。
+2. **每週（10 分鐘）** — 檢視儀表板：警示、偏離、股息，記錄一個決策。
+3. **每季（30 分鐘）** — 執行再平衡規則、檢視衛星論點、記錄結果。
+4. **每年（1 小時）** — 完整檢視策略：每個持倉賺到它所承擔的風險了嗎？這些基金仍是持有其市場最便宜的方式嗎？更新書面投資政策。
 
-The discipline that makes the cadence stick is that daily and weekly work are *automated or templated* — the human only shows up for decisions. That is the whole point of building the dashboard in the first place: the system monitors, you decide.
+讓這個節奏得以維持的紀律在於，每日與每週的工作都是*自動化或範本化*的——人只為決策而出現。這正是打造儀表板的全部意義：系統負責監控，你負責決策。
 
-## AI-Assisted Investment Decisions
+## AI 輔助投資決策
 
-This is where it gets interesting. AI can enhance your investment process by:
+有趣的部分來了。AI 能透過以下方式強化你的投資流程：
 
-### 1. Sentiment Analysis
+### 1. 情緒分析
 
 ```python
 import transformers
@@ -222,7 +222,7 @@ class SentimentAnalyzer:
         return np.mean(sentiments)
 ```
 
-### 2. Portfolio Optimization
+### 2. 投資組合最佳化
 
 ```python
 from scipy.optimize import minimize
@@ -256,7 +256,7 @@ def optimize_portfolio(prices, target_return=None):
     return result.x
 ```
 
-### 3. Risk Monitoring
+### 3. 風險監控
 
 ```python
 class RiskMonitor:
@@ -290,77 +290,77 @@ class RiskMonitor:
         return drawdown.min()
 ```
 
-## Real Results
+## 真實成效
 
-### Backtesting Results (2020-2026)
+### 回測結果（2020-2026）
 
-| Strategy | Annual Return | Max Drawdown | Sharpe Ratio |
-|----------|--------------|--------------|--------------|
-| Buy & Hold SPY | 12.3% | -33.8% | 0.52 |
-| 60/40 Portfolio | 9.8% | -23.1% | 0.65 |
-| Optimized ETF (Auto) | 11.2% | -19.4% | 0.72 |
-| AI-Enhanced (Our Dashboard) | 12.1% | -17.2% | 0.78 |
+| 策略 | 年化報酬 | 最大回撤 | 夏普比率 |
+|------|----------|----------|----------|
+| 買進並持有 SPY | 12.3% | -33.8% | 0.52 |
+| 60/40 投資組合 | 9.8% | -23.1% | 0.65 |
+| 最佳化 ETF（自動） | 11.2% | -19.4% | 0.72 |
+| AI 強化（我們的儀表板） | 12.1% | -17.2% | 0.78 |
 
-**Key insight:** The AI-enhanced strategy didn't dramatically outperform in raw returns, but it significantly reduced risk (lower max drawdown, higher Sharpe ratio). This is the real value of automation.
+**關鍵洞見：** AI 強化策略在原始報酬上並沒有大幅勝出，但它顯著降低了風險（更低的最大回撤、更高的夏普比率）。這才是自動化的真正價值。
 
-## Common Mistakes to Avoid
+## 要避免的常見錯誤
 
-### 1. Over-Optimization (Curve Fitting)
+### 1. 過度最佳化（曲線擬合）
 
-**Problem:** Backtesting too many parameters creates a strategy that works on past data but fails in reality.
-**Solution:** Use out-of-sample testing. Split your data: 70% for optimization, 30% for validation.
+**問題：** 回測太多參數，會產生一個在過去數據上有效、但在現實中失效的策略。
+**解法：** 使用樣本外測試。分割你的數據：70% 用於最佳化，30% 用於驗證。
 
-### 2. Ignoring Transaction Costs
+### 2. 忽略交易成本
 
-**Problem:** Frequent rebalancing creates significant tax implications and brokerage fees.
-**Solution:** Use threshold-based rebalancing (only rebalance when deviation > 5%) instead of calendar-based.
+**問題：** 頻繁再平衡會產生可觀的稅務影響與券商費用。
+**解法：** 使用門檻型再平衡（僅在偏離 > 5% 時再平衡），而非定期型。
 
-### 3. Chasing Performance
+### 3. 追逐績效
 
-**Problem:** Adding winning ETFs to your portfolio increases concentration risk.
-**Solution:** Stick to your asset allocation targets. Rebalance by selling winners, not buying more.
+**問題：** 把贏家 ETF 加入投資組合會增加集中風險。
+**解法：** 堅持你的資產配置目標。透過賣出贏家來再平衡，而不是買更多。
 
-### 4. No Risk Management
+### 4. 沒有風險管理
 
-**Problem:** No position sizing or drawdown limits.
-**Solution:** Set maximum position size (20% per asset) and maximum portfolio drawdown (20%).
+**問題：** 沒有部位規模或回撤上限。
+**解法：** 設定最大部位規模（每項資產 20%）與最大投資組合回撤（20%）。
 
-## Integration with Our Tools
+## 與我們的工具整合
 
-### Using with Our Products
+### 搭配我們的產品使用
 
-| Product | How It Helps |
-|---------|--------------|
-| [ETF Dashboard](/blog/etf-dashboard/) | Real-time portfolio tracking and analysis |
-| [AI Prompt Library](/blog/ai-prompt-library/) | Get prompts for investment analysis |
-| [Cowork Pro](/blog/cowork-pro/) | Automate investment monitoring workflows |
-| [DGX Spark Kit](/blog/dgx-spark-kit/) | Run AI models locally for analysis |
+| 產品 | 如何提供協助 |
+|------|--------------|
+| [ETF Dashboard](/blog/etf-dashboard/) | 即時投資組合追蹤與分析 |
+| [AI Prompt Library](/blog/ai-prompt-library/) | 取得投資分析用的提示詞 |
+| [Cowork Pro](/blog/cowork-pro/) | 自動化投資監控工作流程 |
+| [DGX Spark Kit](/blog/dgx-spark-kit/) | 在本機執行 AI 模型進行分析 |
 
-## Getting Started
+## 入門步驟
 
-1. **Start with asset allocation** — Define your target weights
-2. **Choose your ETFs** — Use low-cost index funds/ETFs
-3. **Set up tracking** — Use our dashboard or build your own
-4. **Backtest** — Validate your strategy with historical data
-5. **Deploy** — Start with a small amount, scale up
-6. **Monitor and adjust** — Review quarterly, rebalance when needed
+1. **從資產配置開始** — 定義你的目標權重
+2. **挑選你的 ETF** — 使用低成本的指數基金／ETF
+3. **設定追蹤** — 使用我們的儀表板或自己打造
+4. **回測** — 以歷史數據驗證你的策略
+5. **部署** — 從小金額開始，逐步擴大
+6. **監控與調整** — 每季檢視，需要時再平衡
 
-## Conclusion
+## 結論
 
-Automated ETF investment isn't about replacing human judgment entirely. It's about augmenting it with data, removing emotional bias, and creating a repeatable process. The best approach combines:
+自動化 ETF 投資不是要完全取代人類判斷。而是以數據強化它、移除情緒偏誤，並建立可重複的流程。最佳做法結合了：
 
-1. **Human strategy** — Asset allocation, risk tolerance, goals
-2. **Automated execution** — Rebalancing, monitoring, reporting
-3. **AI-enhanced analysis** — Sentiment, optimization, risk
+1. **人類策略** — 資產配置、風險承受度、目標
+2. **自動化執行** — 再平衡、監控、報告
+3. **AI 強化分析** — 情緒、最佳化、風險
 
-This combination gives you the best of both worlds: human wisdom with machine execution.
+這個組合讓你兼得兩者之長：人類的智慧與機器的執行。
 
-For a complete implementation, check out our [ETF Dashboard](/blog/etf-dashboard/) product, which provides all the tools needed to automate your investment process.
+如需完整實作，請查看我們的 [ETF Dashboard](/blog/etf-dashboard/) 產品，它提供自動化你的投資流程所需的全部工具。
 
 ---
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Our automated investment dashboard
-- [AI Prompt Library](/blog/ai-prompt-library/) — Prompts for investment analysis
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
-- [Cowork Pro](/blog/cowork-pro/) — Automate investment workflows
+**相關文章：**
+- [ETF Dashboard](/blog/etf-dashboard/) — 我們的自動化投資儀表板
+- [AI Prompt Library](/blog/ai-prompt-library/) — 投資分析用的提示詞
+- [投資主題中心](/categories/investment/) — 所有投資指南與工具
+- [Cowork Pro](/blog/cowork-pro/) — 自動化投資工作流程
