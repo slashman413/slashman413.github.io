@@ -1,7 +1,7 @@
 ---
-title: "AI Automation"
-description: "Automate your business with AI agents, multi-agent orchestration, and no-code pipelines. From solo founders to full content factories — practical guides, frameworks, and tools."
+title: "AI 自动化"
+description: "用 AI 代理、多代理编排与无代码流程自动化你的业务。从一人创业者到完整内容工厂 — 实战指南、框架与工具。"
 category: ai-automation
 ---
 
-AI automation is the fastest way for a solo operator to compete with a full team. This pillar collects our practical guides on agent orchestration, automated content pipelines, and the real-world business case studies behind them — plus the tools that make them run.
+AI 自动化是个人创业者对抗整支团队最快速的方式。这个主题枢纽汇集我们关于代理编排、自动化内容管线，以及背后真实商业案例的实战指南 — 还有让这一切运转的工具。

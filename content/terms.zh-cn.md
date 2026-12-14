@@ -1,50 +1,48 @@
 ---
-title: "Terms of Service"
-description: "Terms of Service for the free online tools at slashmantools.us."
+title: "服务条款"
+description: "slashmantools.us 免费在线工具的服务条款。"
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
-<nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav><a href="/">首页</a> · <a href="/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私</a> · <a href="/terms/">服务条款</a></nav>
 
-<p class="muted">Last updated: 2026-06-28</p>
+<p class="muted">最后更新：2026-06-28</p>
 
-<p>These Terms govern your use of the free online tools and dashboards published at
-<a href="https://slashmantools.us/">slashmantools.us</a> ("the site", "we", "us"). By using the
-site you agree to these Terms.</p>
+<p>本条款规范你使用发布于
+<a href="https://slashmantools.us/">slashmantools.us</a>（「本站」、「我们」）的免费在线工具与仪表盘。
+使用本站即表示你同意本条款。</p>
 
-<h2>1. The Service</h2>
-<p>The site provides free, browser-based utilities — calculators, converters, developer tools, AI helper
-tools, and finance/data dashboards. The tools are provided for general informational and convenience
-purposes. No account or payment is required.</p>
+<h2>1. 服务内容</h2>
+<p>本站提供免费、以浏览器为基础的实用工具——计算器、换算工具、开发者工具、AI 助手
+工具，以及财经／数据仪表盘。这些工具仅供一般信息与便利用途，不需要账号或付费。</p>
 
-<h2>2. Acceptable Use</h2>
-<p>You agree to use the site lawfully and not to attempt to disrupt, overload, scrape abusively, or
-reverse-engineer the site, nor to use it for any unlawful or harmful purpose.</p>
+<h2>2. 可接受的使用方式</h2>
+<p>你同意合法使用本站，不得试图干扰、过载、滥用抓取或
+逆向工程本站，也不得将本站用于任何违法或有害的目的。</p>
 
-<h2>3. No Professional Advice</h2>
-<p>Outputs from the tools and dashboards (including financial, investment, health/BMI, or technical
-calculations) are provided "as is" for general reference only and are <strong>not</strong> professional,
-financial, medical, or legal advice. Always verify important results independently.</p>
+<h2>3. 非专业建议</h2>
+<p>工具与仪表盘的输出（包括财务、投资、健康／BMI 或技术
+计算）均以「现状」提供，仅供一般参考，<strong>不是</strong>专业、
+财务、医疗或法律建议。重要结果请务必自行查证。</p>
 
-<h2>4. Advertising &amp; Affiliate Links</h2>
-<p>The site is supported by advertising (e.g. Google AdSense) and affiliate links (e.g. the Amazon
-Associates Program). As an Amazon Associate we earn from qualifying purchases. See our
-<a href="/privacy/">Privacy Policy</a> for details on cookies and advertising.</p>
+<h2>4. 广告与联盟链接</h2>
+<p>本站由广告（例如 Google AdSense）与联盟链接（例如 Amazon
+Associates Program）支持。作为 Amazon Associate，我们会从符合资格的购买中获得收益。关于 cookie 与广告的详情，
+见我们的<a href="/privacy/">隐私政策</a>。</p>
 
-<h2>5. Intellectual Property</h2>
-<p>Site content and code are owned by the operator unless otherwise noted. Third-party trademarks belong to
-their respective owners. You may use the tools for personal and commercial purposes; you may not
-redistribute the site itself as your own.</p>
+<h2>5. 知识产权</h2>
+<p>除另有注明外，本站内容与代码为运营者所有。第三方商标属于
+其各自的权利人。你可将工具用于个人与商业用途；但不得
+将本站本身重新分发为你自己的网站。</p>
 
-<h2>6. Disclaimer &amp; Limitation of Liability</h2>
-<p>The site is provided "as is" without warranties of any kind. To the maximum extent permitted by law, we
-are not liable for any direct, indirect, or consequential damages arising from use of the site or reliance
-on its outputs.</p>
+<h2>6. 免责声明与责任限制</h2>
+<p>本站以「现状」提供，不附任何形式的保证。在法律允许的最大范围内，
+我们不对因使用本站或依赖其输出而产生的任何直接、间接或衍生损害负责。</p>
 
-<h2>7. Changes</h2>
-<p>We may update these Terms from time to time. Continued use after changes constitutes acceptance.</p>
+<h2>7. 条款变更</h2>
+<p>我们可能不时更新本条款。变更后继续使用即视为接受。</p>
 
-<h2>8. Contact</h2>
-<p>Questions about these Terms: <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
+<h2>8. 联系方式</h2>
+<p>关于本条款的问题：<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
 
-<p class="muted"><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p>
+<p class="muted"><a href="/">首页</a> · <a href="/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私政策</a></p>

@@ -1,104 +1,103 @@
 ---
-title: "Privacy Policy"
-description: "Privacy Policy for slashmantools.us — cookies, advertising (Google AdSense), analytics, affiliate links, and the personal data handled by our email sign-up forms."
+title: "隐私政策"
+description: "slashmantools.us 的隐私政策 — cookie、广告（Google AdSense）、分析、联盟链接，以及我们的电子邮件订阅表单所处理的个人数据。"
 date: 2026-07-01
 lastmod: 2026-11-04
 ---
-<nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav><a href="/">首页</a> · <a href="/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/privacy/">隐私</a> · <a href="/terms/">服务条款</a></nav>
 
-<p class="muted">Last updated: 2026-11-04</p>
+<p class="muted">最后更新：2026-11-04</p>
 
-<p>This site (<a href="https://slashmantools.us/">slashmantools.us</a>, "intelligent agents", "we", "us")
-is a collection of free, browser-based online tools, calculators and data dashboards. This Privacy Policy
-explains what information is involved when you use the site.</p>
+<p>本站（<a href="https://slashmantools.us/">slashmantools.us</a>、「intelligent agents」、「我们」）
+是一套免费、以浏览器为基础的在线工具、计算器与数据仪表盘。本隐私政策
+说明你使用本站时涉及哪些信息。</p>
 
-<h2>1. Information You Enter Into the Tools Stays in Your Browser</h2>
-<p>Our tools (password generator, word counter, image compressor, calculators, developer utilities, etc.)
-run entirely in your browser (client-side). Any text, numbers, files or images you put into a tool are
-processed locally on your device and are <strong>not uploaded to or stored on our servers</strong>. We do
-not require an account and we do not ask for personal information to use the tools.</p>
+<h2>1. 你输入工具的信息留在你的浏览器里</h2>
+<p>我们的工具（密码生成器、字数统计、图片压缩、计算器、开发者工具等）
+完全在你的浏览器中运行（client-side）。你放入工具的任何文字、数字、文件或图片，
+都在你的设备上本地处理，<strong>不会上传到我们的服务器，也不会存储在我们的服务器上</strong>。
+我们不要求注册账号，使用工具也不会向你索取个人信息。</p>
 
-<h2>2. Cookies and Local Storage</h2>
-<p>We use cookies and your browser's local storage for: remembering your language preference, basic site
-functionality, anonymous usage analytics, and serving advertising (see below). You can control or delete
-cookies through your browser settings.</p>
+<h2>2. Cookie 与本地存储</h2>
+<p>我们使用 cookie 与浏览器的本地存储（local storage）来：记住你的语言偏好、提供基本网站
+功能、进行匿名使用分析，以及投放广告（见下文）。你可通过浏览器设置
+控制或删除 cookie。</p>
 
-<h2>3. Analytics</h2>
-<p>We use Google Analytics to understand aggregate, anonymous usage (e.g. which tools are visited). This
-helps us improve the site. Google Analytics may set cookies; see
-<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+<h2>3. 分析</h2>
+<p>我们使用 Google Analytics 来了解汇总、匿名的使用情况（例如哪些工具被访问）。
+这能帮助我们改善网站。Google Analytics 可能会设置 cookie；见
+<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 的隐私政策</a>。</p>
 
-<h2>4. Advertising (Google AdSense &amp; Third Parties)</h2>
+<h2>4. 广告（Google AdSense 与第三方）</h2>
 <ul>
-  <li>We use <strong>Google AdSense</strong> to display ads. Third-party vendors, including Google, use
-      cookies to serve ads based on your prior visits to this and other websites.</li>
-  <li>Google, as a third-party vendor, uses cookies — including the <strong>DART cookie</strong> — to serve
-      ads based on your visits to this site and others on the internet. You may opt out of the DART cookie
-      and personalized advertising by visiting
-      <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>. You
-      can also review Google's
-      <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">advertising policies and how it uses cookies in advertising</a>.</li>
-  <li>Third-party vendors and ad networks may also serve ads. You can opt out of many of them at
-      <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info/choices</a> and
-      <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">youronlinechoices.eu</a>.</li>
-  <li>For more on how Google uses data from sites that use its services, see
-      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google partner sites policy</a>.</li>
+  <li>我们使用 <strong>Google AdSense</strong> 显示广告。包括 Google 在内的第三方供应商，
+      会使用 cookie，根据你先前访问本站与其他网站的记录来投放广告。</li>
+  <li>Google 作为第三方供应商，会使用 cookie——包括 <strong>DART cookie</strong>——根据你
+      访问本站与网络上其他网站的记录来投放广告。你可前往
+      <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 广告设置</a>，
+      选择停用 DART cookie 与个性化广告。你也可以查看 Google 的
+      <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">广告政策，以及它如何在广告中使用 cookie</a>。</li>
+  <li>第三方供应商与广告联盟也可能投放广告。你可在
+      <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info/choices</a> 与
+      <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">youronlinechoices.eu</a> 停用其中许多广告。</li>
+  <li>关于 Google 如何使用来自使用其服务之网站的数据，见
+      <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 合作伙伴网站政策</a>。</li>
 </ul>
 
-<h2>5. Affiliate Links</h2>
-<p>Some pages contain affiliate links, including the Amazon Associates Program. As an Amazon Associate we
-earn from qualifying purchases. If you click an affiliate link and make a purchase, we may receive a small
-commission at <strong>no extra cost to you</strong>. This does not influence the tools we build.</p>
+<h2>5. 联盟链接</h2>
+<p>有些页面包含联盟链接，包括 Amazon Associates Program。作为 Amazon Associate，我们会
+从符合资格的购买中获得收益。如果你点击联盟链接并完成购买，我们可能收到一小笔
+佣金，<strong>不会增加你的任何费用</strong>。这不会影响我们决定打造哪些工具。</p>
 
-<h2>6. Third-Party Services</h2>
-<p>Depending on the tool, the site may use third-party services such as Google (AdSense, Analytics),
-Amazon (affiliate links), an anonymous view-counter, and image-generation/QR services for specific tools.
-Your interaction with those services is governed by their own privacy policies.</p>
+<h2>6. 第三方服务</h2>
+<p>视工具而定，本站可能使用第三方服务，例如 Google（AdSense、Analytics）、
+Amazon（联盟链接）、匿名浏览计数器，以及特定工具所需的图片生成／QR 服务。
+你与这些服务的互动，受其各自的隐私政策规范。</p>
 
-<h2>7. Email Sign-Up and Visitor Tracking</h2>
-<p>Unlike the tools, the optional email sign-up forms (newsletter, free downloads) do collect personal data.</p>
+<h2>7. 电子邮件订阅与访客追踪</h2>
+<p>与工具不同，选填的电子邮件订阅表单（邮件简报、免费下载）确实会收集个人数据。</p>
 <ul>
-  <li><strong>What we collect:</strong> the email address (and first name, if you give one) you submit, the
-      page and campaign you signed up from (UTM tags, referrer), and technical details of the request: your
-      IP address, approximate country, and browser user agent. Pages also load a tracking script from our
-      Mautic server that sets a cookie and records the pages you visit on this site, so visits can be linked
-      to your sign-up.</li>
-  <li><strong>Why:</strong> to send you what you asked for (the download or newsletter), to block spam
-      sign-ups (we rate-limit by IP address), and to understand which pages and campaigns lead to sign-ups.
-      We do not sell your data.</li>
-  <li><strong>Who processes it:</strong> Cloudflare (the sign-up endpoint runs as a Cloudflare Worker and
-      stores sign-ups in Cloudflare Workers KV); our self-hosted Mautic marketing server
-      (leads.slashmantools.us), which receives your sign-up details including your IP address; and, when it
-      is used to deliver a download, the email provider Resend.</li>
-  <li><strong>How long we keep it:</strong> sign-up records are kept until you unsubscribe or ask us to
-      delete them. Anti-spam rate-limit records expire after 10 minutes. The site's page-view counters are
-      aggregate daily totals with no IP address or cookie.</li>
-  <li><strong>Unsubscribe or delete:</strong> use the unsubscribe link in any email we send, or email
-      <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a> to unsubscribe, see what we hold, or
-      have your record deleted from Cloudflare and Mautic. We act on requests within 30 days. To stop the
-      tracking cookie, block or delete cookies for leads.slashmantools.us in your browser.</li>
+  <li><strong>我们收集什么：</strong>你提交的电子邮件地址（以及你提供的名字，如果有的话）、你
+      订阅的来源页面与营销活动（UTM 标签、referrer），以及请求的技术细节：你的
+      IP 地址、大致国家与浏览器 user agent。页面也会加载来自我们
+      Mautic 服务器的追踪脚本，它会设置 cookie 并记录你在本站访问的页面，让访问记录能与你的
+      订阅链接起来。</li>
+  <li><strong>为什么收集：</strong>发送你索取的内容（下载文件或邮件简报）、阻挡垃圾
+      订阅（我们以 IP 地址做速率限制），以及了解哪些页面与活动带来订阅。
+      我们不会出售你的数据。</li>
+  <li><strong>由谁处理：</strong>Cloudflare（订阅端点以 Cloudflare Worker 运行，
+      订阅数据存储在 Cloudflare Workers KV）；我们自建的 Mautic 营销服务器
+      （leads.slashmantools.us），它会收到你的订阅数据，包括你的 IP 地址；以及在
+      用于发送下载文件时，电子邮件服务商 Resend。</li>
+  <li><strong>保存多久：</strong>订阅记录会保存到你取消订阅或要求我们
+      删除为止。防垃圾邮件的速率限制记录在 10 分钟后过期。本站的页面浏览计数器是
+      每日汇总数字，不含 IP 地址或 cookie。</li>
+  <li><strong>取消订阅或删除：</strong>使用我们发送的任何电子邮件中的取消订阅链接，或发邮件到
+      <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a> 取消订阅、查看我们保存的数据，或
+      要求从 Cloudflare 与 Mautic 删除你的记录。我们会在 30 天内处理请求。若要停止
+      追踪 cookie，请在浏览器中屏蔽或删除 leads.slashmantools.us 的 cookie。</li>
 </ul>
 
-<h2 id="google-sign-in">7a. Sign-Up With Google</h2>
-<p>A prompt on slashmantools.us, tools.slashmantools.us and ckw19810413.github.io lets you join the email list
-with "Continue with Google". It runs only if you click the button. Google then sends us your verified email
-address and first name, which we store as described in Section 7 and use to send new tools, guides and product
-promotions. We do not receive your password or access anything else in your Google account, and we do not
-sell this data. You can unsubscribe at any time. The prompt loads Google's sign-in script; see
-<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
-Dismissing it keeps it hidden for 30 days, using your browser's local storage.</p>
+<h2 id="google-sign-in">7a. 使用 Google 订阅</h2>
+<p>slashmantools.us、tools.slashmantools.us 与 ckw19810413.github.io 上的一个提示框，
+让你能用「使用 Google 继续」加入电子邮件名单。它只会在你点击按钮时运行。Google 随后会把你已验证的电子邮件
+地址与名字传给我们，我们会依第 7 节所述存储，并用来发送新工具、指南与产品
+推广。我们不会收到你的密码，也不会访问你 Google 账号中的任何其他内容，更不会
+出售这些数据。你可随时取消订阅。该提示框会加载 Google 的登录脚本；见
+<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 的隐私政策</a>。
+关闭它后，它会通过浏览器的本地存储隐藏 30 天。</p>
 
-<h2>8. Children's Privacy</h2>
-<p>The site is not directed to children under 13 and we do not knowingly collect personal data from them.</p>
+<h2>8. 儿童隐私</h2>
+<p>本站不以 13 岁以下儿童为对象，我们也不会在知情情况下收集他们的个人数据。</p>
 
-<h2>9. Your Choices</h2>
-<p>You can disable cookies in your browser, opt out of personalized ads via the links in Section 4, and
-use browser privacy/ad-control tools. The tools remain usable without providing any personal data; signing up for email is optional (see Section 7).</p>
+<h2>9. 你的选择</h2>
+<p>你可在浏览器中停用 cookie、通过第 4 节的链接停用个性化广告，并
+使用浏览器的隐私／广告控制工具。即使不提供任何个人数据，工具仍可使用；订阅电子邮件是选填的（见第 7 节）。</p>
 
-<h2>10. Changes</h2>
-<p>We may update this policy; the "Last updated" date above reflects the latest revision.</p>
+<h2>10. 政策变更</h2>
+<p>我们可能更新本政策；上方「最后更新」日期反映最新修订。</p>
 
-<h2>11. Contact</h2>
-<p>Questions about this policy: <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
+<h2>11. 联系方式</h2>
+<p>关于本政策的问题：<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
 
-<p class="muted"><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms of Service</a></p>
+<p class="muted"><a href="/">首页</a> · <a href="/about/">关于我们</a> · <a href="/contact/">联系我们</a> · <a href="/terms/">服务条款</a></p>

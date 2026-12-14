@@ -1,7 +1,7 @@
 ---
-title: "Investment"
-description: "Data-driven investing: ETF strategy, automated dashboards, backtesting, and portfolio tracking. Build a repeatable investment system instead of guessing."
+title: "投资"
+description: "数据驱动的投资：ETF 策略、自动化仪表盘、回测与投资组合追踪。建立可重复的投资系统，而不是靠猜测。"
 category: investment
 ---
 
-Investment decisions are better when they are driven by data, rules, and automation — not emotion. This pillar covers ETF strategy, automated portfolio tracking, and the dashboards that keep your holdings visible in real time.
+投资决策在由数据、规则与自动化驱动时会更好 — 而不是凭情绪。这个主题枢纽涵盖 ETF 策略、自动化投资组合追踪，以及让你的持仓随时可见的仪表盘。
