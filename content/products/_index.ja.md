@@ -1,4 +1,4 @@
 ---
-title: "Products"
-description: "The Slashman Tools catalogue — AI automation, investment dashboards, developer tooling and productivity systems. Every product ships with a hands-on review and free guides."
+title: "製品"
+description: "Slashman Toolsのカタログ——AI自動化、投資ダッシュボード、開発者ツール、生産性システム。すべての製品には実践レビューと無料ガイドが付属します。"
 ---
