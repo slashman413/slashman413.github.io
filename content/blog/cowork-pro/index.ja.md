@@ -1,7 +1,7 @@
 ---
-title: "Cowork Pro Review 2026: Orchestrate AI Agents from One Dashboard"
+title: "Cowork Pro レビュー 2026：一つのダッシュボードでAIエージェントを統括"
 date: "2026-08-02T08:00:00+08:00"
-description: "Cowork Pro review: orchestrate AI agents from one dashboard — a multi-agent MCP framework dispatching tasks across Claude, Gemini and local models."
+description: "Cowork Proレビュー：一つのダッシュボードでAIエージェントを統括 — Claude、Gemini、ローカルモデルにタスクを振り分けるマルチエージェントMCPフレームワーク。"
 slug: "cowork-pro"
 tags: [ai, agents, automation, orchestration, mcp, saas, cowpro]
 draft: false
@@ -12,116 +12,116 @@ product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
 product_category: "Software > AI Tools"
 product_currency: "USD"
-seo_title: 'Cowork Pro: Orchestrate AI Agents From One Dashboard'
+seo_title: 'Cowork Pro：一つのダッシュボードでAIエージェントを統括'
 keywords: ['ai agent orchestration', 'mcp server', 'multi-agent framework', 'ai agent dashboard', 'task automation']
 faq:
-  - q: 'What is Cowork Pro?'
-    a: 'Cowork Pro is a multi-agent AI orchestration framework with a built-in MCP server and web dashboard, letting you dispatch tasks to Claude, Gemini, local models and other agents from one pane of glass.'
-  - q: 'What is an MCP server?'
-    a: 'MCP (Model Context Protocol) is an open standard that lets AI agents talk to tools and to each other. Cowork Pro ships an MCP server so agents can coordinate tasks and share results.'
-  - q: 'Which models and agents are supported?'
-    a: 'Claude Code, Antigravity (AGY), Hermes, and any local or remote model that exposes an API — you can mix cloud and local agents in the same workflow.'
-  - q: 'Do I need to write code?'
-    a: 'No — tasks are files and the dashboard handles dispatch, monitoring and result collection, though power users can extend it with their own agents.'
+  - q: 'Cowork Proとは何ですか？'
+    a: 'Cowork Proは、MCPサーバーとWebダッシュボードを内蔵したマルチエージェントAIオーケストレーションフレームワークで、Claude、Gemini、ローカルモデルなどのエージェントに一つの画面からタスクを振り分けられます。'
+  - q: 'MCPサーバーとは何ですか？'
+    a: 'MCP（Model Context Protocol）は、AIエージェントがツールや互いに通信できるようにするオープン標準です。Cowork ProはMCPサーバーを同梱しており、エージェントがタスクを調整し結果を共有できます。'
+  - q: '対応しているモデルとエージェントは？'
+    a: 'Claude Code、Antigravity（AGY）、Hermes、そしてAPIを公開するあらゆるローカル／リモートモデルです。クラウドとローカルのエージェントを同じワークフローで混在できます。'
+  - q: 'コードを書く必要がありますか？'
+    a: 'いいえ。タスクはファイルであり、ダッシュボードが振り分け、監視、結果収集を行います。パワーユーザーは独自のエージェントで拡張もできます。'
 sitemap:
   priority: 0.9
   changefreq: monthly
 ---
 
-# Cowork Pro Review 2026: Orchestrate AI Agents from One Dashboard
+# Cowork Pro レビュー 2026：一つのダッシュボードでAIエージェントを統括
 
 
-Running one AI agent is easy. Running ten — across different models, machines, and tools — is where most automation projects die. You end up with scattered terminals, half-finished tasks, and no single view of what your AI army is actually doing.
+AIエージェントを1つ動かすのは簡単です。10個を——異なるモデル、マシン、ツールにまたがって——動かすところで、ほとんどの自動化プロジェクトは死にます。散らかったターミナル、半分終わったタスク、そして自分のAI軍団が実際に何をしているかの一覧表示がない状態に陥るのです。
 
-**Cowork Pro** solves exactly that. It is a filesystem-based **MCP server** plus a web dashboard that lets you coordinate AI agents from multiple platforms — Claude Code, Antigravity (AGY), Hermes, and any local or remote model — through a single pane of glass. Here is a deep, practical review of what it does, who it is for, and whether the $59 price is worth it in 2026.
+**Cowork Pro**はまさにそれを解決します。ファイルシステムベースの**MCPサーバー**とWebダッシュボードで、Claude Code、Antigravity（AGY）、Hermes、そしてあらゆるローカル／リモートモデルなど、複数プラットフォームのAIエージェントを一つの画面で調整できます。ここでは、その機能、対象ユーザー、そして2026年に$59の価格に見合うかどうかを、深く実践的にレビューします。
 
-👉 [**Get Cowork Pro on Gumroad now ($59)**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**GumroadでCowork Proを今すぐ入手（$59）**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
-## What Is Cowork Pro?
+## Cowork Proとは？
 
-Cowork Pro is a self-hosted **multi-agent orchestration framework**. At its core is an MCP (Model Context Protocol) server that maintains a shared task store, an inbox, and a report directory on your own filesystem. Around that sits a web UI dashboard showing live host metrics, open-task counters, the dispatcher's role → model chains, and a real-time activity feed.
+Cowork Proはセルフホスト型の**マルチエージェント・オーケストレーションフレームワーク**です。中核にあるのは、共有タスクストア、受信トレイ、レポートディレクトリを自分のファイルシステム上に保持するMCP（Model Context Protocol）サーバーです。その周囲に、ホストのライブメトリクス、未完了タスクのカウンター、ディスパッチャーの役割→モデルチェーン、リアルタイムのアクティビティフィードを表示するWeb UIダッシュボードがあります。
 
-The mental model is simple: you are the CEO, Cowork is the office, and each AI agent is an employee with a name, a model, and a toolset. You create tasks, the **dispatcher** assigns them to the best available "brain," the brain executes and writes a report, and everything is visible on the dashboard.
+メンタルモデルはシンプルです。あなたがCEO、Coworkがオフィス、各AIエージェントが名前とモデルとツールセットを持つ従業員です。あなたがタスクを作成し、**ディスパッチャー**が最適な「ブレイン」に割り当て、ブレインが実行してレポートを書き、すべてがダッシュボードで見えます。
 
-### Supported Platforms
+### 対応プラットフォーム
 
-| Platform | Agents | Format |
+| プラットフォーム | エージェント | 形式 |
 |----------|--------|--------|
-| Claude Code | ~285 | `.md` with YAML frontmatter |
-| Antigravity (AGY) | Built-in + skills | `SKILL.md` |
-| Hermes / local models | Custom | CLI + MCP |
-| Remote machines | Any LLM CLI | Auto-registration handshake |
+| Claude Code | 約285 | YAMLフロントマター付き`.md` |
+| Antigravity（AGY） | 内蔵＋スキル | `SKILL.md` |
+| Hermes / ローカルモデル | カスタム | CLI + MCP |
+| リモートマシン | あらゆるLLM CLI | 自動登録ハンドシェイク |
 
-## The Problem It Solves
+## 解決する問題
 
-If you have tried to build AI workflows at any serious scale, you have hit these walls:
+AIワークフローを本格的な規模で構築しようとしたことがあれば、次の壁にぶつかったはずです：
 
-1. **Task visibility**: agents run in terminals you have to check manually; you lose track of what finished, what failed, and what is stuck.
-2. **Model silos**: Claude is great at writing, Gemini at research, a local model at privacy-sensitive work — but nothing routes work to the right model automatically.
-3. **No audit trail**: when an agent "did something," there is no structured record you can verify.
-4. **Manual dispatching**: you babysit prompts instead of declaring outcomes and letting a dispatcher choose the executor.
+1. **タスクの可視性**：エージェントは手動で確認しなければならないターミナルで動き、何が終わり、何が失敗し、何が詰まっているかを見失います。
+2. **モデルのサイロ化**：Claudeは執筆、Geminiは調査、ローカルモデルはプライバシー重視の作業に優れていますが、適切なモデルへ自動で仕事を振り分けるものがありません。
+3. **監査証跡がない**：エージェントが「何かした」とき、検証できる構造化された記録がありません。
+4. **手動の振り分け**：成果を宣言してディスパッチャーに実行者を選ばせる代わりに、プロンプトのお守りをしています。
 
-Cowork Pro turns all four problems into features: a shared **task store**, a **brain registry** with named execution identities, a **dispatcher** with configurable role→model chains, and **declarative workflows** that run pipelines in two execution modes.
+Cowork Proはこの4つの問題すべてを機能に変えます。共有**タスクストア**、名前付き実行アイデンティティを持つ**ブレインレジストリ**、設定可能な役割→モデルチェーンを持つ**ディスパッチャー**、そして2つの実行モードでパイプラインを動かす**宣言型ワークフロー**です。
 
-## Key Features, Tested
+## 主要機能、実地テスト
 
-### 1. Task Inbox + Dispatcher
+### 1. タスク受信トレイ＋ディスパッチャー
 
-You write a task with a role and a goal; the dispatcher picks the brain. If a brain is offline or hits a quota, the task is re-queued — my multi-hour research batch kept running through a model outage without me touching it.
+役割と目標を指定してタスクを書くと、ディスパッチャーがブレインを選びます。ブレインがオフラインだったりクォータに達したりすると、タスクは再キューイングされます。私の数時間にわたる調査バッチは、モデルの障害中も私が触れることなく動き続けました。
 
-### 2. Brains — Named Execution Identities
+### 2. ブレイン — 名前付き実行アイデンティティ
 
-Each brain is `model + platform + location`. You can pin a task to a local 35B model on a DGX Spark for private data, or route creative work to a frontier cloud model. The registration handshake is zero-config for machines that have `claude`/`hermes`/`agy` CLIs:
+各ブレインは`モデル + プラットフォーム + 場所`です。プライベートなデータ用にDGX Spark上のローカル35Bモデルにタスクを固定したり、クリエイティブな作業をフロンティアのクラウドモデルに振り分けたりできます。登録ハンドシェイクは、`claude`/`hermes`/`agy` CLIを持つマシンではゼロ設定です：
 
 ```
 COWORK_URL=http://<host>:6868 HOST=<you> node cowork/deploy/remote-brain-client.mjs
 ```
 
-### 3. Declarative Workflows
+### 3. 宣言型ワークフロー
 
-Workflows define ordered steps with dependencies — the orchestrator splits a big job into parallel phases (e.g. "health check" → "content generation" → "report") and only starts a phase when its dependencies are green.
+ワークフローは依存関係を持つ順序付きステップを定義します。オーケストレーターは大きな仕事を並列フェーズ（例：「ヘルスチェック」→「コンテンツ生成」→「レポート」）に分割し、依存関係がグリーンになったときにのみフェーズを開始します。
 
-### 4. Single Pane of Glass
+### 4. 一つの画面
 
-Live CPU/GPU/memory/temperature metrics, open-task and roster counters, the dispatcher's current chain, and an activity feed. On a headless box you run the dashboard in a browser; on a desktop you keep it in a pinned tab.
+ライブのCPU/GPU/メモリ/温度メトリクス、未完了タスクと名簿のカウンター、ディスパッチャーの現在のチェーン、アクティビティフィード。ヘッドレスなマシンではブラウザでダッシュボードを実行し、デスクトップではピン留めしたタブに置いておきます。
 
-👉 [**Start orchestrating — buy Cowork Pro ($59)**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**統括を始めよう — Cowork Proを購入（$59）**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
-## Who Is Cowork Pro For?
+## Cowork Proは誰向け？
 
-- **Solopreneurs running content pipelines**: dispatch article research to one agent, drafting to another, and publishing to a third — then review the reports.
-- **Developers who live in Claude Code / AGY**: stop juggling separate sessions; let the framework own the queue.
-- **Teams with mixed hardware**: a local GPU box for private work, cloud models for scale, one dashboard for both.
-- **Anyone who automates "a lot of small jobs"**: the task store makes every run auditable and repeatable.
+- **コンテンツパイプラインを回すソロプレナー**：記事の調査をあるエージェントに、下書きを別のエージェントに、公開を3番目のエージェントに振り分け、レポートをレビューします。
+- **Claude Code / AGYで生きる開発者**：個別セッションのジャグリングをやめ、フレームワークにキューを所有させましょう。
+- **ハードウェアが混在するチーム**：プライベート作業用のローカルGPUマシン、スケール用のクラウドモデル、両方のための一つのダッシュボード。
+- **「たくさんの小さな仕事」を自動化する人**：タスクストアにより、すべての実行が監査可能で再現可能になります。
 
-It is *not* for someone who wants a hosted SaaS — this is a self-hosted kit, which is precisely why the data and task history stay on your own disk.
+ホスト型SaaSが欲しい人向けでは*ありません*。これはセルフホスト型キットであり、まさにそのためデータとタスク履歴が自分のディスクに残ります。
 
-## Cowork Pro vs. Doing It Manually
+## Cowork Pro vs. 手作業
 
-| | Manual terminals | Cowork Pro |
+| | 手動ターミナル | Cowork Pro |
 |---|---|---|
-| Task queue | None / sticky notes | Persistent task store + inbox |
-| Model routing | You decide every time | Dispatcher chains, configurable |
-| Failure handling | You notice hours later | Re-queue + health gates |
-| Reports | Scattered files | Structured artifacts per task |
-| Audit trail | Memory | Full history in the store |
+| タスクキュー | なし／付箋 | 永続タスクストア＋受信トレイ |
+| モデル振り分け | 毎回自分で決める | ディスパッチャーチェーン、設定可能 |
+| 障害対応 | 数時間後に気づく | 再キューイング＋ヘルスゲート |
+| レポート | 散らかったファイル | タスクごとの構造化アーティファクト |
+| 監査証跡 | 記憶 | ストア内の完全な履歴 |
 
-## Pricing and Value
+## 価格と価値
 
-Cowork Pro is **$59 one-time** on Gumroad — no subscription, no per-seat fee. Compare that with per-seat SaaS orchestration tools that cost $30–50 per user per month; the kit pays for itself in the first two months of serious automation. You also get the framework source, the deploy scripts, and the join-as-a-brain client, so you are never locked in.
+Cowork ProはGumroadで**$59の買い切り**です。サブスクリプションもシート単位の料金もありません。ユーザーあたり月額$30–50かかるシート課金のSaaSオーケストレーションツールと比較してください。本格的な自動化の最初の2か月で元が取れます。フレームワークのソース、デプロイスクリプト、ブレイン参加クライアントも手に入るので、ロックインされることはありません。
 
-## Bottom Line
+## 結論
 
-If you have outgrown single-agent workflows, Cowork Pro is the missing control plane. It is battle-tested — the sibling **[DGX Spark deployment kit](https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=seo&utm_campaign=bppdqp)** runs the exact local-model workloads that pair with it — and it is genuinely one-time-priced.
+単一エージェントのワークフローを卒業したなら、Cowork Proは欠けていたコントロールプレーンです。実戦で鍛えられており、姉妹製品の**[DGX Sparkデプロイメントキット](https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=seo&utm_campaign=bppdqp)**は、それと組み合わさるローカルモデルのワークロードをそのまま実行します。そして本当に買い切り価格です。
 
-**Verdict**: worth it for anyone running 3+ AI agents on a regular basis. Set it up over a weekend, and by Monday your agents are taking tasks from a queue instead of from your inbox.
+**評価**：3つ以上のAIエージェントを日常的に動かす人には価値があります。週末にセットアップすれば、月曜にはエージェントが受信トレイではなくキューからタスクを受け取るようになります。
 
-👉 [**Buy Cowork Pro on Gumroad — $59 one-time**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**GumroadでCowork Proを購入 — $59買い切り**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ---
 
-## Related Guides
+## 関連ガイド
 
-- [AI Prompt Library Review: Is It Worth $29?](/blog/ai-prompt-library/) — engineer better prompts for the agents you orchestrate.
-- [Self-Hosted AI for Solopreneurs](/blog/self-hosted-ai-solopreneurs/) — run your own models alongside Cowork Pro.
-- [Gumroad Seller Guide 2026](/blog/gumroad-seller-guide-2026/) — turn automated content into digital products.
+- [AIプロンプトライブラリレビュー：$29の価値はあるか？](/ja/blog/ai-prompt-library/) — 統括するエージェント向けに、より良いプロンプトを設計しましょう。
+- [ソロプレナーのためのセルフホストAI](/ja/blog/self-hosted-ai-solopreneurs/) — Cowork Proと並行して自分のモデルを動かしましょう。
+- [Gumroadセラーガイド2026](/ja/blog/gumroad-seller-guide-2026/) — 自動化したコンテンツをデジタル製品に変えましょう。

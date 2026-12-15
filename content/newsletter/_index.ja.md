@@ -1,6 +1,6 @@
 ---
-title: "Subscribe to Slashman Tools — Weekly AI & Automation Newsletter"
-subtitle: "Practical AI tools, automation guides, and digital product tips delivered to your inbox."
+title: "Slashman Toolsを購読 — 週刊AI＆自動化ニュースレター"
+subtitle: "実用的なAIツール、自動化ガイド、デジタル製品のヒントを受信トレイにお届けします。"
 layout: newsletter
 aliases: ["/subscribe"]
 ---

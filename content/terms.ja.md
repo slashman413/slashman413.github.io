@@ -1,50 +1,37 @@
 ---
-title: "Terms of Service"
-description: "Terms of Service for the free online tools at slashmantools.us."
+title: "利用規約"
+description: "slashmantools.usの無料オンラインツールに関する利用規約。"
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
-<nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav><a href="/ja/">ホーム</a> · <a href="/ja/about/">概要</a> · <a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシー</a> · <a href="/ja/terms/">利用規約</a></nav>
 
-<p class="muted">Last updated: 2026-06-28</p>
+<p class="muted">最終更新日：2026-06-28</p>
 
-<p>These Terms govern your use of the free online tools and dashboards published at
-<a href="https://slashmantools.us/">slashmantools.us</a> ("the site", "we", "us"). By using the
-site you agree to these Terms.</p>
+<p>本規約は、<a href="https://slashmantools.us/">slashmantools.us</a>（以下「本サイト」「当方」）で公開される無料オンラインツールおよびダッシュボードの利用に適用されます。本サイトを利用することで、本規約に同意したものとみなされます。</p>
 
-<h2>1. The Service</h2>
-<p>The site provides free, browser-based utilities — calculators, converters, developer tools, AI helper
-tools, and finance/data dashboards. The tools are provided for general informational and convenience
-purposes. No account or payment is required.</p>
+<h2>1. サービス内容</h2>
+<p>本サイトは、計算機、変換ツール、開発者向けツール、AI支援ツール、金融・データダッシュボードなど、ブラウザベースの無料ユーティリティを提供します。これらのツールは一般的な情報提供と利便性のために提供されるもので、アカウント登録や支払いは不要です。</p>
 
-<h2>2. Acceptable Use</h2>
-<p>You agree to use the site lawfully and not to attempt to disrupt, overload, scrape abusively, or
-reverse-engineer the site, nor to use it for any unlawful or harmful purpose.</p>
+<h2>2. 適正利用</h2>
+<p>利用者は本サイトを合法的に利用し、本サイトの妨害、過負荷、不正なスクレイピング、リバースエンジニアリングを試みたり、違法または有害な目的で利用したりしないことに同意します。</p>
 
-<h2>3. No Professional Advice</h2>
-<p>Outputs from the tools and dashboards (including financial, investment, health/BMI, or technical
-calculations) are provided "as is" for general reference only and are <strong>not</strong> professional,
-financial, medical, or legal advice. Always verify important results independently.</p>
+<h2>3. 専門的助言ではありません</h2>
+<p>ツールやダッシュボードの出力（金融、投資、健康/BMI、技術的な計算を含みます）は、一般的な参考情報として「現状のまま」提供されるものであり、専門的、金融的、医学的、または法的な助言では<strong>ありません</strong>。重要な結果は必ずご自身で別途確認してください。</p>
 
-<h2>4. Advertising &amp; Affiliate Links</h2>
-<p>The site is supported by advertising (e.g. Google AdSense) and affiliate links (e.g. the Amazon
-Associates Program). As an Amazon Associate we earn from qualifying purchases. See our
-<a href="/privacy/">Privacy Policy</a> for details on cookies and advertising.</p>
+<h2>4. 広告とアフィリエイトリンク</h2>
+<p>本サイトは広告（Google AdSenseなど）とアフィリエイトリンク（Amazonアソシエイト・プログラムなど）によって支えられています。Amazonのアソシエイトとして、当方は適格販売により収入を得ています。Cookieと広告の詳細は<a href="/ja/privacy/">プライバシーポリシー</a>をご覧ください。</p>
 
-<h2>5. Intellectual Property</h2>
-<p>Site content and code are owned by the operator unless otherwise noted. Third-party trademarks belong to
-their respective owners. You may use the tools for personal and commercial purposes; you may not
-redistribute the site itself as your own.</p>
+<h2>5. 知的財産</h2>
+<p>本サイトのコンテンツとコードは、特段の記載がない限り運営者に帰属します。第三者の商標はそれぞれの所有者に帰属します。ツールは個人利用・商用利用のいずれでもご利用いただけますが、本サイト自体を自らのものとして再配布することはできません。</p>
 
-<h2>6. Disclaimer &amp; Limitation of Liability</h2>
-<p>The site is provided "as is" without warranties of any kind. To the maximum extent permitted by law, we
-are not liable for any direct, indirect, or consequential damages arising from use of the site or reliance
-on its outputs.</p>
+<h2>6. 免責事項と責任の制限</h2>
+<p>本サイトはいかなる保証もなく「現状のまま」提供されます。法律で認められる最大限の範囲において、当方は本サイトの利用またはその出力への依拠から生じる直接的、間接的、または結果的な損害について責任を負いません。</p>
 
-<h2>7. Changes</h2>
-<p>We may update these Terms from time to time. Continued use after changes constitutes acceptance.</p>
+<h2>7. 規約の変更</h2>
+<p>当方は本規約を随時更新することがあります。変更後に利用を継続した場合、変更に同意したものとみなされます。</p>
 
-<h2>8. Contact</h2>
-<p>Questions about these Terms: <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
+<h2>8. お問い合わせ</h2>
+<p>本規約に関するご質問：<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
 
-<p class="muted"><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p>
+<p class="muted"><a href="/ja/">ホーム</a> · <a href="/ja/about/">概要</a> · <a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシーポリシー</a></p>

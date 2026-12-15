@@ -1,64 +1,36 @@
 ---
-title: "About"
-description: "About intelligent agents — a growing collection of free, privacy-friendly, browser-based tools, calculators, AI helpers and finance dashboards."
+title: "概要"
+description: "intelligent agentsについて — 無料でプライバシーに配慮した、ブラウザベースのツール、計算機、AIヘルパー、金融ダッシュボードの増え続けるコレクション。"
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
-<nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav><a href="/ja/">ホーム</a> · <a href="/ja/about/">概要</a> · <a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシー</a> · <a href="/ja/terms/">利用規約</a></nav>
 
 
-<p><strong>intelligent agents</strong> (<a href="https://slashmantools.us/">slashmantools.us</a>) is an independent,
-one-person project run under the handle <strong>slashman413</strong> — also known as
-<strong>「intelligent agents」</strong>. It is built and maintained by a single developer who works in software and
-enjoys automating tedious tasks. The site combines two things I use every day: a growing collection of
-<strong>free, fast, privacy-first web tools</strong>, and a small library of <strong>practical, hands-on
-guides</strong> on AI, development, and personal finance.</p>
+<p><strong>intelligent agents</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）は、<strong>slashman413</strong>、別名<strong>「intelligent agents」</strong>というハンドルネームで運営される独立した個人プロジェクトです。ソフトウェア業界で働き、面倒な作業の自動化が好きな一人の開発者が構築・維持しています。本サイトは、私が毎日使っている2つのものを組み合わせています。増え続ける<strong>無料で高速、プライバシー重視のWebツール</strong>と、AI、開発、個人金融に関する<strong>実践的でハンズオンなガイド</strong>の小さなライブラリです。</p>
 
-<h2>Our mission</h2>
-<p>Most online utilities are cluttered with pop-ups, demand file uploads to a server, or hide basic features
-behind a sign-up wall. The goal here is the opposite: clean, single-purpose tools that load instantly, work
-on mobile, support multiple languages, and respect your privacy by doing the work locally in your browser
-whenever it is technically possible. No account is ever required to use a tool.</p>
+<h2>私たちの使命</h2>
+<p>オンラインのユーティリティの多くはポップアップで溢れ、サーバーへのファイルアップロードを要求したり、基本機能を登録の壁の向こうに隠したりしています。ここでの目標はその逆です。瞬時に読み込まれ、モバイルでも動作し、多言語に対応し、技術的に可能な限りブラウザ内でローカルに処理することでプライバシーを尊重する、シンプルで単一目的のツールです。ツールの利用にアカウントは一切不要です。</p>
 
-<h2>What we cover</h2>
+<h2>取り扱う内容</h2>
 <ul>
-  <li><strong>AI helpers</strong> — LLM VRAM calculator, token &amp; API-cost calculator, AI image-size
-      calculator, and a prompt library.</li>
-  <li><strong>Developer tools</strong> — JSON formatter &amp; regex tester, Base64/JWT/UUID/hash utilities,
-      and color tools.</li>
-  <li><strong>Everyday utilities</strong> — password generator, word counter, unit converter, QR code
-      generator, image compressor, PDF tools, calculators, and a Pomodoro timer.</li>
-  <li><strong>Finance &amp; data dashboards</strong> — Taiwan ETF analysis, a stock screener with
-      backtesting, a compound-interest calculator, and a 3D global-events tracker.</li>
-  <li><strong>Guides &amp; articles</strong> — short, practical explainers (for example, how to estimate LLM
-      token cost) written to answer a specific question and then get out of your way.</li>
+  <li><strong>AIヘルパー</strong> — LLM VRAM計算機、トークン＆APIコスト計算機、AI画像サイズ計算機、プロンプトライブラリ。</li>
+  <li><strong>開発者ツール</strong> — JSONフォーマッター＆正規表現テスター、Base64/JWT/UUID/ハッシュユーティリティ、カラーツール。</li>
+  <li><strong>日常のユーティリティ</strong> — パスワード生成器、文字数カウンター、単位変換、QRコード生成器、画像圧縮、PDFツール、各種計算機、ポモドーロタイマー。</li>
+  <li><strong>金融＆データダッシュボード</strong> — 台湾ETF分析、バックテスト付き株式スクリーナー、複利計算機、3D世界イベントトラッカー。</li>
+  <li><strong>ガイド＆記事</strong> — 特定の疑問に答えてすぐ邪魔にならないよう書かれた、短く実践的な解説（例：LLMのトークンコストの見積もり方）。</li>
 </ul>
 
-<h2>How the tools work</h2>
-<p>The tools are hand-built static web apps. Where a tool processes your input — text, files, or images —
-that processing happens <strong>client-side in your browser</strong>, so the data you enter never leaves
-your device. The finance dashboards are generated from publicly available market data and refreshed
-automatically. Because there is no server-side storage of your inputs, there is nothing for us to see, sell,
-or lose.</p>
+<h2>ツールの仕組み</h2>
+<p>ツールは手作りの静的Webアプリです。ツールが入力（テキスト、ファイル、画像）を処理する場合、その処理は<strong>ブラウザ内のクライアント側</strong>で行われるため、入力したデータがデバイスの外に出ることはありません。金融ダッシュボードは公開されている市場データから生成され、自動的に更新されます。入力内容をサーバー側に保存しないため、当方が見たり、売ったり、失ったりするものは何もありません。</p>
 
-<h2>Editorial approach</h2>
-<p>I write the guides from first-hand experience — I build the tool, use it on my own projects, and only
-then document what actually worked. Where numbers or prices change over time (such as API rates), the goal
-is to explain the method so you can re-check current figures yourself, rather than trusting a stale table.
-Nothing on this site is professional financial, medical, or legal advice; the finance dashboards are
-research aids, not recommendations (see the <a href="/terms/">Terms of Service</a>). When I get something
-wrong, I'd genuinely like to hear about it so it can be fixed.</p>
+<h2>編集方針</h2>
+<p>ガイドは実体験に基づいて書いています。ツールを構築し、自分のプロジェクトで使い、実際にうまくいったことを記録します。数値や価格が時間とともに変わる場合（API料金など）は、古い表を信じるのではなく、現在の数値を自分で再確認できるよう方法を説明することを目指しています。本サイトの内容は専門的な金融・医療・法務の助言ではありません。金融ダッシュボードは調査の補助であり、推奨ではありません（<a href="/ja/terms/">利用規約</a>をご覧ください）。間違いがあれば、修正できるようぜひお知らせください。</p>
 
-<h2>How the site is funded</h2>
-<p>The site is kept free with the help of advertising and affiliate links (see our
-<a href="/privacy/">Privacy Policy</a> for exactly what that involves). This funding never changes which
-tools I build or the results a tool produces. If a tool saved you time, you can also
-<a href="https://ko-fi.com/ytstories0413" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a> —
-thank you!</p>
+<h2>サイトの運営資金</h2>
+<p>本サイトは広告とアフィリエイトリンクの助けにより無料で提供されています（詳細は<a href="/ja/privacy/">プライバシーポリシー</a>をご覧ください）。この資金調達が、作るツールの選択やツールの結果を変えることは決してありません。ツールで時間を節約できた場合は、<a href="https://ko-fi.com/ytstories0413" target="_blank" rel="noopener">Ko-fiでコーヒーをおごって</a>いただくこともできます。ありがとうございます！</p>
 
-<h2>Contact</h2>
-<p>Feedback, bug reports, corrections, or suggestions for new tools are always welcome. Please
-<a href="/contact/">get in touch</a> or email
-<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a> — I read every message.</p>
+<h2>お問い合わせ</h2>
+<p>フィードバック、バグ報告、修正、新しいツールの提案はいつでも歓迎します。<a href="/ja/contact/">お問い合わせ</a>いただくか、<a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a>までメールしてください。すべてのメッセージに目を通します。</p>
 
-<p class="muted"><a href="/">Home</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+<p class="muted"><a href="/ja/">ホーム</a> · <a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシー</a> · <a href="/ja/terms/">利用規約</a></p>

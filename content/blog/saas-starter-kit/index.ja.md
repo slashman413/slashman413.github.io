@@ -1,7 +1,7 @@
 ---
-title: "SaaS Starter Kit: The Open-Source SaaS Foundation That Saves You 40-80 Hours"
+title: "SaaS Starter Kit：40-80時間を節約するオープンソースSaaS基盤"
 date: "2026-08-06T09:00:00+08:00"
-description: "SaaS Starter Kit review: production-grade Next.js 16 + TypeScript multi-tenant SaaS foundation — auth, teams, RBAC, Stripe billing, API keys. Free open-source core, Pro kit at $99.99. Honest hands-on review."
+description: "SaaS Starter Kitレビュー：本番グレードのNext.js 16 + TypeScriptマルチテナントSaaS基盤 — 認証、チーム、RBAC、Stripe課金、APIキー。無料オープンソースコア、Proキットは$99.99。正直な実践レビュー。"
 slug: "saas-starter-kit"
 draft: false
 schema: "ProductReview"
@@ -12,67 +12,67 @@ product_brand: "Slashman Tools"
 product_sku: "SMT-SSK"
 product_category: "Software > Developer Tools"
 product_currency: "USD"
-seo_title: 'SaaS Starter Kit: TypeScript Multi-Tenant SaaS Foundation'
+seo_title: 'SaaS Starter Kit：TypeScriptマルチテナントSaaS基盤'
 keywords: ['saas starter kit', 'nextjs saas boilerplate', 'typescript saas template', 'multi-tenant saas', 'stripe billing boilerplate', 'auth.js v5 template']
 faq:
-  - q: 'What does the SaaS Starter Kit include?'
-    a: 'A production-grade TypeScript foundation: Next.js 16 (App Router), PostgreSQL + Prisma, Auth.js v5 (email + OAuth), organizations/teams with roles, Stripe billing hooks, API keys, audit logs, and a seeded demo tenant — the boring-but-critical plumbing every B2B SaaS needs before the actual product.'
-  - q: 'Is there a free version?'
-    a: 'Yes. The open-source core is on GitHub (MIT) and runs a complete multi-tenant MVP. The Pro kit on Gumroad adds a 90-second setup walkthrough, deploy help, priority support, and lifetime updates.'
-  - q: 'Who is this for?'
-    a: 'Solo founders, freelancers and small teams shipping their first B2B SaaS who want a secure, typed foundation instead of gluing boilerplate together for 40-80 hours. You should be comfortable with TypeScript and React.'
-  - q: 'What does the $99.99 Pro kit include that the free repo does not?'
-    a: 'A 90-second setup walkthrough (env, DB, Stripe keys), deploy help for Vercel/Neon, priority support from the maintainer, and lifetime updates as the stack evolves.'
+  - q: 'SaaS Starter Kitには何が含まれますか？'
+    a: '本番グレードのTypeScript基盤です：Next.js 16（App Router）、PostgreSQL + Prisma、Auth.js v5（メール＋OAuth）、ロール付きの組織/チーム、Stripe課金フック、APIキー、監査ログ、シード済みデモテナント — 実際の製品の前にすべてのB2B SaaSが必要とする、退屈だが重要な配管です。'
+  - q: '無料版はありますか？'
+    a: 'はい。オープンソースコアはGitHub（MIT）にあり、完全なマルチテナントMVPが動作します。GumroadのProキットには、90秒セットアップウォークスルー、デプロイ支援、優先サポート、生涯アップデートが追加されます。'
+  - q: 'これは誰向けですか？'
+    a: '40-80時間かけてボイラープレートを貼り合わせる代わりに、安全で型付けされた基盤が欲しい、初めてのB2B SaaSを出荷するソロ創業者、フリーランサー、小さなチーム向けです。TypeScriptとReactに慣れていることが前提です。'
+  - q: '$99.99のProキットには、無料リポジトリにない何が含まれますか？'
+    a: '90秒セットアップウォークスルー（env、DB、Stripeキー）、Vercel/Neon向けデプロイ支援、メンテナーからの優先サポート、スタックの進化に伴う生涯アップデートです。'
 sitemap:
   priority: 1.0
   changefreq: monthly
 ---
 
-# SaaS Starter Kit: The Open-Source SaaS Foundation That Saves You 40-80 Hours
+# SaaS Starter Kit：40-80時間を節約するオープンソースSaaS基盤
 
-Every B2B SaaS needs the same boring-but-critical plumbing before you can build the actual product: authentication, organizations, roles, billing hooks, API keys, audit trails. That's **40–80 hours** gone before you write a single line of *your* idea.
+すべてのB2B SaaSは、実際の製品を構築する前に同じ退屈だが重要な配管を必要とします。認証、組織、ロール、課金フック、APIキー、監査証跡。*あなたのアイデア*を一行も書く前に、**40–80時間**が消えます。
 
-The **SaaS Starter Kit** is a production-grade TypeScript foundation that does that plumbing for you — and it follows the open-source-first model that works: **the core is free on GitHub, the Pro kit is $99.99 one-time.**
+**SaaS Starter Kit**は、その配管を代わりにやってくれる本番グレードのTypeScript基盤です。そして機能するオープンソースファーストのモデルに従っています。**コアはGitHubで無料、Proキットは$99.99の買い切りです。**
 
-👉 [**Get the full SaaS Starter Kit on Gumroad ($99.99)**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
+👉 [**GumroadでSaaS Starter Kit完全版を入手（$99.99）**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
 
-## What You Get
+## 手に入るもの
 
-Built as a real startup MVP, not a demo:
+デモではなく、本物のスタートアップMVPとして構築されています：
 
-- **Next.js 16 (App Router) + TypeScript** — strict typing end to end
-- **PostgreSQL + Prisma** — schema, migrations, seeded demo tenant (owner@acme.test)
-- **Auth.js v5** — email/password + OAuth, ready to extend
-- **Multi-tenancy + RBAC** — organizations, teams, roles, and a `PERMISSIONS` map that makes authorization declarative
-- **Stripe billing hooks** — the webhook already verifies signatures and syncs subscription state
-- **API keys + audit logs** — every request is attributable
-- **Real MVP seams** — swap in Resend for invites, Inngest/Trigger.dev for background jobs
+- **Next.js 16（App Router）+ TypeScript** — 端から端まで厳密な型付け
+- **PostgreSQL + Prisma** — スキーマ、マイグレーション、シード済みデモテナント（owner@acme.test）
+- **Auth.js v5** — メール/パスワード＋OAuth、拡張準備完了
+- **マルチテナンシー + RBAC** — 組織、チーム、ロール、そして認可を宣言的にする`PERMISSIONS`マップ
+- **Stripe課金フック** — webhookはすでに署名を検証し、サブスクリプション状態を同期します
+- **APIキー + 監査ログ** — すべてのリクエストが帰属可能です
+- **本物のMVPの継ぎ目** — 招待にはResend、バックグラウンドジョブにはInngest/Trigger.devを差し替え可能
 
-## The Free → Pro Model
+## 無料 → Proモデル
 
-- **Free (MIT, GitHub):** the entire open-source core — clone it, run `npm run dev`, and you have a working multi-tenant MVP. The README walks you through database setup, demo data, and a Vercel/Neon deploy path.
-- **Pro ($99.99 one-time):** the **90-second setup walkthrough**, deploy help, **priority support**, and **lifetime updates** — you're not paying for code, you're paying for the hours you don't spend hunting environment-variable errors at 2am.
+- **無料（MIT、GitHub）：**オープンソースコア全体 — クローンして`npm run dev`を実行すれば、動作するマルチテナントMVPが手に入ります。READMEがデータベースセットアップ、デモデータ、Vercel/Neonデプロイ手順を案内します。
+- **Pro（$99.99買い切り）：****90秒セットアップウォークスルー**、デプロイ支援、**優先サポート**、**生涯アップデート** — コードにお金を払うのではなく、午前2時に環境変数のエラーを探して費やさずに済む時間にお金を払うのです。
 
-👉 [**Get the full SaaS Starter Kit on Gumroad ($99.99)**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
+👉 [**GumroadでSaaS Starter Kit完全版を入手（$99.99）**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
 
-## Who It's For
+## 誰向けか
 
-- **Solo founders** shipping their first B2B SaaS without a senior backend engineer
-- **Freelancers and agencies** who build client MVPs and need a secure, typed starting point
-- **Indie hackers** who'd rather spend 40 hours on their product than on their auth
+- シニアバックエンドエンジニアなしで初めてのB2B SaaSを出荷する**ソロ創業者**
+- クライアントMVPを構築し、安全で型付けされた出発点が必要な**フリーランサーとエージェンシー**
+- 認証よりも製品に40時間を使いたい**インディーハッカー**
 
-## What It Is Not (Being Honest)
+## そうではないもの（正直に）
 
-- **Not a no-code builder** — you write TypeScript. If you don't want to touch code, this isn't it.
-- **Not a magic AI generator** — the code is hand-written and production-grade; you extend it yourself.
-- **Not a full product** — it's the foundation. Your idea is still the 90%.
+- **ノーコードビルダーではありません** — TypeScriptを書きます。コードに触れたくないなら、これは違います。
+- **魔法のAIジェネレーターではありません** — コードは手書きで本番グレードです。自分で拡張します。
+- **完全な製品ではありません** — これは基盤です。あなたのアイデアが依然として90%です。
 
-That's the point: honest, boring, reliable plumbing — so the time you save goes into the part that actually differentiates your product.
+それが要点です。正直で、退屈で、信頼できる配管 — 節約した時間が、実際に製品を差別化する部分に注がれるように。
 
-## The Verdict
+## 結論
 
-At **$99.99 one-time** with a free MIT core you can inspect before you pay, the SaaS Starter Kit is one of the few dev purchases where the risk is close to zero: clone the repo, read the code, and only buy the Pro kit if the walkthrough, support, and updates are worth more to you than the 40–80 hours it saves.
+支払う前に検査できる無料MITコア付きで**$99.99の買い切り**であるSaaS Starter Kitは、リスクがほぼゼロに近い数少ない開発者向け購入品の一つです。リポジトリをクローンし、コードを読み、ウォークスルー、サポート、アップデートが節約できる40–80時間よりも価値がある場合にのみProキットを買ってください。
 
-👉 [**Get the full SaaS Starter Kit on Gumroad ($99.99)**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
+👉 [**GumroadでSaaS Starter Kit完全版を入手（$99.99）**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
 
-*Pair it with the [AI Developer Stack Bundle ($79)](/blog/ai-dev-stack/) to add Cowork Pro and the DGX Spark Kit, or start with the [AI Starter Bundle ($49)](/blog/ai-starter/) if you're earlier in your AI journey.*
+*Cowork ProとDGX Spark Kitを追加するには[AI Developer Stack Bundle（$79）](/ja/blog/ai-dev-stack/)と組み合わせるか、AIの旅の初期段階なら[AI Starter Bundle（$49）](/ja/blog/ai-starter/)から始めましょう。*

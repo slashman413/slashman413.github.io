@@ -1,22 +1,22 @@
 ---
-title: "AI Prompt Library Review: Is It Worth $39? (Honest 30-Day Test)"
-description: "An honest 30-day test and review of the AI Prompt Library. Find out if this $39 investment actually improves your ChatGPT and Midjourney workflow."
+title: "AIプロンプトライブラリレビュー：$39の価値はあるか？（正直な30日間テスト）"
+description: "AIプロンプトライブラリの正直な30日間テストとレビュー。この$39の投資がChatGPTとMidjourneyのワークフローを実際に改善するか確かめましょう。"
 draft: false
 slug: "ai-prompt-library"
 date: "2026-07-29T14:16:27+08:00"
 tags: ["Prompt Engineering", "Review", "AI Tools"]
 categories: ["Reviews"]
-seo_title: 'AI Prompt Library Review: 95+ Prompts That Actually Work'
+seo_title: 'AIプロンプトライブラリレビュー：実際に機能する95以上のプロンプト'
 keywords: ['ai prompt library', 'chatgpt prompts', 'midjourney prompts', 'prompt engineering', 'claude prompts']
 faq:
-  - q: 'What is the AI Prompt Library?'
-    a: 'The AI Prompt Library is a curated, searchable database of 95+ tested prompts for ChatGPT, Claude, Midjourney and other AI tools, organized by professional use case — copywriting, coding, design and business operations.'
-  - q: 'Which AI tools are supported?'
-    a: 'The library covers the major AI assistants — ChatGPT, Claude and Midjourney — with prompts that work across them. Each prompt notes the tool and model it was tested on.'
-  - q: 'How is the library delivered?'
-    a: 'It ships as a searchable Notion database that you can also export to CSV, so it works with your existing workflow and stays searchable as you grow.'
-  - q: 'Is the AI Prompt Library worth $39?'
-    a: 'For anyone who uses AI daily — writers, marketers, developers — the library pays for itself the first time a ready-made prompt saves you an hour of trial and error.'
+  - q: 'AIプロンプトライブラリとは何ですか？'
+    a: 'AIプロンプトライブラリは、ChatGPT、Claude、MidjourneyなどのAIツール向けにテスト済みの95以上のプロンプトを厳選した検索可能なデータベースで、コピーライティング、コーディング、デザイン、ビジネス運営など専門的なユースケース別に整理されています。'
+  - q: '対応しているAIツールは？'
+    a: 'ライブラリは主要なAIアシスタント（ChatGPT、Claude、Midjourney）をカバーし、それらにまたがって機能するプロンプトを含みます。各プロンプトにはテストされたツールとモデルが記載されています。'
+  - q: 'ライブラリはどのように提供されますか？'
+    a: '検索可能なNotionデータベースとして提供され、CSVへのエクスポートも可能です。既存のワークフローで使え、成長に合わせて検索可能な状態を保てます。'
+  - q: 'AIプロンプトライブラリは$39の価値がありますか？'
+    a: 'AIを毎日使う人（ライター、マーケター、開発者）にとって、既製のプロンプトが試行錯誤の1時間を節約した最初の時点で元が取れます。'
 product_url: 'https://slashmaster6.gumroad.com/l/diwoc'
 product_price: '39'
 product_brand: 'Slashman Tools'
@@ -28,64 +28,64 @@ sitemap:
   changefreq: monthly
 ---
 
-# AI Prompt Library Review: Is It Worth $39? (Honest 30-Day Test)
+# AIプロンプトライブラリレビュー：$39の価値はあるか？（正直な30日間テスト）
 
-The internet is flooded with "ultimate" prompt guides, cheat sheets, and courses promising to turn you into an AI whisperer overnight. Most of them are repackaged fluff. So when the **AI Prompt Library** hit the market with a $39 price tag, promising a curated, highly engineered database of prompts for ChatGPT, Claude, and Midjourney, I was skeptical. 
+インターネットは、一夜にしてAIの使い手になれると約束する「究極の」プロンプトガイド、チートシート、コースで溢れています。そのほとんどは再包装された中身のないものです。だから**AIプロンプトライブラリ**が$39の価格で市場に出て、ChatGPT、Claude、Midjourney向けに厳選された高度に設計されたプロンプトデータベースを約束したとき、私は懐疑的でした。
 
-To give you the most accurate **AI Prompt Library review**, I didn't just skim it. I integrated it directly into my daily workflow for 30 days. Here is the honest breakdown of whether this $39 investment is actually worth your money in 2026.
+最も正確な**AIプロンプトライブラリレビュー**を提供するため、私はただ流し読みしたのではありません。30日間、日常のワークフローに直接組み込みました。2026年にこの$39の投資が本当に価値があるかどうか、正直な内訳がこちらです。
 
-## Day 1-10: First Impressions and Setup
+## 1-10日目：第一印象とセットアップ
 
-The AI Prompt Library isn't a static PDF; it's a dynamic, searchable Notion database (which can also be exported to CSV). Right out of the box, the organization is impressive.
+AIプロンプトライブラリは静的なPDFではありません。動的で検索可能なNotionデータベースです（CSVへのエクスポートも可能）。開いた瞬間から、その整理は印象的です。
 
-### The Structure
-The library is divided into categories that actually make sense for professionals:
-- **Copywriting & SEO**: Blog outlines, keyword clustering, meta descriptions.
-- **Coding & Development**: Debugging, boilerplate generation, code reviews.
-- **Design & Midjourney**: Photorealistic parameters, style emulation, UI/UX conceptualization.
-- **Business Operations**: Cold email outreach, standard operating procedures (SOPs), meeting summaries.
+### 構造
+ライブラリは専門家にとって実際に意味のあるカテゴリに分かれています：
+- **コピーライティング＆SEO**：ブログのアウトライン、キーワードクラスタリング、メタディスクリプション。
+- **コーディング＆開発**：デバッグ、ボイラープレート生成、コードレビュー。
+- **デザイン＆Midjourney**：フォトリアリスティックなパラメータ、スタイルエミュレーション、UI/UXのコンセプト化。
+- **ビジネス運営**：コールドメールアウトリーチ、標準作業手順書（SOP）、会議の要約。
 
-Instead of vague prompts like "write a blog post about dogs," the prompts here utilize advanced prompt engineering frameworks like **R-T-F (Role, Task, Format)** and **Few-Shot Prompting**.
+「犬についてのブログ記事を書いて」のような曖昧なプロンプトの代わりに、ここにあるプロンプトは**R-T-F（Role, Task, Format）**や**Few-Shot Prompting**のような高度なプロンプトエンジニアリングフレームワークを活用しています。
 
-**Early Verdict**: The UX and organization alone justify the first $10 of the price tag. It saves you from digging through chaotic bookmarks.
+**初期評価**：UXと整理だけで価格の最初の$10分は正当化されます。混沌としたブックマークを掘り返す手間が省けます。
 
-## Day 11-20: Stress Testing in Real Workflows
+## 11-20日目：実際のワークフローでのストレステスト
 
-During the second phase of my 30-day test, I applied the **best AI prompts** from the library to real client work.
+30日間テストの第2フェーズでは、ライブラリの**最高のAIプロンプト**を実際のクライアントワークに適用しました。
 
-### Use Case 1: SEO Content Generation (ChatGPT / Claude)
-I used the "Comprehensive Pillar Post Generator" prompt. Unlike my usual attempts which resulted in generic, robotic text, the library's prompt instructed the AI to adopt a specific brand voice, define a target audience, and strictly avoid common AI buzzwords (like "delve" or "testament"). 
-*Result*: The output required 40% less human editing than my previous baseline.
+### ユースケース1：SEOコンテンツ生成（ChatGPT / Claude）
+「Comprehensive Pillar Post Generator」プロンプトを使いました。通常の試みが一般的でロボットのようなテキストになったのとは違い、ライブラリのプロンプトはAIに特定のブランドボイスを採用し、ターゲットオーディエンスを定義し、一般的なAIバズワード（「delve」や「testament」など）を厳密に避けるよう指示しました。
+*結果*：出力は以前のベースラインより人間の編集が40%少なく済みました。
 
-### Use Case 2: Midjourney Asset Creation
-Generating consistent corporate illustrations is notoriously difficult in Midjourney. The library provided a string of parameters (`--ar 16:9 --stylize 50 --v 6.0`) along with specific lighting terminology (e.g., "volumetric lighting, cinematic, 35mm lens").
-*Result*: I generated a cohesive set of 5 blog hero images in under 20 minutes. Without the library, this usually took me an hour of trial and error.
+### ユースケース2：Midjourneyアセット作成
+Midjourneyで一貫した企業イラストを生成するのは悪名高いほど困難です。ライブラリはパラメータ文字列（`--ar 16:9 --stylize 50 --v 6.0`）と特定のライティング用語（例：「volumetric lighting, cinematic, 35mm lens」）を提供しました。
+*結果*：20分未満で一貫した5枚のブログヒーロー画像セットを生成しました。ライブラリなしでは、通常1時間の試行錯誤がかかりました。
 
-## Day 21-30: Long-Term Value and ROI
+## 21-30日目：長期的価値とROI
 
-By the final 10 days, I wasn't just copying and pasting; I was learning *why* these prompts worked. This is perhaps the greatest hidden value of the **AI Prompt Library**. It acts as a masterclass in **AI prompt engineering**.
+最後の10日間までに、私はただコピー＆ペーストしていたのではありません。これらのプロンプトが*なぜ*機能するかを学んでいました。これがおそらく**AIプロンプトライブラリ**の最大の隠れた価値です。**AIプロンプトエンジニアリング**のマスタークラスとして機能します。
 
-By analyzing the syntax and structure of the top-performing prompts, I started writing my own custom prompts that were significantly more effective. The library became a foundation rather than just a crutch.
+最高のパフォーマンスを発揮するプロンプトの構文と構造を分析することで、はるかに効果的な独自のカスタムプロンプトを書き始めました。ライブラリは松葉杖ではなく基盤になりました。
 
-### Pros:
-- **Highly Engineered**: Uses proven frameworks (few-shot, chain-of-thought).
-- **Time Saver**: Instantly searchable database eliminates "prompt block."
-- **Cross-Platform**: Works across ChatGPT, Claude, Midjourney, and Gemini.
-- **Educational**: Teaches you how to structure prompts professionally.
+### 長所：
+- **高度に設計されている**：実証済みフレームワーク（few-shot、chain-of-thought）を使用。
+- **時間の節約**：瞬時に検索可能なデータベースが「プロンプトブロック」を排除。
+- **クロスプラットフォーム**：ChatGPT、Claude、Midjourney、Geminiで動作。
+- **教育的**：プロンプトを専門的に構造化する方法を教えてくれます。
 
-### Cons:
-- **Requires Notion**: To get the best experience, you need to use Notion (though exports are available).
-- **Overwhelming at First**: With hundreds of prompts, you need to spend time filtering to find what you need.
+### 短所：
+- **Notionが必要**：最高の体験にはNotionを使う必要があります（エクスポートは利用可能）。
+- **最初は圧倒される**：数百のプロンプトがあるため、必要なものを見つけるためにフィルタリングに時間を費やす必要があります。
 
-## The Final Verdict: Is It Worth $39?
+## 最終評価：$39の価値はあるか？
 
-Absolutely. If you use generative AI for your work, time is your most valuable asset. During my 30-day test, the **AI Prompt Library** saved me an estimated 15 hours of trial-and-error prompting and heavy editing. 
+絶対にあります。仕事で生成AIを使うなら、時間は最も価値のある資産です。30日間のテスト中、**AIプロンプトライブラリ**は試行錯誤のプロンプティングと大がかりな編集を推定15時間節約してくれました。
 
-At $39, it pays for itself the first time you use it to generate a high-quality blog post outline, debug a piece of code, or create a usable Midjourney asset without wasting credits on bad generations. It bridges the gap between casual AI usage and professional AI integration.
+$39では、高品質なブログ記事のアウトラインを生成したり、コードをデバッグしたり、悪い生成にクレジットを無駄にせず使えるMidjourneyアセットを作成したりする最初の使用で元が取れます。カジュアルなAI利用と専門的なAI統合のギャップを埋めます。
 
-Ready to stop guessing and start engineering?
+推測をやめて設計を始める準備はできましたか？
 
-👉 [**Get the AI Prompt Library on Gumroad ($39)**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)
+👉 [**GumroadでAIプロンプトライブラリを入手（$39）**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)
 
 ---
-📬 **Enjoyed this review?** [Subscribe to our newsletter](https://slashmantools.us/newsletter/) for weekly honest reviews on the latest AI tools and productivity workflows.
+📬 **このレビューを楽しみましたか？**最新のAIツールと生産性ワークフローに関する週刊の正直なレビューを[ニュースレターで購読](https://slashmantools.us/newsletter/)してください。
