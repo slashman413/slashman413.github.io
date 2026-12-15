@@ -1,159 +1,158 @@
 ---
-title: "The AI Productivity Toolkit — 50+ Prompts and Workflow Templates"
-description: "A complete AI productivity system: the 50+ prompt toolkit, workflow templates for content, analysis, and operations, and how to wire it into your daily routine."
+title: "AI 生产力工具包——50+ 提示与工作流模板"
+description: "完整的 AI 生产力系统：50+ 提示工具包、内容／分析／运营的工作流模板，以及如何把它接入你的日常例行。"
 date: 2026-08-03
 slug: ai-productivity-toolkit-guide
 tags: [prompts, productivity, ai, workflow, tools, content]
 ---
 
-# The AI Productivity Toolkit — 50+ Prompts and Workflow Templates
+# AI 生产力工具包——50+ 提示与工作流模板
 
-## The Toolkit Philosophy
+## 工具包哲学
 
-Most people use AI as a smarter search box: ask a question, get an answer, start over next time. The toolkit approach is different — you treat AI as a workflow component with defined inputs and outputs, the same way a factory treats a machine. Each prompt is a tool with a job; each workflow strings tools together into a pipeline that produces a finished result.
+多数人把 AI 当更聪明的搜索框：问问题、得到答案、下次重新开始。工具包方法是不同的——你把 AI 当有定义输入与输出的工作流元件，就像工厂对待机器。每个提示是有工作的工具；每个工作流把工具串成产生完成结果的流水线。
 
-This guide documents the complete system: the prompt families, the workflow templates that combine them, and how to run the whole thing in a weekly rhythm.
+本指南记录完整系统：提示家族、结合它们的工作流模板，以及如何以每周节奏运行整件事。
 
-## Chapter 1: The Five Prompt Families
+## 第 1 章：五个提示家族
 
-The 50+ prompts in the full [AI Prompt Library](/blog/ai-prompt-library/) organize into five families. Master these and you can generate the rest:
+完整 [AI Prompt Library](/blog/ai-prompt-library/) 中 50+ 提示组织成五个家族。掌握这些，你就能产生其余：
 
-| Family | Job | Example use |
+| 家族 | 工作 | 示例用途 |
 |--------|-----|-------------|
-| **Generate** | Create first drafts | Blog posts, emails, code, proposals |
-| **Transform** | Change format/perspective | Notes → summary, draft → final, messy → clean |
-| **Analyze** | Extract insight | Data review, document audit, competitive scan |
-| **Critique** | Find weaknesses | Edit, review, risk-check, pricing sanity |
-| **Plan** | Break work into steps | Project scoping, content calendars, launch plans |
+| **产生** | 创作初稿 | 博客文章、电子邮件、代码、提案 |
+| **转换** | 改变格式／视角 | 笔记 → 摘要、草稿 → 定稿、混乱 → 干净 |
+| **分析** | 撷取洞见 | 数据审查、文件稽核、竞品扫描 |
+| **批判** | 找出弱点 | 编辑、审查、风险检查、定价合理性 |
+| **规划** | 把工作拆成步骤 | 项目范围界定、内容日历、推出计划 |
 
-The families compose: Generate a draft → Critique it → Transform the revision into the final format. That single pipeline is 80% of content work.
+家族会组合：产生草稿 → 批判它 → 把修订转换成最终格式。那单一流水线是 80% 的内容工作。
 
-## Chapter 2: The Content Workflow Template
+## 第 2 章：内容工作流模板
 
-The flagship workflow — a repeatable content pipeline that runs without reinventing anything:
-
-```
-Step 1  Brief    : "You are a content strategist. Build a brief for [topic]:
-                    audience, angle, key points, outline, title options."
-Step 2  Draft    : "Using this brief, write the full draft. [word count], [tone]."
-Step 3  Critique : "Act as a harsh editor. List the 5 weakest sections with reasons."
-Step 4  Rewrite  : "Rewrite the draft addressing every point from the critique."
-Step 5  Format   : "Convert to [platform format]: headings, meta description, call-to-action."
-Step 6  QA       : "Check for factual claims, unsupported numbers, and fluff. Flag, don't fix."
-```
-
-Six prompts, one pipeline, zero blank-page problem. The same shape works for proposals, emails, and code — swap the step 1 brief for the relevant input.
-
-## Chapter 3: The Analysis Workflow Template
-
-For decisions, the pipeline is: **gather → structure → challenge → decide**.
+旗舰工作流——可重复的内容流水线，无需重新发明任何事：
 
 ```
-Gather    : paste raw material (reports, feedback, data)
-Structure : "Summarize into a table: point | evidence | source | confidence."
-Challenge : "You are a skeptical analyst. For each row, state what would
-            disprove it and rate the confidence 1-10."
-Decide    : "Based on the challenged table, give a recommendation with the
-            3 risks and mitigations."
+步骤 1  演示    ：“你是一位内容策略师。为 [主题] 建立演示：
+                    受众、角度、要点、大纲、标题选项。”
+步骤 2  草稿    ：“使用此演示，写完整草稿。[字数]、[语气]。”
+步骤 3  批判    ：“扮演严厉编辑。列出 5 个最弱段落并附理由。”
+步骤 4  改写    ：“改写草稿，处理批判的每一点。”
+步骤 5  格式化  ：“转换成 [平台格式]：标题、meta 描述、行动呼吁。”
+步骤 6  QA      ：“检查事实宣称、无支持数字与废话。标记，不要修。”
 ```
 
-The challenge step is the one most people skip — and it is the difference between an AI that agrees with you and an AI that stress-tests your thinking.
+六个提示、一条流水线、零空白页问题。同样形状适用提案、电子邮件与代码——把步骤 1 演示换成相关输入。
 
-## Chapter 4: The Operations Workflow Template
+## 第 3 章：分析工作流模板
 
-For recurring operations (reports, updates, follow-ups), the template is a **standing procedure**:
+对决策，流水线是：**搜集 → 结构化 → 挑战 → 决定**。
+
+```
+搜集    ：贴上原始材料（报告、反馈、数据）
+结构化  ：“摘要成表格：要点 | 证据 | 来源 | 信心。”
+挑战    ：“你是一位怀疑分析师。对每列，说明什么会
+            推翻它并评信心 1-10。”
+决定    ：“根据被挑战的表格，给建议附
+            3 个风险与缓解。”
+```
+
+挑战步骤是多数人跳过的——也是同意你的 AI 与压力测试你思考的 AI 之间的差异。
+
+## 第 4 章：运营工作流模板
+
+对重复运营（报告、更新、后续），模板是**常设程序**：
 
 ```text
-Every [Monday], generate the [weekly report]:
-- Input: [the data/docs gathered this week]
-- Output: [1-page report: progress, blockers, decisions needed, next week]
-- Style: concise, executive, no filler
+每 [周一]，产生 [每周报告]：
+- 输入：[本周搜集的数据／文件]
+- 输出：[1 页报告：进度、阻碍、需要决策、下周]
+- 风格：简洁、高管、无填充
 ```
 
-The key is fixing the cadence and the input source. A weekly report prompt that requires manual data assembly dies in a month; one that reads from your existing tracking (task board, CRM, analytics) runs forever. This is the same automation logic that powers the [content pipelines](/blog/automated-content-pipeline-cowork-pro/) we run with multi-agent orchestration — at a human scale, it is just a saved prompt + a calendar reminder.
+关键是固定节奏与输入来源。需要手动组装数据的每周报告提示一个月就死；从你现有跟踪（任务板、CRM、分析）读取的永远运行。这同样是驱动我们以多 agent 编排运行的[内容流水线](/blog/automated-content-pipeline-cowork-pro/)的自动化逻辑——在人类规模，它只是保存提示 + 日历提醒。
 
-## Chapter 5: Assembling Your Personal Toolkit
+## 第 5 章：组装你的个人工具包
 
-The system only works if it is small enough to actually use. Assembly rules:
+系统只有小到能真正使用才有效。组装规则：
 
-1. **Start with 5 prompts** — one from each family, for your most frequent task.
-2. **Templatize mercilessly** — replace specifics with `[placeholders]` the first time a prompt works.
-3. **Document the inputs** — a prompt is useless if you cannot remember what it needs. One line: "Input: link to the draft. Output: edited draft + change log."
-4. **Review monthly** — delete prompts you have not used in 30 days; your toolkit should shrink to what you actually run.
+1. **从 5 个提示开始** — 每个家族一个，针对你最频繁任务。
+2. **无情模板化** — 提示第一次有效时，用 `[占位符]` 取代具体内容。
+3. **记录输入** — 如果你记不住提示需要什么，它就没用。一行：“输入：草稿链接。输出：编辑后草稿 + 变更纪录。”
+4. **每月审查** — 删除 30 天没用的提示；你的工具包应缩小到你真正运行的。
 
-### The Weekly Rhythm
+### 每周节奏
 
-| Day | Toolkit use | Time |
+| 日 | 工具包使用 | 时间 |
 |-----|-------------|------|
-| Monday | Weekly report (operations template) | 20 min |
-| Wednesday | One content piece (content pipeline) | 40 min |
-| Friday | Decision review (analysis template) | 20 min |
+| 周一 | 每周报告（运营模板） | 20 分钟 |
+| 周三 | 一件内容（内容流水线） | 40 分钟 |
+| 周五 | 决策审查（分析模板） | 20 分钟 |
 
-Forty minutes a week of structured AI work produces more usable output than an hour a day of unstructured asking.
+每周四十分钟结构化 AI 工作，产生比每天一小时非结构化询问更多可用输出。
 
-## The Power-User Layer: System Prompts and Multi-Step Runs
+## 进阶用户层：系统提示与多步骤运行
 
-Once the basic toolkit runs, the power-user layer multiplies it:
+基本工具包运行后，进阶层会倍增它：
 
-### Saved System Prompts
+### 保存的系统提示
 
-Your most important prompts deserve to be system prompts — standing instructions the model keeps for the whole session. The three that pay for themselves first:
+你最重要的提示值得成为系统提示——模型整个工作阶段保持的常设命令。最先回本的三个：
 
-1. **The Editor** — "You are a line editor. Never add fluff, flag unsupported claims, prefer active voice, keep my voice." Attach it to every writing session.
-2. **The Analyst** — "You are a skeptical analyst. Separate facts from inferences, state confidence levels, and challenge my assumptions before agreeing."
-3. **The Planner** — "You are a chief of staff. Break requests into steps, flag dependencies, and estimate effort honestly."
+1. **编辑** — “你是一位逐行编辑。永远不要加废话、标记无支持宣称、偏好主动语态、保持我的声音。”附加到每个写作工作阶段。
+2. **分析师** — “你是一位怀疑分析师。区分事实与推理、说明信心水准、在同意前挑战我的假设。”
+3. **规划者** — “你是一位幕僚长。把要求拆成步骤、标记依赖、诚实估算工作量。”
 
-With these loaded, every request in the session inherits quality — you stop writing quality into each prompt and start getting it by default.
+载入这些，工作阶段中每个要求继承质量——你停止把质量写进每个提示，开始默认得到它。
 
-### Chaining Runs With a Saved Workflow File
+### 以保存的工作流文件串连运行
 
-A workflow file is a prompt that contains the whole pipeline and asks the model to execute it step by step, pausing for input where needed. The launch-sprint example below is one such file; you can write similar ones for weekly reviews, content production, and client onboarding. The key design rule: **each step names its input and output**, so the chain is resumable — if you interrupt at step 3, you restart at step 3, not at step 1.
+工作流文件是包含整条流水线并要求模型逐步运行的提示，在需要处暂停等待输入。以下推出冲刺示例就是一个这样的文件；你可以为每周审查、内容生产与客户导入写类似的。关键设计规则：**每步骤命名其输入与输出**，这样链可恢复——如果你在步骤 3 中断，你从步骤 3 重启，不是步骤 1。
 
-## Example: A 30-Minute Product Launch Sprint
+## 示例：30 分钟产品推出冲刺
 
-Here is a complete, runnable workflow that takes a half-finished idea to a launch checklist in 30 minutes — the kind of sprint the toolkit exists for:
+以下完整可运行工作流，在 30 分钟把半成品想法带到推出检查清单——工具包存在的冲刺类型：
 
 ```text
-You are a product launch manager. Execute these steps in order, one at a time,
-waiting for my confirmation between steps:
+你是一位产品推出经理。依序运行这些步骤，一次一个，
+步骤间等待我的确认：
 
-Step 1 — Positioning: from my one-line product description, write the core
-         message, target audience, and the #1 objection and its rebuttal.
-Step 2 — Assets: list the 5 assets needed (landing copy, social posts, email,
-         demo, FAQ) with a 2-sentence brief for each.
-Step 3 — Channels: recommend 3 launch channels with a specific post angle
-         for each.
-Step 4 — Schedule: build a 7-day launch calendar with owner + time estimates.
-Step 5 — Checklist: output the final checklist with everything above.
+步骤 1 — 定位：从我的一行产品描述，写核心
+         消息、目标受众，以及第 1 大反对意见及其反驳。
+步骤 2 — 资产：列出需要的 5 个资产（登陆页文案、社区帖子、电子邮件、
+         示范、FAQ），每个附 2 句演示。
+步骤 3 — 渠道：推荐 3 个推出渠道，每个附具体帖子角度。
+步骤 4 — 调度：建立 7 天推出日历，附负责人 + 时间估算。
+步骤 5 — 检查清单：输出包含以上一切的最终检查清单。
 ```
 
-Run it once and you have both the launch plan and a reusable template for the next product. That is the compounding: every sprint you run improves the template for the next one — the same way our [content pipeline guides](/blog/automated-content-pipeline-cowork-pro/) describe doing it at scale with agents.
+运行一次，你同时有推出计划与下个产品的可重用模板。那就是复利：你运行的每个冲刺改进下一个的模板——就像我们的[内容流水线指南](/blog/automated-content-pipeline-cowork-pro/)描述以 agent 大规模这样做。
 
-### Prompt Length: Short Is a Feature
+### 提示长度：短是特色
 
-New toolkit users assume longer prompts are better. The opposite is closer to the truth: a prompt that fits the model's attention and your copy-paste habits will be *used*, and a used short prompt beats an unused perfect one. The length rules that matter:
+新工具包用户假设更长提示更好。相反更接近真相：符合模型注意力与你复制贴上习惯的提示会被*使用*，而被使用的短提示胜过未被使用的完美提示。重要的长度规则：
 
-- **Under 50 words** — quick transforms, formatting, single edits. These are your daily workhorses.
-- **50–200 words** — the templates in this guide: role + task + context + format.
-- **200+ words** — only the standing workflows (launch sprints, weekly reports) that run repeatedly.
+- **50 字以内** — 快速转换、格式化、单次编辑。这些是你的日常主力。
+- **50–200 字** — 本指南模板：角色 + 任务 + 上下文 + 格式。
+- **200+ 字** — 只有重复运行的常设工作流（推出冲刺、每周报告）。
 
-If a prompt needs 300 words every time, it is a workflow file, not a prompt — save it once and run it as a unit. The [AI Prompt Library](/blog/ai-prompt-library/) organizes prompts exactly this way: short single-purpose prompts for daily use, longer workflow files for recurring processes, so you never face a wall of text when you just want a draft.
+如果提示每次需要 300 字，它是工作流文件，不是提示——保存一次并以单位运行。[AI Prompt Library](/blog/ai-prompt-library/) 正是这样组织提示：短的单一用途提示供日常使用，更长的工作流文件供重复流程，让你只想要草稿时永远不面对文字墙。
 
-## Chapter 6: Common Toolkit Failures
+## 第 6 章：常见工具包失败
 
-- **Prompt soup** — 200 saved prompts nobody can navigate. Five working templates beat fifty orphans.
-- **No input discipline** — garbage inputs produce polished-looking garbage. The pipeline is only as good as the brief.
-- **Skipping the challenge step** — un-challenged AI output is a confident guess. Always run the critique/analysis step on anything that matters.
-- **Not versioning** — models change behavior between updates. When a template starts degrading, note it and retest.
+- **提示汤** — 200 个保存提示没人能导航。五个运行模板胜过五十个孤儿。
+- **没有输入纪律** — 垃圾输入产生看起来精致的垃圾。流水线只和演示一样好。
+- **跳过挑战步骤** — 未被挑战的 AI 输出是自信猜测。对任何重要的事永远运行批判／分析步骤。
+- **不做版本** — 模型在更新间改变行为。当模板开始变差，注记并重测。
 
-## Conclusion
+## 结论
 
-The AI productivity toolkit turns prompting from a novelty into a system: five prompt families, three workflow templates (content, analysis, operations), and a weekly rhythm that uses them. The full 50+ prompt library — organized by job, tested, and ready to copy — is available in the [AI Prompt Library](/blog/ai-prompt-library/), and the [AI Starter](/blog/ai-starter/) bundle adds the course that teaches the method behind the prompts.
+AI 生产力工具包把提示从新奇变成系统：五个提示家族、三个工作流模板（内容、分析、运营），以及使用它们的每周节奏。完整 50+ 提示库——依工作组织、已测试、准备复制——在 [AI Prompt Library](/blog/ai-prompt-library/) 可得，[AI Starter](/blog/ai-starter/) 组合加上教授提示背后方法的课程。
 
-Start with five prompts. Build one workflow. Run it for two weeks. That is the entire toolkit, working.
+从五个提示开始。建立一个工作流。运行两周。那就是整个工具包，运行中。
 
-**Related:**
-- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ tested prompts organized by job
-- [AI Prompt Engineering for Productivity](/blog/ai-prompt-engineering-productivity-guide/) — The method behind the prompts
-- [Feishu Templates for Team Efficiency](/blog/how-to-increase-team-efficiency-by-300-with-feishu-templates/) — Team-level workflow templates
-- [Productivity Topic Hub](/categories/productivity/) — All productivity guides & tools
+**相关：**
+- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ 依工作组织的已测试提示
+- [提升生产力的 AI 提示工程](/blog/ai-prompt-engineering-productivity-guide/) — 提示背后的方法
+- [飞书模板提升团队效率](/blog/how-to-increase-team-efficiency-by-300-with-feishu-templates/) — 团队层级工作流模板
+- [生产力主题中心](/categories/productivity/) — 所有生产力指南与工具

@@ -1,38 +1,38 @@
 ---
-title: "How to Launch a Multi-Tenant SaaS in a Weekend — A Next.js 16 Playbook"
-description: "A practical playbook for shipping a multi-tenant SaaS on Next.js 16 in one weekend: tenancy models, auth, billing, deployment, and the mistakes that eat weekends."
+title: "如何在一个周末推出多租户 SaaS——Next.js 16 手册"
+description: "在一个周末以 Next.js 16 推出多租户 SaaS 的实用手册：租户模型、身份验证、计费、部署，以及吃掉周末的错误。"
 date: 2026-08-03
 slug: multi-tenant-saas-nextjs-guide
 tags: [saas, nextjs, development, boilerplate, code, startup]
 ---
 
-# How to Launch a Multi-Tenant SaaS in a Weekend — A Next.js 16 Playbook
+# 如何在一个周末推出多租户 SaaS——Next.js 16 手册
 
-## The Weekend Thesis
+## 周末论点
 
-Most SaaS projects die in the two-month window between "great idea" and "first paying customer." The antidote is ruthless scope control: a multi-tenant SaaS with real architecture — isolated customer data, authentication, billing, and a deployable build — can ship in a weekend if you make the right structural choices on Friday night.
+多数 SaaS 项目死在“好想法”与“第一个付费客户”之间的两个月窗口。解药是无情的范围控制：具有真实架构的多租户 SaaS——隔离的客户数据、身份验证、计费与可部署建置——如果周五晚上做对结构选择，可以在周末推出。
 
-This playbook is the one we actually used: the tenancy model, the auth flow, the billing integration, the deployment, and the three mistakes that quietly eat weekends if you do not see them coming.
+本手册是我们实际使用的：租户模型、身份验证流程、计费集成、部署，以及如果你没预见就会悄悄吃掉周末的三个错误。
 
-## Chapter 1: Choose Your Tenancy Model Before You Write Code
+## 第 1 章：写代码前选择租户模型
 
-Multi-tenancy is a data-isolation decision, not a code feature. There are three models, and the choice is nearly impossible to change later:
+多租户是数据隔离决策，不是代码功能。有三种模型，选择几乎不可能日后改变：
 
-1. **Database-per-tenant** — strongest isolation, easiest compliance story, but the most operational overhead (migrations × N).
-2. **Schema-per-tenant** — one database, separate schemas per tenant. Good isolation, but ORM and migration tooling support is patchy.
-3. **Row-level tenancy (shared schema)** — every table carries a `tenant_id`; queries filter by it. The default for 95% of early SaaS: simplest to operate, and the risk — accidentally leaking rows across tenants — is manageable with discipline.
+1. **每租户一数据库** — 最强隔离、最容易合规叙事，但运营负担最大（迁移 × N）。
+2. **每租户一 schema** — 一个数据库，每租户分开 schema。隔离好，但 ORM 与迁移工具支持参差。
+3. **列层级租户（共用 schema）** — 每张表带 `tenant_id`；查询依它过滤。95% 早期 SaaS 的默认：最容易运营，风险——意外跨租户泄漏列——以纪律可管理。
 
-**The decision rule:** start with row-level tenancy plus a hard rule that *every* query includes the tenant scope. You can graduate to schema/database-per-tenant later for enterprise customers who demand it. Going the other direction — starting with per-tenant databases and consolidating — is a migration you do not want.
+**决策规则：**从列层级租户开始，加上硬规则：*每个*查询包含租户范围。你日后可为要求它的企业客户毕业到每租户 schema／数据库。反方向——从每租户数据库开始再合并——是你不想要的迁移。
 
-### The Tenant ID Discipline
+### Tenant ID 纪律
 
-- Derive the tenant from the authenticated session, never from user input.
-- A small middleware or wrapper that injects the tenant scope into every query.
-- Tests that assert tenant A cannot see tenant B's data — write these on day one, not day ninety.
+- 从已验证工作阶段衍生租户，永远不要从用户输入。
+- 小型 middleware 或包装器把租户范围注入每个查询。
+- 断言租户 A 不能看见租户 B 数据的测试——第一天写，不是第九十天。
 
-### The Minimal Schema Sketch
+### 最小 Schema 草图
 
-A weekend-scope multi-tenant schema is four tables, and no more:
+周末范围多租户 schema 是四张表，不多：
 
 ```
 users          id, email, password_hash, name, created_at
@@ -41,11 +41,11 @@ memberships    user_id, org_id, role (owner/admin/member)
 invitations    id, org_id, email, role, token, expires_at
 ```
 
-Everything else — projects, posts, settings — hangs off `org_id` and inherits its tenancy. Notice what is deliberately absent: no per-tenant database, no per-tenant schema, no ORM gymnastics. The whole tenancy model fits on one page of schema, which is exactly the size a tenancy model should be when you are trying to ship in a weekend. If your tenancy design needs a diagram with more than four boxes, it is too big.
+其他一切——项目、文章、设置——挂在 `org_id` 下并继承其租户。注意刻意缺席的：没有每租户数据库、没有每租户 schema、没有 ORM 体操。整个租户模型装在一页 schema，正是当你试图周末推出时租户模型应有的大小。如果你的租户设计需要超过四个框的图，它太大了。
 
-## Chapter 2: The App Router Structure That Scales
+## 第 2 章：可扩展的 App Router 结构
 
-Next.js 16's App Router gives you the layout for multi-tenancy almost for free — if you structure routes around the tenant boundary. Two patterns dominate:
+Next.js 16 的 App Router 几乎免费给你多租户布局——如果你围绕租户边界结构化路由。两种模式主导：
 
 ```
 # Subdomain-per-tenant (e.g., acme.yourapp.com)
@@ -62,87 +62,87 @@ app/
     ...
 ```
 
-Subdomains feel more "SaaS" and isolate cookies nicely, but they complicate local development and wildcard TLS. Path-based tenancy keeps everything in one origin — simpler cookies, simpler auth, simpler deploy — and is the right default for a weekend launch. You can add per-tenant domains later via a lookup table that maps custom domains to tenant slugs.
+子网域感觉更“SaaS”且很好隔离 cookies，但复杂化本地开发与万用 TLS。路径型租户把一切保持在一个 origin——更简单 cookies、更简单身份验证、更简单部署——是周末推出的正确默认。你日后可通过把自订网域对应到租户 slug 的查询表加入每租户网域。
 
-### Server Components Change the Rules
+### Server Components 改变规则
 
-With React Server Components, most data access happens on the server — which is a gift for tenancy: the tenant scope lives in server middleware, and only serialized, already-filtered data ever reaches the client. Keep an explicit server-only boundary (e.g., a `server/` directory that client components cannot import) so the tenant filter cannot be bypassed.
+有了 React Server Components，多数数据存取在服务器发生——这对租户是礼物：租户范围住在服务器 middleware，只有已序列化、已过滤数据到达客户端。保持明确的仅服务器边界（例如客户端元件不能导入的 `server/` 目录），让租户过滤不能被绕过。
 
-## Chapter 3: Auth — The Part Everyone Rushes
+## 第 3 章：身份验证——每个人都赶的部分
 
-Authentication is where weekend projects bleed into week two. The pragmatic stack:
+身份验证是周末项目流血到第二周之处。务实堆叠：
 
-1. **Managed auth** (NextAuth/Auth.js or a hosted auth provider) — sessions, OAuth, and password flows handled; you keep the tenant mapping.
-2. **Session ↔ tenant binding** — the session carries the user; the user row carries the active tenant; the layout validates membership on every request.
-3. **Invitations** — one invite flow (email link → accept → membership row) pays for itself the first time a founder wants to add a teammate.
+1. **托管身份验证**（NextAuth/Auth.js 或托管身份验证提供者）— 工作阶段、OAuth 与密码流程处理好；你保持租户对应。
+2. **工作阶段 ↔ 租户绑定** — 工作阶段带用户；用户列带活跃租户；布局在每个请求验证成员资格。
+3. **邀请** — 一个邀请流程（电子邮件链接 → 接受 → 成员列）在创始人第一次想加队友时就回本。
 
-The two rules that prevent the classic auth bugs: **never trust client-side state for authorization** (server-validate membership on every route), and **scope session invalidation to tenant changes** (leaving a tenant must kill the old session's access instantly).
+防止经典身份验证 bug 的两条规则：**永远不要信任客户端状态做授权**（每条路由在服务器验证成员资格），以及**把工作阶段失效范围限于租户变更**（离开租户必须立刻杀掉旧工作阶段存取）。
 
-## Chapter 4: Billing — Stripe in the Afternoon
+## 第 4 章：计费——下午搞定 Stripe
 
-Billing does not need to be custom — it needs to be integrated. The standard shape:
+计费不需要定制——需要集成。标准形状：
 
-- **Stripe Checkout** for signup → creates a customer + subscription.
-- **Webhook endpoint** (`checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`) that updates your `organizations` table.
-- **Entitlements** — plan tier stored on the org row; feature flags read it server-side.
+- **Stripe Checkout** 供注册 → 建立客户 + 订阅。
+- **Webhook 端点**（`checkout.session.completed`、`customer.subscription.updated`、`customer.subscription.deleted`）更新你的 `organizations` 表。
+- **权利** — 方案层级存在组织列；功能旗标在服务器端读它。
 
-The webhook is the part that gets hacked together wrong: **verify the signature** (Stripe sends a signature header — check it or your billing can be forged), and **make the handler idempotent** (webhooks retry; processing the same event twice must be harmless). Store the event ID in your DB to deduplicate.
+Webhook 是被拼凑错误的部分：**验证签章**（Stripe 送签章标头——检查它，否则你的计费可被伪造），以及**让处理器幂等**（webhooks 会重试；处理同一事件两次必须无害）。把事件 ID 存在你的 DB 去重。
 
-## Chapter 5: Deployment — One Weekend, One Command
+## 第 5 章：部署——一个周末、一个命令
 
-A deployable SaaS on day two beats a perfect SaaS on day thirty. The target architecture:
+第二天可部署 SaaS 胜过第三十天完美 SaaS。目标架构：
 
-1. **Postgres database** — managed (or a solid self-host), with migrations checked into the repo.
-2. **The app** — built with `next build` and served as a Node server (the App Router needs a server for SSR and API routes; a static export will not work for a real SaaS).
-3. **Migrations in CI** — run `prisma migrate deploy` (or equivalent) in the deploy pipeline, before the new build goes live.
-4. **Environment secrets** — database URL, auth secret, Stripe keys in the platform's secret store; never in the repo.
+1. **Postgres 数据库** — 托管（或稳固自架），迁移提交到 repo。
+2. **应用程序** — 以 `next build` 建置并以 Node 服务器服务（App Router 需要服务器做 SSR 与 API 路由；静态导出对真实 SaaS 行不通）。
+3. **CI 中迁移** — 在部署流水线、新建置上线前运行 `prisma migrate deploy`（或等效）。
+4. **环境秘密** — 数据库 URL、身份验证秘密、Stripe 密钥在平台秘密存储；永远不在 repo。
 
-### The Weekend Deployment Checklist
+### 周末部署检查清单
 
-- [ ] `next build` passes cleanly
-- [ ] Migrations run in CI on deploy
-- [ ] Health check endpoint (e.g., `/api/health`) that touches the database
-- [ ] Stripe webhook endpoint reachable from the internet (test mode first)
-- [ ] A smoke test: sign up → create org → invite user → upgrade plan
+- [ ] `next build` 干净通过
+- [ ] 迁移在部署时于 CI 运行
+- [ ] 健康检查端点（例如 `/api/health`）触及数据库
+- [ ] Stripe webhook 端点可从互联网到达（先测试模式）
+- [ ] 烟雾测试：注册 → 建立组织 → 邀请用户 → 升级方案
 
-## Day Two: The First Improvements
+## 第二天：第一批改进
 
-You shipped. Do not let the second weekend turn into architecture season — the next round of work should be the highest-leverage *product* improvements, in this order:
+你推出了。不要让第二个周末变成架构季——下一轮工作应是最高杠杆*产品*改进，依此顺序：
 
-1. **Tenant-isolation tests in CI** — the single most valuable thing you can add. A test suite that proves tenant A cannot read tenant B's data makes every future feature safe to build. Run it on every pull request.
-2. **The 80/20 admin panel** — a minimal admin to view orgs, plans, and revenue; you will need it the first time a customer emails you.
-3. **Onboarding flow** — signup → first project → invite teammate, measured. Abandonment data here is worth more than any feature idea.
-4. **Observability** — request logs, error tracking, and uptime alerts. You cannot fix what you cannot see, and "the weekend SaaS" becomes "the business" exactly when you can see it failing.
+1. **CI 中租户隔离测试** — 你能加入的最有价值单一事物。证明租户 A 不能读租户 B 数据的测试套件，让每个未来功能安全打造。在每个 pull request 运行。
+2. **80/20 管理面板** — 查看组织、方案与收入的最小管理；客户第一次寄电子邮件给你时你会需要它。
+3. **导入流程** — 注册 → 第一个项目 → 邀请队友，已测量。这里的放弃数据比任何功能想法有价值。
+4. **可观察性** — 请求纪录、错误跟踪与正常运行时间告警。你不能修你看不见的，“周末 SaaS”正是在你能看见它失败时变成“事业”。
 
-Resist the urge to rebuild auth, swap the tenancy model, or add a microservice. The product that exists and has customers is worth more than the architecture that is perfect and has none.
+抵抗重建身份验证、换租户模型或加微服务的冲动。存在且有客户的产品，比完美且没有客户的架构有价值。
 
-## The Cost Reality Check
+## 成本现实检查
 
-A weekend launch implies cloud bills, and surprise bills kill more side projects than technical debt. The honest 2026 budget for a small multi-tenant SaaS:
+周末推出意味着云端账单，意外账单杀死的副项目比技术债多。小型多租户 SaaS 诚实的 2026 预算：
 
-| Item | Lean setup | Notes |
+| 项目 | 精简设置 | 备注 |
 |------|-----------|-------|
-| Database | Managed Postgres, smallest tier | The biggest line item; right-size it |
-| App hosting | One small Node instance | Serverless can be cheaper at near-zero traffic |
-| Email | Transactional provider free tier | 100–300 emails/day free |
-| Billing | Stripe fees only (no monthly cost) | Fee = % of revenue, which you want |
-| Domain + CDN | ~$10–15/year | Non-negotiable, negligible |
+| 数据库 | 托管 Postgres、最小层级 | 最大项目；调整大小 |
+| 应用程序托管 | 一个小型 Node 实例 | 近零流量时 Serverless 可更便宜 |
+| 电子邮件 | 交易提供者免费层级 | 100–300 封电子邮件/天免费 |
+| 计费 | 只有 Stripe 费用（无月费） | 费用 = 收入 %，这是你想要的 |
+| 网域 + CDN | ~$10–15/年 | 不可谈判、可忽略 |
 
-Two rules: **set a budget alert on day one** (cloud providers will happily bill you $200/month for a prototype), and **keep the database off the app server** — co-locating them is how a weekend project becomes a data-loss incident when the host restarts.
+两条规则：**第一天设置预算告警**（云端提供者会乐意为原型向你收 $200/月），以及**让数据库离开应用程序服务器**——共置是周末项目在主机重启时变成数据丢失事件的方式。
 
-## Chapter 6: The Three Mistakes That Eat Weekends
+## 第 6 章：吃掉周末的三个错误
 
-1. **Refactoring tenancy "later"** — every table, every query, every component designed without tenant scope is a debt payment due at the worst moment. There is no later; there is only now.
-2. **Skipping the webhook signature check** — billing endpoints that trust unauthenticated callers are a live security hole, not a TODO.
-3. **Custom auth from scratch** — rolling your own session/refresh/token machinery is the single most reliable way to turn a weekend into a month. Use the managed layer; your differentiator is the product, not session rotation.
+1. **“日后”重构租户** — 每张表、每个查询、每个没有租户范围设计的元件，都是在最糟时刻到期的债务支付。没有日后；只有现在。
+2. **跳过 webhook 签章检查** — 信任未验证呼叫者的计费端点是活的安全漏洞，不是 TODO。
+3. **从零定制身份验证** — 自己打造工作阶段／刷新／token 机制，是把周末变成一个月最可靠的单一方式。使用托管层；你的差异化是产品，不是工作阶段轮换。
 
-## Conclusion
+## 结论
 
-A multi-tenant SaaS in a weekend is achievable when the architecture is decided before the code: row-level tenancy with a hard query discipline, App Router routes scoped by tenant, managed auth with server-side membership checks, Stripe with verified idempotent webhooks, and a deployment pipeline that runs migrations in CI.
+当架构在代码前决定，周末多租户 SaaS 可达成：列层级租户附硬查询纪律、依租户范围的 App Router 路由、附服务器端成员检查的托管身份验证、附已验证幂等 webhooks 的 Stripe，以及在 CI 运行迁移的部署流水线。
 
-Make the structural choices on Friday night, write the tenant-isolation tests before the features, and deploy something real on Sunday. The second weekend is for polish — the first is for proof.
+周五晚上做结构选择，在功能前写租户隔离测试，周日部署真实东西。第二个周末是打磨——第一个是证明。
 
-**Related:**
-- [Self-Hosting LLMs on DGX Spark](/blog/self-hosting-llm-dgx-spark-complete-guide/) — Add local inference to your stack
-- [AI Dev Stack](/blog/ai-dev-stack/) — The complete AI development toolchain
-- [Developer Tools Topic Hub](/categories/developer-tools/) — All developer tools guides
+**相关：**
+- [在 DGX Spark 上自架 LLM](/blog/self-hosting-llm-dgx-spark-complete-guide/) — 把本地推理加入你的堆叠
+- [AI Dev Stack](/blog/ai-dev-stack/) — 完整 AI 开发工具链
+- [开发者工具主题中心](/categories/developer-tools/) — 所有开发者工具指南

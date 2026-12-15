@@ -1,20 +1,20 @@
 ---
-title: "Building an Automated Content Pipeline from Scratch — How We Generate 200+ Articles Monthly"
-description: "A complete technical walkthrough of our AI-powered content pipeline: research, writing, SEO optimization, and deployment using Cowork Pro, GitHub Actions, and Hugo."
+title: "从零打造自动化内容流水线——我们如何每月生成 200+ 文章"
+description: "我们 AI 驱动内容流水线的完整技术逐步说明：使用 Cowork Pro、GitHub Actions 与 Hugo 做研究、写作、SEO 优化与部署。"
 date: 2026-08-03
 slug: automated-content-pipeline-cowork-pro
 tags: [content, automation, cowpro, github-actions, seo]
 ---
 
-# Building an Automated Content Pipeline from Scratch
+# 从零打造自动化内容流水线
 
-## The Problem
+## 问题
 
-Most content pipelines are manual. A writer researches, writes, edits, and publishes — one article at a time. Even with AI tools, the bottleneck is human coordination: knowing what to write, when to write it, and ensuring consistency.
+多数内容流水线是手动的。作家研究、写作、编辑与发布——一次一篇。即使有 AI 工具，瓶颈是人类协调：知道写什么、何时写，并确保一致性。
 
-We built a fully automated content pipeline that generates research, writes articles, optimizes them for SEO, and deploys them — with minimal human intervention. This is how it works.
+我们打造了全自动内容流水线，产生研究、写文章、为 SEO 优化并部署——人类介入最少。以下是它如何运行。
 
-## The Architecture
+## 架构
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -63,11 +63,11 @@ We built a fully automated content pipeline that generates research, writes arti
 └─────────────────────────────────────────────────────┘
 ```
 
-## Phase 1: Research
+## 阶段 1：研究
 
-Every article starts with a topic brief. Our research agent does this:
+每篇文章从主题演示开始。我们的研究 agent 做这些：
 
-### How Research Works
+### 研究如何运行
 
 ```python
 # Simplified research agent logic
@@ -94,28 +94,28 @@ def generate_topic_brief(topic):
     }
 ```
 
-### What Makes Our Research Different
+### 我们的研究有何不同
 
-Most AI content tools skip research or do it superficially. Our approach:
+多数 AI 内容工具跳过研究或肤浅做。我们的方法：
 
-1. **Multi-source research** — Reddit, Twitter, GitHub, and forum threads
-2. **Competitor gap analysis** — We don't just summarize existing content; we find what's missing
-3. **Trend integration** — We cross-reference with current trends to ensure timeliness
+1. **多来源研究** — Reddit、Twitter、GitHub 与论坛串
+2. **竞品缺口分析** — 我们不只摘要现有内容；我们找出缺少什么
+3. **趋势集成** — 我们与当前趋势交叉参照确保时效性
 
-### Result
+### 结果
 
-A topic brief that includes:
-- Specific angle (not just "write about X")
-- Target keywords with density recommendations
-- Content structure with section headings
-- Word count range
-- Competitor analysis showing what to do differently
+包含以下的主题演示：
+- 具体角度（不只是“写关于 X”）
+- 附密度建议的目标关键字
+- 附段落标题的内容结构
+- 字数范围
+- 显示如何做不同的竞品分析
 
-## Phase 2: Writing
+## 阶段 2：写作
 
-The writing agent receives the topic brief and produces a draft:
+写作 agent 接收主题演示并产生草稿：
 
-### Writing Prompt Template
+### 写作提示模板
 
 ```
 You are an expert technical writer for a site about AI automation,
@@ -152,17 +152,17 @@ these guidelines:
 - Include one FAQ section (3-4 questions)
 ```
 
-### The Key Differentiator
+### 关键差异
 
-The prompt template above isn't generic. It includes:
-- **Specific angle** from research (not "write about AI tools")
-- **Internal links** to existing articles (creates the topic cluster)
-- **Required sections** based on competitor gap analysis
-- **SEO requirements** that are specific to each article
+以上提示模板不是泛泛的。它包含：
+- 来自研究的**具体角度**（不是“写关于 AI 工具”）
+- 到现有文章的**内部链接**（建立主题群）
+- 根据竞品缺口分析的**必要段落**
+- 每篇文章专属的 **SEO 要求**
 
-## Phase 3: Review
+## 阶段 3：审查
 
-The review agent (Claude Opus) checks for quality:
+审查 agent（Claude Opus）检查质量：
 
 ```
 You are a senior editor reviewing content for an AI automation site.
@@ -186,20 +186,20 @@ For each criterion, provide:
 Final verdict: APPROVE / REVISE / REJECT
 ```
 
-### What We Found
+### 我们发现什么
 
-| Quality Metric | Before Review | After Review |
+| 质量指标 | 审查前 | 审查后 |
 |----------------|---------------|--------------|
-| Average word count | 1,200 | 2,800 |
-| Technical accuracy issues | 8.2 per article | 0.3 per article |
-| Unique insights | 1.2 per article | 4.7 per article |
-| Reading time improvement | baseline | +40% |
+| 平均字数 | 1,200 | 2,800 |
+| 技术准确性问题 | 每篇 8.2 | 每篇 0.3 |
+| 独特洞见 | 每篇 1.2 | 每篇 4.7 |
+| 阅读时间改进 | 基准 | +40% |
 
-## Phase 4: SEO Optimization
+## 阶段 4：SEO 优化
 
-Our SEO agent runs automated checks:
+我们的 SEO agent 运行自动检查：
 
-### SEO Checklist Script
+### SEO 检查清单脚本
 
 ```bash
 #!/bin/bash
@@ -244,11 +244,11 @@ if ! grep -q "^tags:" $ARTICLE_FILE; then
 fi
 ```
 
-## Phase 5: Deployment
+## 阶段 5：部署
 
-Once approved, the article is deployed automatically:
+一旦批准，文章自动部署：
 
-### GitHub Actions Workflow
+### GitHub Actions 工作流
 
 ```yaml
 # .github/workflows/content-deploy.yml
@@ -289,79 +289,79 @@ jobs:
           git push origin main
 ```
 
-## The Results
+## 结果
 
-### Production Metrics
+### 生产指标
 
-| Metric | Value |
+| 指标 | 值 |
 |--------|-------|
-| Articles per month | 200+ |
-| Human review time | ~2 hours/article |
-| Average production time | 15 minutes (fully automated) |
-| Quality score (human rated) | 4.2/5.0 |
-| SEO improvement | 3x more indexed pages |
-| Organic traffic growth | +240% in 6 months |
+| 每月文章 | 200+ |
+| 人类审查时间 | 约 2 小时/篇文章 |
+| 平均生产时间 | 15 分钟（全自动） |
+| 质量分数（人类评） | 4.2/5.0 |
+| SEO 改进 | 索引页面多 3 倍 |
+| 自然流量增长 | 6 个月 +240% |
 
-### Content That Performed Best
+### 表现最佳内容
 
-The articles that got the most traffic were the ones with:
+得到最多流量的文章是具有以下的：
 
-1. **Specific problem-solving focus** — "How to fix X" beat "Introduction to X" by 5x
-2. **Real data and examples** — Articles with actual numbers outperformed theoretical guides
-3. **Internal linking** — Articles linked to 5+ existing articles got 2x more pageviews
-4. **FAQ sections** — Adding 3-4 FAQ questions increased featured snippet appearance by 3x
+1. **具体解决问题焦点** — “如何修 X”以 5 倍胜过“X 简介”
+2. **真实数据与示例** — 附实际数字的文章胜过理论指南
+3. **内部链接** — 链接到 5+ 现有文章的文章得到 2 倍页面浏览
+4. **FAQ 段落** — 加入 3-4 个 FAQ 问题让精选摘要出现增加 3 倍
 
-## What We'd Do Differently
+## 我们会做不同的事
 
-### 1. Start with Human-Written Quality Benchmarks
+### 1. 从人类撰写质量基准开始
 
-Before automating, we wrote 50 articles manually to establish quality standards. This helped us tune the agent prompts effectively.
+自动化前，我们手动写了 50 篇文章建立质量标准。这帮助我们有效调整 agent 提示。
 
-### 2. Build the Topic Cluster First
+### 2. 先建立主题群
 
-Instead of random articles, we built topic clusters first:
-- 10 pillar articles (2000+ words each) covering core topics
-- 50+ supporting articles linking back to pillars
-- 100+ FAQ/how-to articles for long-tail traffic
+我们没有随机文章，而是先建立主题群：
+- 10 篇支柱文章（每篇 2000+ 字）涵盖核心主题
+- 50+ 支持文章链接回支柱
+- 100+ FAQ／如何做文章供长尾流量
 
-### 3. Use Different Agents for Different Content Types
+### 3. 不同内容类型使用不同 Agent
 
-| Content Type | Best Agent | Model |
+| 内容类型 | 最佳 Agent | 模型 |
 |--------------|-----------|-------|
-| Technical tutorials | Cowork Pro (Qwen 35B) | Qwen 35B |
-| Product reviews | Claude Opus | Opus |
-| Case studies | Human + AI | Human |
-| How-to guides | Custom scripts | Qwen 27B |
+| 技术教程 | Cowork Pro（Qwen 35B） | Qwen 35B |
+| 产品评测 | Claude Opus | Opus |
+| 案例研究 | 人类 + AI | 人类 |
+| 如何做指南 | 定制脚本 | Qwen 27B |
 
-## The Cowork Pro Advantage
+## Cowork Pro 优势
 
-Our entire pipeline is orchestrated through Cowork Pro. Here's why it matters:
+我们的整条流水线通过 Cowork Pro 编排。以下是为什么重要：
 
-1. **Task queue** — Articles go through a pipeline: research → draft → review → deploy
-2. **Brain routing** — Research goes to research-specialist brains, writing goes to writing-specialist brains
-3. **Audit trail** — Every step is logged and verifiable
-4. **Failure handling** — If an agent fails, the task is re-queued automatically
-5. **Human-in-the-loop** — We can review and approve at any stage
+1. **任务伫列** — 文章经过流水线：研究 → 草稿 → 审查 → 部署
+2. **大脑路由** — 研究去研究专家大脑，写作去写作专家大脑
+3. **稽核轨迹** — 每步骤记录且可验证
+4. **失败处理** — 如果 agent 失败，任务自动重新排队
+5. **人类参与** — 我们可在任何阶段审查与批准
 
-Without Cowork Pro, managing this pipeline would require manual coordination across 5+ tools. With it, everything flows through a single system.
+没有 Cowork Pro，管理这条流水线需要跨 5+ 工具手动协调。有了它，一切流经单一系统。
 
-## Getting Started
+## 开始
 
-If you want to build a similar pipeline:
+如果你想打造类似流水线：
 
-1. **Set up Cowork Pro** — [Cowork Pro](/blog/cowork-pro/) — For orchestrating agents
-2. **Create topic briefs** — Start with 10 high-value topics in your niche
-3. **Write agent prompts** — Use the templates above as starting points
-4. **Establish quality standards** — Write 10-20 articles manually first
-5. **Automate the rest** — Use GitHub Actions for deployment
-6. **Monitor and iterate** — Track which content performs best and optimize
+1. **设置 Cowork Pro** — [Cowork Pro](/blog/cowork-pro/) — 编排 agent
+2. **建立主题演示** — 从你利基 10 个高价值主题开始
+3. **写 agent 提示** — 使用以上模板作为起点
+4. **建立质量标准** — 先手动写 10-20 篇文章
+5. **自动化其余** — 使用 GitHub Actions 部署
+6. **监控与迭代** — 跟踪哪些内容表现最佳并优化
 
-The key insight: automation doesn't replace human judgment. It amplifies it. You still need to set the direction, establish quality standards, and review the output. But the volume and consistency that AI agents bring is transformative.
+关键洞见：自动化不取代人类判断。它放大它。你仍需要设置方向、建立质量标准并审查输出。但 AI agent 带来的量与一致性是变革性的。
 
 ---
 
-**Related:**
-- [Cowork Pro](/blog/cowork-pro/) — The orchestration framework powering this pipeline
-- [AI Prompt Library](/blog/ai-prompt-library/) — Prompts that drive the content engine
-- [Self-Hosting LLMs on DGX Spark](/blog/self-hosting-llm-dgx-spark-complete-guide/) — Run your models locally
-- [Productivity Topic Hub](/categories/productivity/) — All productivity guides & tools
+**相关：**
+- [Cowork Pro](/blog/cowork-pro/) — 驱动这条流水线的编排框架
+- [AI Prompt Library](/blog/ai-prompt-library/) — 驱动内容引擎的提示
+- [在 DGX Spark 上自架 LLM](/blog/self-hosting-llm-dgx-spark-complete-guide/) — 本地运行你的模型
+- [生产力主题中心](/categories/productivity/) — 所有生产力指南与工具

@@ -1,189 +1,189 @@
 ---
-title: "AI Prompt Engineering for Productivity — A Practical Playbook"
-description: "A hands-on prompt engineering playbook for everyday productivity: the anatomy of a good prompt, role prompting, reusable templates for writing and analysis, and how to debug weak outputs."
+title: "提升生产力的 AI 提示工程——实用手册"
+description: "日常生产力的实操提示工程手册：好提示的组成、角色提示、写作与分析的可重用模板，以及如何调试弱输出。"
 date: 2026-08-03
 slug: ai-prompt-engineering-productivity-guide
 tags: [prompts, ai, productivity, chatgpt, claude, tools]
 ---
 
-# AI Prompt Engineering for Productivity — A Practical Playbook
+# 提升生产力的 AI 提示工程——实用手册
 
-## Why Prompts Are a Productivity Skill
+## 为什么提示是生产力技能
 
-The gap between "AI is a toy" and "AI is a force multiplier" is not the model — it is the prompting. The same model that produces generic paragraphs for one person writes sharp, structured, usable output for another. That difference is a skill, it is learnable, and it compounds: every prompt you improve is a template you never have to write from scratch again.
+“AI 是玩具”与“AI 是力量倍增器”之间的差距不是模型——而是提示方式。同一个模型为一个人产生泛泛段落，为另一个人写出锐利、结构化、可用的输出。那差异是技能，可学习，且会复利：你改进的每个提示，都是你再也不必从零写的模板。
 
-This playbook is the practical version of that skill: what a good prompt is made of, the reusable patterns, and how to debug output that misses. No theory — templates you can use today.
+本手册是那技能的实用版：好提示由什么组成、可重用模式，以及如何调试未达标的输出。没有理论——今天就能用的模板。
 
-## Chapter 1: The Anatomy of a Good Prompt
+## 第 1 章：好提示的组成
 
-A good prompt is not a question; it is a specification. Five components, in order of impact:
+好提示不是问题；它是规格。五个元件，依影响排序：
 
-1. **Role** — who the model should be: "You are a senior editor," "You are a skeptical financial analyst."
-2. **Task** — the verb and the deliverable: "Summarize," "Rewrite," "Compare," "Draft."
-3. **Context** — what the model needs to know: audience, constraints, background, what has already been tried.
-4. **Format** — the shape of the output: bullets, table, 3 paragraphs, JSON, a diff.
-5. **Quality bar** — what "good" means here: "No marketing fluff," "Cite numbers," "Assume a beginner."
+1. **角色** — 模型应该是谁：“你是一位资深编辑”、“你是一位怀疑的财务分析师。”
+2. **任务** — 动词与交付物：“摘要”、“改写”、“比较”、“起草。”
+3. **上下文** — 模型需要知道的：受众、限制、背景、已尝试过什么。
+4. **格式** — 输出的形状：条列、表格、3 段、JSON、diff。
+5. **质量门槛** — 这里“好”是什么意思：“不要营销废话”、“引用数字”、“假设是初学者。”
 
-### Weak vs Strong
+### 弱 vs 强
 
-> **Weak:** "Write a blog post about AI."
-> **Strong:** "You are a technical writer for a developer audience. Write a 600-word blog post explaining how small teams can use AI agents for automation. Use concrete examples from real workflows, keep the tone practical, structure it with H2 sections, and end with a 3-item checklist."
+> **弱：**“写一篇关于 AI 的博客文章。”
+> **强：**“你是一位为开发者受众写作的技术作家。写一篇 600 字的博客文章，解释小团队如何用 AI agent 做自动化。使用真实工作流的具体示例，保持实用语气，用 H2 段落结构，并以 3 项检查清单结尾。”
 
-The strong version did not cost more tokens — it just spent them where they matter.
+强版没有花更多 tokens——只是把 tokens 花在关键处。
 
-### The Constraints Checklist
+### 限制检查清单
 
-If your prompt lacks constraints, your output will be generic — that is a law, not a bug. Before sending any important prompt, check for these five constraint types:
+如果你的提示缺乏限制，你的输出会很泛泛——那是定律，不是 bug。送出任何重要提示前，检查这五种限制类型：
 
-1. **Audience** — who is reading this? ("junior developers", "busy executives", "beginners")
-2. **Length/shape** — how long and in what structure? ("600 words, H2 sections, one table")
-3. **Exclusions** — what must be avoided? ("no jargon", "no marketing claims", "no invented statistics")
-4. **Tone** — what register? ("practical, first-person, no hype")
-5. **Success bar** — what makes this good? ("every claim supported by the source material", "actionable within a week")
+1. **受众** — 谁在读？（“初级开发者”、“忙碌高管”、“初学者”）
+2. **长度／形状** — 多长、什么结构？（“600 字、H2 段落、一张表”）
+3. **排除** — 必须避免什么？（“不要术语”、“不要营销宣称”、“不要捏造统计”）
+4. **语气** — 什么语域？（“实用、第一人称、不要炒作”）
+5. **成功门槛** — 什么让这变好？（“每个宣称都有来源材料支持”、“一周内可运行”）
 
-A prompt with three of five constraints filled in already outperforms 90% of what most people send. The checklist is the difference between asking for "a plan" and getting one you can execute on Monday.
+填了五项限制中三项的提示，已经胜过多数人送出的 90%。检查清单是要求“一个计划”与得到周一就能运行的计划之间的差异。
 
-## Chapter 2: The Five Patterns That Cover 80% of Work
+## 第 2 章：涵盖 80% 工作的五种模式
 
-### 1. The Role Pattern
-
-```text
-You are a [expert role]. Review the following [document] as if you were [stakeholder].
-Focus on [specific concerns]. Output: [format].
-```
-
-Use for: editing, code review, plan review, negotiation prep. The role sets the lens; the lens sets the output quality.
-
-### 2. The Transformation Pattern
+### 1. 角色模式
 
 ```text
-Convert the following [input] into [target format]. Preserve [what must survive].
-Flag anything [missing/ambiguous] instead of inventing it.
+你是一位 [专家角色]。以 [利害关系人] 的身份审查以下 [文件]。
+专注于 [具体关切]。输出：[格式]。
 ```
 
-Use for: meeting notes → action items, messy notes → clean docs, raw data → report tables.
+用于：编辑、代码审查、计划审查、谈判准备。角色设置镜头；镜头设置输出质量。
 
-### 3. The Socratic / Interview Pattern
+### 2. 转换模式
 
 ```text
-Ask me one question at a time. After each answer, update your understanding.
-After [N] questions, produce [deliverable].
+把以下 [输入] 转换成 [目标格式]。保留 [必须存活的内容]。
+标记任何 [缺失／模糊] 之处，而不是捏造它。
 ```
 
-Use for: requirements gathering, content briefs, project scoping. It turns the model into a collaborator instead of a guesser.
+用于：会议笔记 → 行动项目、混乱笔记 → 干净文件、原始数据 → 报告表格。
 
-### 4. The Critique Pattern
+### 3. 苏格拉底／访谈模式
 
 ```text
-Act as a harsh but fair critic of the following [work]. List the top [N]
-weaknesses with specific reasons. Then rewrite it addressing each one.
+一次问我一个问题。每个回答后，更新你的理解。
+[ N ] 个问题后，产生 [交付物]。
 ```
 
-Use for: proposals, articles, code, pricing decisions. The two-phase shape (critique then rewrite) beats a single "improve this" pass every time.
+用于：需求搜集、内容演示、项目范围界定。它把模型变成协作者而不是猜测者。
 
-### 5. The Persona Constraint Pattern
+### 4. 批判模式
 
 ```text
-Respond as if you were [persona] with [constraints]: [budget, time, tools].
-Every recommendation must fit within these constraints.
+扮演以下 [作品] 严厉但公平的批评者。列出前 [N] 个
+弱点并附具体理由。然后改写它，处理每一个弱点。
 ```
 
-Use for: realistic planning. Unconstrained AI plans are fiction; constrained plans are actionable.
+用于：提案、文章、代码、定价决策。两阶段形状（先批判再改写）每次都胜过单次“改进这个”。
 
-## Chapter 3: Prompt Templates for Daily Work
-
-### Writing & Editing
+### 5. 人物限制模式
 
 ```text
-You are a line editor. Rewrite the text below to be clearer and more concise
-without changing the meaning. Remove jargon, passive voice, and weasel words.
-Keep it to [X] words. Return a before/after table with the change reason.
+以 [人物] 的身份、带着 [限制] 响应：[预算、时间、工具]。
+每项建议必须符合这些限制。
 ```
 
-### Analysis & Decisions
+用于：现实规划。无限制的 AI 计划是小说；有限制的计划可运行。
+
+## 第 3 章：日常工作提示模板
+
+### 写作与编辑
 
 ```text
-You are a decision analyst. Here are [options]. Compare them on [criteria:
-cost, time, risk, upside]. Score each 1–10 and give a recommendation with
-the top 3 risks and how to mitigate each. Output: a comparison table + verdict.
+你是一位逐行编辑。改写以下文字，让它更清楚简洁
+而不改变意思。移除术语、被动语态与含糊词。
+保持 [X] 字。返回附变更理由的前／后对照表。
 ```
 
-### Learning
+### 分析与决策
 
 ```text
-You are a tutor using the Feynman technique. Explain [topic] in plain language,
-then give me 3 questions to check my understanding. Wait for my answers before
-explaining further.
+你是一位决策分析师。以下是 [选项]。依 [标准：
+成本、时间、风险、上行] 比较它们。每项评 1–10 分并给建议，附
+前 3 大风险及如何缓解每一项。输出：比较表 + 结论。
 ```
 
-### Meeting Follow-up
+### 学习
 
 ```text
-Here are raw meeting notes. Extract: decisions made, action items (owner +
-deadline), open questions, and risks. Format as a table. Do not invent items.
+你是一位使用费曼技巧的家教。用浅白语言解释 [主题]，
+然后给我 3 个问题检查我的理解。等我的回答后再
+进一步解释。
 ```
 
-## Chapter 4: Debugging Weak Output
+### 会议后续
 
-When output misses the mark, the fix is rarely "ask again." It is usually one of these five:
+```text
+以下是原始会议笔记。撷取：做出的决策、行动项目（负责人 +
+截止日）、开放问题与风险。以表格格式化。不要捏造项目。
+```
 
-| Symptom | Likely cause | Fix |
+## 第 4 章：调试弱输出
+
+当输出未达标，修法很少是“再问一次”。通常是这五项之一：
+
+| 症状 | 可能原因 | 修法 |
 |---------|-------------|-----|
-| Vague/generic | No role or context | Add role + constraints + audience |
-| Wrong format | Format not specified | Specify output shape explicitly |
-| Hallucinated facts | Model guessing | Add "flag anything you don't know" + provide the source material |
-| Too long / too short | No length bar | State the word count or structure |
-| Misses the point | Task buried in context | Lead with the task verb, then context |
+| 模糊／泛泛 | 没有角色或上下文 | 加入角色 + 限制 + 受众 |
+| 格式错误 | 未指定格式 | 明确指定输出形状 |
+| 幻觉事实 | 模型在猜 | 加入“标记你不知道的任何事”+ 提供来源材料 |
+| 太长／太短 | 没有长度门槛 | 说明字数或结构 |
+| 错过重点 | 任务埋在上下文中 | 以任务动词开头，然后上下文 |
 
-The debugging loop: change one component at a time, keep a prompt log (model, prompt, output, what changed), and within a week you will have a personal library of prompts that work.
+调试循环：一次改一个元件，保存提示纪录（模型、提示、输出、改了什么），一周内你会有个人专属的有效提示库。
 
-## Chapter 5: Building Your Prompt Library
+## 第 5 章：建立你的提示库
 
-A prompt library is the real productivity unlock — the same way a carpenter's jig beats freehand cutting:
+提示库是真正的生产力解锁——就像木匠的治具胜过徒手切割：
 
-1. **Collect** — every time a prompt works, save it with the task it solved.
-2. **Templatize** — replace specifics with `[placeholders]`.
-3. **Test** — run each template on 2–3 variations before trusting it.
-4. **Version** — when a model update changes behavior, note it on the template.
+1. **搜集** — 每次提示有效，连同它解决的任务一起保存。
+2. **模板化** — 用 `[占位符]` 取代具体内容。
+3. **测试** — 在信任每个模板前，用 2–3 种变体运行。
+4. **版本** — 当模型更新改变行为，在模板上注记。
 
-This is exactly what the [AI Prompt Library](/blog/ai-prompt-library/) product is: 300+ prompts organized by job — writing, analysis, coding, marketing — tested and templatized, so you start from a library instead of a blank box. The [AI Starter](/blog/ai-starter/) bundle pairs it with the course that teaches the underlying method.
+这正是 [AI Prompt Library](/blog/ai-prompt-library/) 产品：300+ 依工作组织的提示——写作、分析、程序撰写、营销——经过测试与模板化，让你从库开始而不是空白框。[AI Starter](/blog/ai-starter/) 组合把它与教授底层方法的课程配对。
 
-## Prompt Hygiene: System Prompts, Memory, and Reuse
+## 提示卫生：系统提示、记忆与重用
 
-The difference between a professional prompt setup and a casual one is hygiene. Three habits separate them:
+专业提示设置与随意设置的差异是卫生。三个习惯区分它们：
 
-### 1. System Prompts Are Saved, Not Retyped
+### 1. 系统提示是保存的，不是重打的
 
-A system prompt — the standing instruction the model follows for the whole conversation — should be a saved file, not a pasted paragraph. Keep them in a folder with one file per role ("editor.md", "analyst.md", "negotiator.md"), and reference them from your templates. When a model update degrades an output, you fix one file, not twenty pastes.
+系统提示——模型在整个对话遵循的常设命令——应该是保存的文件，不是贴上的段落。把它们放在数据夹中，每个角色一个文件（"editor.md"、"analyst.md"、"negotiator.md"），并从你的模板引用它们。当模型更新让输出变差，你修一个文件，不是二十处贴上。
 
-### 2. Memory Is Curated
+### 2. 记忆是策展的
 
-Modern assistants let you save persistent facts. Curate aggressively: the useful memory entries are *constraints and preferences* ("the audience is non-technical founders", "never invent statistics"), not transient details. A memory full of yesterday's task specifics is noise that drags every future response toward the past.
+现代助理让你保存持久事实。积极策展：有用的记忆条目是*限制与偏好*（“受众是非技术创始人”、“永远不要捏造统计”），不是暂时细节。充满昨天任务细节的记忆是噪音，把每个未来响应拖向过去。
 
-### 3. The One-Week Rule
+### 3. 一周规则
 
-If a prompt has not been used in seven days, it is not a tool — it is a souvenir. Delete it or archive it. A lean library that you actually run beats a comprehensive one you scroll past. This is the same discipline that keeps the full [AI Prompt Library](/blog/ai-prompt-library/) curated rather than bloated: prompts earn their place by being used, and every template includes its input/output contract so it stays runnable.
+如果提示七天没用，它不是工具——它是纪念品。删除或封存它。你真正运行的精简库，胜过你滑过去的全面库。这同样是让完整 [AI Prompt Library](/blog/ai-prompt-library/) 保持策展而非臃肿的纪律：提示靠被使用赢得位置，每个模板包含其输入／输出合同，让它保持可运行。
 
-### A Working Example: The Weekly Planning Prompt
+### 实操示例：每周规划提示
 
 ```text
-You are a chief of staff. Here is my goal for this week and my calendar.
-1. Identify the top 3 priorities that move the goal most.
-2. Flag any conflicts or unrealistic commitments.
-3. Suggest a time block for each priority.
-Output: 3 sections, under 150 words total.
+你是一位幕僚长。以下是我本周目标与我的日历。
+1. 找出最能推进目标的前 3 大优先事项。
+2. 标记任何冲突或不现实承诺。
+3. 为每个优先事项建议时间区块。
+输出：3 个段落，总计 150 字以内。
 ```
 
-One prompt, one recurring task, one saved file. That is the entire habit — the scale comes from doing it across your recurring tasks.
+一个提示、一个重复任务、一个保存文件。这就是全部习惯——规模来自在你的重复任务上这样做。
 
-## Conclusion
+## 结论
 
-Prompt engineering is the highest-ROI productivity skill available right now because it amplifies everything else you do — writing, analysis, planning, coding. Learn the five components, master the five patterns, debug systematically, and build a library so your best prompting is never lost.
+提示工程是现在可得的最高 ROI 生产力技能，因为它放大你做的其他一切——写作、分析、规划、程序撰写。学习五个元件、掌握五种模式、系统化调试，并建立库，让你最好的提示永不丢失。
 
-Start today: take one recurring task, write a strong prompt for it, and save the template. Next week, do two more. That is the whole system.
+今天开始：拿一个重复任务，为它写强提示，并保存模板。下周，再做两个。这就是整个系统。
 
-**Related:**
-- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ tested prompts organized by job
-- [AI Productivity Toolkit](/blog/ai-productivity-toolkit-guide/) — 50+ prompts plus workflow templates
-- [AI Starter](/blog/ai-starter/) — Prompt library + course bundle
-- [Productivity Topic Hub](/categories/productivity/) — All productivity guides & tools
+**相关：**
+- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ 依工作组织的已测试提示
+- [AI 生产力工具包](/blog/ai-productivity-toolkit-guide/) — 50+ 提示加工作流模板
+- [AI Starter](/blog/ai-starter/) — 提示库 + 课程组合
+- [生产力主题中心](/categories/productivity/) — 所有生产力指南与工具
