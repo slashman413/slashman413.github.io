@@ -1,38 +1,38 @@
 ---
-title: "How to Design Multi-Agent AI Workflows: From Prompt to Verified DAG (Practical Guide)"
+title: "マルチエージェントAIワークフローの設計方法：プロンプトから検証済みDAGへ（実践ガイド）"
 date: "2026-08-03T10:00:00+08:00"
-description: "Complete practical guide to multi-agent AI workflow design: how to turn a vague prompt into a verifiable, testable, production-ready DAG. Covers the full methodology of specification-first, DAG validation, pre-flight checks, and code generation."
+description: "マルチエージェントAIワークフロー設計の完全な実践ガイド：曖昧なプロンプトを、検証可能でテスト可能、本番対応のDAGに変える方法。仕様ファースト、DAG検証、事前チェック、コード生成の全方法論をカバーします。"
 slug: "designing-multi-agent-ai-workflows-guide"
 tags: [ai, agents, workflow, dag, multi-agent, architecture, guide]
 draft: false
 schema: "Article"
 ---
 
-# How to Design Multi-Agent AI Workflows: From Prompt to Verified DAG (Practical Guide)
+# マルチエージェントAIワークフローの設計方法：プロンプトから検証済みDAGへ（実践ガイド）
 
-**SEO Keywords**: multi-agent AI workflow, AI workflow design, agent orchestration, workflow DAG, AI architecture design, multi-agent system design, AI workflow architecture
+**SEOキーワード**: multi-agent AI workflow, AI workflow design, agent orchestration, workflow DAG, AI architecture design, multi-agent system design, AI workflow architecture
 
-Multi-agent AI systems are 2026's most overestimated and most underestimated thing. Overestimated is the illusion that "slap a few prompts together and it works"; underestimated is the engineering discipline required to "design a workflow that does not blow up when deployed."
+マルチエージェントAIシステムは、2026年に最も過大評価され、同時に最も過小評価されているものです。過大評価されているのは「プロンプトをいくつか組み合わせれば動く」という幻想であり、過小評価されているのは「デプロイしても爆発しないワークフローを設計する」ために必要なエンジニアリングの規律です。
 
-This article is the practical methodology I distilled from designing and building multi-agent workflows, and also the design philosophy behind [AI Workflow Builder](https://slashmantools.us/blog/ai-workflow-builder/). The goal is simple: **turn a vague prompt into a verifiable, testable, production-ready workflow.**
+本記事は、私がマルチエージェントワークフローを設計・構築する中で蒸留した実践的な方法論であり、[AI Workflow Builder](https://slashmantools.us/ja/blog/ai-workflow-builder/)の背後にある設計思想でもあります。目標はシンプルです。**曖昧なプロンプトを、検証可能でテスト可能、本番対応のワークフローに変えることです。**
 
-## Why 90% of Multi-Agent Projects Die at Design Time
+## なぜマルチエージェントプロジェクトの90%が設計段階で死ぬのか
 
-The short answer: most multi-agent projects do not die in code, they die in **vague specifications**.
+短い答え：ほとんどのマルチエージェントプロジェクトはコードで死ぬのではなく、**曖昧な仕様**で死にます。
 
-You tell AI, "build me a market research agent" — that phrase has at least five holes:
+AIに「市場調査エージェントを作って」と言うと、その一文には少なくとも5つの穴があります。
 
-1. **Goal**: What must a successful execution produce? A one-page report? A stack of CSVs?
-2. **Inputs**: Where does the data come from? Do you provide URLs, or does it find them itself?
-3. **Output shape**: Markdown? JSON? Sent to an inbox?
-4. **Success criteria**: How do you know it ran correctly? When should it refuse output?
-5. **Edge cases**: What happens when the site is down, fields are missing, or an API key expires?
+1. **目標**：成功した実行は何を生み出さなければならないか？1ページのレポート？CSVの山？
+2. **入力**：データはどこから来るのか？URLを提供するのか、それとも自ら探すのか？
+3. **出力形式**：Markdown？JSON？受信トレイに送信？
+4. **成功基準**：正しく実行されたことをどう知るのか？いつ出力を拒否すべきか？
+5. **エッジケース**：サイトがダウンしているとき、フィールドが欠けているとき、APIキーが期限切れのとき、何が起きるのか？
 
-These five holes are the "five dimensions." **If any one is not nailed down, the workflow is undefined behavior** — the AI guesses in the most reasonable way, and the cost of guessing wrong is paid after launch.
+この5つの穴が「5つの次元」です。**どれか1つでも固まっていなければ、ワークフローは未定義の動作になります。**AIが最も合理的な方法で推測し、推測を間違えたコストはリリース後に支払われます。
 
-## Methodology: Specification First, Code Later
+## 方法論：仕様が先、コードは後
 
-The correct order is not "write code → debug," but:
+正しい順序は「コードを書く→デバッグ」ではなく、次のとおりです。
 
 ```
 Prompt (vague)
@@ -42,42 +42,42 @@ Prompt (vague)
   → Code generation (typed, with retry, with CI)
 ```
 
-### Step 1: Turn "Vague" into "Questions"
+### ステップ1：「曖昧」を「質問」に変える
 
-Do not try to ask everything at once. The principle of interactive Q&A is: **only ask what is genuinely ambiguous, and ask one thing at a time**.
+すべてを一度に聞こうとしないでください。インタラクティブQ&Aの原則は、**本当に曖昧なことだけを聞き、一度に1つだけ聞く**ことです。
 
-A good question looks like this: "What single concrete deliverable must a successful execution produce?" — it forces the user to pin "market research" down to "a daily Markdown report containing pricing for 5 competitors."
+良い質問は次のようなものです。「成功した実行は、具体的にどの単一の成果物を生み出さなければなりませんか？」これはユーザーに「市場調査」を「競合5社の価格を含む毎日のMarkdownレポート」に固定させます。
 
-Key design: each question is tagged with a **dimension** (goal / inputs / outputs / constraints / success / edge_cases) and a **criticality** (critical). The specification is only ready when all critical dimensions have answers.
+重要な設計：各質問には**次元**（goal / inputs / outputs / constraints / success / edge_cases）と**重要度**（critical）がタグ付けされます。すべてのcriticalな次元に答えがあるときにのみ、仕様の準備が整います。
 
-### Step 2: Turn Answers into a Specification
+### ステップ2：答えを仕様に変える
 
-Every answer goes into a versioned specification (spec.yaml). Why version it? Because the specification is the single source of truth for the workflow — code can be regenerated, but "why was it designed this way" must be auditable.
+すべての答えはバージョン管理された仕様（spec.yaml）に入ります。なぜバージョン管理するのか？仕様はワークフローの唯一の真実の源だからです。コードは再生成できますが、「なぜこのように設計されたか」は監査可能でなければなりません。
 
-### Step 3: Turn the Specification into a Verified DAG
+### ステップ3：仕様を検証済みDAGに変える
 
-A DAG (directed acyclic graph) is the skeleton of the workflow: nodes are agents/tools, edges are data dependencies. The skeleton must undergo static validation at design time:
+DAG（有向非巡回グラフ）はワークフローの骨格です。ノードはエージェント／ツール、エッジはデータ依存関係です。骨格は設計時に静的検証を受けなければなりません。
 
-- **Cycle detection**: A waits for B, B waits for A → deadlock, reject immediately
-- **Reachability**: Island nodes (no input sources) and unreachable nodes (no one uses the output) → wasted effort
-- **Schema matching**: Upstream output type ≠ downstream input type → guaranteed runtime failure
-- **Tool boundaries**: Nodes can only use tools from an allow-list → safety boundary
+- **サイクル検出**：AがBを待ち、BがAを待つ→デッドロック、即座に拒否
+- **到達可能性**：孤島ノード（入力源がない）と到達不能ノード（誰も出力を使わない）→無駄な労力
+- **スキーママッチング**：上流の出力型 ≠ 下流の入力型→実行時の失敗が保証される
+- **ツール境界**：ノードは許可リストにあるツールだけを使える→安全境界
 
-All four checks are static — **no execution needed** to catch structural problems that would blow up at production time.
+4つのチェックはすべて静的です。**実行なしで**、本番時に爆発する構造的問題を捕捉できます。
 
-### Step 4: Turn the DAG into Executable Code
+### ステップ4：DAGを実行可能なコードに変える
 
-When generating code from a verified DAG, three non-negotiable elements are required:
+検証済みDAGからコードを生成する際、譲れない3つの要素が必要です。
 
-1. **Typed interfaces** (interfaces.py): Each node's inputs and outputs have explicit types, recognized by IDEs and static checkers
-2. **Retry + fallback**: LLM calls are not reliable — `LLM_MAX_RETRIES`, `DEFAULT_AGENT_FALLBACK`, `continue_on_error=True` are standard
-3. **CI from day one**: The scaffolded project ships with a GitHub Actions workflow out of the box, compliance means testing
+1. **型付きインターフェース**（interfaces.py）：各ノードの入力と出力には明示的な型があり、IDEと静的チェッカーに認識されます
+2. **リトライ＋フォールバック**：LLM呼び出しは信頼できません。`LLM_MAX_RETRIES`、`DEFAULT_AGENT_FALLBACK`、`continue_on_error=True`が標準です
+3. **初日からCI**：スキャフォールドされたプロジェクトにはGitHub Actionsワークフローが最初から付属し、コンプライアンスはテストを意味します
 
-## Practical Case: Competitor Price Monitoring Workflow
+## 実践ケース：競合価格監視ワークフロー
 
-Apply the methodology to a real case. Prompt: "scrape competitor prices, send a daily summary."
+方法論を実際のケースに適用します。プロンプト：「競合価格をスクレイピングし、毎日の要約を送る。」
 
-**Specification clarified through Grill-Me Q&A:**
+**Grill-Me Q&Aで明確化された仕様：**
 
 ```yaml
 goal: Produce a competitor price summary report at 9 AM daily
@@ -92,7 +92,7 @@ edge_cases:
   - Site redesign/scraping blocked → flag that competitor as "pending manual review," do not interrupt the flow
 ```
 
-**Verified DAG:**
+**検証済みDAG：**
 
 ```
 [URL List] → [Scraper × 10] → [Parser] → [Compare/Verify] → [Summary Gen] → [Email Send]
@@ -100,18 +100,18 @@ edge_cases:
                                  [Change Detector]    [Manual Review Queue]
 ```
 
-Structural checks catch: if there is no "parser" between "scraper" and "summary generator," the schema does not match (HTML ≠ markdown), and pre-flight rejects it immediately.
+構造チェックが捕捉します。「スクレイパー」と「要約ジェネレーター」の間に「パーサー」がなければ、スキーマが一致せず（HTML ≠ markdown）、事前チェックが即座に拒否します。
 
-## Five Practical Principles
+## 5つの実践原則
 
-1. **Ambiguity costs money, pay earlier and cheaper**: 10 minutes on Q&A beats 10 hours after launch
-2. **Static validation beats dynamic testing**: What can be caught at design time should not be deferred to runtime
-3. **Ask one thing at a time**: Users' tolerance for "a wall of 20 questions" is zero
-4. **Specification is the source of truth**: Code can be regenerated, the specification must be auditable
-5. **Engineering quality of outputs = your brand quality**: Types, retry, CI — nothing can be omitted
+1. **曖昧さはお金がかかる。早く払えば安い**：Q&Aに10分使う方が、リリース後の10時間よりましです
+2. **静的検証は動的テストに勝る**：設計時に捕捉できるものを実行時に先送りすべきではありません
+3. **一度に1つだけ聞く**：「20の質問の壁」に対するユーザーの許容度はゼロです
+4. **仕様が真実の源**：コードは再生成できますが、仕様は監査可能でなければなりません
+5. **出力のエンジニアリング品質＝あなたのブランド品質**：型、リトライ、CI、何も省略できません
 
-## Get Started
+## 始める
 
-This methodology is already toolified: [AI Workflow Builder](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb) implements the complete Grill-Me spec loop, DAG validator, and Python code generator. $99 perpetual license, MIT, self-host deployment — built for teams treating multi-agent workflows as engineering.
+この方法論はすでにツール化されています。[AI Workflow Builder](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb)は、完全なGrill-Me仕様ループ、DAGバリデーター、Pythonコードジェネレーターを実装しています。$99の永続ライセンス、MIT、セルフホストデプロイ。マルチエージェントワークフローをエンジニアリングとして扱うチーム向けに構築されています。
 
-Further reading: [Grill-Me Interaction Specification Design: Let AI Ask Only the Right Questions](/blog/grill-me-spec-design/) · [Build Your First AI Workflow with AI Workflow Builder](/blog/ai-workflow-builder-tutorial/) · [Cowork Pro: Multi-Agent Task Orchestration](/blog/cowork-pro/)
+さらなる読書：[Grill-Meインタラクション仕様設計：AIに正しい質問だけをさせる](/ja/blog/grill-me-spec-design/) · [AI Workflow Builderで最初のAIワークフローを構築する](/ja/blog/ai-workflow-builder-tutorial/) · [Cowork Pro：マルチエージェントタスクオーケストレーション](/ja/blog/cowork-pro/)

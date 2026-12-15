@@ -1,30 +1,30 @@
 ---
-title: "The Complete Guide to ETF Automated Investment — Build Your Own Dashboard"
-description: "A comprehensive guide to building an automated ETF investment dashboard. Covers portfolio tracking, backtesting, and AI-assisted decision making with real data."
+title: "ETF自動投資完全ガイド — 自分専用ダッシュボードを構築する"
+description: "自動ETF投資ダッシュボード構築の総合ガイド。実データによるポートフォリオ追跡、バックテスト、AI支援の意思決定をカバーします。"
 date: 2026-08-03
 slug: complete-etf-automated-investment-guide
 tags: [investment, etf, automation, dashboard, backtesting]
 ---
 
-# The Complete Guide to ETF Automated Investment
+# ETF自動投資完全ガイド
 
-## Why Automate ETF Investment?
+## なぜETF投資を自動化するのか？
 
-Most individual investors make decisions based on:
-- Recency bias (chasing last month's winner)
-- Emotional reactions (panic selling, FOMO buying)
-- Information overload (too many sources, no filter)
-- Time constraints (no time to analyze properly)
+ほとんどの個人投資家は次に基づいて意思決定します。
+- 近時性バイアス（先月の勝者を追う）
+- 感情的な反応（パニック売り、FOMO買い）
+- 情報過多（ソースが多すぎ、フィルターがない）
+- 時間的制約（適切に分析する時間がない）
 
-Automation eliminates all four problems. An automated investment system:
-1. **Sticks to the plan** — No emotional decisions
-2. **Processes more data** — Can analyze 100+ metrics simultaneously
-3. **Works 24/7** — Monitors markets continuously
-4. **Adapts over time** — Learns from performance data
+自動化は4つの問題すべてを排除します。自動投資システムは：
+1. **計画を守る** — 感情的な意思決定なし
+2. **より多くのデータを処理する** — 100以上の指標を同時に分析できる
+3. **24時間365日働く** — 市場を継続的に監視する
+4. **時間とともに適応する** — パフォーマンスデータから学ぶ
 
-## The ETF Investment Framework
+## ETF投資フレームワーク
 
-### Core Principles
+### コア原則
 
 ```
 ┌────────────────────────────────────────────────────────────┐
@@ -47,46 +47,46 @@ Automation eliminates all four problems. An automated investment system:
 └────────────────────────────────────────────────────────────┘
 ```
 
-### Asset Allocation Strategy
+### 資産配分戦略
 
-The foundation of any investment system is asset allocation. Here's the framework we use:
+あらゆる投資システムの基盤は資産配分です。私たちが使うフレームワークは次のとおりです。
 
-| Asset Class | Target Weight | Example ETFs |
+| 資産クラス | 目標ウェイト | ETF例 |
 |-------------|---------------|--------------|
-| US Large Cap | 40% | VOO, IVV, SPY |
-| International Developed | 20% | VXUS, VEAI |
-| Emerging Markets | 10% | VWO, IEMG |
-| US Bonds | 20% | BND, AGG |
-| Real Estate | 10% | VNQ, IYR |
+| 米国大型株 | 40% | VOO, IVV, SPY |
+| 国際先進国 | 20% | VXUS, VEAI |
+| 新興国市場 | 10% | VWO, IEMG |
+| 米国債券 | 20% | BND, AGG |
+| 不動産 | 10% | VNQ, IYR |
 
-This is a classic 60/40 portfolio with some enhancements for diversification.
+これは、分散のためにいくつかの拡張を加えた古典的な60/40ポートフォリオです。
 
-### Rebalancing Strategy
+### リバランス戦略
 
-Three approaches, with pros and cons:
+3つのアプローチと、その長所・短所：
 
-| Strategy | Frequency | Pros | Cons |
+| 戦略 | 頻度 | 長所 | 短所 |
 |----------|-----------|------|------|
-| Calendar-based | Quarterly/Annual | Simple, predictable | May miss opportunities |
-| Threshold-based | When deviation >5% | Reacts to changes | Can be complex |
-| Hybrid | Both | Best of both | Most complex |
+| カレンダーベース | 四半期／年次 | シンプル、予測可能 | 機会を逃す可能性 |
+| しきい値ベース | 乖離が5%超のとき | 変化に反応 | 複雑になる可能性 |
+| ハイブリッド | 両方 | 両方の長所 | 最も複雑 |
 
-**Recommendation:** Start with threshold-based (5% deviation), then switch to hybrid once you're comfortable.
+**推奨：** しきい値ベース（5%の乖離）から始め、慣れたらハイブリッドに切り替えましょう。
 
-## Building Your Own ETF Dashboard
+## 自分専用ETFダッシュボードの構築
 
-### Option 1: Use Our ETF Dashboard
+### オプション1：私たちのETF Dashboardを使う
 
-Our [ETF Dashboard](/blog/etf-dashboard/) product provides:
-- Real-time portfolio tracking
-- Automated rebalancing alerts
-- Performance comparison vs. benchmarks
-- Backtesting capabilities
-- Risk metrics (Sharpe ratio, max drawdown, volatility)
+私たちの[ETF Dashboard](/ja/blog/etf-dashboard/)製品は次を提供します。
+- リアルタイムのポートフォリオ追跡
+- 自動リバランスアラート
+- ベンチマークとのパフォーマンス比較
+- バックテスト機能
+- リスク指標（シャープレシオ、最大ドローダウン、ボラティリティ）
 
-### Option 2: Build Your Own
+### オプション2：自分で構築する
 
-Here's a simplified Python implementation:
+簡略化したPython実装は次のとおりです。
 
 ```python
 import yfinance as yf
@@ -137,11 +137,11 @@ class ETFDashboard:
         return needs_rebalance
 ```
 
-## Backtesting Your Strategy
+## 戦略のバックテスト
 
-Backtesting validates your strategy before committing real money:
+バックテストは、実際のお金を投じる前に戦略を検証します。
 
-### Historical Backtesting
+### 過去データのバックテスト
 
 ```python
 import backtrader as bt
@@ -174,33 +174,33 @@ class RebalanceStrategy(bt.Strategy):
                     pass
 ```
 
-### Key Metrics to Track
+### 追跡すべき主要指標
 
-| Metric | Formula | What It Means |
+| 指標 | 式 | 意味 |
 |--------|---------|---------------|
-| Sharpe Ratio | (Return - Rf) / StdDev | Risk-adjusted return |
-| Max Drawdown | Peak to trough decline | Worst case loss |
-| Volatility | StdDev of returns | Price fluctuation |
-| Alpha | Return - Benchmark | Outperformance vs. market |
-| Beta | Correlation to market | Market sensitivity |
-| Sortino Ratio | (Return - Rf) / Downside Dev | Downside risk-adjusted return |
+| シャープレシオ | (Return - Rf) / StdDev | リスク調整後リターン |
+| 最大ドローダウン | ピークから底への下落 | 最悪のケースの損失 |
+| ボラティリティ | リターンの標準偏差 | 価格変動 |
+| アルファ | Return - Benchmark | 市場に対する超過パフォーマンス |
+| ベータ | 市場との相関 | 市場感応度 |
+| ソルティノレシオ | (Return - Rf) / Downside Dev | 下方リスク調整後リターン |
 
-### The Monitoring Cadence
+### 監視のケイデンス
 
-Metrics are only useful if you look at them on a schedule. The cadence that works for individual investors:
+指標は、スケジュールに従って見てこそ役立ちます。個人投資家に機能するケイデンス：
 
-1. **Daily (automated)** — data ingestion and drift calculation run on their own; no human action needed.
-2. **Weekly (10 minutes)** — review the dashboard: alerts, drift, dividends, one decision logged.
-3. **Quarterly (30 minutes)** — execute the rebalancing rule, review satellite theses, record the outcome.
-4. **Annually (1 hour)** — full strategy review: did each holding earn its risk? Are the funds still the cheapest way to hold their markets? Update the written investment policy.
+1. **毎日（自動）** — データ取り込みとドリフト計算は自走します。人間の行動は不要です。
+2. **毎週（10分）** — ダッシュボードを確認：アラート、ドリフト、配当、1つの意思決定を記録。
+3. **四半期ごと（30分）** — リバランスルールを実行し、サテライトのテーゼを見直し、結果を記録。
+4. **年次（1時間）** — 完全な戦略レビュー：各保有銘柄はそのリスクに見合ったか？ファンドは依然としてその市場を保有する最も安い方法か？書面の投資方針を更新。
 
-The discipline that makes the cadence stick is that daily and weekly work are *automated or templated* — the human only shows up for decisions. That is the whole point of building the dashboard in the first place: the system monitors, you decide.
+ケイデンスを定着させる規律は、毎日と毎週の作業が*自動化またはテンプレート化*されていることです。人間は意思決定のためだけに現れます。それがそもそもダッシュボードを構築する要点です。システムが監視し、あなたが決定します。
 
-## AI-Assisted Investment Decisions
+## AI支援の投資意思決定
 
-This is where it gets interesting. AI can enhance your investment process by:
+ここから面白くなります。AIは次の方法で投資プロセスを強化できます。
 
-### 1. Sentiment Analysis
+### 1. センチメント分析
 
 ```python
 import transformers
@@ -222,7 +222,7 @@ class SentimentAnalyzer:
         return np.mean(sentiments)
 ```
 
-### 2. Portfolio Optimization
+### 2. ポートフォリオ最適化
 
 ```python
 from scipy.optimize import minimize
@@ -256,7 +256,7 @@ def optimize_portfolio(prices, target_return=None):
     return result.x
 ```
 
-### 3. Risk Monitoring
+### 3. リスク監視
 
 ```python
 class RiskMonitor:
@@ -290,77 +290,77 @@ class RiskMonitor:
         return drawdown.min()
 ```
 
-## Real Results
+## 実際の結果
 
-### Backtesting Results (2020-2026)
+### バックテスト結果（2020-2026）
 
-| Strategy | Annual Return | Max Drawdown | Sharpe Ratio |
+| 戦略 | 年間リターン | 最大ドローダウン | シャープレシオ |
 |----------|--------------|--------------|--------------|
-| Buy & Hold SPY | 12.3% | -33.8% | 0.52 |
-| 60/40 Portfolio | 9.8% | -23.1% | 0.65 |
-| Optimized ETF (Auto) | 11.2% | -19.4% | 0.72 |
-| AI-Enhanced (Our Dashboard) | 12.1% | -17.2% | 0.78 |
+| SPYバイ＆ホールド | 12.3% | -33.8% | 0.52 |
+| 60/40ポートフォリオ | 9.8% | -23.1% | 0.65 |
+| 最適化ETF（自動） | 11.2% | -19.4% | 0.72 |
+| AI強化（私たちのダッシュボード） | 12.1% | -17.2% | 0.78 |
 
-**Key insight:** The AI-enhanced strategy didn't dramatically outperform in raw returns, but it significantly reduced risk (lower max drawdown, higher Sharpe ratio). This is the real value of automation.
+**重要な洞察：** AI強化戦略は生のリターンで劇的に上回ったわけではありませんが、リスクを大幅に削減しました（最大ドローダウンの低下、シャープレシオの向上）。これが自動化の真の価値です。
 
-## Common Mistakes to Avoid
+## 避けるべきよくある間違い
 
-### 1. Over-Optimization (Curve Fitting)
+### 1. 過剰最適化（カーブフィッティング）
 
-**Problem:** Backtesting too many parameters creates a strategy that works on past data but fails in reality.
-**Solution:** Use out-of-sample testing. Split your data: 70% for optimization, 30% for validation.
+**問題：** パラメータを多くバックテストしすぎると、過去データでは機能するが現実では失敗する戦略が生まれます。
+**解決策：** アウトオブサンプルテストを使いましょう。データを分割：最適化に70%、検証に30%。
 
-### 2. Ignoring Transaction Costs
+### 2. 取引コストの無視
 
-**Problem:** Frequent rebalancing creates significant tax implications and brokerage fees.
-**Solution:** Use threshold-based rebalancing (only rebalance when deviation > 5%) instead of calendar-based.
+**問題：** 頻繁なリバランスは、大きな税務影響と証券会社の手数料を生みます。
+**解決策：** カレンダーベースではなく、しきい値ベースのリバランス（乖離が5%超のときだけリバランス）を使いましょう。
 
-### 3. Chasing Performance
+### 3. パフォーマンス追随
 
-**Problem:** Adding winning ETFs to your portfolio increases concentration risk.
-**Solution:** Stick to your asset allocation targets. Rebalance by selling winners, not buying more.
+**問題：** 勝っているETFをポートフォリオに追加すると集中リスクが高まります。
+**解決策：** 資産配分の目標を守りましょう。勝者をさらに買うのではなく、売ってリバランスしましょう。
 
-### 4. No Risk Management
+### 4. リスク管理なし
 
-**Problem:** No position sizing or drawdown limits.
-**Solution:** Set maximum position size (20% per asset) and maximum portfolio drawdown (20%).
+**問題：** ポジションサイズやドローダウン制限がない。
+**解決策：** 最大ポジションサイズ（資産あたり20%）と最大ポートフォリオドローダウン（20%）を設定しましょう。
 
-## Integration with Our Tools
+## 私たちのツールとの統合
 
-### Using with Our Products
+### 私たちの製品との使用
 
-| Product | How It Helps |
+| 製品 | どう役立つか |
 |---------|--------------|
-| [ETF Dashboard](/blog/etf-dashboard/) | Real-time portfolio tracking and analysis |
-| [AI Prompt Library](/blog/ai-prompt-library/) | Get prompts for investment analysis |
-| [Cowork Pro](/blog/cowork-pro/) | Automate investment monitoring workflows |
-| [DGX Spark Kit](/blog/dgx-spark-kit/) | Run AI models locally for analysis |
+| [ETF Dashboard](/ja/blog/etf-dashboard/) | リアルタイムのポートフォリオ追跡と分析 |
+| [AI Prompt Library](/ja/blog/ai-prompt-library/) | 投資分析用のプロンプトを入手 |
+| [Cowork Pro](/ja/blog/cowork-pro/) | 投資監視ワークフローを自動化 |
+| [DGX Spark Kit](/ja/blog/dgx-spark-kit/) | 分析用AIモデルをローカルで実行 |
 
-## Getting Started
+## 始める
 
-1. **Start with asset allocation** — Define your target weights
-2. **Choose your ETFs** — Use low-cost index funds/ETFs
-3. **Set up tracking** — Use our dashboard or build your own
-4. **Backtest** — Validate your strategy with historical data
-5. **Deploy** — Start with a small amount, scale up
-6. **Monitor and adjust** — Review quarterly, rebalance when needed
+1. **資産配分から始める** — 目標ウェイトを定義する
+2. **ETFを選ぶ** — 低コストのインデックスファンド／ETFを使う
+3. **追跡を設定する** — 私たちのダッシュボードを使うか、自分で構築する
+4. **バックテストする** — 過去データで戦略を検証する
+5. **デプロイする** — 少額から始め、スケールアップする
+6. **監視して調整する** — 四半期ごとに見直し、必要なときにリバランスする
 
-## Conclusion
+## 結論
 
-Automated ETF investment isn't about replacing human judgment entirely. It's about augmenting it with data, removing emotional bias, and creating a repeatable process. The best approach combines:
+ETF自動投資は、人間の判断を完全に置き換えることではありません。データで増強し、感情的バイアスを取り除き、再現可能なプロセスを作ることです。最良のアプローチは次を組み合わせます。
 
-1. **Human strategy** — Asset allocation, risk tolerance, goals
-2. **Automated execution** — Rebalancing, monitoring, reporting
-3. **AI-enhanced analysis** — Sentiment, optimization, risk
+1. **人間の戦略** — 資産配分、リスク許容度、目標
+2. **自動実行** — リバランス、監視、レポート
+3. **AI強化分析** — センチメント、最適化、リスク
 
-This combination gives you the best of both worlds: human wisdom with machine execution.
+この組み合わせにより、両方の世界の最良のものが得られます。人間の知恵と機械の実行です。
 
-For a complete implementation, check out our [ETF Dashboard](/blog/etf-dashboard/) product, which provides all the tools needed to automate your investment process.
+完全な実装については、投資プロセスの自動化に必要なすべてのツールを提供する私たちの[ETF Dashboard](/ja/blog/etf-dashboard/)製品をご覧ください。
 
 ---
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Our automated investment dashboard
-- [AI Prompt Library](/blog/ai-prompt-library/) — Prompts for investment analysis
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
-- [Cowork Pro](/blog/cowork-pro/) — Automate investment workflows
+**関連：**
+- [ETF Dashboard](/ja/blog/etf-dashboard/) — 私たちの自動投資ダッシュボード
+- [AI Prompt Library](/ja/blog/ai-prompt-library/) — 投資分析用プロンプト
+- [投資トピックハブ](/ja/categories/investment/) — すべての投資ガイド＆ツール
+- [Cowork Pro](/ja/blog/cowork-pro/) — 投資ワークフローを自動化
