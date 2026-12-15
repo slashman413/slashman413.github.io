@@ -1,139 +1,139 @@
 ---
-title: "ETF Investment Strategy 2026 — How to Build a Data-Driven Portfolio"
-description: "A practical, data-driven ETF investment framework for 2026: core-satellite allocation, ETF selection criteria, rebalancing rules, backtesting, and automation."
+title: "ETF投資戦略2026 — データ駆動型ポートフォリオの構築方法"
+description: "2026年向けの実践的なデータ駆動型ETF投資フレームワーク：コア・サテライト配分、ETF選定基準、リバランスルール、バックテスト、そして自動化。"
 date: 2026-08-03
 slug: etf-investment-strategy-2026
 tags: [investment, etf, finance, strategy, portfolio, backtesting]
 ---
 
-# ETF Investment Strategy 2026 — How to Build a Data-Driven Portfolio
+# ETF投資戦略2026 — データ駆動型ポートフォリオの構築方法
 
-## Why a Strategy Beats Gut Feeling
+## なぜ戦略が勘に勝るのか
 
-Most individual investors lose money not because they pick the wrong stocks, but because they have no system. They buy what is trending, sell what has dropped, and change direction every time a headline moves the market. An ETF portfolio built on a written, testable strategy removes most of that damage — not because it is exciting, but because it is repeatable.
+ほとんどの個人投資家がお金を失うのは、間違った銘柄を選ぶからではなく、システムがないからです。流行っているものを買い、下がったものを売り、見出しが市場を動かすたびに方向を変えます。書かれた、テスト可能な戦略に基づいて構築されたETFポートフォリオは、その損害のほとんどを取り除きます。刺激的だからではなく、繰り返し可能だからです。
 
-This guide is the practical framework we use ourselves: core-satellite allocation, concrete ETF selection criteria, rebalancing rules, backtesting before you commit, and automation so the system runs without daily attention.
+本ガイドは私たち自身が使う実践的なフレームワークです。コア・サテライト配分、具体的なETF選定基準、リバランスルール、資金を投じる前のバックテスト、そしてシステムが日々の注意なしに動くための自動化です。
 
-## Chapter 1: The Core-Satellite Framework
+## 第1章：コア・サテライトフレームワーク
 
-The core-satellite model is the backbone of most disciplined ETF portfolios. It splits your holdings into two roles:
+コア・サテライトモデルは、規律あるETFポートフォリオのほとんどの中核です。保有を2つの役割に分けます。
 
-1. **Core (70–85% of the portfolio)** — broad, low-cost index ETFs that capture the market's long-term growth. Your core should be boring: total-market or S&P 500 exposure, held for years.
-2. **Satellite (15–30%)** — smaller positions with a specific thesis: sector ETFs, dividend ETFs, international exposure, or tactical allocations you are willing to actively manage.
+1. **コア（ポートフォリオの70–85%）** — 市場の長期的な成長を捉える、広範で低コストのインデックスETF。コアは退屈であるべきです。全市場またはS&P 500へのエクスポージャーで、何年も保有します。
+2. **サテライト（15–30%）** — 特定のテーゼを持つ小さなポジション：セクターETF、配当ETF、国際エクスポージャー、または積極的に管理する意思のある戦術的配分。
 
-The core gives you stability and low fees. The satellite gives you room to act on analysis without risking your entire portfolio. If a satellite thesis breaks, you cut one position — your core is untouched.
+コアは安定性と低手数料を与えます。サテライトは、ポートフォリオ全体を危険にさらすことなく分析に基づいて行動する余地を与えます。サテライトのテーゼが崩れれば、1つのポジションを切るだけです。コアは無傷です。
 
-### Why This Works
+### なぜこれが機能するのか
 
-| Portfolio design | Behavioral risk | Fee drag | Upside ceiling |
+| ポートフォリオ設計 | 行動リスク | 手数料のドラッグ | 上昇の上限 |
 |------------------|----------------|----------|----------------|
-| 100% individual stocks | Very high (panic selling) | High | Unlimited (but rare) |
-| 100% single-theme ETF | High (concentration) | Medium | Depends on theme |
-| Core-satellite ETFs | Low | Very low | Market + satellite alpha |
+| 100%個別株 | 非常に高い（パニック売り） | 高い | 無制限（だが稀） |
+| 100%単一テーマETF | 高い（集中） | 中程度 | テーマ次第 |
+| コア・サテライトETF | 低い | 非常に低い | 市場＋サテライトのアルファ |
 
-A portfolio you can hold through a 20% drawdown is worth more than a portfolio that "wins" on paper but gets sold at the bottom.
+20%のドローダウンを通じて保有し続けられるポートフォリオは、紙の上では「勝つ」が底で売られてしまうポートフォリオよりも価値があります。
 
-## Chapter 2: How to Choose an ETF (The Five Filters)
+## 第2章：ETFの選び方（5つのフィルター）
 
-Not all ETFs are created equal. Before adding any ETF to your portfolio, run it through five filters:
+すべてのETFが同じように作られているわけではありません。ポートフォリオにETFを追加する前に、5つのフィルターを通しましょう。
 
-1. **Expense ratio** — Fees compound. A 0.5% expense ratio costs roughly 10% of your final portfolio value over 20 years versus a 0.05% fund. Prefer below 0.3% for broad-market funds.
-2. **AUM (assets under management)** — Funds below roughly $100–200M AUM risk closure, which forces an unwanted taxable sale. Bigger is safer for long-term holds.
-3. **Tracking error** — How closely the fund follows its index. A fund that consistently lags its index is quietly costing you performance.
-4. **Liquidity and spread** — Check average daily volume and bid-ask spread. This matters most if you rebalance or DCA frequently.
-5. **Dividend policy** — Distribution frequency and yield affect your tax situation and cash flow planning. A 4% yield fund and a 1.5% yield fund are different products for different goals.
+1. **経費率** — 手数料は複利で効きます。0.5%の経費率は、0.05%のファンドと比べて20年間で最終ポートフォリオ価値のおよそ10%を費やします。広範市場ファンドでは0.3%未満を優先しましょう。
+2. **AUM（運用資産残高）** — およそ$100–200M未満のAUMのファンドは閉鎖のリスクがあり、望まない課税売却を強いられます。長期保有には大きい方が安全です。
+3. **トラッキングエラー** — ファンドがインデックスにどれだけ密接に従うか。インデックスに一貫して遅れるファンドは、静かにパフォーマンスを費やしています。
+4. **流動性とスプレッド** — 平均日次出来高とビッド・アスクスプレッドを確認しましょう。これは頻繁にリバランスやDCAをする場合に最も重要です。
+5. **配当方針** — 分配頻度と利回りは、税務状況とキャッシュフロー計画に影響します。利回り4%のファンドと利回り1.5%のファンドは、異なる目標のための異なる製品です。
 
-### A Real-World Comparison
+### 実世界の比較
 
-| ETF | Market | Role | Expense ratio | Profile |
+| ETF | 市場 | 役割 | 経費率 | プロフィール |
 |-----|--------|------|---------------|---------|
-| 0050 | Taiwan TAIEX | Core | ~0.32% | Large-cap Taiwan exposure |
-| 0056 | Taiwan | Dividend/satellite | ~0.5% | High-dividend, income focus |
-| VTI | US total market | Core | ~0.03% | Whole US market in one ticker |
-| VOO | S&P 500 | Core | ~0.03% | US large caps |
-| QQQ | Nasdaq-100 | Satellite | ~0.20% | Growth/tech tilt |
+| 0050 | 台湾TAIEX | コア | ~0.32% | 台湾大型株エクスポージャー |
+| 0056 | 台湾 | 配当/サテライト | ~0.5% | 高配当、インカム重視 |
+| VTI | 米国全市場 | コア | ~0.03% | 1つのティッカーで米国市場全体 |
+| VOO | S&P 500 | コア | ~0.03% | 米国大型株 |
+| QQQ | Nasdaq-100 | サテライト | ~0.20% | 成長/テック傾斜 |
 
-There is no "best" ETF in the abstract — only the right fund for the role you assign it in your portfolio.
+抽象的な「最良」のETFは存在しません。ポートフォリオで割り当てる役割に適したファンドがあるだけです。
 
-## Chapter 3: Rebalancing — The Only Free Lunch
+## 第3章：リバランス — 唯一のフリーランチ
 
-Rebalancing is the discipline of returning your portfolio to its target allocation. It forces you to sell what has gone up and buy what has gone down — mechanically, without emotion. That is why it is called the only free lunch in investing: it systematically buys low and sells high.
+リバランスとは、ポートフォリオを目標配分に戻す規律です。上がったものを売り、下がったものを買うことを、機械的に、感情なしに強います。だからこそ投資における唯一のフリーランチと呼ばれます。体系的に安く買い、高く売るのです。
 
-Two practical approaches:
+2つの実践的なアプローチがあります。
 
-1. **Calendar rebalancing** — Rebalance on a fixed schedule (quarterly or semi-annually). Simple, predictable, and good enough for most investors.
-2. **Threshold rebalancing** — Rebalance whenever any asset class drifts more than 5 percentage points from target. More responsive, slightly more work.
+1. **カレンダーリバランス** — 固定スケジュール（四半期ごと、または半年ごと）でリバランスします。シンプルで予測可能で、ほとんどの投資家には十分です。
+2. **閾値リバランス** — いずれかの資産クラスが目標から5パーセンテージポイント以上ずれたらリバランスします。より反応的で、少し手間がかかります。
 
-Whichever you choose, write the rule down. The rule, not your mood, decides when you trade.
+どちらを選んでも、ルールを書き留めましょう。取引のタイミングを決めるのは気分ではなくルールです。
 
-## Chapter 4: Backtest Before You Commit
+## 第4章：資金を投じる前にバックテストする
 
-A strategy that only sounds good is not good. Before funding a new allocation, test it against historical data. Backtesting answers three questions:
+良く聞こえるだけの戦略は良くありません。新しい配分に資金を投じる前に、過去データに対してテストしましょう。バックテストは3つの質問に答えます。
 
-- Would this portfolio have survived the 2022 drawdown?
-- Does the rebalancing rule actually improve returns, or just add work?
-- How much would fees have eaten over 10 years?
+- このポートフォリオは2022年のドローダウンを生き延びただろうか？
+- リバランスルールは実際にリターンを改善するのか、それとも単に作業を増やすだけか？
+- 10年間で手数料はどれだけを食っただろうか？
 
-You do not need a finance degree to do this. Free or low-cost backtesting tools let you paste in your allocation and see decade-long results in minutes. What matters is that you test the *whole system* — allocation, rebalancing rule, and fees — not just the individual ETFs.
+これをするために金融の学位は必要ありません。無料または低コストのバックテストツールを使えば、配分を貼り付けて、数分で10年間の結果を見ることができます。重要なのは、個別のETFだけでなく*システム全体* — 配分、リバランスルール、手数料 — をテストすることです。
 
-### What to Look For in Backtest Output
+### バックテスト出力で見るべきもの
 
-- **Max drawdown** — the worst peak-to-trough decline. Can you emotionally survive it?
-- **Sharpe ratio** — return per unit of risk. Higher is better, but 1.0+ is already solid.
-- **Rolling returns** — not just the average, but the range. If 20% of 10-year windows lose money, size your expectations accordingly.
+- **最大ドローダウン** — 最悪のピークから谷への下落。感情的に生き延びられますか？
+- **シャープレシオ** — リスク単位あたりのリターン。高い方が良いですが、1.0+でもすでに堅実です。
+- **ローリングリターン** — 平均だけでなく範囲も。10年ウィンドウの20%がお金を失うなら、それに応じて期待値を調整しましょう。
 
-## Chapter 5: Automate the Monitoring, Not Just the Buying
+## 第5章：買うことだけでなく、監視を自動化する
 
-Automation is where ETF investing becomes sustainable. A portfolio that depends on you remembering to check it will be neglected; one that reports to you weekly gets managed.
+自動化こそ、ETF投資が持続可能になる場所です。チェックを覚えていることに依存するポートフォリオは放置されます。毎週報告してくれるポートフォリオは管理されます。
 
-The practical minimum for an automated investment workflow:
+自動化された投資ワークフローの実践的な最低限は次のとおりです。
 
-1. **Scheduled data pulls** — prices, NAVs, and dividends update automatically from public sources.
-2. **A single dashboard** — all holdings, weights, and drift from target in one view, not five broker screens.
-3. **Drift alerts** — a notification when an asset class crosses your rebalancing threshold.
-4. **A log** — every rebalance recorded with the reason, so you can audit your own decisions.
+1. **定期的なデータ取得** — 価格、NAV、配当が公開ソースから自動的に更新されます。
+2. **単一のダッシュボード** — すべての保有、ウェイト、目標からの乖離が1つのビューに。5つのブローカー画面ではありません。
+3. **乖離アラート** — 資産クラスがリバランス閾値を超えたときの通知。
+4. **ログ** — すべてのリバランスが理由とともに記録され、自分の判断を監査できます。
 
-This is exactly the gap our [ETF Dashboard](/blog/etf-dashboard/) fills: Taiwan ETF data, technical indicators, and portfolio tracking in one place, updated automatically — so the discipline lives in the tool, not in your calendar.
+これはまさに私たちの[ETF Dashboard](/ja/blog/etf-dashboard/)が埋めるギャップです。台湾ETFデータ、テクニカル指標、ポートフォリオ追跡を1か所で自動更新します。規律がカレンダーではなくツールの中に宿るのです。
 
-## Dollar-Cost Averaging vs Lump Sum — The Timing Question
+## ドルコスト平均法 vs 一括投資 — タイミングの質問
 
-A question every new investor asks: should I invest everything now, or spread it out? The research is consistent — lump sum beats dollar-cost averaging (DCA) roughly two-thirds of the time in historical backtests, because markets trend upward and time in the market wins. But that statistic misses the behavioral point: the best strategy is the one you actually execute.
+すべての新しい投資家が尋ねる質問です。今すべてを投資すべきか、それとも分散すべきか？研究は一貫しています。過去のバックテストでは、一括投資がおよそ3分の2の確率でドルコスト平均法（DCA）に勝ちます。市場は上昇傾向にあり、市場にいる時間が勝つからです。しかしその統計は行動面の要点を見逃しています。最良の戦略は、実際に実行する戦略です。
 
-- **Lump sum** wins on expected returns, and is the right default if the money is earmarked for a 10+ year horizon and you can stomach a 20% drawdown in year one without selling.
-- **DCA** wins on psychology and on irregular income. Contributing a fixed amount monthly (automatically, from payroll or a scheduled transfer) removes the decision entirely — and consistency beats timing over a decade.
+- **一括投資**は期待リターンで勝ち、お金が10年以上の期間向けに確保され、1年目の20%のドローダウンを売らずに耐えられるなら、正しいデフォルトです。
+- **DCA**は心理学と不規則な収入で勝ちます。毎月固定額を拠出すること（自動的に、給与から、または定期振替で）は、意思決定を完全に取り除きます。一貫性は10年を通じてタイミングに勝ちます。
 
-The practical compromise used by most disciplined investors: **lump sum what you already have, DCA what you earn.** Put existing savings to work immediately; keep contributing monthly out of income. The automatic contribution is what makes the system run without willpower — and automation is exactly what turns DCA from a resolution into a routine.
+ほとんどの規律ある投資家が使う実践的な妥協案は、**すでに持っているものは一括投資し、稼ぐものはDCAする**ことです。既存の貯蓄はすぐに働かせ、収入から毎月拠出し続けましょう。自動拠出こそが、意志力なしにシステムを動かすものです。自動化こそが、DCAを決意からルーティンに変えるのです。
 
-### What This Means for Your Dashboard
+### ダッシュボードにとっての意味
 
-Whatever you choose, your tracking must reflect it. A dashboard that shows total value only hides whether your gains came from contributions or returns. Track both: contributions in, and portfolio value — the gap is your actual performance. Every serious portfolio-tracking tool, including our [ETF Dashboard](/blog/etf-dashboard/), separates the two, because you cannot evaluate a strategy you cannot measure.
+どちらを選んでも、追跡はそれを反映しなければなりません。総価値だけを示すダッシュボードは、利益が拠出から来たのかリターンから来たのかを隠します。両方を追跡しましょう。入れた拠出とポートフォリオ価値です。そのギャップが実際のパフォーマンスです。私たちの[ETF Dashboard](/ja/blog/etf-dashboard/)を含むすべての真剣なポートフォリオ追跡ツールは両者を分けます。測定できない戦略は評価できないからです。
 
-## Chapter 6: Common Mistakes That Kill ETF Returns
+## 第6章：ETFリターンを殺すよくある間違い
 
-- **Chasing last year's winner** — By the time a theme ETF is famous, its cheap entry is gone.
-- **Too many overlapping funds** — Owning VOO, VTI, and five S&P 500 funds is one position with extra paperwork.
-- **Checking prices daily** — Noise. Your horizon is years; your data cadence should match it.
-- **Ignoring taxes** — In many jurisdictions, rebalancing in taxable accounts triggers capital gains. Prefer tax-advantaged accounts for active rebalancing.
-- **No written plan** — A portfolio without a written policy is a collection of hopes. Write one page: target allocation, rebalancing rule, and what would make you change strategy.
+- **昨年の勝者を追う** — テーマETFが有名になる頃には、安い入口は消えています。
+- **重なりすぎるファンド** — VOO、VTI、そして5つのS&P 500ファンドを保有することは、余分な書類仕事を伴う1つのポジションです。
+- **毎日価格をチェックする** — ノイズです。あなたの期間は年単位であり、データの頻度もそれに合わせるべきです。
+- **税金を無視する** — 多くの法域では、課税口座でのリバランスはキャピタルゲインを引き起こします。積極的なリバランスには税制優遇口座を優先しましょう。
+- **書かれた計画がない** — 書かれた方針のないポートフォリオは希望の集まりです。1ページ書きましょう。目標配分、リバランスルール、そして戦略を変えるきっかけになるもの。
 
-## The One-Page Investment Policy (Copy This)
+## 1ページの投資方針（これをコピー）
 
-Create a document with:
+次を含むドキュメントを作成しましょう。
 
-1. **Goal** — what this portfolio is for, and the horizon (e.g., retirement in 2045).
-2. **Target allocation** — core 80% / satellite 20%, with the specific ETFs.
-3. **Rebalancing rule** — quarterly + 5% threshold.
-4. **Review cadence** — quarterly review of satellite theses; annual full strategy review.
-5. **Change criteria** — a written list of conditions that justify changing the allocation (e.g., "satellite thesis invalidated," "expense ratio change"), so changes are reasons, not reactions.
+1. **目標** — このポートフォリオは何のためか、そして期間（例：2045年の退職）。
+2. **目標配分** — コア80% / サテライト20%、具体的なETFとともに。
+3. **リバランスルール** — 四半期ごと＋5%閾値。
+4. **レビュー頻度** — サテライトテーゼの四半期レビュー。戦略全体の年次レビュー。
+5. **変更基準** — 配分変更を正当化する条件の書かれたリスト（例：「サテライトテーゼが無効化された」「経費率の変更」）。変更が反応ではなく理由になるように。
 
-## Conclusion
+## 結論
 
-A data-driven ETF portfolio is not about finding the perfect fund. It is about building a system — allocation, selection filters, rebalancing rules, backtesting, and automation — and then letting the system run. Markets will be noisy; your system should not be.
+データ駆動型ETFポートフォリオは、完璧なファンドを見つけることではありません。システム — 配分、選定フィルター、リバランスルール、バックテスト、自動化 — を構築し、システムを動かすことです。市場は騒がしいでしょう。あなたのシステムはそうであるべきではありません。
 
-Start with the one-page policy, backtest your allocation, and put the monitoring on autopilot. The boring portfolio you can hold is the one that compounds.
+1ページの方針から始め、配分をバックテストし、監視をオートパイロットにしましょう。保有し続けられる退屈なポートフォリオこそが、複利で増えるものです。
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Automated Taiwan ETF analysis and portfolio tracking
-- [Automated Investment Dashboards](/blog/automated-investment-dashboard-guide/) — How to build and run your own tracking setup
-- [The Complete Guide to ETF Automated Investment](/blog/complete-etf-automated-investment-guide/) — Building your own dashboard step by step
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
+**関連：**
+- [ETF Dashboard](/ja/blog/etf-dashboard/) — 自動化された台湾ETF分析とポートフォリオ追跡
+- [自動化投資ダッシュボード](/ja/blog/automated-investment-dashboard-guide/) — 自分の追跡セットアップを構築して運用する方法
+- [ETF自動投資の完全ガイド](/ja/blog/complete-etf-automated-investment-guide/) — 自分のダッシュボードをステップバイステップで構築する
+- [投資トピックハブ](/ja/categories/investment/) — すべての投資ガイド＆ツール

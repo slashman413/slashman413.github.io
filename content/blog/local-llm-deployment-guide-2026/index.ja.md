@@ -1,140 +1,140 @@
 ---
-title: "Local LLM Deployment 2026 — vLLM, Ollama, and Choosing the Right Stack"
-description: "A practical field guide to running LLMs locally in 2026: hardware requirements, vLLM vs Ollama vs llama.cpp, quantization formats, model selection, and production gotchas."
+title: "ローカルLLMデプロイ2026 — vLLM、Ollama、そして適切なスタックの選び方"
+description: "2026年にLLMをローカルで動かす実践的なフィールドガイド：ハードウェア要件、vLLM vs Ollama vs llama.cpp、量子化フォーマット、モデル選定、本番環境の落とし穴。"
 date: 2026-08-03
 slug: local-llm-deployment-guide-2026
 tags: [llm, deployment, vllm, self-hosting, gpu, qwen, local-llm]
 ---
 
-## Why Run Models Locally at All?
+## なぜそもそもモデルをローカルで動かすのか？
 
-In 2026 the API-versus-local question is no longer about ideology — it is about the shape of your workload. Local inference wins when any of these are true:
+2026年、APIかローカルかという問いはもはやイデオロギーの問題ではありません。ワークロードの形の問題です。ローカル推論が勝つのは、次のいずれかが真のときです。
 
-- **Data privacy matters** — customer data, legal documents, or proprietary code that must not leave your network.
-- **Cost is usage-shaped** — you run sustained workloads where API token fees exceed hardware depreciation.
-- **Latency and control matter** — you need predictable response times, no rate limits, and the ability to swap models and settings freely.
-- **You are building agents** — multi-agent systems hammer APIs with thousands of calls; local serving turns that from a metered cost into a fixed one.
+- **データプライバシーが重要** — 顧客データ、法的文書、ネットワークの外に出してはならない専有コード。
+- **コストが使用量の形をしている** — APIトークン料金がハードウェアの減価償却を超える持続的なワークロードを動かしている。
+- **レイテンシと制御が重要** — 予測可能な応答時間、レート制限なし、モデルと設定を自由に交換できる能力が必要。
+- **エージェントを構築している** — マルチエージェントシステムはAPIを何千回もの呼び出しで叩きます。ローカルサービングはそれを従量コストから固定コストに変えます。
 
-The honest trade-off: local models are smaller than frontier APIs, and you are responsible for uptime, security, and upgrades. This guide is the practical map — hardware, software, models, and the gotchas we hit running production stacks on real hardware.
+正直なトレードオフは、ローカルモデルはフロンティアAPIより小さく、稼働率、セキュリティ、アップグレードの責任はあなたにあることです。本ガイドは実践的な地図です。ハードウェア、ソフトウェア、モデル、そして実際のハードウェアで本番スタックを動かして私たちが踏んだ落とし穴です。
 
-## Chapter 1: Hardware — Right-Size, Don't Over-Size
+## 第1章：ハードウェア — 適正サイズに、過大にしない
 
-The single most important planning number is **VRAM**, because that is what decides which models you can run and how fast. Rough rules of thumb for 2026:
+計画上最も重要な単一の数字は**VRAM**です。どのモデルをどれだけ速く動かせるかを決めるからです。2026年の大まかな目安は次のとおりです。
 
-| Model size (quantized) | VRAM needed | Typical hardware | Notes |
+| モデルサイズ（量子化） | 必要なVRAM | 典型的なハードウェア | 注 |
 |------------------------|-------------|------------------|-------|
-| 7–9B (Q4) | 6–8 GB | Consumer GPU | Fast, good for coding/chat |
-| 14B (Q4) | 10–12 GB | 16 GB consumer GPU | Strong generalist |
-| 30–35B (Q4) | 18–22 GB | 24 GB GPU / unified memory | Near-frontier quality on many tasks |
-| 70B (Q4) | ~40 GB | 2×24 GB or pro cards | Serious local workhorse |
+| 7–9B (Q4) | 6–8 GB | コンシューマーGPU | 高速、コーディング/チャットに良い |
+| 14B (Q4) | 10–12 GB | 16 GBコンシューマーGPU | 強力なジェネラリスト |
+| 30–35B (Q4) | 18–22 GB | 24 GB GPU / 統合メモリ | 多くのタスクでフロンティアに近い品質 |
+| 70B (Q4) | ~40 GB | 2×24 GBまたはプロカード | 本格的なローカルの主力 |
 
-Two hardware families dominate:
+2つのハードウェアファミリーが支配的です。
 
-1. **NVIDIA consumer/prosumer GPUs** (e.g., 24 GB cards) — the compatibility sweet spot: CUDA everywhere, vLLM and llama.cpp both first-class.
-2. **Unified-memory machines** (e.g., DGX Spark-class GB10 systems with 128 GB shared memory) — one pool for CPU+GPU means you can host a 30–35B class model comfortably *and* keep the rest of the system usable, which is exactly the setup our [self-hosting guide](/blog/self-hosting-llm-dgx-spark-complete-guide/) documents in detail.
+1. **NVIDIAコンシューマー/プロシューマーGPU**（例：24 GBカード）— 互換性のスイートスポット：どこでもCUDA、vLLMとllama.cppの両方が一級品。
+2. **統合メモリマシン**（例：128 GB共有メモリのDGX SparkクラスGB10システム）— CPU+GPUで1つのプールということは、30–35Bクラスのモデルを快適にホストし*ながら*システムの残りも使える状態に保てることを意味します。これはまさに私たちの[セルフホスティングガイド](/ja/blog/self-hosting-llm-dgx-spark-complete-guide/)が詳しく文書化しているセットアップです。
 
-**CPU/RAM rule:** give the OS at least 16 GB of system RAM beyond what the model needs, or the page cache thrashes and every token slows down.
+**CPU/RAMのルール：** モデルが必要とする分を超えて、OSに少なくとも16 GBのシステムRAMを与えましょう。そうしないとページキャッシュがスラッシングし、すべてのトークンが遅くなります。
 
-## Chapter 2: The Three Runtimes — vLLM vs Ollama vs llama.cpp
+## 第2章：3つのランタイム — vLLM vs Ollama vs llama.cpp
 
-You do not need to choose "the best" runtime; you need the right one for the job.
+「最良の」ランタイムを選ぶ必要はありません。仕事に適したものが必要です。
 
-### vLLM — Production serving
+### vLLM — 本番サービング
 
-The default for anything that looks like a service. vLLM gives you:
+サービスのようなものすべてのデフォルトです。vLLMは次を提供します。
 
-- **Continuous batching** — multiple concurrent requests share one GPU efficiently, which is what makes it the standard for serving many users or many agent processes.
-- **OpenAI-compatible API** — point any existing client at `http://localhost:8000/v1` and it works, no rewrites.
-- **Quantization support** — GPTQ, AWQ, FP8, and GGUF (via llama.cpp backend).
+- **継続的バッチング** — 複数の同時リクエストが1つのGPUを効率的に共有します。これが、多くのユーザーや多くのエージェントプロセスへのサービングの標準である理由です。
+- **OpenAI互換API** — 既存のクライアントを `http://localhost:8000/v1` に向ければ、書き直しなしで動作します。
+- **量子化サポート** — GPTQ、AWQ、FP8、GGUF（llama.cppバックエンド経由）。
 
-Use vLLM when: you serve multiple consumers (agents, apps, team members) and need throughput and an API.
+vLLMを使うとき：複数のコンシューマー（エージェント、アプリ、チームメンバー）にサービングし、スループットとAPIが必要なとき。
 
-### Ollama — Simplicity and experimentation
+### Ollama — シンプルさと実験
 
-Ollama is the fastest path from "I want to run a model" to "it is running." One command downloads, quantizes (GGUF), and serves a model; it also bundles a huge model registry. Trade-offs: less control over batching and GPU layout, and heavier models can stall under concurrent load.
+Ollamaは「モデルを動かしたい」から「動いている」への最速の道です。1つのコマンドでモデルをダウンロードし、量子化（GGUF）し、サービングします。巨大なモデルレジストリもバンドルしています。トレードオフは、バッチングとGPUレイアウトへの制御が少なく、重いモデルは同時負荷下で停滞しうることです。
 
-Use Ollama when: you are experimenting, prototyping, or running single-user interactive workloads and value zero-configuration over throughput.
+Ollamaを使うとき：実験、プロトタイピング、または単一ユーザーの対話型ワークロードを動かしており、スループットよりゼロ設定を重視するとき。
 
-### llama.cpp — Maximum compatibility
+### llama.cpp — 最大の互換性
 
-The reference implementation for GGUF models. Runs on everything — NVIDIA, AMD, Apple Silicon, even CPU-only — and its server exposes an OpenAI-compatible endpoint too. Performance is excellent for single-stream workloads; it is the pragmatic choice on mixed or unusual hardware.
+GGUFモデルのリファレンス実装です。すべてで動きます。NVIDIA、AMD、Apple Silicon、CPUのみでさえ。そのサーバーはOpenAI互換エンドポイントも公開します。単一ストリームのワークロードではパフォーマンスは優れており、混在した、または特殊なハードウェアでは実用的な選択です。
 
-### Decision Table
+### 決定表
 
-| Need | Pick | Why |
+| ニーズ | 選択 | 理由 |
 |------|------|-----|
-| Serve many concurrent requests | vLLM | Continuous batching, high throughput |
-| Prototype in 5 minutes | Ollama | Zero config, huge model registry |
-| Weird hardware / CPU fallback | llama.cpp | Runs anywhere, GGUF native |
-| Production API for agents | vLLM | OpenAI-compatible, stable |
+| 多くの同時リクエストにサービング | vLLM | 継続的バッチング、高スループット |
+| 5分でプロトタイプ | Ollama | ゼロ設定、巨大なモデルレジストリ |
+| 奇妙なハードウェア / CPUフォールバック | llama.cpp | どこでも動く、GGUFネイティブ |
+| エージェント向け本番API | vLLM | OpenAI互換、安定 |
 
-## Chapter 3: Quantization — Pay Only for the Quality You Need
+## 第3章：量子化 — 必要な品質にだけ払う
 
-Full-precision weights are a luxury few local setups can afford at 30B+ scale. Quantization trades a little quality for a lot of memory:
+フル精度の重みは、30B+スケールでほとんどのローカルセットアップが負担できない贅沢です。量子化は少しの品質と引き換えに多くのメモリを得ます。
 
-- **FP16/BF16** — reference quality, roughly 2 bytes/param. Only for small models or generous VRAM.
-- **INT8 / FP8** — near-lossless for most tasks, 1 byte/param. The sweet spot on modern GPUs with FP8 support.
-- **INT4 (GPTQ/AWQ)** — ~0.5 byte/param. Slightly softer outputs, dramatically lower memory. The workhorse for 30B-class models on 24 GB.
-- **GGUF Q4_K_M** — llama.cpp's battle-tested 4-bit format; the default for Ollama.
+- **FP16/BF16** — リファレンス品質、およそ2バイト/パラメータ。小さなモデルや潤沢なVRAMのみ。
+- **INT8 / FP8** — ほとんどのタスクでほぼロスレス、1バイト/パラメータ。FP8サポートのある現代GPUでのスイートスポット。
+- **INT4 (GPTQ/AWQ)** — ~0.5バイト/パラメータ。少し柔らかい出力、劇的に低いメモリ。24 GB上の30Bクラスモデルの主力。
+- **GGUF Q4_K_M** — llama.cppの実戦で検証済みの4ビットフォーマット。Ollamaのデフォルト。
 
-**The rule:** measure, don't assume. The same model at Q8 and Q4 can differ meaningfully on structured tasks (JSON extraction, code) while being nearly identical on chat. If your workload is structured, test the quantized model against your real prompts before committing.
+**ルール：** 仮定せず、測定しましょう。同じモデルでもQ8とQ4では、チャットではほぼ同一でありながら、構造化タスク（JSON抽出、コード）では意味のある差が出ることがあります。ワークロードが構造化されているなら、確定する前に量子化モデルを実際のプロンプトでテストしましょう。
 
-## Chapter 4: Picking a Model for the Job
+## 第4章：仕事に合ったモデルを選ぶ
 
-Model selection in 2026 is task-shaped. For local deployment, the practical shortlist:
+2026年のモデル選定はタスクの形をしています。ローカルデプロイ向けの実践的な候補リストは次のとおりです。
 
-| Task | Model class | Notes |
+| タスク | モデルクラス | 注 |
 |------|-------------|-------|
-| General chat / assistant | 14–35B instruct | Best quality-per-GB on most hardware |
-| Coding | 7–35B code-tuned | Smaller code models are shockingly good |
-| Structured output / agents | Any instruct + strict JSON | vLLM's guided decoding enforces schemas |
-| Embeddings/RAG | Small embedding models | Dedicated models, tiny VRAM, huge quality win |
-| Chinese-language content | 14–35B multilingual (e.g., Qwen-class) | Native-fluent, avoids English-first degradation |
+| 一般チャット / アシスタント | 14–35B instruct | ほとんどのハードウェアで最高のGBあたり品質 |
+| コーディング | 7–35Bコード調整済み | 小さなコードモデルは驚くほど良い |
+| 構造化出力 / エージェント | 任意のinstruct＋厳格なJSON | vLLMのガイド付きデコーディングがスキーマを強制 |
+| 埋め込み/RAG | 小さな埋め込みモデル | 専用モデル、小さなVRAM、大きな品質向上 |
+| 中国語コンテンツ | 14–35B多言語（例：Qwenクラス） | ネイティブに流暢、英語優先の劣化を回避 |
 
-Qwen-class models deserve a special mention for this site's audience: they are consistently among the strongest open multilingual models, and they run well quantized — which is exactly why the [DGX Spark Deployment Kit](/blog/dgx-spark-kit/) and our production stack are built around them.
+Qwenクラスモデルは本サイトの読者にとって特別な言及に値します。一貫して最も強力なオープン多言語モデルの中に入り、量子化してもよく動きます。まさにそれが、[DGX Spark Deployment Kit](/ja/blog/dgx-spark-kit/)と私たちの本番スタックがそれらを中心に構築されている理由です。
 
-## Chapter 5: Production Gotchas (We've Hit All of These)
+## 第5章：本番環境の落とし穴（すべて踏みました）
 
-1. **Context length vs memory** — a model's context window is not free. Long contexts balloon KV-cache memory; a 32K window at high concurrency can cost more VRAM than the weights themselves. Cap the context to what your workload actually needs.
-2. **GPU memory utilization too high** — setting utilization to 0.95+ looks efficient until a second request spikes and OOMs the process. Leave headroom; the throughput loss is smaller than the crash cost.
-3. **Model not actually loading into VRAM** — watch `nvidia-smi` during first request. Partial offload is sometimes invisible until latency explodes.
-4. **Concurrency cliffs** — a server that handles 1 request at 40 tok/s may handle 8 requests at 5 tok/s each. Load-test with your real prompt mix, not with a benchmark suite.
-5. **Half-precision NaN bugs** — some model families are unstable in FP16 on certain GPUs; FP32 or BF16 fixes it. If you see garbage tokens or crashes under load, try precision before blaming the model.
-6. **API clients caching** — point clients at your local endpoint, but watch prompt caching; local caches can serve stale system prompts for days.
+1. **コンテキスト長 vs メモリ** — モデルのコンテキストウィンドウは無料ではありません。長いコンテキストはKVキャッシュメモリを膨らませます。高同時実行での32Kウィンドウは、重み自体より多くのVRAMを費やすことがあります。コンテキストはワークロードが実際に必要とする分に制限しましょう。
+2. **GPUメモリ利用率が高すぎる** — 利用率を0.95+に設定すると効率的に見えますが、2つ目のリクエストが急増してプロセスがOOMするまでです。余裕を残しましょう。スループットの損失はクラッシュのコストより小さいのです。
+3. **モデルが実際にVRAMに読み込まれていない** — 最初のリクエスト中に `nvidia-smi` を見ましょう。部分的なオフロードは、レイテンシが爆発するまで見えないことがあります。
+4. **同時実行の崖** — 1リクエストを40 tok/sで処理するサーバーが、8リクエストを各5 tok/sで処理することがあります。ベンチマークスイートではなく、実際のプロンプトミックスで負荷テストしましょう。
+5. **半精度NaNバグ** — 一部のモデルファミリーは特定のGPUでFP16が不安定です。FP32やBF16が直します。ゴミトークンや負荷下のクラッシュを見たら、モデルを責める前に精度を試しましょう。
+6. **APIクライアントのキャッシュ** — クライアントをローカルエンドポイントに向けますが、プロンプトキャッシュに注意しましょう。ローカルキャッシュは古いシステムプロンプトを何日も提供することがあります。
 
-## Monitoring and Observability
+## 監視と可観測性
 
-A local model server is infrastructure, and infrastructure needs monitoring. The minimum viable setup:
+ローカルモデルサーバーはインフラであり、インフラには監視が必要です。最小限の実行可能なセットアップは次のとおりです。
 
-1. **Uptime** — a health endpoint (`/health` or `/v1/models`) polled every minute; alert on failure.
-2. **GPU utilization and VRAM** — watch `nvidia-smi` metrics over time. A server that slowly creeps toward OOM under growing load is a scheduled outage, and trends are invisible without history.
-3. **Latency percentiles** — track p50/p95 time-to-first-token and tokens-per-second. Median hides the tail; your users feel the p95.
-4. **Error rate** — non-200 responses and decode failures, bucketed by hour.
+1. **稼働率** — 毎分ポーリングされるヘルスエンドポイント（`/health` または `/v1/models`）。失敗時にアラート。
+2. **GPU利用率とVRAM** — `nvidia-smi` メトリクスを経時的に見ましょう。負荷の増加とともにゆっくりOOMへ近づくサーバーは予定された障害であり、履歴なしに傾向は見えません。
+3. **レイテンシパーセンタイル** — p50/p95の最初のトークンまでの時間とトークン/秒を追跡しましょう。中央値は裾を隠します。ユーザーはp95を感じます。
+4. **エラー率** — 非200応答とデコード失敗を時間ごとにバケット化。
 
-The pragmatic toolset: a simple metrics endpoint plus whatever dashboard you already run (Grafana, or even a log aggregator). Start with uptime and VRAM — the two metrics that catch 90% of real incidents — and add the rest after the first month of real traffic.
+実用的なツールセットは、シンプルなメトリクスエンドポイント＋すでに動かしているダッシュボード（Grafana、またはログアグリゲーターでさえ）です。稼働率とVRAMから始めましょう。実際のインシデントの90%を捕捉する2つのメトリクスです。残りは実際のトラフィックの最初の月の後に追加しましょう。
 
-### The Restart-Proof Setup
+### 再起動に強いセットアップ
 
-Models crash. The fix is not to prevent crashes — it is to make them cheap: a systemd unit (or equivalent) with `Restart=on-failure`, a startup script that validates the model weights before serving (a corrupted weights file causes a crash-loop that looks like an OOM), and a log that records the last N request payloads for debugging. With that in place, a 3 a.m. crash becomes a 30-second blip your monitoring page shows you in the morning, not a mystery.
+モデルはクラッシュします。修正はクラッシュを防ぐことではなく、安くすることです。`Restart=on-failure` のsystemdユニット（または同等物）、サービング前にモデル重みを検証する起動スクリプト（破損した重みファイルはOOMに見えるクラッシュループを引き起こします）、そしてデバッグ用に最後のN件のリクエストペイロードを記録するログです。それがあれば、午前3時のクラッシュは、監視ページが朝に見せてくれる30秒の瞬断になり、謎にはなりません。
 
-## Chapter 6: The Deployment Checklist
+## 第6章：デプロイチェックリスト
 
-- [ ] Hardware VRAM budget computed for the model + context + headroom
-- [ ] Runtime chosen by workload (vLLM for service, Ollama for prototyping)
-- [ ] Quantization validated against real prompts, not vibes
-- [ ] OpenAI-compatible endpoint confirmed with a test client
-- [ ] Systemd (or equivalent) unit with restart-on-failure
-- [ ] Health-check endpoint monitored
-- [ ] Data/logs policy: what the model sees, what is retained
+- [ ] モデル＋コンテキスト＋余裕分のハードウェアVRAM予算を計算済み
+- [ ] ワークロードでランタイムを選択済み（サービスにはvLLM、プロトタイピングにはOllama）
+- [ ] 量子化を雰囲気ではなく実際のプロンプトで検証済み
+- [ ] テストクライアントでOpenAI互換エンドポイントを確認済み
+- [ ] 再起動時失敗設定のあるsystemd（または同等物）ユニット
+- [ ] ヘルスチェックエンドポイントを監視中
+- [ ] データ/ログ方針：モデルが見るもの、保持されるもの
 
-## Conclusion
+## 結論
 
-Running LLMs locally in 2026 is a solved engineering problem with a clear decision tree: size the VRAM, pick the runtime by workload shape, quantize by task, and load-test with your real prompts. The rewards — privacy, fixed costs, and full control — are substantial for anyone building agents or handling sensitive data.
+2026年にLLMをローカルで動かすことは、明確な決定木を持つ解決済みのエンジニアリング問題です。VRAMのサイズを決め、ワークロードの形でランタイムを選び、タスクで量子化し、実際のプロンプトで負荷テストしましょう。報酬 — プライバシー、固定コスト、完全な制御 — は、エージェントを構築したり機密データを扱ったりする誰にとっても 大きなものです。
 
-Start small: Ollama for the weekend prototype, vLLM when it becomes a service, and a real monitoring setup before it becomes a dependency.
+小さく始めましょう。週末のプロトタイプにはOllama、サービスになったらvLLM、依存関係になる前に本物の監視セットアップです。
 
-**Related:**
-- [Self-Hosting LLMs on DGX Spark](/blog/self-hosting-llm-dgx-spark-complete-guide/) — Full production stack, from zero to serving
-- [DGX Spark Deployment Kit](/blog/dgx-spark-kit/) — Deploy scripts and systemd configs
-- [AI Dev Stack](/blog/ai-dev-stack/) — The complete AI development toolchain
-- [Developer Tools Topic Hub](/categories/developer-tools/) — All developer tools guides
+**関連：**
+- [DGX SparkでのLLMセルフホスティング](/ja/blog/self-hosting-llm-dgx-spark-complete-guide/) — ゼロからサービングまでの完全な本番スタック
+- [DGX Spark Deployment Kit](/ja/blog/dgx-spark-kit/) — デプロイスクリプトとsystemd設定
+- [AI Dev Stack](/ja/blog/ai-dev-stack/) — 完全なAI開発ツールチェーン
+- [開発者ツールトピックハブ](/ja/categories/developer-tools/) — すべての開発者ツールガイド

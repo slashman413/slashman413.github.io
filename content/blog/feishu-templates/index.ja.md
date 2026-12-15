@@ -1,52 +1,52 @@
 ---
-title: "Feishu Template Marketplace (Retired): What the 20+ Template Pack Covered"
+title: "Feishuテンプレートマーケットプレイス（販売終了）：20以上のテンプレートパックの内容"
 date: "2026-08-02T08:00:00+08:00"
-description: "The Feishu Template Marketplace is no longer sold. This page records what the pack covered: project management, CRM and data analysis templates for Feishu (Lark) and DingTalk."
+description: "Feishuテンプレートマーケットプレイスは販売を終了しました。本ページでは、Feishu（Lark）とDingTalk向けのプロジェクト管理、CRM、データ分析テンプレートを含むパックの内容を記録しています。"
 slug: "feishu-templates"
 draft: false
 tags: [templates, productivity, feishu, lark, dingtalk, project-management, teams]
-seo_title: 'Feishu Template Marketplace (Retired)'
+seo_title: 'Feishuテンプレートマーケットプレイス（販売終了）'
 keywords: ['feishu templates', 'lark templates', 'feishu project management', 'dingtalk templates', 'team productivity']
 sitemap:
   priority: 0.9
   changefreq: monthly
 ---
 
-# Feishu Template Marketplace (Retired): What the 20+ Template Pack Covered
+# Feishuテンプレートマーケットプレイス（販売終了）：20以上のテンプレートパックの内容
 
-> **This product is retired and no longer for sale.** This page stays up for reference and describes the pack as it was sold.
+> **本製品は販売を終了しており、現在は購入できません。** 本ページは参考用に残しており、販売当時のパック内容を説明しています。
 
 
-Feishu (Lark) and DingTalk are the collaboration platforms of choice for most teams in Taiwan and China — but a blank workspace is not a system. The **Feishu Template Marketplace** was a pack of 20+ professionally designed, copy-paste-ready templates that turn a raw Feishu/DingTalk account into an organized operation.
+Feishu（Lark）とDingTalkは、台湾や中国の多くのチームが選ぶコラボレーションプラットフォームです。しかし、空のワークスペースはシステムではありません。**Feishuテンプレートマーケットプレイス**は、専門的に設計され、コピー＆ペーストですぐ使える20以上のテンプレートのパックで、素のFeishu/DingTalkアカウントを整理された運用体制に変えるものでした。
 
-## What's Inside
+## パックの内容
 
-The marketplace covers the workflows every team actually runs, with templates for:
+このマーケットプレイスは、すべてのチームが実際に運用するワークフローをカバーし、次のテンプレートを含んでいました。
 
-- **Project management** — task boards, sprint tracking, milestone roadmaps
-- **Customer relationship management (CRM)** — pipeline stages, contact tracking, follow-up queues
-- **Data analysis** — reporting dashboards and weekly review sheets that update as your team fills them in
-- **Team collaboration** — meeting notes, decision logs, OKR trackers and knowledge bases
+- **プロジェクト管理** — タスクボード、スプリント追跡、マイルストーンのロードマップ
+- **顧客関係管理（CRM）** — パイプラインのステージ、連絡先の追跡、フォローアップのキュー
+- **データ分析** — チームが入力するにつれて更新されるレポートダッシュボードと週次レビューシート
+- **チームコラボレーション** — 会議メモ、意思決定ログ、OKRトラッカー、ナレッジベース
 
-Every template is designed by an experienced PM and ships with usage instructions, so a non-technical team member can adopt it without a setup session.
+すべてのテンプレートは経験豊富なPMが設計し、使用手順が付属しているため、技術に詳しくないチームメンバーでもセットアップセッションなしで導入できます。
 
-## Who Is It For?
+## 対象ユーザー
 
-- **Teams and companies** already using Feishu or DingTalk that want structure, fast
-- **Project managers and team leads** standardizing how work is tracked
-- **Operations and sales people** who need CRM and follow-up systems without buying a heavyweight tool
-- **Organizations** that need consistent processes across multiple teams
+- すでにFeishuやDingTalkを使っており、素早く構造を整えたい**チームや企業**
+- 作業の追跡方法を標準化したい**プロジェクトマネージャーやチームリーダー**
+- 重厚なツールを買わずにCRMとフォローアップの仕組みが必要な**営業・運用担当者**
+- 複数チームにわたって一貫したプロセスが必要な**組織**
 
-## Key Benefits
+## 主なメリット
 
-- **Copy-paste ready** — no technical background required; import and start using
-- **Professionally designed** — built by senior PMs who have run these exact workflows
-- **Broad coverage** — project management, CRM, analytics and collaboration in one pack
+- **コピー＆ペーストですぐ使える** — 技術的な背景は不要。インポートしてすぐに使い始められます
+- **専門的に設計** — 実際にこれらのワークフローを運用してきたシニアPMが構築
+- **幅広いカバー範囲** — プロジェクト管理、CRM、分析、コラボレーションを1つのパックに
 
-## Where to Go Instead
+## 代わりの選択肢
 
-This pack is no longer available. For ready-made prompts you can use with your team today, start with the free sample below.
+このパックは現在利用できません。今日からチームで使える既製のプロンプトをお探しなら、以下の無料サンプルから始めてください。
 
-👉 [**Get the Free AI Prompt Library Sample**](#free-sample-cta)
+👉 [**無料のAIプロンプトライブラリサンプルを入手**](#free-sample-cta)
 
-*Looking for more ways to systematize your work? See [Cowork Pro](/blog/cowork-pro/) for AI agent orchestration.*
+*仕事を体系化する方法をさらに知りたいですか？AIエージェントのオーケストレーションについては[Cowork Pro](/ja/blog/cowork-pro/)をご覧ください。*
