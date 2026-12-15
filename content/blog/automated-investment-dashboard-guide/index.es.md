@@ -1,159 +1,159 @@
 ---
-title: "Automated Investment Dashboards — Track Your Portfolio in Real Time"
-description: "How to build and run an automated investment dashboard: data sources, the metrics that matter, drift alerts, and a no-code architecture that updates itself."
+title: "Paneles de inversión automatizados — Sigue tu cartera en tiempo real"
+description: "Cómo construir y operar un panel de inversión automatizado: fuentes de datos, las métricas que importan, alertas de desviación y una arquitectura sin código que se actualiza sola."
 date: 2026-08-03
 slug: automated-investment-dashboard-guide
 tags: [investment, etf, dashboard, automation, portfolio, tracking]
 ---
 
-# Automated Investment Dashboards — Track Your Portfolio in Real Time
+# Paneles de inversión automatizados — Sigue tu cartera en tiempo real
 
-## The Problem With Manual Tracking
+## El problema del seguimiento manual
 
-Most investors track their portfolios the same way their grandparents did: a spreadsheet they update when they remember, prices they check when the market moves, and a vague sense of "I think I'm up this year." This approach has three structural flaws:
+La mayoría de los inversores sigue sus carteras igual que sus abuelos: una hoja de cálculo que actualizan cuando se acuerdan, precios que revisan cuando el mercado se mueve y una vaga sensación de "creo que este año voy ganando". Este enfoque tiene tres defectos estructurales:
 
-1. **It is stale** — a spreadsheet updated weekly cannot show you the drift that matters daily.
-2. **It is emotional** — checking prices reactively means checking them exactly when you are most likely to make a bad decision.
-3. **It hides the system** — if you cannot see your target allocation and your actual allocation side by side, rebalancing rules are theoretical.
+1. **Está desactualizado** — una hoja de cálculo actualizada semanalmente no puede mostrarte la desviación que importa a diario.
+2. **Es emocional** — revisar los precios de forma reactiva significa revisarlos justo cuando es más probable que tomes una mala decisión.
+3. **Oculta el sistema** — si no puedes ver tu asignación objetivo y tu asignación real una al lado de la otra, las reglas de rebalanceo son teóricas.
 
-An automated dashboard fixes all three: data arrives without you, drift is visible on one screen, and alerts fire on rules you set in advance — not on feelings.
+Un panel automatizado arregla las tres cosas: los datos llegan sin ti, la desviación es visible en una sola pantalla y las alertas se activan según reglas que fijaste de antemano, no según sentimientos.
 
-## Chapter 1: What an Investment Dashboard Actually Needs
+## Capítulo 1: Qué necesita realmente un panel de inversión
 
-A dashboard is not a price ticker. A ticker tells you what happened; a dashboard tells you what it means. The five panels that matter:
+Un panel no es un teletipo de precios. Un teletipo te dice qué pasó; un panel te dice qué significa. Los cinco paneles que importan:
 
-1. **Holdings overview** — every position, current value, and weight in the portfolio.
-2. **Allocation vs target** — your actual allocation compared to your target, with drift in percentage points.
-3. **Performance** — total return, by holding, over 1M/3M/1Y/all time.
-4. **Dividend & income** — upcoming and received distributions.
-5. **Alerts log** — threshold breaches (drift, price, yield changes) with timestamps.
+1. **Resumen de posiciones** — cada posición, su valor actual y su peso en la cartera.
+2. **Asignación vs objetivo** — tu asignación real comparada con tu objetivo, con la desviación en puntos porcentuales.
+3. **Rendimiento** — rentabilidad total, por posición, en 1M/3M/1Y/todo el tiempo.
+4. **Dividendos e ingresos** — distribuciones próximas y recibidas.
+5. **Registro de alertas** — superaciones de umbrales (desviación, precio, cambios de rentabilidad) con marcas de tiempo.
 
-If a panel does not drive a decision — buy, sell, rebalance, or hold — it is decoration. Cut it.
+Si un panel no impulsa una decisión — comprar, vender, rebalancear o mantener — es decoración. Elimínalo.
 
-### The Metric Hierarchy
+### La jerarquía de métricas
 
-| Priority | Metric | Why it matters |
-|----------|--------|----------------|
-| 1 | Drift from target | Triggers your rebalancing rule |
-| 2 | Total return (not price) | Includes dividends — the real number |
-| 3 | Max drawdown | Calibrates your risk expectations |
-| 4 | Expense drag | The quiet compounding killer |
-| 5 | Live price | Needed to compute everything else — not to stare at |
+| Prioridad | Métrica | Por qué importa |
+|-----------|---------|-----------------|
+| 1 | Desviación del objetivo | Activa tu regla de rebalanceo |
+| 2 | Rentabilidad total (no el precio) | Incluye dividendos: la cifra real |
+| 3 | Máxima caída | Calibra tus expectativas de riesgo |
+| 4 | Fricción de gastos | El asesino silencioso del interés compuesto |
+| 5 | Precio en vivo | Necesario para calcular todo lo demás, no para mirarlo fijamente |
 
-Notice that live price is last. Most retail dashboards invert this hierarchy and become gambling screens.
+Observa que el precio en vivo es lo último. La mayoría de los paneles minoristas invierten esta jerarquía y se convierten en pantallas de apuestas.
 
-## Chapter 2: Data Sources — Garbage In, Garbage Out
+## Capítulo 2: Fuentes de datos — basura entra, basura sale
 
-The quality of your dashboard is bounded by the quality of its data. For ETF portfolios you need four data categories:
+La calidad de tu panel está limitada por la calidad de sus datos. Para carteras de ETF necesitas cuatro categorías de datos:
 
-1. **Price/NAV data** — daily close, and ideally intraday for the assets you trade actively.
-2. **Corporate actions** — dividends, splits, and index changes; these silently change your holdings' behavior.
-3. **Benchmark data** — index levels for the benchmarks your ETFs track, so you can separate market beta from your strategy's alpha.
-4. **Portfolio transactions** — buys, sells, and contributions, so performance math is correct.
+1. **Datos de precio/NAV** — cierre diario e, idealmente, intradía para los activos que operas activamente.
+2. **Acciones corporativas** — dividendos, splits y cambios de índice; estos cambian silenciosamente el comportamiento de tus posiciones.
+3. **Datos de referencia** — niveles de los índices que siguen tus ETF, para separar la beta del mercado del alfa de tu estrategia.
+4. **Transacciones de la cartera** — compras, ventas y aportaciones, para que las matemáticas de rendimiento sean correctas.
 
-Public sources cover most of this. The practical question is freshness and reliability: a source that is 24 hours stale is fine for drift monitoring but useless for alerting. Decide your latency budget per metric — daily batch updates are enough for 90% of individual investors.
+Las fuentes públicas cubren la mayor parte de esto. La pregunta práctica es la frescura y la fiabilidad: una fuente con 24 horas de retraso está bien para monitorear la desviación, pero es inútil para alertar. Decide tu presupuesto de latencia por métrica: las actualizaciones diarias por lotes bastan para el 90% de los inversores individuales.
 
-## Chapter 3: Architecture — From Spreadsheet to Autopilot
+## Capítulo 3: Arquitectura — de la hoja de cálculo al piloto automático
 
-You do not need a Bloomberg terminal. A robust individual-investor stack has four layers:
+No necesitas un terminal Bloomberg. Una pila sólida para el inversor individual tiene cuatro capas:
 
 ```
-Data layer   → scheduled fetches (ETF prices, NAVs, dividends)
-Storage      → a simple database or a versioned CSV/Parquet store
-Logic layer  → allocation math, drift calculation, alert rules
-Display      → a web dashboard (or even a static HTML page regenerated nightly)
+Capa de datos  → extracciones programadas (precios de ETF, NAV, dividendos)
+Almacenamiento → una base de datos simple o un almacén CSV/Parquet versionado
+Capa lógica    → matemáticas de asignación, cálculo de desviación, reglas de alerta
+Visualización  → un panel web (o incluso una página HTML estática regenerada cada noche)
 ```
 
-### The No-Code Route
+### La ruta sin código
 
-If you want results this week, not a project this month:
+Si quieres resultados esta semana, no un proyecto este mes:
 
-1. **Collect** — use a scheduled cloud function or cron job to pull ETF data nightly.
-2. **Compute** — a small script calculates weights, drift, and returns.
-3. **Display** — render a static HTML dashboard and host it anywhere (GitHub Pages works fine).
-4. **Alert** — email or messaging notifications when drift crosses your threshold.
+1. **Recopilar** — usa una función en la nube programada o una tarea cron para extraer datos de ETF cada noche.
+2. **Calcular** — un script pequeño calcula pesos, desviación y rentabilidades.
+3. **Mostrar** — renderiza un panel HTML estático y alójalo en cualquier sitio (GitHub Pages funciona bien).
+4. **Alertar** — notificaciones por correo o mensajería cuando la desviación cruza tu umbral.
 
-This is precisely the architecture our [ETF Dashboard](/blog/etf-dashboard/) runs on: automated data updates, technical indicators, and portfolio tracking without manual maintenance — which is why we open-sourced the workflow rather than the data.
+Esta es precisamente la arquitectura sobre la que funciona nuestro [ETF Dashboard](/es/blog/etf-dashboard/): actualizaciones automáticas de datos, indicadores técnicos y seguimiento de cartera sin mantenimiento manual, por lo que abrimos el código del flujo de trabajo en lugar de los datos.
 
-### The Code Route
+### La ruta con código
 
-If you build it yourself, keep the pipeline idempotent (re-running it produces the same result) and logged (every run's output stored, so you can audit data quality). The two most common failure modes are silent data gaps and timezone bugs around market close — schedule your runs in exchange time, not your local time.
+Si lo construyes tú mismo, mantén el pipeline idempotente (volver a ejecutarlo produce el mismo resultado) y registrado (la salida de cada ejecución guardada, para auditar la calidad de los datos). Los dos modos de fallo más comunes son los huecos silenciosos de datos y los errores de zona horaria alrededor del cierre del mercado: programa tus ejecuciones en hora de la bolsa, no en tu hora local.
 
-## Chapter 4: Alerts That Respect Your Attention
+## Capítulo 4: Alertas que respetan tu atención
 
-An alert that fires daily becomes noise, and noise gets ignored — right when it matters. Design alerts around actions:
+Una alerta que se activa a diario se convierte en ruido, y el ruido se ignora, justo cuando importa. Diseña las alertas en torno a acciones:
 
-- **Drift alert** — asset class more than X percentage points from target → time to rebalance.
-- **Dividend alert** — distribution announced/paid → update cash-flow expectations.
-- **Drawdown alert** — portfolio down more than X% from peak → review, do not panic.
-- **Data-quality alert** — fetch failed or value implausible → fix the pipeline, not the portfolio.
+- **Alerta de desviación** — clase de activo a más de X puntos porcentuales del objetivo → hora de rebalancear.
+- **Alerta de dividendo** — distribución anunciada/pagada → actualiza las expectativas de flujo de caja.
+- **Alerta de caída** — cartera baja más de X% desde el máximo → revisar, no entrar en pánico.
+- **Alerta de calidad de datos** — extracción fallida o valor inverosímil → arregla el pipeline, no la cartera.
 
-Set the threshold once, at the same time you write your rebalancing rule. If you change the threshold every month, you have not automated anything — you have built an expensive mood ring.
+Fija el umbral una vez, al mismo tiempo que escribes tu regla de rebalanceo. Si cambias el umbral cada mes, no has automatizado nada: has construido un anillo del humor caro.
 
-## Chapter 5: Turning Data Into Decisions
+## Capítulo 5: Convertir datos en decisiones
 
-The dashboard's real job is decision support. A weekly 10-minute review beats a daily hour of staring. Suggested rhythm:
+El trabajo real del panel es apoyar decisiones. Una revisión semanal de 10 minutos supera a una hora diaria de mirar fijamente. Ritmo sugerido:
 
-1. **Monday** — check alerts, review drift, note anything that crossed a threshold.
-2. **Quarterly** — run the rebalancing rule; execute if triggered; log the trade and reason.
-3. **Annually** — full strategy review: did the satellites earn their risk? Are the funds still the cheapest way to hold those markets?
+1. **Lunes** — revisa las alertas, examina la desviación, anota todo lo que cruzó un umbral.
+2. **Trimestralmente** — ejecuta la regla de rebalanceo; actúa si se activó; registra la operación y el motivo.
+3. **Anualmente** — revisión completa de la estrategia: ¿los satélites justificaron su riesgo? ¿Los fondos siguen siendo la forma más barata de mantener esos mercados?
 
-Each decision should trace back to a rule you wrote when you were calm. The dashboard exists to make rule-following easy and rule-breaking visible.
+Cada decisión debería remontarse a una regla que escribiste cuando estabas tranquilo. El panel existe para facilitar seguir las reglas y hacer visible romperlas.
 
-## Putting It Together: A Reference Dashboard Layout
+## Poniéndolo todo junto: un diseño de panel de referencia
 
-Theory is cheap; layout is where dashboards succeed or die. Here is the reference layout we use — five panels, one screen, no scrolling:
+La teoría es barata; el diseño es donde los paneles triunfan o mueren. Este es el diseño de referencia que usamos: cinco paneles, una pantalla, sin desplazamiento:
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ Portfolio Value  $12,483.20  (+6.2% YTD)   |  Contributions  │
+│ Valor cartera  $12,483.20  (+6.2% YTD)  |  Aportaciones     │
 ├──────────────────────────────┬───────────────────────────────┤
-│ Allocation vs Target         │ Performance by Holding        │
-│  Core 82% (target 80%)  +2   │ 0050   +9.1%  VTI  +7.4%      │
-│  Sat  18% (target 20%)  -2   │ 0056   +4.8%  QQQ +11.2%      │
+│ Asignación vs Objetivo       │ Rendimiento por posición      │
+│  Núcleo 82% (objetivo 80%) +2│ 0050   +9.1%  VTI  +7.4%      │
+│  Satél. 18% (objetivo 20%) -2│ 0056   +4.8%  QQQ +11.2%      │
 ├──────────────────────────────┴───────────────────────────────┤
-│ Drift Alerts: none        |  Upcoming dividends: 0056 Aug 18 │
+│ Alertas de desviación: ninguna | Próximos dividendos: 0056 18 ago │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-Three design rules make this work:
+Tres reglas de diseño hacen que esto funcione:
 
-1. **Decision info above the fold** — drift and total return live at the top; everything else is secondary. If the most important number is below a scroll, you will not look at it.
-2. **One number per panel** — a panel that mixes prices, yields, and charts communicates nothing. Each panel answers exactly one question.
-3. **Alerts are a panel, not a sidebar** — threshold breaches deserve the same visual weight as the portfolio value, because they are the only part of the screen that should make you act.
+1. **Información de decisión visible sin desplazar** — la desviación y la rentabilidad total viven arriba; todo lo demás es secundario. Si la cifra más importante está tras un desplazamiento, no la mirarás.
+2. **Una cifra por panel** — un panel que mezcla precios, rentabilidades y gráficos no comunica nada. Cada panel responde exactamente una pregunta.
+3. **Las alertas son un panel, no una barra lateral** — las superaciones de umbrales merecen el mismo peso visual que el valor de la cartera, porque son la única parte de la pantalla que debería hacerte actuar.
 
-### The Data Flow, End to End
+### El flujo de datos, de principio a fin
 
-A robust setup runs on a daily cadence: a scheduled job (cron or a cloud function) pulls closing prices and NAVs at market close, reconciles against your transaction log, recomputes weights and drift, and regenerates the page — then, only if a threshold is breached, sends one alert. The whole pipeline is four small pieces, and each piece is independently testable. When something looks wrong, you check the log of the fetch step first; nine times out of ten, it is a data source hiccup, not your portfolio.
+Una configuración sólida funciona con cadencia diaria: una tarea programada (cron o una función en la nube) extrae los precios de cierre y los NAV al cierre del mercado, concilia con tu registro de transacciones, recalcula pesos y desviación, y regenera la página; luego, solo si se supera un umbral, envía una alerta. Todo el pipeline son cuatro piezas pequeñas, y cada pieza es comprobable de forma independiente. Cuando algo parece mal, revisas primero el registro del paso de extracción; nueve de cada diez veces es un contratiempo de la fuente de datos, no tu cartera.
 
-### The 10-Minute Weekly Review Checklist
+### La lista de revisión semanal de 10 minutos
 
-The dashboard's payoff is a review you can do in ten minutes, every week, without fail. The checklist:
+La recompensa del panel es una revisión que puedes hacer en diez minutos, cada semana, sin falta. La lista:
 
-- [ ] **Alerts reviewed** — every alert this week was either acted on or consciously deferred.
-- [ ] **Drift checked** — any asset class past your rebalancing threshold? If yes, the rule says trade; log the reason either way.
-- [ ] **Dividends recorded** — distributions received matched what the data predicted.
-- [ ] **Data sanity** — any implausible values? A 40% single-day move on a broad ETF is a data bug, not a market event.
-- [ ] **One decision made** — even if the decision is "no action," write it down. A portfolio managed by written decisions is a portfolio with a strategy.
+- [ ] **Alertas revisadas** — cada alerta de esta semana se atendió o se aplazó conscientemente.
+- [ ] **Desviación comprobada** — ¿alguna clase de activo superó tu umbral de rebalanceo? Si es así, la regla dice operar; registra el motivo en cualquier caso.
+- [ ] **Dividendos registrados** — las distribuciones recibidas coincidieron con lo que predijeron los datos.
+- [ ] **Cordura de los datos** — ¿algún valor inverosímil? Un movimiento del 40% en un día en un ETF amplio es un error de datos, no un evento de mercado.
+- [ ] **Una decisión tomada** — incluso si la decisión es "sin acción", escríbela. Una cartera gestionada con decisiones escritas es una cartera con estrategia.
 
-The ten-minute rhythm is what separates a dashboard from a screensaver: the tool does the data work so your weekly review is decisions, not data entry. And when the review takes longer than ten minutes, that is a dashboard bug — fix the layout, not your routine.
+El ritmo de diez minutos es lo que separa un panel de un salvapantallas: la herramienta hace el trabajo de datos para que tu revisión semanal sean decisiones, no introducción de datos. Y cuando la revisión tarda más de diez minutos, eso es un error del panel: arregla el diseño, no tu rutina.
 
-## Chapter 6: Common Dashboard Mistakes
+## Capítulo 6: Errores comunes con los paneles
 
-- **Over-engineering** — a dashboard you spend weekends maintaining is a hobby, not a system. If a panel needs manual fixing weekly, delete it.
-- **Ignoring dividends** — tracking price only understates returns for income funds by the entire distribution yield.
-- **No history** — a dashboard that only shows today cannot show drift over time. Store your data from day one.
-- **Alert fatigue** — too many alerts, too tight thresholds, and the system teaches you to ignore it.
-- **Automating decisions instead of data** — automating trades on unverified data is how accounts get drained. Automate the monitoring; keep the execution manual until you trust the pipeline for months.
+- **Sobreingeniería** — un panel que pasas los fines de semana manteniendo es un hobby, no un sistema. Si un panel necesita arreglo manual cada semana, elimínalo.
+- **Ignorar los dividendos** — seguir solo el precio subestima la rentabilidad de los fondos de ingresos en toda la rentabilidad por distribución.
+- **Sin historial** — un panel que solo muestra hoy no puede mostrar la desviación a lo largo del tiempo. Guarda tus datos desde el primer día.
+- **Fatiga de alertas** — demasiadas alertas, umbrales demasiado ajustados, y el sistema te enseña a ignorarlo.
+- **Automatizar decisiones en lugar de datos** — automatizar operaciones con datos no verificados es como se vacían las cuentas. Automatiza el monitoreo; mantén la ejecución manual hasta que confíes en el pipeline durante meses.
 
-## Conclusion
+## Conclusión
 
-An automated investment dashboard turns portfolio management from a chore into a review. Data updates itself, drift surfaces itself, and alerts fire on rules you wrote in advance. The result is not just less work — it is better decisions, because you see the system, not the noise.
+Un panel de inversión automatizado convierte la gestión de la cartera de una tarea pesada en una revisión. Los datos se actualizan solos, la desviación se muestra sola y las alertas se activan según reglas que escribiste de antemano. El resultado no es solo menos trabajo: son mejores decisiones, porque ves el sistema, no el ruido.
 
-Start with one panel (allocation vs target), add alerts, and let it run for a month before adding anything else. Discipline compounds exactly like returns do.
+Empieza con un panel (asignación vs objetivo), añade alertas y déjalo funcionar un mes antes de añadir cualquier otra cosa. La disciplina se compone exactamente igual que la rentabilidad.
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Automated Taiwan ETF analysis and portfolio tracking
-- [ETF Investment Strategy 2026](/blog/etf-investment-strategy-2026/) — The allocation framework this dashboard monitors
-- [The Complete Guide to ETF Automated Investment](/blog/complete-etf-automated-investment-guide/) — Step-by-step dashboard construction
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
+**Relacionado:**
+- [ETF Dashboard](/es/blog/etf-dashboard/) — Análisis automatizado de ETF de Taiwán y seguimiento de cartera
+- [Estrategia de inversión en ETF 2026](/es/blog/etf-investment-strategy-2026/) — El marco de asignación que monitorea este panel
+- [La guía completa de inversión automatizada en ETF](/es/blog/complete-etf-automated-investment-guide/) — Construcción del panel paso a paso
+- [Centro temático de inversión](/es/categories/investment/) — Todas las guías y herramientas de inversión
