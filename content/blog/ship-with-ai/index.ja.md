@@ -1,67 +1,67 @@
 ---
-title: "Ship With AI Review 2026: A 4-Hour Course to Your First AI Automation Project"
+title: "Ship With AIレビュー2026：最初のAI自動化プロジェクトへの4時間コース"
 date: "2026-08-02T08:00:00+08:00"
-description: "Ship With AI review: a 4-hour practical course from zero to your first working AI automation project — no coding background required. $39."
+description: "Ship With AIレビュー：ゼロから最初に動作するAI自動化プロジェクトまでの4時間の実践コース――コーディング経験は不要。39ドル。"
 slug: "ship-with-ai"
 draft: false
 schema: "ProductReview"
-tags: [ai, automation, course, nocode, tutorial]
+tags: [AI, 自動化, コース, ノーコード, チュートリアル]
 product_url: "https://slashmaster6.gumroad.com/l/mgtpcn"
 product_price: "39"
 product_brand: "Slashman Tools"
 product_sku: "SMT-SWA"
-product_category: "Online Course"
+product_category: "オンラインコース"
 product_currency: "USD"
-seo_title: 'Ship With AI Review: Build Your First AI Automation'
-keywords: ['ai automation course', 'nocode automation', 'build ai automation', 'ai automation for beginners', 'workflow automation']
+seo_title: 'Ship With AIレビュー：最初のAI自動化を構築しよう'
+keywords: ['AI自動化コース', 'ノーコード自動化', 'AI自動化を構築', '初心者向けAI自動化', 'ワークフロー自動化']
 faq:
-  - q: 'What will I build in 4 hours?'
-    a: 'A complete, working AI automation project — the course walks you through choosing a workflow, wiring AI tools together and shipping it end to end.'
-  - q: 'Do I need coding experience?'
-    a: 'No — the course is deliberately no-code friendly and designed for marketers, operators and founders, not just developers.'
-  - q: 'What tools are covered?'
-    a: 'Practical AI automation stacks — LLM APIs, no-code glue and automation platforms — that you can adapt to your own business.'
-  - q: 'Is Ship With AI a course or a tool?'
-    a: 'A course — four focused hours of video lessons plus templates you can reuse for your own automation projects.'
+  - q: '4時間で何を構築できますか？'
+    a: '完全で動作するAI自動化プロジェクトです。コースでは、ワークフローの選択、AIツールの接続、そして最初から最後までの出荷までを案内します。'
+  - q: 'コーディング経験は必要ですか？'
+    a: 'いいえ。このコースは意図的にノーコードに優しく、開発者だけでなく、マーケター、オペレーター、創業者向けに設計されています。'
+  - q: 'どのツールが扱われますか？'
+    a: '実践的なAI自動化スタック――LLM API、ノーコードの接着剤、自動化プラットフォーム――で、自分のビジネスに適応させることができます。'
+  - q: 'Ship With AIはコースですか、それともツールですか？'
+    a: 'コースです。集中した4時間のビデオレッスンと、自分の自動化プロジェクトに再利用できるテンプレートが含まれます。'
 sitemap:
   priority: 0.9
   changefreq: monthly
 ---
 
-# Ship With AI Review 2026: A 4-Hour Course to Your First AI Automation Project
+# Ship With AIレビュー2026：最初のAI自動化プロジェクトへの4時間コース
 
 
-Most AI courses teach you how to *talk* to AI. **Ship With AI** is built to get you to the finish line instead: in four focused hours, you go from zero to a working AI automation project — the kind that saves you time every single day. Here is our hands-on review of the **$39** course.
+ほとんどのAIコースは、AIと*話す*方法を教えます。**Ship With AI**は、代わりにあなたをゴールラインまで連れて行くために構築されています。集中した4時間で、ゼロから動作するAI自動化プロジェクトへ進みます。毎日時間を節約してくれるようなプロジェクトです。ここでは**39ドル**のコースの実践レビューをお届けします。
 
-👉 [**Get Ship With AI on Gumroad ($39)**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=seo&utm_campaign=mgtpcn)
+👉 [**GumroadでShip With AIを入手（39ドル）**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=seo&utm_campaign=mgtpcn)
 
-## What You'll Build
+## 構築するもの
 
-The course is deliberately project-driven. By the end of the four hours you will have shipped a real automation — not a toy demo:
+このコースは意図的にプロジェクト駆動です。4時間の終わりまでに、実在の自動化を出荷していることでしょう。おもちゃのデモではありません。
 
-- A complete AI automation project built from scratch
-- Automated workflows that handle repetitive tasks for you
-- Reusable templates and patterns you can apply to new projects afterward
-- The source code and configuration for everything you build
+- ゼロから構築された完全なAI自動化プロジェクト
+- 反復作業を代わりに処理する自動化ワークフロー
+- その後新しいプロジェクトに適用できる再利用可能なテンプレートとパターン
+- 構築するすべてのもののソースコードと設定
 
-## Who Is It For?
+## 誰のためのものか？
 
-- **Beginners** of any background — no coding or AI experience required
-- **Operators and solopreneurs** who want AI to actually do work, not just answer questions
-- **Anyone who has taken AI courses** but never finished a working automation
-- **Teams** that want a fast, practical on-ramp to AI automation
+- あらゆる背景の**初心者**――コーディングやAIの経験は不要
+- AIに単に質問に答えるだけでなく、実際に仕事をしてほしい**オペレーターとソロプレナー**
+- AIコースを受講したが、動作する自動化を完成させたことがない**すべての人**
+- AI自動化への速く実践的な入り口がほしい**チーム**
 
-## Why It Works
+## なぜうまくいくのか
 
-- **4 focused hours** — no filler, no fluff; the whole course respects your time
-- **Hands-on, project-first** — you learn by shipping, not by watching
-- **Zero prerequisites** — the course assumes nothing about your technical level
-- **Practical core techniques** — the automation fundamentals that transfer to any tool
+- **集中した4時間**――埋め草なし、無駄なし。コース全体があなたの時間を尊重します
+- **実践的でプロジェクト優先**――見ることではなく、出荷することで学びます
+- **前提条件ゼロ**――コースはあなたの技術レベルについて何も前提としません
+- **実践的な中核技術**――あらゆるツールに転用できる自動化の基礎
 
-## The Verdict
+## 評決
 
-At **$39**, Ship With AI is one of the most time-efficient AI courses we have seen: a compressed, project-first path that actually ends with a working automation. If you have been "learning AI" without ever shipping anything, this course is designed to break exactly that cycle.
+**39ドル**で、Ship With AIは私たちが見た中で最も時間効率の良いAIコースの一つです。圧縮され、プロジェクト優先の道であり、実際に動作する自動化で終わります。何も出荷することなく「AIを学んで」きたなら、このコースはまさにそのサイクルを断ち切るために設計されています。
 
-👉 [**Get Ship With AI on Gumroad ($39)**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=seo&utm_campaign=mgtpcn)
+👉 [**GumroadでShip With AIを入手（39ドル）**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=seo&utm_campaign=mgtpcn)
 
-*Want to orchestrate the automations you build? See [Cowork Pro](/blog/cowork-pro/) for multi-agent AI orchestration, or grab ready-to-use prompts from the [AI Prompt Library](/blog/ai-prompt-library/).*
+*構築した自動化を統括したいですか。マルチエージェントAI統括については[Cowork Pro](/ja/blog/cowork-pro/)をご覧ください。あるいは[AI Prompt Library](/ja/blog/ai-prompt-library/)からすぐに使えるプロンプトを入手してください。*
