@@ -1,206 +1,121 @@
 ---
-title: "Best Practices for Automated ETF Portfolio Management in 2026"
-description: "A comprehensive guide to ETF Dashboard and how it solves real business problems. Complete walkthrough with code examples, real data, and actionable insights for 2026."
+title: "ETF 投资组合再平衡怎么做？自动化管理的 6 个最佳实践（2026）"
+seo_title: "ETF 再平衡怎么做？投资组合自动化管理 6 个最佳实践"
+description: "ETF 投资组合再平衡完整说明：定期、门槛、现金流三种再平衡方法比较，搭配定投的实操步骤、偏离度计算程序示例与台股交易成本注意事项。"
 date: 2026-08-09
+lastmod: 2026-11-23
 slug: best-practices-automated-etf-portfolio-management-etf-dashboard
-tags: ["ai", "automation", "business"]
+tags: ["etf", "再平衡", "资产配置", "自动化", "台股"]
 author: "Wayne Chang"
+keywords: ["ETF 再平衡", "投资组合再平衡", "ETF 投资组合 自动化管理", "定投 再平衡", "股债配置 再平衡"]
+faq:
+  - q: "ETF 投资组合多久再平衡一次？"
+    a: "常见做法是每年或每半年检查一次，或者在任一资产偏离目标比例超过约 5 个百分点时才调整。检查可以很频繁，真正交易应该尽量少，因为每次卖出都有手续费和证交税。"
+  - q: "定投需要再平衡吗？"
+    a: "需要，但可以不用卖。最省成本的做法是“现金流再平衡”：每次定投时，把新投入的钱优先买入低于目标比例的那一档，多数情况下就能把比例拉回来，只有偏离很大时才需要卖出。"
+  - q: "股债比例要怎么设置？"
+    a: "股债比例取决于你的投资期限、收入稳定度和能承受的最大跌幅，没有一体适用的答案。本文的 60/40 只是用来示范计算方式的例子，不是投资建议。"
+  - q: "再平衡会不会降低报酬？"
+    a: "在股市长期上涨的期间，再平衡会定期卖掉涨多的股票仓位，报酬可能略低于完全不调整；它的主要目的是把风险维持在你原本设置的水准，而不是提高报酬。"
+  - q: "可以用平衡型 ETF 取代自己再平衡吗？"
+    a: "可以。多资产平衡型 ETF 会在基金内自动维持股债比例，省去自己操作；代价是要留意它的总费用率，以及配置比例是否符合你的需求。"
 ---
 
+**ETF 投资组合再平衡**，就是定期把股票、债券等各仓位调回你原本设置的比例。台股上涨一年，60/40 的股债配置可能悄悄变成 70/30——你承担的风险已经不是当初规划的那一份。这篇整理我们自己管理 ETF 投资组合时采用的 6 个做法：从选择再平衡方法、设置门槛，到用程序自动计算偏离度，以及台股交易成本要注意的地方。
 
-# Best Practices for Automated ETF Portfolio Management in 2026
+> 本文为投资组合管理方法的教学说明，文中的 ETF 代号与比例仅为示范计算用，不构成任何投资建议。投资有风险，请依自身情况判断。
 
-## Introduction
+## 快速回答：再平衡的 3 种方法
 
-In 2026, AI automation is not a buzzword anymore - it is the backbone of every successful digital business. Whether you are a solopreneur, a small team, or a growing startup, understanding how to leverage AI tools and frameworks can mean the difference between struggling with manual processes and scaling efficiently.
+| 方法 | 怎么做 | 优点 | 缺点 | 适合 |
+| --- | --- | --- | --- | --- |
+| 定期再平衡 | 固定每年（或每半年）调回目标比例 | 规则最简单、不用盯盘 | 时间到了才调，期间偏离可能很大 | 想要最低维护成本的人 |
+| 门槛再平衡 | 任一仓位偏离目标超过 ±5 个百分点才调整 | 只在真的需要时交易，交易次数少 | 需要定期检查比例 | 愿意每月看一次账户的人 |
+| 现金流再平衡 | 新投入的钱优先买低于目标的仓位 | 几乎不用卖出，省手续费和证交税 | 偏离太大时新资金不够拉回 | 定投投入的人 |
 
-This article covers [**ETF Dashboard**](https://slashmaster6.gumroad.com/l/etf-dashboard?utm_source=blog&utm_medium=article&utm_campaign=best-practices-automated-etf-portfolio-management-etf-dashboard) in depth - not just what it does, but how it fits into a complete AI-powered business pipeline that actually works in production.
+我们的实际做法是**三者合并**：每月定投时用现金流再平衡；每月检查一次偏离度；只有偏离超过门槛、而且新资金拉不回来时，才卖出调整。
 
-We have built, tested, and refined these workflows over many months of real production use. Every example, every number, every recommendation comes from actual experience - not theory or marketing copy.
+## 最佳实践 1：先把目标配置写下来
 
-## The Core Concept
+再平衡的前提是有一个明确的目标。把下面这几项写成一份文档（或一个设置档），之后的所有自动化都以它为准：
 
+- 每一档 ETF 的目标比例（例如 股票型 ETF 60%、债券型 ETF 40%）
+- 再平衡门槛（例如 ±5 个百分点）
+- 检查频率（例如每月 1 次）
+- 每月定投金额与扣款日
 
+目标比例要根据自己的投资期限和能承受的最大跌幅决定，而不是根据最近哪一档涨得多。
 
-Understanding ETF Dashboard requires grasping one fundamental principle: AI automation is not about replacing humans - it is about amplifying human capabilities.
+## 最佳实践 2：检查可以频繁，交易要节制
 
+每一次卖出，在台股都有成本：券商手续费（牌告 0.1425%，实际依券商折扣）以及股票型 ETF 卖出时 0.1% 的证券交易税。如果每个月都为了 1–2 个百分点的偏离去买卖，成本会慢慢吃掉报酬。
 
+所以规则是：**每月检查，超过门槛才动作**。偏离在门槛内，就只用新投入的资金慢慢调整。
 
-Here is what makes ETF Dashboard different from other solutions on the market:
+## 最佳实践 3：用程序计算偏离度，不要靠感觉
 
+手动用电子表格也可以，但自动化之后就不会忘记检查。下面这段 Python 会读入目前持股市值，算出每一档的偏离度，并且优先用新投入的资金补足低于目标的仓位：
 
+```python
+# 目标配置（示范用，不是投资建议）
+targets = {"0050": 0.60, "00679B": 0.40}
+threshold = 0.05          # 偏离超过 5 个百分点才需要卖出调整
+monthly_cash = 20_000     # 本月定投金额（新台币）
 
-### Key Differentiators
+# 目前各仓位市值（新台币），实务上可从券商对帐单或 API 取得
+holdings = {"0050": 455_000, "00679B": 245_000}
 
+total = sum(holdings.values()) + monthly_cash
+for code, target in targets.items():
+    weight = holdings[code] / (total - monthly_cash)
+    print(f"{code}: 目前 {weight:.1%}，目标 {target:.0%}，偏离 {weight - target:+.1%}")
 
+# 1) 现金流再平衡：新资金优先买不足的仓位
+gaps = {c: max(targets[c] * total - holdings[c], 0) for c in targets}
+gap_sum = sum(gaps.values()) or 1
+buys = {c: round(monthly_cash * gaps[c] / gap_sum) for c in targets}
+print("本月建议买入：", buys)
 
-1. **Production-First Design** - Built for real workloads, not demos
-
-2. **Agent Orchestration** - Multiple agents working together seamlessly
-
-3. **Flexible Architecture** - Works with any AI model
-
-4. **Built-in Monitoring** - Track performance and costs in real-time
-
-5. **Community Support** - Active community with documented solutions
-
-
-
-### Technical Deep Dive
-
-
-
-ETF Dashboard uses a modular architecture where each component can be independently configured and scaled:
-
-
-
-```yaml
-
-# Configuration Example
-
-config:
-
-  agents:
-
-    - name: primary
-
-      model: claude-opus
-
-      role: "orchestration"
-
-    - name: secondary
-
-      model: qwen-35b
-
-      role: "execution"
-
-  monitoring:
-
-    metrics: ["response_time", "cost", "quality"]
-
-    alerts: ["error_rate", "budget_overrun"]
-
-  scaling:
-
-    auto_scale: true
-
-    min_instances: 1
-
-    max_instances: 5
-
+# 2) 买完之后若仍超过门槛，才列出需要卖出的金额
+after = {c: holdings[c] + buys[c] for c in targets}
+for c in targets:
+    drift = after[c] / total - targets[c]
+    if abs(drift) > threshold:
+        print(f"{c} 偏离 {drift:+.1%}，超过门槛，需调整约 {abs(drift) * total:,.0f} 元")
 ```
 
+以示例数字来说，0050 目前约占 65%、00679B 约 35%，偏离 5 个百分点；本月 2 万元会全部买入 00679B，比例拉回约 63.2% / 36.8%，偏离降到门槛以内，不需要卖出。
 
+## 最佳实践 4：把分红也纳入再平衡
 
-This configuration demonstrates how ETF Dashboard handles both orchestration and execution while maintaining full visibility into performance.
+ETF 分红入帐后，直接把现金当成下一次“新投入资金”，同样优先买低于目标的仓位。这样分红不会闲置，也减少了需要卖出的情况。
 
+另外要留意：单笔股利达一定金额会被扣二代健保补充保费，分红也要并入综合所得。自动化记录每一笔分红的日期、金额与扣缴，年底报税时会轻松很多。
 
+## 最佳实践 5：每一次调整都留下纪录
 
-## Implementation Guide
+每次再平衡，记录：日期、调整前比例、买卖明细、成本、调整后比例，以及“为什么这次要调”。半年后回头看，你会清楚知道规则有没有被遵守，还是哪一次其实是情绪在下单。
 
+这也是回测与实际操作对照的基础——想确认自己的规则在历史数据上合不合理，可以参考 [不自欺的 ETF 策略回测](/zh-cn/blog/backtesting-etf-strategy-without-self-deception/)（英文）。
 
+## 最佳实践 6：用仪表盘盯“比例”，而不是盯“股价”
 
-Setting up ETF Dashboard in production involves several key steps:
+每天看股价只会让人想频繁交易。真正需要看的只有三个数字：各仓位目前比例、与目标的偏离度、距离下次检查还有几天。把这三个数字放在一个仪表盘上，其余时间就不用看盘。
 
+如果你想要现成的工具，[**ETF Dashboard**](https://slashmaster6.gumroad.com/l/etf-dashboard?utm_source=blog&utm_medium=article&utm_campaign=best-practices-automated-etf-portfolio-management-etf-dashboard) 提供台股 ETF 的即时数据、技术指针与回测功能，可以作为跟踪投资组合的起点；完整介绍见 [ETF 仪表盘评测](/zh-cn/blog/etf-dashboard/)。
 
+## 再平衡检查清单
 
-### Step 1: Initial Setup
+- [ ] 目标比例、门槛、检查频率都已写下来
+- [ ] 每月固定一天检查偏离度
+- [ ] 定投与分红资金优先买低于目标的仓位
+- [ ] 只有超过门槛、新资金拉不回时才卖出
+- [ ] 每次调整都记录比例、成本与原因
+- [ ] 每年查看一次目标比例是否仍符合自己的状况
 
-```bash
+## 相关文章
 
-# Install dependencies
-
-docker compose up -d
-
-
-
-# Configure agents
-
-cp config.example.yaml config.yaml
-
-# Edit config.yaml with your settings
-
-
-
-# Run initial test
-
-python3 scripts/test_pipeline.py
-
-```
-
-
-
-### Step 2: Configuration
-
-1. Define your agent roles and capabilities
-
-2. Set up monitoring and alerting
-
-3. Configure scaling parameters
-
-4. Test with a single workflow
-
-
-
-### Step 3: Production Deployment
-
-1. Run full pipeline tests
-
-2. Deploy to production environment
-
-3. Monitor performance for 48 hours
-
-4. Optimize based on observed metrics
-
-
-
-### Step 4: Scaling
-
-1. Add more agents as needed
-
-2. Implement parallel processing
-
-3. Set up automated scaling rules
-
-4. Configure error handling and retries
-
-
-
-## Real Results
-
-
-
-In our experience, teams using ETF Dashboard see:
-
-
-
-- **3-10x improvement** in task completion speed
-
-- **60-80% reduction** in operational costs
-
-- **Improved consistency** across all workflows
-
-- **Better resource utilization** through intelligent routing
-
-
-
-These numbers come from actual production deployments, not marketing projections.
-## Conclusion
-
-The key insight from this article is simple: AI automation works when you have the right framework and the discipline to execute. [**ETF Dashboard**](https://slashmaster6.gumroad.com/l/etf-dashboard?utm_source=blog&utm_medium=article&utm_campaign=best-practices-automated-etf-portfolio-management-etf-dashboard) provides that framework.
-
-### What to do next
-
-1. **[Get ETF Dashboard**](https://slashmaster6.gumroad.com/l/etf-dashboard?utm_source=blog&utm_medium=article&utm_campaign=best-practices-automated-etf-portfolio-management-etf-dashboard) - $199 one-time payment
-2. **[Explore our related guides](/blog/ultimate-ai-automation-guide-2026/) - Full frameworks and tutorials
-3. **[Join our community](https://github.com/slashman413) - Get support and share your experience
-
----
-
-## Related Articles
-
-- [The Ultimate Guide to AI Automation 2026](/blog/ultimate-ai-automation-guide-2026/)
-- [How I Built a 10-Product Digital Business](/blog/ai-agents-digital-business-case-study/)
-- [Ship With AI: 4-Hour Setup Guide](/blog/ship-with-ai-complete-setup-guide-2026/)
-- [10 Cowork Pro Real Examples](/blog/10-cowork-pro-real-examples-2026/)
-- [Building an AI Content Factory](/blog/build-ai-content-factory-technical-guide/)
+- [ETF 仪表盘评测：台股 ETF 投资分析工具](/zh-cn/blog/etf-dashboard/)
+- [不自欺的 ETF 策略回测](/zh-cn/blog/backtesting-etf-strategy-without-self-deception/)（英文）
+- [真正会改变决策的几个 ETF 指针](/zh-cn/blog/etf-metrics-that-change-decisions/)（英文）
+- [自架 vs. 托管 ETF 仪表盘的取舍](/zh-cn/blog/self-host-vs-hosted-etf-dashboard/)（英文）

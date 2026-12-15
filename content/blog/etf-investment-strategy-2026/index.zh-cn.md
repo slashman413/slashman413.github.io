@@ -1,139 +1,139 @@
 ---
-title: "ETF Investment Strategy 2026 — How to Build a Data-Driven Portfolio"
-description: "A practical, data-driven ETF investment framework for 2026: core-satellite allocation, ETF selection criteria, rebalancing rules, backtesting, and automation."
+title: "2026 年 ETF 投资策略 — 如何打造数据驱动的投资组合"
+description: "一套实用的、数据驱动的 2026 年 ETF 投资框架：内核—卫星配置、ETF 筛选标准、再平衡规则、回测与自动化。"
 date: 2026-08-03
 slug: etf-investment-strategy-2026
 tags: [investment, etf, finance, strategy, portfolio, backtesting]
 ---
 
-# ETF Investment Strategy 2026 — How to Build a Data-Driven Portfolio
+# 2026 年 ETF 投资策略 — 如何打造数据驱动的投资组合
 
-## Why a Strategy Beats Gut Feeling
+## 为什么策略胜过直觉
 
-Most individual investors lose money not because they pick the wrong stocks, but because they have no system. They buy what is trending, sell what has dropped, and change direction every time a headline moves the market. An ETF portfolio built on a written, testable strategy removes most of that damage — not because it is exciting, but because it is repeatable.
+多数个人投资者赔钱，不是因为选错股票，而是因为他们没有系统。他们买正在热门的、卖已经下跌的，每当一则头条撼动市场就改变方向。创建在书面、可验证策略之上的 ETF 投资组合，能消除其中大部分的损害——不是因为它刺激，而是因为它可以重复运行。
 
-This guide is the practical framework we use ourselves: core-satellite allocation, concrete ETF selection criteria, rebalancing rules, backtesting before you commit, and automation so the system runs without daily attention.
+本指南是我们自己使用的实用框架：内核—卫星配置、具体的 ETF 筛选标准、再平衡规则、投入前先回测，以及自动化，让系统无需每日关注也能运作。
 
-## Chapter 1: The Core-Satellite Framework
+## 第 1 章：内核—卫星框架
 
-The core-satellite model is the backbone of most disciplined ETF portfolios. It splits your holdings into two roles:
+内核—卫星模型是多数有纪律的 ETF 投资组合的骨干。它把你的持仓分成两种角色：
 
-1. **Core (70–85% of the portfolio)** — broad, low-cost index ETFs that capture the market's long-term growth. Your core should be boring: total-market or S&P 500 exposure, held for years.
-2. **Satellite (15–30%)** — smaller positions with a specific thesis: sector ETFs, dividend ETFs, international exposure, or tactical allocations you are willing to actively manage.
+1. **内核（占投资组合 70–85%）** — 宽基、低成本的指数 ETF，捕捉市场的长期成长。你的内核应该很无聊：全市场或 S&P 500 的曝险，持有多年。
+2. **卫星（15–30%）** — 较小的仓位，带有特定论点：产业 ETF、股息 ETF、国际曝险，或你愿意主动管理的战术性配置。
 
-The core gives you stability and low fees. The satellite gives you room to act on analysis without risking your entire portfolio. If a satellite thesis breaks, you cut one position — your core is untouched.
+内核给你稳定与低费用。卫星给你依分析行动的空间，而不至于拿整个投资组合冒险。如果一个卫星论点破裂，你砍掉一个仓位——你的内核毫发无伤。
 
-### Why This Works
+### 为什么这有效
 
-| Portfolio design | Behavioral risk | Fee drag | Upside ceiling |
-|------------------|----------------|----------|----------------|
-| 100% individual stocks | Very high (panic selling) | High | Unlimited (but rare) |
-| 100% single-theme ETF | High (concentration) | Medium | Depends on theme |
-| Core-satellite ETFs | Low | Very low | Market + satellite alpha |
+| 投资组合设计 | 行为风险 | 费用拖累 | 上涨天花板 |
+|--------------|----------|----------|------------|
+| 100% 个股 | 非常高（恐慌卖出） | 高 | 无上限（但罕见） |
+| 100% 单一主题 ETF | 高（集中） | 中 | 视主题而定 |
+| 内核—卫星 ETF | 低 | 非常低 | 市场 + 卫星 alpha |
 
-A portfolio you can hold through a 20% drawdown is worth more than a portfolio that "wins" on paper but gets sold at the bottom.
+一个你能撑过 20% 回撤的投资组合，比一个在纸面上“赢了”却在底部被卖掉的投资组合更有价值。
 
-## Chapter 2: How to Choose an ETF (The Five Filters)
+## 第 2 章：如何挑选 ETF（五道筛选）
 
-Not all ETFs are created equal. Before adding any ETF to your portfolio, run it through five filters:
+并非所有 ETF 都生而平等。在把任何 ETF 加入投资组合之前，让它通过五道筛选：
 
-1. **Expense ratio** — Fees compound. A 0.5% expense ratio costs roughly 10% of your final portfolio value over 20 years versus a 0.05% fund. Prefer below 0.3% for broad-market funds.
-2. **AUM (assets under management)** — Funds below roughly $100–200M AUM risk closure, which forces an unwanted taxable sale. Bigger is safer for long-term holds.
-3. **Tracking error** — How closely the fund follows its index. A fund that consistently lags its index is quietly costing you performance.
-4. **Liquidity and spread** — Check average daily volume and bid-ask spread. This matters most if you rebalance or DCA frequently.
-5. **Dividend policy** — Distribution frequency and yield affect your tax situation and cash flow planning. A 4% yield fund and a 1.5% yield fund are different products for different goals.
+1. **费用率** — 费用会复利。0.5% 的费用率，相较于 0.05% 的基金，在 20 年间大约会吃掉你最终投资组合价值的 10%。宽基市场基金优先选择低于 0.3% 者。
+2. **AUM（资产管理规模）** — 资产规模低于约 $100–200M 的基金有清盘风险，会迫使你进行不想要的应税卖出。长期持有时，规模越大越安全。
+3. **跟踪误差** — 基金跟随其指数的紧密程度。一档持续落后其指数的基金，正在悄悄耗损你的绩效。
+4. **流动性与价差** — 检查平均每日成交量与买卖价差。如果你经常再平衡或定投，这一点最重要。
+5. **股息政策** — 分红频率与股息率会影响你的税务状况与现金流规划。一档股息率 4% 的基金与一档 1.5% 的基金，是为不同目标而生的不同产品。
 
-### A Real-World Comparison
+### 真实世界的比较
 
-| ETF | Market | Role | Expense ratio | Profile |
-|-----|--------|------|---------------|---------|
-| 0050 | Taiwan TAIEX | Core | ~0.32% | Large-cap Taiwan exposure |
-| 0056 | Taiwan | Dividend/satellite | ~0.5% | High-dividend, income focus |
-| VTI | US total market | Core | ~0.03% | Whole US market in one ticker |
-| VOO | S&P 500 | Core | ~0.03% | US large caps |
-| QQQ | Nasdaq-100 | Satellite | ~0.20% | Growth/tech tilt |
+| ETF | 市场 | 角色 | 费用率 | 特性 |
+|-----|------|------|--------|------|
+| 0050 | 台湾加权指数 | 内核 | ~0.32% | 台湾大型股曝险 |
+| 0056 | 台湾 | 股息／卫星 | ~0.5% | 高股息，着重收入 |
+| VTI | 美国全市场 | 内核 | ~0.03% | 一档代码涵盖整个美国市场 |
+| VOO | S&P 500 | 内核 | ~0.03% | 美国大型股 |
+| QQQ | Nasdaq-100 | 卫星 | ~0.20% | 成长／科技偏向 |
 
-There is no "best" ETF in the abstract — only the right fund for the role you assign it in your portfolio.
+抽象地说，没有“最好”的 ETF——只有适合你在投资组合中赋予它角色的基金。
 
-## Chapter 3: Rebalancing — The Only Free Lunch
+## 第 3 章：再平衡 — 唯一的免费午餐
 
-Rebalancing is the discipline of returning your portfolio to its target allocation. It forces you to sell what has gone up and buy what has gone down — mechanically, without emotion. That is why it is called the only free lunch in investing: it systematically buys low and sells high.
+再平衡是让投资组合回到目标配置的纪律。它迫使你卖出涨上去的、买入跌下来的——机械式地，不带情绪。这就是它被称为投资中唯一免费午餐的原因：它系统性地低买高卖。
 
-Two practical approaches:
+两种实用做法：
 
-1. **Calendar rebalancing** — Rebalance on a fixed schedule (quarterly or semi-annually). Simple, predictable, and good enough for most investors.
-2. **Threshold rebalancing** — Rebalance whenever any asset class drifts more than 5 percentage points from target. More responsive, slightly more work.
+1. **定期再平衡** — 依固定调度再平衡（每季或每半年）。简单、可预测，对多数投资者来说已经足够。
+2. **门槛再平衡** — 每当任何资产类别偏离目标超过 5 个百分点时就再平衡。反应较灵敏，工作量略多。
 
-Whichever you choose, write the rule down. The rule, not your mood, decides when you trade.
+无论你选择哪一种，都把规则写下来。决定你何时交易的，是规则，不是你的心情。
 
-## Chapter 4: Backtest Before You Commit
+## 第 4 章：投入前先回测
 
-A strategy that only sounds good is not good. Before funding a new allocation, test it against historical data. Backtesting answers three questions:
+听起来很好的策略，不代表真的好。在为新的配置投入资金之前，先用历史数据验证它。回测能回答三个问题：
 
-- Would this portfolio have survived the 2022 drawdown?
-- Does the rebalancing rule actually improve returns, or just add work?
-- How much would fees have eaten over 10 years?
+- 这个投资组合能撑过 2022 年的回撤吗？
+- 再平衡规则真的能提升报酬，还是只是增加工作量？
+- 10 年下来，费用会吃掉多少？
 
-You do not need a finance degree to do this. Free or low-cost backtesting tools let you paste in your allocation and see decade-long results in minutes. What matters is that you test the *whole system* — allocation, rebalancing rule, and fees — not just the individual ETFs.
+你不需要金融学位也能做这件事。免费或低成本的回测工具，让你粘贴配置，几分钟内就能看到长达十年的结果。重要的是验证*整个系统*——配置、再平衡规则与费用——而不只是个别 ETF。
 
-### What to Look For in Backtest Output
+### 回测结果要看什么
 
-- **Max drawdown** — the worst peak-to-trough decline. Can you emotionally survive it?
-- **Sharpe ratio** — return per unit of risk. Higher is better, but 1.0+ is already solid.
-- **Rolling returns** — not just the average, but the range. If 20% of 10-year windows lose money, size your expectations accordingly.
+- **最大回撤** — 从高点到低点的最严重跌幅。你在情绪上撑得过去吗？
+- **夏普比率** — 每单位风险的报酬。越高越好，但 1.0+ 已经很扎实。
+- **滚动报酬** — 不只是平均值，还有范围。如果 20% 的 10 年区间是赔钱的，就据此调整你的预期。
 
-## Chapter 5: Automate the Monitoring, Not Just the Buying
+## 第 5 章：自动化监控，而不只是买入
 
-Automation is where ETF investing becomes sustainable. A portfolio that depends on you remembering to check it will be neglected; one that reports to you weekly gets managed.
+自动化是 ETF 投资变得可持续的关键。一个仰赖你记得去检查的投资组合会被忽略；一个每周向你报告的投资组合则会被管理。
 
-The practical minimum for an automated investment workflow:
+自动化投资工作流程的实用最低要求：
 
-1. **Scheduled data pulls** — prices, NAVs, and dividends update automatically from public sources.
-2. **A single dashboard** — all holdings, weights, and drift from target in one view, not five broker screens.
-3. **Drift alerts** — a notification when an asset class crosses your rebalancing threshold.
-4. **A log** — every rebalance recorded with the reason, so you can audit your own decisions.
+1. **调度抓取数据** — 价格、净值与股息自动从公开来源更新。
+2. **单一仪表盘** — 所有持仓、权重与与目标的偏离都在一个画面，而不是五个券商画面。
+3. **偏离警示** — 当资产类别超过你的再平衡门槛时发出通知。
+4. **纪录** — 每次再平衡都记录理由，让你能稽核自己的决策。
 
-This is exactly the gap our [ETF Dashboard](/blog/etf-dashboard/) fills: Taiwan ETF data, technical indicators, and portfolio tracking in one place, updated automatically — so the discipline lives in the tool, not in your calendar.
+这正是我们的 [ETF Dashboard](/zh-cn/blog/etf-dashboard/) 所填补的缺口：台湾 ETF 数据、技术指针与投资组合跟踪集于一处，自动更新——让纪律住在工具里，而不是你的行事历里。
 
-## Dollar-Cost Averaging vs Lump Sum — The Timing Question
+## 定投 vs 一次投入 — 择时的疑问
 
-A question every new investor asks: should I invest everything now, or spread it out? The research is consistent — lump sum beats dollar-cost averaging (DCA) roughly two-thirds of the time in historical backtests, because markets trend upward and time in the market wins. But that statistic misses the behavioral point: the best strategy is the one you actually execute.
+每位新投资者都会问：我应该现在全部投入，还是分散投入？研究结果很一致——在历史回测中，一次投入大约有三分之二的时间胜过定投（DCA），因为市场趋势向上，在市场中的时间会胜出。但这个统计忽略了行为层面：最好的策略，是你真正会运行的那个。
 
-- **Lump sum** wins on expected returns, and is the right default if the money is earmarked for a 10+ year horizon and you can stomach a 20% drawdown in year one without selling.
-- **DCA** wins on psychology and on irregular income. Contributing a fixed amount monthly (automatically, from payroll or a scheduled transfer) removes the decision entirely — and consistency beats timing over a decade.
+- **一次投入**在预期报酬上胜出；如果这笔钱是为 10 年以上的期间而设，且你能在第一年承受 20% 回撤而不卖出，它是正确的默认选项。
+- **定投**在心理层面与收入不规律时胜出。每月投入固定金额（自动地，从薪资或调度转帐）完全移除了决策——而十年下来，一致性胜过择时。
 
-The practical compromise used by most disciplined investors: **lump sum what you already have, DCA what you earn.** Put existing savings to work immediately; keep contributing monthly out of income. The automatic contribution is what makes the system run without willpower — and automation is exactly what turns DCA from a resolution into a routine.
+多数有纪律的投资者采用的实用折衷是：**已有的钱一次投入，赚到的钱定投。** 让现有储蓄立即开始工作；持续从收入中每月投入。自动投入正是让系统无需意志力也能运作的关键——而自动化正是把定投从决心变成日常习惯的东西。
 
-### What This Means for Your Dashboard
+### 这对你的仪表盘意味着什么
 
-Whatever you choose, your tracking must reflect it. A dashboard that shows total value only hides whether your gains came from contributions or returns. Track both: contributions in, and portfolio value — the gap is your actual performance. Every serious portfolio-tracking tool, including our [ETF Dashboard](/blog/etf-dashboard/), separates the two, because you cannot evaluate a strategy you cannot measure.
+无论你选择哪一种，你的跟踪都必须反映它。只显示总价值的仪表盘，会掩盖你的获利来自投入还是报酬。两者都要跟踪：投入的金额与投资组合价值——两者之间的差距才是你的实际绩效。每个认真的投资组合跟踪工具，包括我们的 [ETF Dashboard](/zh-cn/blog/etf-dashboard/)，都会区分这两者，因为你无法评估一个你无法衡量的策略。
 
-## Chapter 6: Common Mistakes That Kill ETF Returns
+## 第 6 章：扼杀 ETF 报酬的常见错误
 
-- **Chasing last year's winner** — By the time a theme ETF is famous, its cheap entry is gone.
-- **Too many overlapping funds** — Owning VOO, VTI, and five S&P 500 funds is one position with extra paperwork.
-- **Checking prices daily** — Noise. Your horizon is years; your data cadence should match it.
-- **Ignoring taxes** — In many jurisdictions, rebalancing in taxable accounts triggers capital gains. Prefer tax-advantaged accounts for active rebalancing.
-- **No written plan** — A portfolio without a written policy is a collection of hopes. Write one page: target allocation, rebalancing rule, and what would make you change strategy.
+- **追逐去年的赢家** — 等到一档主题 ETF 出名时，它便宜的进场点已经消失。
+- **太多重叠的基金** — 持有 VOO、VTI 和五档 S&P 500 基金，是一个仓位加上额外的文书工作。
+- **每天查价格** — 噪音。你的期间是以年计；你的数据节奏应该与之相符。
+- **忽略税务** — 在许多司法管辖区，应税账户中的再平衡会触发资本利得。主动再平衡优先使用税务优惠账户。
+- **没有书面计划** — 没有书面政策的投资组合，只是一堆希望的集合。写一页：目标配置、再平衡规则，以及什么会让你改变策略。
 
-## The One-Page Investment Policy (Copy This)
+## 一页投资政策（拷贝这份）
 
-Create a document with:
+创建一份文档，包含：
 
-1. **Goal** — what this portfolio is for, and the horizon (e.g., retirement in 2045).
-2. **Target allocation** — core 80% / satellite 20%, with the specific ETFs.
-3. **Rebalancing rule** — quarterly + 5% threshold.
-4. **Review cadence** — quarterly review of satellite theses; annual full strategy review.
-5. **Change criteria** — a written list of conditions that justify changing the allocation (e.g., "satellite thesis invalidated," "expense ratio change"), so changes are reasons, not reactions.
+1. **目标** — 这个投资组合是为了什么，以及期间（例如 2045 年退休）。
+2. **目标配置** — 内核 80% / 卫星 20%，以及具体的 ETF。
+3. **再平衡规则** — 每季 + 5% 门槛。
+4. **查看节奏** — 每季查看卫星论点；每年完整查看策略。
+5. **变更标准** — 一份书面清单，列出足以正当化配置变更的条件（例如“卫星论点失效”、“费用率变化”），让变更源于理由，而不是反应。
 
-## Conclusion
+## 结论
 
-A data-driven ETF portfolio is not about finding the perfect fund. It is about building a system — allocation, selection filters, rebalancing rules, backtesting, and automation — and then letting the system run. Markets will be noisy; your system should not be.
+数据驱动的 ETF 投资组合，重点不在于找到完美的基金。而在于创建一个系统——配置、筛选标准、再平衡规则、回测与自动化——然后让系统运作。市场会充满噪音；你的系统不应该如此。
 
-Start with the one-page policy, backtest your allocation, and put the monitoring on autopilot. The boring portfolio you can hold is the one that compounds.
+从一页政策开始，回测你的配置，并把监控切换到自动驾驶。那个你抱得住的无聊投资组合，才是会复利的那个。
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Automated Taiwan ETF analysis and portfolio tracking
-- [Automated Investment Dashboards](/blog/automated-investment-dashboard-guide/) — How to build and run your own tracking setup
-- [The Complete Guide to ETF Automated Investment](/blog/complete-etf-automated-investment-guide/) — Building your own dashboard step by step
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
+**相关文章：**
+- [ETF Dashboard](/zh-cn/blog/etf-dashboard/) — 自动化的台湾 ETF 分析与投资组合跟踪
+- [自动化投资仪表盘](/zh-cn/blog/automated-investment-dashboard-guide/) — 如何打造并运作你自己的跟踪设置
+- [ETF 自动化投资完整指南](/zh-cn/blog/complete-etf-automated-investment-guide/) — 逐步打造你自己的仪表盘
+- [投资主题中心](/zh-cn/categories/investment/) — 所有投资指南与工具

@@ -1,6 +1,6 @@
 ---
-title: "How One Person Runs a News Business with 2 AI Agents (Real Numbers)"
-description: "A comprehensive guide to Ship With AI and how it solves real business problems. Complete walkthrough with code examples, real data, and actionable insights for 2026."
+title: "一个人如何用 2 个 AI 代理运营新闻业务（真实数据）"
+description: "Ship With AI 全方位指南，涵盖如何解决真实商业问题。完整操作说明、代码示例、真实数据与 2026 年实用建议。"
 date: 2026-08-04
 slug: one-person-news-business-ai-agents-mgtpcn
 tags: ["ai", "automation", "business"]
@@ -8,51 +8,37 @@ author: "Wayne Chang"
 ---
 
 
-# How One Person Runs a News Business with 2 AI Agents (Real Numbers)
+# 一个人如何用 2 个 AI 代理运营新闻业务（真实数据）
 
-## Introduction
+## 引言
 
-In 2026, AI automation is not a buzzword anymore - it is the backbone of every successful digital business. Whether you are a solopreneur, a small team, or a growing startup, understanding how to leverage AI tools and frameworks can mean the difference between struggling with manual processes and scaling efficiently.
+2026 年，AI 自动化已不再是一个流行词，而是每个成功数字业务的骨干。无论你是独资创业者、小团队还是快速成长的初创公司，了解如何运用 AI 工具和框架，往往是导致你仍在依赖手动作业或能高效扩展的关键。
 
-This article covers [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=one-person-news-business-ai-agents-mgtpcn) in depth - not just what it does, but how it fits into a complete AI-powered business pipeline that actually works in production.
+本文深入探讨 [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=one-person-news-business-ai-agents-mgtpcn) ——不只介绍它能做什么，更说明它如何融入一套真正能在生产环境运作的全方位 AI 驱动业务流程。
 
-We have built, tested, and refined these workflows over many months of real production use. Every example, every number, every recommendation comes from actual experience - not theory or marketing copy.
+这些工作流是我们在数个月的真实产出使用中，一步步构建、测试、优化而来的。文中的每一个示例、每一笔数据、每一项建议，都来自实际经验，而非理论或营销文案。
 
-## The Core Concept
+## 内核概念
 
+理解 Ship With AI，需要掌握一个根本原则：AI 自动化并非取代人类，而是放大人类的能力。
 
+以下是 Ship With AI 与市面上其他解决方案的不同之处：
 
-Understanding Ship With AI requires grasping one fundamental principle: AI automation is not about replacing humans - it is about amplifying human capabilities.
+### 关键差异化
 
+1. **产出优先设计** —— 为真实负载而生，不是只在示范场景运作
 
+2. **代理协调** —— 多个代理无缝协作
 
-Here is what makes Ship With AI different from other solutions on the market:
+3. **弹性架构** —— 兼容任何 AI 模型
 
+4. **内置监控** —— 即时跟踪性能与成本
 
+5. **社群支持** —— 活跃社群，文档化的解决方案一应俱全
 
-### Key Differentiators
+### 技术深入解析
 
-
-
-1. **Production-First Design** - Built for real workloads, not demos
-
-2. **Agent Orchestration** - Multiple agents working together seamlessly
-
-3. **Flexible Architecture** - Works with any AI model
-
-4. **Built-in Monitoring** - Track performance and costs in real-time
-
-5. **Community Support** - Active community with documented solutions
-
-
-
-### Technical Deep Dive
-
-
-
-Ship With AI uses a modular architecture where each component can be independently configured and scaled:
-
-
+Ship With AI 采用模块化架构，每个组件都可独立设置与扩展：
 
 ```yaml
 
@@ -90,21 +76,13 @@ config:
 
 ```
 
+上述设置展示了 Ship With AI 如何在维持完整性能可视性的同时，同时处理协调与运行。
 
+## 实操指南
 
-This configuration demonstrates how Ship With AI handles both orchestration and execution while maintaining full visibility into performance.
+在生产环境部署 Ship With AI 涉及几个关键步骤：
 
-
-
-## Implementation Guide
-
-
-
-Setting up Ship With AI in production involves several key steps:
-
-
-
-### Step 1: Initial Setup
+### 第一步：初始设置
 
 ```bash
 
@@ -113,13 +91,10 @@ Setting up Ship With AI in production involves several key steps:
 docker compose up -d
 
 
-
 # Configure agents
 
 cp config.example.yaml config.yaml
-
 # Edit config.yaml with your settings
-
 
 
 # Run initial test
@@ -128,79 +103,66 @@ python3 scripts/test_pipeline.py
 
 ```
 
+### 第二步：设置
 
+1. 定义你的代理角色与能力
 
-### Step 2: Configuration
+2. 设置监控与警示
 
-1. Define your agent roles and capabilities
+3. 设置扩展参数
 
-2. Set up monitoring and alerting
+4. 以单一工作流进行测试
 
-3. Configure scaling parameters
+### 第三步：产出部署
 
-4. Test with a single workflow
+1. 运行完整流水线测试
 
+2. 部署至生产环境
 
+3. 监控性能 48 小时
 
-### Step 3: Production Deployment
+4. 根据观察到的数据进行优化
 
-1. Run full pipeline tests
+### 第四步：扩展
 
-2. Deploy to production environment
+1. 根据需要增加更多代理
 
-3. Monitor performance for 48 hours
+2. 实施平行处理
 
-4. Optimize based on observed metrics
+3. 设置自动化扩展规则
 
+4. 设置错误处理与重试机制
 
+## 真实结果
 
-### Step 4: Scaling
+根据我们的经验，使用 Ship With AI 的团队会看到：
 
-1. Add more agents as needed
+- **任务完成速度提升 3-10 倍**
 
-2. Implement parallel processing
+- **运营成本减少 60-80%**
 
-3. Set up automated scaling rules
+- **所有工作流的一致性提升**
 
-4. Configure error handling and retries
+- **通过智能路由提高资源利用率**
 
+这些数字来自真实产出部署，而非营销预估。
 
+## 结论
 
-## Real Results
+本文最重要的洞察很简单：当你拥有正确的框架，并具备运行纪律时，AI 自动化就会发挥作用。[**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=one-person-news-business-ai-agents-mgtpcn) 提供了这样的框架。
 
+### 下一步要做什么
 
-
-In our experience, teams using Ship With AI see:
-
-
-
-- **3-10x improvement** in task completion speed
-
-- **60-80% reduction** in operational costs
-
-- **Improved consistency** across all workflows
-
-- **Better resource utilization** through intelligent routing
-
-
-
-These numbers come from actual production deployments, not marketing projections.
-## Conclusion
-
-The key insight from this article is simple: AI automation works when you have the right framework and the discipline to execute. [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=one-person-news-business-ai-agents-mgtpcn) provides that framework.
-
-### What to do next
-
-1. **[Get Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=one-person-news-business-ai-agents-mgtpcn) - $39 one-time payment
-2. **[Explore our related guides](/blog/ultimate-ai-automation-guide-2026/) - Full frameworks and tutorials
-3. **[Join our community](https://github.com/slashman413) - Get support and share your experience
+1. **[取得 Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=one-person-news-business-ai-agents-mgtpcn) — $39 一次性付款
+2. **[浏览我们的相关指南](/zh-cn/blog/ultimate-ai-automation-guide-2026/) — 完整框架与教学
+3. **[加入我们的社群](https://github.com/slashman413) — 获得支持并分享你的经验
 
 ---
 
-## Related Articles
+## 相关文章
 
-- [The Ultimate Guide to AI Automation 2026](/blog/ultimate-ai-automation-guide-2026/)
-- [How I Built a 10-Product Digital Business](/blog/ai-agents-digital-business-case-study/)
-- [Ship With AI: 4-Hour Setup Guide](/blog/ship-with-ai-complete-setup-guide-2026/)
-- [10 Cowork Pro Real Examples](/blog/10-cowork-pro-real-examples-2026/)
-- [Building an AI Content Factory](/blog/build-ai-content-factory-technical-guide/)
+- [AI 自动化 2026 终极指南](/zh-cn/blog/ultimate-ai-automation-guide-2026/)
+- [我如何创建 10 款产品的数字业务](/zh-cn/blog/ai-agents-digital-business-case-study/)
+- [Ship With AI：4 小时快速设置指南](/zh-cn/blog/ship-with-ai-complete-setup-guide-2026/)
+- [10 个 Cowork Pro 真实案例](/zh-cn/blog/10-cowork-pro-real-examples-2026/)
+- [创建 AI 内容工厂](/zh-cn/blog/build-ai-content-factory-technical-guide/)
