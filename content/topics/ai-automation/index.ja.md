@@ -1,7 +1,7 @@
 ---
-title: "AI Automation"
-description: "Automate your business with AI agents, multi-agent orchestration, and no-code pipelines. From solo founders to full content factories — practical guides, frameworks, and tools."
+title: "AI自動化"
+description: "AIエージェント、マルチエージェント・オーケストレーション、ノーコードパイプラインでビジネスを自動化。ソロファウンダーから完全なコンテンツファクトリーまで — 実践的なガイド、フレームワーク、ツール。"
 category: ai-automation
 ---
 
-AI automation is the fastest way for a solo operator to compete with a full team. This pillar collects our practical guides on agent orchestration, automated content pipelines, and the real-world business case studies behind them — plus the tools that make them run.
+AI自動化は、ソロオペレーターがフルチームと競うための最速の方法です。この柱では、エージェント・オーケストレーション、自動化されたコンテンツパイプライン、その背後にある現実のビジネスケーススタディに関する実践的なガイドと、それらを動かすツールを集めています。

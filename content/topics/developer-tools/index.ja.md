@@ -1,7 +1,7 @@
 ---
-title: "Developer Tools"
-description: "Ship software faster: SaaS boilerplates, local LLM deployment, GPU workstations, and AI development stacks. Practical engineering guides for builders."
+title: "開発者ツール"
+description: "ソフトウェアをより速く出荷：SaaSボイラープレート、ローカルLLMデプロイ、GPUワークステーション、AI開発スタック。ビルダーのための実践的なエンジニアリングガイド。"
 category: developer-tools
 ---
 
-Whether you are deploying a local LLM on a GPU workstation, launching a multi-tenant SaaS in a weekend, or assembling a complete AI development stack — this pillar is the engineering playbook, grounded in setups we actually run.
+GPUワークステーションにローカルLLMをデプロイするにせよ、週末でマルチテナントSaaSを立ち上げるにせよ、完全なAI開発スタックを組み立てるにせよ、この柱は実際に私たちが運用している構成に基づいたエンジニアリングのプレイブックです。

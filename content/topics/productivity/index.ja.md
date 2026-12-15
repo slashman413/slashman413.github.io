@@ -1,7 +1,7 @@
 ---
-title: "Productivity"
-description: "Work smarter with AI: prompt libraries, writing workflows, team templates, and repeatable productivity systems. Get more done with less effort."
+title: "生産性"
+description: "AIでより賢く働く：プロンプトライブラリ、ライティングワークフロー、チームテンプレート、再現可能な生産性システム。より少ない労力でより多くの成果を。"
 category: productivity
 ---
 
-Productivity is a system, not a mood. This pillar covers prompt engineering playbooks, team collaboration templates, and complete AI toolkits that turn scattered effort into repeatable output.
+生産性はシステムであり、気分ではありません。この柱では、プロンプトエンジニアリングのプレイブック、チームコラボレーションテンプレート、そして散らかった努力を再現可能な成果に変える完全なAIツールキットを扱います。

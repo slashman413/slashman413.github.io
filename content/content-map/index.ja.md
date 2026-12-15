@@ -1,6 +1,6 @@
 ---
-title: "Content Map"
-description: "A complete map of everything on slashmantools.us — the four topic pillars (AI Automation, Investment, Developer Tools, Productivity), every deep guide, and every tool."
+title: "コンテンツマップ"
+description: "slashmantools.us のすべてを網羅した完全マップ — 4つのトピックの柱（AI自動化、投資、開発者ツール、生産性）、すべての詳細ガイド、そしてすべてのツール。"
 ---
 
-This page maps the entire site: four topic pillars, the guides inside each one, and the tools that support them. It is the fastest way to find what you are looking for — and a full index of every article is at the bottom.
+このページはサイト全体をマッピングしています。4つのトピックの柱、その中にあるガイド、そしてそれらを支えるツールです。探しているものを見つける最速の方法であり、すべての記事の完全な索引はページ下部にあります。

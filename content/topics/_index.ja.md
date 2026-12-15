@@ -1,6 +1,6 @@
 ---
-title: "All Guides"
-description: "Explore every topic hub on slashmantools.us: AI Automation, Investment, Developer Tools, and Productivity. Each hub collects the deep guides, tools, and products for its topic."
+title: "すべてのガイド"
+description: "slashmantools.us のすべてのトピックハブを探索：AI自動化、投資、開発者ツール、生産性。各ハブには、そのトピックの詳細ガイド、ツール、プロダクトが集まっています。"
 ---
 
-Four pillars organize everything on this site. Each hub links every guide and tool in its topic — start with the pillar that matches what you are trying to build.
+4つの柱がこのサイトのすべてを整理しています。各ハブはそのトピックのすべてのガイドとツールにリンクしています。あなたが作ろうとしているものに合う柱から始めてください。

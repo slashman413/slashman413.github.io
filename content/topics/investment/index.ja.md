@@ -1,7 +1,7 @@
 ---
-title: "Investment"
-description: "Data-driven investing: ETF strategy, automated dashboards, backtesting, and portfolio tracking. Build a repeatable investment system instead of guessing."
+title: "投資"
+description: "データドリブンな投資：ETF戦略、自動化ダッシュボード、バックテスト、ポートフォリオ追跡。推測ではなく、再現可能な投資システムを構築しましょう。"
 category: investment
 ---
 
-Investment decisions are better when they are driven by data, rules, and automation — not emotion. This pillar covers ETF strategy, automated portfolio tracking, and the dashboards that keep your holdings visible in real time.
+投資の意思決定は、感情ではなく、データ、ルール、自動化によって駆動されるときに良くなります。この柱では、ETF戦略、自動化されたポートフォリオ追跡、そして保有銘柄をリアルタイムで可視化し続けるダッシュボードを扱います。
