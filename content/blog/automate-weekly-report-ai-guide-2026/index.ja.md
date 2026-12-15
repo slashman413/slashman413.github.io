@@ -1,6 +1,6 @@
 ---
-title: "How to Automate Your Weekly Report with AI (No Code)"
-description: "Learn how to automate your weekly report with AI using no-code workflow builders. Save hours every week by letting AI agents aggregate data and write summaries."
+title: "AIで週間レポートを自動化する方法（コード不要）"
+description: "ノーコードワークフロービルダーを使ってAIで週間レポートを自動化する方法を学びましょう。AIエージェントにデータを集約させ要約を書かせることで、毎週何時間も節約できます。"
 date: 2026-08-07
 slug: automate-weekly-report-ai-guide-2026
 tags: ["ai", "automation", "reporting", "workflows"]
@@ -8,45 +8,45 @@ author: "Wayne Chang"
 ---
 
 
-# How to Automate Your Weekly Report with AI (No Code)
+# AIで週間レポートを自動化する方法（コード不要）
 
-## The Problem with Weekly Reports
+## 週間レポートの問題
 
-Every Friday afternoon, managers and solopreneurs face the same tedious task: gathering data from multiple sources, formatting it, and writing a cohesive weekly report. Whether you're pulling metrics from Google Analytics, extracting sales data from a CRM, or summarizing team updates from Slack, compiling this information manually is a drain on productivity.
+毎週金曜日の午後、マネージャーとソロプレナーは同じ退屈なタスクに直面します。複数のソースからデータを集め、フォーマットし、まとまりのある週間レポートを書くことです。Google Analyticsから指標を引き出すにせよ、CRMから売上データを抽出するにせよ、Slackからチームの更新を要約するにせよ、この情報を手作業でまとめることは生産性の消耗です。
 
-Fortunately, in 2026, you can completely **automate your weekly report with AI** using no-code tools. 
+幸い、2026年にはノーコードツールを使って**AIで週間レポートを完全に自動化**できます。
 
-## Step-by-Step: Building an AI Reporting Workflow
+## ステップバイステップ：AIレポートワークフローの構築
 
-To eliminate this manual work, we can build a multi-agent workflow that aggregates data and drafts the report for you.
+この手作業をなくすために、データを集約してレポートの下書きを作るマルチエージェント・ワークフローを構築できます。
 
-### 1. Data Aggregation (The Trigger)
-Instead of manually checking dashboards, set up a scheduled trigger (e.g., every Friday at 3 PM) in a no-code platform like n8n or Make.
-- Connect your nodes to your data sources: Stripe for revenue, Google Analytics for traffic, and Feishu or Slack for team updates.
-- The automation will pull the raw data automatically.
+### 1. データ集約（トリガー）
+ダッシュボードを手作業で確認する代わりに、n8nやMakeのようなノーコードプラットフォームでスケジュールトリガー（たとえば毎週金曜日午後3時）を設定してください。
+- ノードをデータソースに接続します。収益にはStripe、トラフィックにはGoogle Analytics、チーム更新にはFeishuまたはSlackです。
+- 自動化が生データを自動的に引き出します。
 
-### 2. AI Summarization (The Brain)
-Raw data is hard to read. This is where AI shines.
-- Pass the aggregated JSON data into an AI node (like OpenAI's GPT-4 or Anthropic's Claude).
-- Give the AI a specific prompt: *"You are a data analyst. Analyze the following raw metrics and team updates. Draft a concise, professional weekly report highlighting key wins, metric changes, and areas of concern."*
+### 2. AI要約（頭脳）
+生データは読みにくいものです。ここでAIが輝きます。
+- 集約されたJSONデータをAIノード（OpenAIのGPT-4やAnthropicのClaudeなど）に渡します。
+- AIに具体的なプロンプトを与えます。*「あなたはデータアナリストです。次の生指標とチーム更新を分析してください。主要な成果、指標の変化、懸念領域を強調する、簡潔でプロフェッショナルな週間レポートの下書きを作成してください。」*
 
-*Tip: Need help crafting the perfect instructions for your AI? Check out our [AI Prompt Library Usage Guide](/blog/ai-prompt-library-usage-guide-2026/) for proven templates.*
+*ヒント：AIへの完璧な指示を作る助けが必要ですか？実証済みテンプレートについては[AI Prompt Library活用ガイド](/ja/blog/ai-prompt-library-usage-guide-2026/)をご覧ください。*
 
-### 3. Delivery (The Action)
-Once the AI generates the text, route the output to your preferred platform.
-- Have the workflow email the report directly to your stakeholders.
-- Or, send a draft to a Notion page or Feishu document for your final review before publishing. *(Read our [Feishu vs Notion comparison](/blog/feishu-vs-notion-comparison-2026/) to decide which is best for your team).*
+### 3. 配信（アクション）
+AIがテキストを生成したら、出力を好みのプラットフォームへルーティングします。
+- ワークフローにレポートをステークホルダーへ直接メールさせます。
+- または、公開前の最終レビューのために、下書きをNotionページやFeishuドキュメントへ送ります。*（チームに最適なものを決めるには[Feishu vs Notion比較](/ja/blog/feishu-vs-notion-comparison-2026/)をお読みください）。*
 
-## Ready to Skip the Setup?
+## セットアップを飛ばす準備はできましたか？
 
-Building a robust reporting pipeline from scratch requires testing, debugging, and configuring API keys. If you want to skip the trial and error and deploy a production-ready system immediately, we've built the perfect solution.
+堅牢なレポートパイプラインをゼロから構築するには、テスト、デバッグ、APIキーの設定が必要です。試行錯誤を飛ばして本番対応システムを即座にデプロイしたいなら、完璧なソリューションを構築しました。
 
-[**Get AI Workflow Builder**](https://slashmaster6.gumroad.com/l/ai-workflow-builder?utm_source=blog&utm_medium=article&utm_campaign=automate-weekly-report-ai) - $99 for the complete toolkit to automate your business with AI, including pre-built reporting templates.
+[**AI Workflow Builderを入手**](https://slashmaster6.gumroad.com/l/ai-workflow-builder?utm_source=blog&utm_medium=article&utm_campaign=automate-weekly-report-ai) - 事前構築されたレポートテンプレートを含む、AIでビジネスを自動化する完全ツールキットが$99です。
 
 ---
 
-## Related Articles
+## 関連記事
 
-- [n8n Workflow Tutorial: Building AI Automations in 2026](/blog/n8n-workflow-tutorial-guide-2026/)
-- [AI Prompt Library Usage Guide](/blog/ai-prompt-library-usage-guide-2026/)
-- [Feishu vs Notion: Which is Best?](/blog/feishu-vs-notion-comparison-2026/)
+- [n8nワークフローチュートリアル：2026年にAI自動化を構築する](/ja/blog/n8n-workflow-tutorial-guide-2026/)
+- [AI Prompt Library活用ガイド](/ja/blog/ai-prompt-library-usage-guide-2026/)
+- [Feishu vs Notion：どちらが最適か？](/ja/blog/feishu-vs-notion-comparison-2026/)

@@ -1,61 +1,61 @@
 ---
-title: "Automated Investment Dashboards — Track Your Portfolio in Real Time"
-description: "How to build and run an automated investment dashboard: data sources, the metrics that matter, drift alerts, and a no-code architecture that updates itself."
+title: "自動化投資ダッシュボード — ポートフォリオをリアルタイムで追跡する"
+description: "自動化投資ダッシュボードを構築して運用する方法：データソース、重要な指標、ドリフトアラート、そして自動更新するノーコードアーキテクチャ。"
 date: 2026-08-03
 slug: automated-investment-dashboard-guide
 tags: [investment, etf, dashboard, automation, portfolio, tracking]
 ---
 
-# Automated Investment Dashboards — Track Your Portfolio in Real Time
+# 自動化投資ダッシュボード — ポートフォリオをリアルタイムで追跡する
 
-## The Problem With Manual Tracking
+## 手作業追跡の問題
 
-Most investors track their portfolios the same way their grandparents did: a spreadsheet they update when they remember, prices they check when the market moves, and a vague sense of "I think I'm up this year." This approach has three structural flaws:
+ほとんどの投資家は、祖父母と同じ方法でポートフォリオを追跡しています。思い出したときに更新するスプレッドシート、市場が動いたときに確認する価格、そして「今年は上がっていると思う」という曖昧な感覚です。このアプローチには3つの構造的欠陥があります。
 
-1. **It is stale** — a spreadsheet updated weekly cannot show you the drift that matters daily.
-2. **It is emotional** — checking prices reactively means checking them exactly when you are most likely to make a bad decision.
-3. **It hides the system** — if you cannot see your target allocation and your actual allocation side by side, rebalancing rules are theoretical.
+1. **古い** — 週に一度更新されるスプレッドシートは、日々重要なドリフトを示せません。
+2. **感情的** — 反応的に価格を確認することは、悪い判断を最も下しやすいときにまさに確認することです。
+3. **システムを隠す** — 目標配分と実際の配分を並べて見られないなら、リバランスルールは理論上のものです。
 
-An automated dashboard fixes all three: data arrives without you, drift is visible on one screen, and alerts fire on rules you set in advance — not on feelings.
+自動化ダッシュボードは3つすべてを修正します。データはあなたなしに届き、ドリフトは1画面で見え、アラートは感情ではなく事前に設定したルールで発火します。
 
-## Chapter 1: What an Investment Dashboard Actually Needs
+## 第1章：投資ダッシュボードに実際に必要なもの
 
-A dashboard is not a price ticker. A ticker tells you what happened; a dashboard tells you what it means. The five panels that matter:
+ダッシュボードは価格ティッカーではありません。ティッカーは何が起きたかを伝え、ダッシュボードはそれが何を意味するかを伝えます。重要な5つのパネルは次のとおりです。
 
-1. **Holdings overview** — every position, current value, and weight in the portfolio.
-2. **Allocation vs target** — your actual allocation compared to your target, with drift in percentage points.
-3. **Performance** — total return, by holding, over 1M/3M/1Y/all time.
-4. **Dividend & income** — upcoming and received distributions.
-5. **Alerts log** — threshold breaches (drift, price, yield changes) with timestamps.
+1. **保有概要** — すべてのポジション、現在価値、ポートフォリオにおけるウェイト。
+2. **配分 vs 目標** — 実際の配分を目標と比較し、パーセンテージポイントでドリフトを示します。
+3. **パフォーマンス** — 総リターン、保有別、1M/3M/1Y/全期間。
+4. **配当＆収入** — 今後の分配と受け取った分配。
+5. **アラートログ** — 閾値超過（ドリフト、価格、利回り変化）とタイムスタンプ。
 
-If a panel does not drive a decision — buy, sell, rebalance, or hold — it is decoration. Cut it.
+パネルが判断（買う、売る、リバランスする、保持する）を駆動しないなら、それは装飾です。削除してください。
 
-### The Metric Hierarchy
+### 指標の階層
 
-| Priority | Metric | Why it matters |
+| 優先度 | 指標 | 重要な理由 |
 |----------|--------|----------------|
-| 1 | Drift from target | Triggers your rebalancing rule |
-| 2 | Total return (not price) | Includes dividends — the real number |
-| 3 | Max drawdown | Calibrates your risk expectations |
-| 4 | Expense drag | The quiet compounding killer |
-| 5 | Live price | Needed to compute everything else — not to stare at |
+| 1 | 目標からのドリフト | リバランスルールを発動する |
+| 2 | 総リターン（価格ではない） | 配当を含む — 本当の数字 |
+| 3 | 最大ドローダウン | リスク期待を調整する |
+| 4 | 経費ドラッグ | 静かな複利の殺し屋 |
+| 5 | ライブ価格 | 他のすべてを計算するために必要 — 見つめるためではない |
 
-Notice that live price is last. Most retail dashboards invert this hierarchy and become gambling screens.
+ライブ価格が最後であることに注意してください。ほとんどのリテールダッシュボードはこの階層を逆転させ、ギャンブル画面になります。
 
-## Chapter 2: Data Sources — Garbage In, Garbage Out
+## 第2章：データソース — ゴミを入れればゴミが出る
 
-The quality of your dashboard is bounded by the quality of its data. For ETF portfolios you need four data categories:
+ダッシュボードの品質はデータの品質に制限されます。ETFポートフォリオには4つのデータカテゴリが必要です。
 
-1. **Price/NAV data** — daily close, and ideally intraday for the assets you trade actively.
-2. **Corporate actions** — dividends, splits, and index changes; these silently change your holdings' behavior.
-3. **Benchmark data** — index levels for the benchmarks your ETFs track, so you can separate market beta from your strategy's alpha.
-4. **Portfolio transactions** — buys, sells, and contributions, so performance math is correct.
+1. **価格／NAVデータ** — 日次終値、そして理想的には活発に取引する資産の日中データ。
+2. **コーポレートアクション** — 配当、分割、指数変更。これらは保有の挙動を静かに変えます。
+3. **ベンチマークデータ** — ETFが追跡するベンチマークの指数水準。これにより市場のベータと戦略のアルファを分離できます。
+4. **ポートフォリオ取引** — 買い、売り、拠出。これによりパフォーマンス計算が正確になります。
 
-Public sources cover most of this. The practical question is freshness and reliability: a source that is 24 hours stale is fine for drift monitoring but useless for alerting. Decide your latency budget per metric — daily batch updates are enough for 90% of individual investors.
+公開ソースはこの大部分をカバーします。実践的な質問は鮮度と信頼性です。24時間古いソースはドリフト監視には十分ですが、アラートには役に立ちません。指標ごとにレイテンシ予算を決めてください。日次バッチ更新は個人投資家の90%に十分です。
 
-## Chapter 3: Architecture — From Spreadsheet to Autopilot
+## 第3章：アーキテクチャ — スプレッドシートからオートパイロットへ
 
-You do not need a Bloomberg terminal. A robust individual-investor stack has four layers:
+Bloombergターミナルは必要ありません。堅牢な個人投資家スタックには4つのレイヤーがあります。
 
 ```
 Data layer   → scheduled fetches (ETF prices, NAVs, dividends)
@@ -64,45 +64,45 @@ Logic layer  → allocation math, drift calculation, alert rules
 Display      → a web dashboard (or even a static HTML page regenerated nightly)
 ```
 
-### The No-Code Route
+### ノーコードルート
 
-If you want results this week, not a project this month:
+今月プロジェクトではなく今週結果が欲しいなら：
 
-1. **Collect** — use a scheduled cloud function or cron job to pull ETF data nightly.
-2. **Compute** — a small script calculates weights, drift, and returns.
-3. **Display** — render a static HTML dashboard and host it anywhere (GitHub Pages works fine).
-4. **Alert** — email or messaging notifications when drift crosses your threshold.
+1. **収集する** — スケジュールされたクラウド関数やcronジョブを使って、毎晩ETFデータを取得します。
+2. **計算する** — 小さなスクリプトがウェイト、ドリフト、リターンを計算します。
+3. **表示する** — 静的HTMLダッシュボードを描画し、どこにでもホストします（GitHub Pagesで十分です）。
+4. **アラートする** — ドリフトが閾値を超えたらメールやメッセージ通知を送ります。
 
-This is precisely the architecture our [ETF Dashboard](/blog/etf-dashboard/) runs on: automated data updates, technical indicators, and portfolio tracking without manual maintenance — which is why we open-sourced the workflow rather than the data.
+これはまさに当社の[ETF Dashboard](/ja/blog/etf-dashboard/)が動作するアーキテクチャです。手作業保守なしの自動データ更新、テクニカル指標、ポートフォリオ追跡であり、データではなくワークフローをオープンソース化した理由です。
 
-### The Code Route
+### コードルート
 
-If you build it yourself, keep the pipeline idempotent (re-running it produces the same result) and logged (every run's output stored, so you can audit data quality). The two most common failure modes are silent data gaps and timezone bugs around market close — schedule your runs in exchange time, not your local time.
+自分で構築するなら、パイプラインを冪等に（再実行しても同じ結果になる）し、ログに残してください（各実行の出力を保存し、データ品質を監査できるように）。最も一般的な2つの失敗モードは、静かなデータ欠落と市場引け前後のタイムゾーンバグです。実行はローカル時間ではなく取引所時間でスケジュールしてください。
 
-## Chapter 4: Alerts That Respect Your Attention
+## 第4章：注意を尊重するアラート
 
-An alert that fires daily becomes noise, and noise gets ignored — right when it matters. Design alerts around actions:
+毎日発火するアラートはノイズになり、ノイズは無視されます — まさに重要なときに。アラートはアクションを中心に設計してください。
 
-- **Drift alert** — asset class more than X percentage points from target → time to rebalance.
-- **Dividend alert** — distribution announced/paid → update cash-flow expectations.
-- **Drawdown alert** — portfolio down more than X% from peak → review, do not panic.
-- **Data-quality alert** — fetch failed or value implausible → fix the pipeline, not the portfolio.
+- **ドリフトアラート** — 資産クラスが目標からXパーセンテージポイント以上離れた → リバランスの時期。
+- **配当アラート** — 分配が発表／支払われた → キャッシュフロー期待を更新する。
+- **ドローダウンアラート** — ポートフォリオがピークからX%以上下落 → レビューし、パニックにならない。
+- **データ品質アラート** — 取得に失敗したか値が信じがたい → ポートフォリオではなくパイプラインを修正する。
 
-Set the threshold once, at the same time you write your rebalancing rule. If you change the threshold every month, you have not automated anything — you have built an expensive mood ring.
+リバランスルールを書くときに、閾値を一度設定してください。毎月閾値を変えるなら、何も自動化していません。高価な気分リングを構築しただけです。
 
-## Chapter 5: Turning Data Into Decisions
+## 第5章：データを判断に変える
 
-The dashboard's real job is decision support. A weekly 10-minute review beats a daily hour of staring. Suggested rhythm:
+ダッシュボードの本当の仕事は意思決定支援です。週に一度の10分レビューは、毎日1時間見つめることに勝ります。推奨リズムは次のとおりです。
 
-1. **Monday** — check alerts, review drift, note anything that crossed a threshold.
-2. **Quarterly** — run the rebalancing rule; execute if triggered; log the trade and reason.
-3. **Annually** — full strategy review: did the satellites earn their risk? Are the funds still the cheapest way to hold those markets?
+1. **月曜日** — アラートを確認し、ドリフトをレビューし、閾値を超えたものを記録します。
+2. **四半期ごと** — リバランスルールを実行し、発動したら実行し、取引と理由を記録します。
+3. **年次** — 完全な戦略レビュー：サテライトはリスクに見合いましたか？ファンドは依然としてそれらの市場を保有する最も安い方法ですか？
 
-Each decision should trace back to a rule you wrote when you were calm. The dashboard exists to make rule-following easy and rule-breaking visible.
+各判断は、冷静だったときに書いたルールに遡るべきです。ダッシュボードは、ルール遵守を容易にし、ルール破りを可視化するために存在します。
 
-## Putting It Together: A Reference Dashboard Layout
+## まとめる：リファレンス・ダッシュボードレイアウト
 
-Theory is cheap; layout is where dashboards succeed or die. Here is the reference layout we use — five panels, one screen, no scrolling:
+理論は安く、レイアウトこそダッシュボードが成功するか死ぬかです。私たちが使うリファレンスレイアウトは次のとおりです。5パネル、1画面、スクロールなし。
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -116,44 +116,44 @@ Theory is cheap; layout is where dashboards succeed or die. Here is the referenc
 └──────────────────────────────────────────────────────────────┘
 ```
 
-Three design rules make this work:
+3つのデザインルールがこれを機能させます。
 
-1. **Decision info above the fold** — drift and total return live at the top; everything else is secondary. If the most important number is below a scroll, you will not look at it.
-2. **One number per panel** — a panel that mixes prices, yields, and charts communicates nothing. Each panel answers exactly one question.
-3. **Alerts are a panel, not a sidebar** — threshold breaches deserve the same visual weight as the portfolio value, because they are the only part of the screen that should make you act.
+1. **判断情報は折り目より上** — ドリフトと総リターンは上部にあり、他はすべて二次的です。最も重要な数字がスクロールの下にあるなら、見ません。
+2. **パネルごとに1つの数字** — 価格、利回り、チャートを混ぜるパネルは何も伝えません。各パネルは正確に1つの質問に答えます。
+3. **アラートはサイドバーではなくパネル** — 閾値超過はポートフォリオ価値と同じ視覚的重みに値します。画面の中で行動させるべき唯一の部分だからです。
 
-### The Data Flow, End to End
+### データフロー、エンドツーエンド
 
-A robust setup runs on a daily cadence: a scheduled job (cron or a cloud function) pulls closing prices and NAVs at market close, reconciles against your transaction log, recomputes weights and drift, and regenerates the page — then, only if a threshold is breached, sends one alert. The whole pipeline is four small pieces, and each piece is independently testable. When something looks wrong, you check the log of the fetch step first; nine times out of ten, it is a data source hiccup, not your portfolio.
+堅牢なセットアップは日次リズムで動作します。スケジュールジョブ（cronまたはクラウド関数）が市場引けに終値とNAVを取得し、取引ログと照合し、ウェイトとドリフトを再計算し、ページを再生成します。そして閾値を超えた場合にのみ、アラートを1つ送ります。パイプライン全体は4つの小さな部品で、各部品は独立してテスト可能です。何かが間違って見えたら、まず取得ステップのログを確認してください。10回中9回はポートフォリオではなくデータソースの不調です。
 
-### The 10-Minute Weekly Review Checklist
+### 10分週間レビューチェックリスト
 
-The dashboard's payoff is a review you can do in ten minutes, every week, without fail. The checklist:
+ダッシュボードの見返りは、毎週欠かさず10分でできるレビューです。チェックリストは次のとおりです。
 
-- [ ] **Alerts reviewed** — every alert this week was either acted on or consciously deferred.
-- [ ] **Drift checked** — any asset class past your rebalancing threshold? If yes, the rule says trade; log the reason either way.
-- [ ] **Dividends recorded** — distributions received matched what the data predicted.
-- [ ] **Data sanity** — any implausible values? A 40% single-day move on a broad ETF is a data bug, not a market event.
-- [ ] **One decision made** — even if the decision is "no action," write it down. A portfolio managed by written decisions is a portfolio with a strategy.
+- [ ] **アラートをレビューした** — 今週のすべてのアラートは、対処されたか意識的に延期されました。
+- [ ] **ドリフトを確認した** — リバランス閾値を超えた資産クラスはありますか？あれば、ルールは取引を言います。どちらでも理由を記録してください。
+- [ ] **配当を記録した** — 受け取った分配はデータの予測と一致しました。
+- [ ] **データの健全性** — 信じがたい値はありますか？広範なETFの1日40%の動きは市場イベントではなくデータバグです。
+- [ ] **1つの判断をした** — 判断が「アクションなし」でも、書き留めてください。書かれた判断で管理されるポートフォリオは、戦略を持つポートフォリオです。
 
-The ten-minute rhythm is what separates a dashboard from a screensaver: the tool does the data work so your weekly review is decisions, not data entry. And when the review takes longer than ten minutes, that is a dashboard bug — fix the layout, not your routine.
+10分のリズムがダッシュボードとスクリーンセーバーを分けます。ツールがデータ作業を行うので、週間レビューはデータ入力ではなく判断です。そしてレビューが10分を超えたら、それはダッシュボードのバグです。ルーチンではなくレイアウトを修正してください。
 
-## Chapter 6: Common Dashboard Mistakes
+## 第6章：よくあるダッシュボードの間違い
 
-- **Over-engineering** — a dashboard you spend weekends maintaining is a hobby, not a system. If a panel needs manual fixing weekly, delete it.
-- **Ignoring dividends** — tracking price only understates returns for income funds by the entire distribution yield.
-- **No history** — a dashboard that only shows today cannot show drift over time. Store your data from day one.
-- **Alert fatigue** — too many alerts, too tight thresholds, and the system teaches you to ignore it.
-- **Automating decisions instead of data** — automating trades on unverified data is how accounts get drained. Automate the monitoring; keep the execution manual until you trust the pipeline for months.
+- **過剰設計** — 週末を保守に費やすダッシュボードはシステムではなく趣味です。パネルが毎週手作業修正を必要とするなら削除してください。
+- **配当を無視する** — 価格のみを追跡すると、収入ファンドのリターンを分配利回り全体分だけ過小評価します。
+- **履歴がない** — 今日だけを示すダッシュボードは時間経過のドリフトを示せません。初日からデータを保存してください。
+- **アラート疲労** — アラートが多すぎ、閾値がきつすぎると、システムは無視することを教えます。
+- **データではなく判断を自動化する** — 未検証データで取引を自動化することは口座が枯渇する方法です。監視を自動化し、パイプラインを何か月も信頼するまで実行は手作業に保ってください。
 
-## Conclusion
+## まとめ
 
-An automated investment dashboard turns portfolio management from a chore into a review. Data updates itself, drift surfaces itself, and alerts fire on rules you wrote in advance. The result is not just less work — it is better decisions, because you see the system, not the noise.
+自動化投資ダッシュボードは、ポートフォリオ管理を雑務からレビューに変えます。データは自動更新し、ドリフトは自ら現れ、アラートは事前に書いたルールで発火します。結果は単に作業が減るだけでなく、より良い判断です。ノイズではなくシステムを見るからです。
 
-Start with one panel (allocation vs target), add alerts, and let it run for a month before adding anything else. Discipline compounds exactly like returns do.
+1つのパネル（配分 vs 目標）から始め、アラートを追加し、他に何か追加する前に1か月動作させてください。規律はリターンとまったく同じように複利で効きます。
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Automated Taiwan ETF analysis and portfolio tracking
-- [ETF Investment Strategy 2026](/blog/etf-investment-strategy-2026/) — The allocation framework this dashboard monitors
-- [The Complete Guide to ETF Automated Investment](/blog/complete-etf-automated-investment-guide/) — Step-by-step dashboard construction
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
+**関連：**
+- [ETF Dashboard](/ja/blog/etf-dashboard/) — 自動化された台湾ETF分析とポートフォリオ追跡
+- [ETF投資戦略2026](/ja/blog/etf-investment-strategy-2026/) — このダッシュボードが監視する配分フレームワーク
+- [ETF自動投資完全ガイド](/ja/blog/complete-etf-automated-investment-guide/) — ステップバイステップのダッシュボード構築
+- [投資トピックハブ](/ja/categories/investment/) — すべての投資ガイド＆ツール

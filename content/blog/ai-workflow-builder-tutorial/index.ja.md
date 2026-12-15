@@ -1,26 +1,30 @@
 ---
-title: "Build Your First AI Workflow with AI Workflow Builder: Complete Tutorial"
+title: "AI Workflow Builderで最初のAIワークフローを構築する：完全チュートリアル"
 date: "2026-08-03T12:00:00+08:00"
-description: "Complete tutorial from installation to launch: use AI Workflow Builder to turn a single prompt into a verified DAG and executable Python code. Includes step-by-step operations for Grill-Me Q&A, pre-flight validation, and GitHub publishing."
+description: "インストールからローンチまでの完全チュートリアル：AI Workflow Builderを使って単一プロンプトを検証済みDAGと実行可能なPythonコードに変えます。Grill-Me Q&A、プリフライト検証、GitHub公開のステップバイステップ操作を含みます。"
 slug: "ai-workflow-builder-tutorial"
 tags: [ai, workflow, tutorial, grill-me, dag, python, github]
 draft: false
 schema: "Article"
 ---
 
-# Build Your First AI Workflow with AI Workflow Builder: Complete Tutorial
+# AI Workflow Builderで最初のAIワークフローを構築する：完全チュートリアル
 
-**SEO Keywords**: AI Workflow Builder tutorial, build AI workflow, Grill-Me tutorial, multi-agent workflow tutorial, prompt to workflow tutorial, AI workflow tutorial
+**SEOキーワード**：AI Workflow Builderチュートリアル、AIワークフローの構築、Grill-Meチュートリアル、マルチエージェント・ワークフローチュートリアル、プロンプトからワークフローへのチュートリアル、AIワークフローチュートリアル
 
-This tutorial takes you through [AI Workflow Builder](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb) from installation all the way to "first workflow live." In about 30 minutes, you will build a real, working multi-agent workflow: **daily competitor price monitoring**.
+このチュートリアルでは、[AI Workflow Builder](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb)をインストールから「最初のワークフロー稼働」まで案内します。約30分で、実際に動作するマルチエージェント・ワークフロー、**日次競合価格モニタリング**を構築します。
 
-## Prerequisites
+<div class="product-cta" style="margin:20px 0;padding:16px 18px;background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.25);border-radius:12px">
+<strong>🎁 何かインストールする前に出力を見たいですか？</strong> <a href="#free-sample-cta">無料AI Workflow Builderサンプル</a>には、実際に検証済みのDAGとそこから生成されたPythonプロジェクトがあり、このチュートリアルが構築するものを正確に調べられます。
+</div>
 
-- Node.js 22.5+ (uses built-in `node:sqlite`)
-- npm 10+
-- A GitHub account (for publishing step, optional)
+## 前提条件
 
-## Step 0: Installation
+- Node.js 22.5以上（組み込みの`node:sqlite`を使用）
+- npm 10以上
+- GitHubアカウント（公開ステップ用、任意）
+
+## ステップ0：インストール
 
 ```bash
 git clone https://github.com/slashman413/ai-workflow-builder.git
@@ -29,43 +33,43 @@ npm install          # install server + web workspaces
 npm run dev          # server :4000 + studio :5173
 ```
 
-Open http://localhost:5173. Development mode provides simulated login (Continue with GitHub), no real credentials needed.
+http://localhost:5173を開いてください。開発モードではシミュレーションログイン（Continue with GitHub）が提供され、実際の認証情報は不要です。
 
-## Step 1: Enter Your First Prompt
+## ステップ1：最初のプロンプトを入力する
 
-Type the following into the prompt input in Studio:
+Studioのプロンプト入力に次を入力してください。
 
 ```
 Build a market research agent that scrapes competitor pricing daily,
 analyzes trends, and emails a morning summary to the team
 ```
 
-Click **Grill me →**. AI Workflow Builder does not start building immediately — it launches the Grill-Me Q&A loop first, asking only about the genuinely ambiguous parts of your prompt.
+**Grill me →**をクリックしてください。AI Workflow Builderはすぐには構築を始めません。まずGrill-Me Q&Aループを起動し、プロンプトの本当に曖昧な部分についてのみ質問します。
 
-## Step 2: Answer Grill-Me Questions (~3-5 Questions)
+## ステップ2：Grill-Meの質問に答える（約3-5問）
 
-You will be asked questions like the following:
+次のような質問をされます。
 
-**Q: What single concrete deliverable must a successful execution produce?**
+**Q：成功した実行は、どのような単一の具体的な成果物を生まなければなりませんか？**
 → `A daily markdown report with prices for all 10 competitors`
 
-**Q: Where does the competitor list come from?**
+**Q：競合リストはどこから来ますか？**
 → `A URL list I provide in the project settings`
 
-**Q: How do you know it ran correctly this time?**
+**Q：今回は正しく実行されたことをどう知りますか？**
 → `All 10 competitors have prices, and sampled values match the source pages`
 
-**Q: What happens when a site blocks scraping?**
+**Q：サイトがスクレイピングをブロックしたらどうなりますか？**
 → `Flag it as needing human review and continue with the rest`
 
-After each answer, the coverage indicator on the right updates. When all critical dimensions show green (ready: true), you can proceed to the next step.
+各回答の後、右側のカバレッジインジケーターが更新されます。すべての重要な次元が緑（ready: true）になったら、次のステップへ進めます。
 
-## Step 3: Generate and Validate the Workflow DAG
+## ステップ3：ワークフローDAGを生成して検証する
 
-Click **Scaffold**. The system will:
+**Scaffold**をクリックしてください。システムは次のことを行います。
 
-1. Assemble answers into a versioned specification (spec.yaml)
-2. Build the workflow DAG — roughly like this:
+1. 回答をバージョン管理された仕様（spec.yaml）に組み立てる
+2. ワークフローDAGを構築する — およそ次のようになります。
 
 ```
 [URL List] → [Scraper × 10] → [Parser] → [Compare/Verify] → [Summary Gen] → [Email Send]
@@ -73,13 +77,13 @@ Click **Scaffold**. The system will:
                                   [Change Detector]    [Human Review Queue]
 ```
 
-3. Run pre-flight static validation: cycles, reachability, schema matching, tool boundaries, safety boundaries
+3. プリフライト静的検証を実行する：サイクル、到達可能性、スキーママッチング、ツール境界、安全境界
 
-If the DAG has structural issues (e.g., the parser is skipped and raw HTML is fed straight to the summary node), pre-flight rejects it immediately and tells you why — **before executing anything**.
+DAGに構造的問題がある場合（たとえばパーサーがスキップされ、生HTMLが要約ノードに直接渡される場合）、プリフライトは即座に拒否し、理由を伝えます — **何かを実行する前に**です。
 
-## Step 4: Review the Generated Python Code
+## ステップ4：生成されたPythonコードをレビューする
 
-The scaffolded project includes:
+土台が作られたプロジェクトには次が含まれます。
 
 ```
 interfaces.py          # Typed interfaces, each node has explicit input/output types
@@ -89,15 +93,15 @@ spec.yaml              # Versioned spec (source of truth)
 .github/workflows/ci.yml  # CI from day one
 ```
 
-LLM calls come standard with retry + fallback (`LLM_MAX_RETRIES`, `DEFAULT_AGENT_FALLBACK`) — LLM calls are unreliable in production, and that is a standard feature, not an option.
+LLM呼び出しにはリトライ + フォールバック（`LLM_MAX_RETRIES`、`DEFAULT_AGENT_FALLBACK`）が標準で付きます。LLM呼び出しは本番環境で信頼性が低いため、これはオプションではなく標準機能です。
 
-## Step 5: One-Click Publish to GitHub (Optional)
+## ステップ5：ワンクリックでGitHubに公開する（任意）
 
-Click **Publish**, authorize with GitHub OAuth (repo scope), and the compiled workflow scaffolds into a brand-new repository within seconds. CI starts running immediately. Every publish is logged in the publications ledger — the publish history is auditable.
+**Publish**をクリックし、GitHub OAuth（repoスコープ）で認可すると、コンパイルされたワークフローは数秒以内にまったく新しいリポジトリに土台が作られます。CIは即座に実行を開始します。すべての公開は公開台帳に記録され、公開履歴は監査可能です。
 
-## Step 6: Hand Off to a Scheduler
+## ステップ6：スケジューラーに引き渡す
 
-The published workflow is a standard Python project:
+公開されたワークフローは標準的なPythonプロジェクトです。
 
 ```bash
 pip install -r requirements.txt
@@ -105,22 +109,30 @@ pip install -r requirements.txt
 0 9 * * * cd /path/to/workflow && python main.py
 ```
 
-## Frequently Asked Questions
+## よくある質問
 
-**Q: What can I run on the free tier?**
-A: 10 Grill sessions per month + mock preview. Team tier ($99/mo, 14-day trial) unlocks unlimited Grill and GitHub publishing. Perpetual source-code license is fully unrestricted — you deploy it yourself.
+**Q：無料ティアでは何を実行できますか？**
+A：月10回のGrillセッション + モックプレビュー。Teamティア（月額$99、14日間トライアル）は無制限のGrillとGitHub公開を解放します。永続ソースコードライセンスは完全に無制限で、自分でデプロイします。
 
-**Q: Does the service execute my workflow?**
-A: No. Studio only handles validation and mocking (mock); actual execution happens on your local/self-hosted generated code.
+**Q：サービスは私のワークフローを実行しますか？**
+A：いいえ。Studioは検証とモッキング（mock）のみを担当します。実際の実行は、ローカル／セルフホストで生成されたコード上で行われます。
 
-**Q: Where do I store my LLM key?**
-A: The built-in vault stores it using envelope encryption (AES-256-GCM) — it is never displayed in plaintext.
+**Q：LLMキーはどこに保存しますか？**
+A：組み込みボールトがエンベロープ暗号化（AES-256-GCM）を使って保存します。平文で表示されることは決してありません。
 
-**Q: Does it conflict with Cowork Pro?**
-A: No. Builder designs and validates workflows; Cowork Pro dispatches execution tasks long-term. Recommended workflow: Builder designs → Cowork executes.
+**Q：Cowork Proと競合しますか？**
+A：いいえ。Builderはワークフローを設計して検証し、Cowork Proは実行タスクを長期的にディスパッチします。推奨ワークフローは、Builderが設計 → Coworkが実行です。
 
-## Next Steps
 
-- Read [How to Design Multi-Agent AI Workflows](/blog/designing-multi-agent-ai-workflows-guide/) — understand the methodology
-- Read [Grill-Me Interaction Specification Design](/blog/grill-me-spec-design/) — understand the Q&A engine
-- Purchase [AI Workflow Builder ($99)](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb) and start building your own multi-agent systems
+<div class="product-cta" style="margin:24px 0;padding:20px;background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.25);border-radius:12px;text-align:center">
+<p style="font-size:17px;font-weight:800;margin:0 0 6px">独自のマルチエージェント・ワークフローを構築する</p>
+<p style="margin:0 0 14px">AI Workflow Builderは、Grill-Me Q&amp;A、プリフライト検証、GitHub公開を備え、プロンプトを検証済みDAGと実行可能なPythonに変えます。永続ソースコードライセンス。</p>
+<p style="margin:0"><a href="https://slashmaster6.gumroad.com/l/ai-workflow-builder?utm_source=blog&amp;utm_medium=cta-bottom&amp;utm_campaign=aiwb-tutorial" target="_blank" rel="noopener" style="display:inline-block;padding:10px 22px;background:#a5b4fc;color:#0a0a0f;border-radius:10px;font-weight:700;text-decoration:none">AI Workflow Builderを入手 — $99 →</a></p>
+<p style="font-size:13px;margin:10px 0 0">まだ準備できていませんか？まず<a href="#free-sample-cta">無料サンプルワークフローをダウンロード</a>してください。</p>
+</div>
+
+## 次のステップ
+
+- [マルチエージェントAIワークフローの設計方法](/ja/blog/designing-multi-agent-ai-workflows-guide/)を読む — 方法論を理解する
+- [Grill-Me対話仕様設計](/ja/blog/grill-me-spec-design/)を読む — Q&Aエンジンを理解する
+- [AI Workflow Builder（$99）](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb)を購入して、独自のマルチエージェントシステムの構築を始める
