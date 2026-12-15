@@ -1,7 +1,7 @@
 ---
-title: "AI Automation"
-description: "Automate your business with AI agents, multi-agent orchestration, and no-code pipelines. From solo founders to full content factories — practical guides, frameworks, and tools."
+title: "Automatización con IA"
+description: "Automatiza tu negocio con agentes de IA, orquestación multiagente y pipelines sin código. Desde fundadores en solitario hasta fábricas de contenido completas: guías prácticas, frameworks y herramientas."
 category: ai-automation
 ---
 
-AI automation is the fastest way for a solo operator to compete with a full team. This pillar collects our practical guides on agent orchestration, automated content pipelines, and the real-world business case studies behind them — plus the tools that make them run.
+La automatización con IA es la forma más rápida de que un operador en solitario compita con un equipo completo. Este pilar reúne nuestras guías prácticas sobre orquestación de agentes, pipelines de contenido automatizados y los casos de negocio reales que los respaldan, además de las herramientas que los hacen funcionar.

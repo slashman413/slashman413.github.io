@@ -1,6 +1,6 @@
 ---
-title: "All Guides"
-description: "Explore every topic hub on slashmantools.us: AI Automation, Investment, Developer Tools, and Productivity. Each hub collects the deep guides, tools, and products for its topic."
+title: "Todas las guías"
+description: "Explora cada centro temático de slashmantools.us: Automatización con IA, Inversión, Herramientas para desarrolladores y Productividad. Cada centro reúne las guías en profundidad, las herramientas y los productos de su tema."
 ---
 
-Four pillars organize everything on this site. Each hub links every guide and tool in its topic — start with the pillar that matches what you are trying to build.
+Cuatro pilares organizan todo este sitio. Cada centro enlaza todas las guías y herramientas de su tema: empieza por el pilar que coincida con lo que intentas construir.

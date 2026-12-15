@@ -1,50 +1,49 @@
 ---
-title: "Terms of Service"
-description: "Terms of Service for the free online tools at slashmantools.us."
+title: "Términos de servicio"
+description: "Términos de servicio de las herramientas en línea gratuitas de slashmantools.us."
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
-<nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+<nav><a href="/es/">Inicio</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/contact/">Contacto</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/es/terms/">Términos</a></nav>
 
-<p class="muted">Last updated: 2026-06-28</p>
+<p class="muted">Última actualización: 2026-06-28</p>
 
-<p>These Terms govern your use of the free online tools and dashboards published at
-<a href="https://slashmantools.us/">slashmantools.us</a> ("the site", "we", "us"). By using the
-site you agree to these Terms.</p>
+<p>Estos Términos rigen tu uso de las herramientas en línea gratuitas y los paneles publicados en
+<a href="https://slashmantools.us/">slashmantools.us</a> («el sitio», «nosotros»). Al usar el
+sitio aceptas estos Términos.</p>
 
-<h2>1. The Service</h2>
-<p>The site provides free, browser-based utilities — calculators, converters, developer tools, AI helper
-tools, and finance/data dashboards. The tools are provided for general informational and convenience
-purposes. No account or payment is required.</p>
+<h2>1. El servicio</h2>
+<p>El sitio ofrece utilidades gratuitas basadas en el navegador: calculadoras, conversores, herramientas para desarrolladores,
+herramientas asistentes de IA y paneles financieros/de datos. Las herramientas se ofrecen con fines informativos generales y de
+comodidad. No se requiere cuenta ni pago.</p>
 
-<h2>2. Acceptable Use</h2>
-<p>You agree to use the site lawfully and not to attempt to disrupt, overload, scrape abusively, or
-reverse-engineer the site, nor to use it for any unlawful or harmful purpose.</p>
+<h2>2. Uso aceptable</h2>
+<p>Aceptas usar el sitio de forma lícita y no intentar interrumpirlo, sobrecargarlo, extraer datos de forma abusiva ni aplicarle
+ingeniería inversa, ni usarlo para ningún fin ilícito o dañino.</p>
 
-<h2>3. No Professional Advice</h2>
-<p>Outputs from the tools and dashboards (including financial, investment, health/BMI, or technical
-calculations) are provided "as is" for general reference only and are <strong>not</strong> professional,
-financial, medical, or legal advice. Always verify important results independently.</p>
+<h2>3. Sin asesoramiento profesional</h2>
+<p>Los resultados de las herramientas y los paneles (incluidos los cálculos financieros, de inversión, de salud/IMC o técnicos)
+se ofrecen «tal cual», solo como referencia general, y <strong>no</strong> constituyen asesoramiento profesional, financiero,
+médico ni legal. Verifica siempre los resultados importantes de forma independiente.</p>
 
-<h2>4. Advertising &amp; Affiliate Links</h2>
-<p>The site is supported by advertising (e.g. Google AdSense) and affiliate links (e.g. the Amazon
-Associates Program). As an Amazon Associate we earn from qualifying purchases. See our
-<a href="/privacy/">Privacy Policy</a> for details on cookies and advertising.</p>
+<h2>4. Publicidad y enlaces de afiliado</h2>
+<p>El sitio se sostiene con publicidad (por ejemplo, Google AdSense) y enlaces de afiliado (por ejemplo, el Programa de Afiliados
+de Amazon). Como afiliado de Amazon, ganamos con las compras que cumplen los requisitos. Consulta nuestra
+<a href="/es/privacy/">Política de privacidad</a> para ver los detalles sobre cookies y publicidad.</p>
 
-<h2>5. Intellectual Property</h2>
-<p>Site content and code are owned by the operator unless otherwise noted. Third-party trademarks belong to
-their respective owners. You may use the tools for personal and commercial purposes; you may not
-redistribute the site itself as your own.</p>
+<h2>5. Propiedad intelectual</h2>
+<p>El contenido y el código del sitio pertenecen al operador, salvo que se indique lo contrario. Las marcas comerciales de terceros
+pertenecen a sus respectivos propietarios. Puedes usar las herramientas con fines personales y comerciales; no puedes redistribuir
+el sitio en sí como si fuera tuyo.</p>
 
-<h2>6. Disclaimer &amp; Limitation of Liability</h2>
-<p>The site is provided "as is" without warranties of any kind. To the maximum extent permitted by law, we
-are not liable for any direct, indirect, or consequential damages arising from use of the site or reliance
-on its outputs.</p>
+<h2>6. Exención de responsabilidad y limitación de responsabilidad</h2>
+<p>El sitio se ofrece «tal cual», sin garantías de ningún tipo. En la máxima medida permitida por la ley, no somos responsables de
+ningún daño directo, indirecto o consecuente derivado del uso del sitio o de la confianza en sus resultados.</p>
 
-<h2>7. Changes</h2>
-<p>We may update these Terms from time to time. Continued use after changes constitutes acceptance.</p>
+<h2>7. Cambios</h2>
+<p>Podemos actualizar estos Términos de vez en cuando. El uso continuado después de los cambios constituye su aceptación.</p>
 
-<h2>8. Contact</h2>
-<p>Questions about these Terms: <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
+<h2>8. Contacto</h2>
+<p>Preguntas sobre estos Términos: <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>
 
-<p class="muted"><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a></p>
+<p class="muted"><a href="/es/">Inicio</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/contact/">Contacto</a> · <a href="/es/privacy/">Política de privacidad</a></p>

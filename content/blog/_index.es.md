@@ -1,4 +1,4 @@
 ---
 title: "Blog"
-description: "Practical, evergreen guides on money, productivity, AI and the web — plus hands-on reviews of the Slashman Tools product line."
+description: "Guías prácticas y atemporales sobre dinero, productividad, IA y la web, además de reseñas prácticas de la línea de productos Slashman Tools."
 ---

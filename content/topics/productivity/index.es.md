@@ -1,7 +1,7 @@
 ---
-title: "Productivity"
-description: "Work smarter with AI: prompt libraries, writing workflows, team templates, and repeatable productivity systems. Get more done with less effort."
+title: "Productividad"
+description: "Trabaja de forma más inteligente con IA: bibliotecas de prompts, flujos de escritura, plantillas para equipos y sistemas de productividad repetibles. Haz más con menos esfuerzo."
 category: productivity
 ---
 
-Productivity is a system, not a mood. This pillar covers prompt engineering playbooks, team collaboration templates, and complete AI toolkits that turn scattered effort into repeatable output.
+La productividad es un sistema, no un estado de ánimo. Este pilar cubre manuales de ingeniería de prompts, plantillas de colaboración en equipo y kits completos de herramientas de IA que convierten el esfuerzo disperso en resultados repetibles.

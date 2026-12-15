@@ -1,6 +1,6 @@
 ---
-title: "Content Map"
-description: "A complete map of everything on slashmantools.us — the four topic pillars (AI Automation, Investment, Developer Tools, Productivity), every deep guide, and every tool."
+title: "Mapa de contenidos"
+description: "Un mapa completo de todo lo que hay en slashmantools.us: los cuatro pilares temáticos (Automatización con IA, Inversión, Herramientas para desarrolladores y Productividad), cada guía en profundidad y cada herramienta."
 ---
 
-This page maps the entire site: four topic pillars, the guides inside each one, and the tools that support them. It is the fastest way to find what you are looking for — and a full index of every article is at the bottom.
+Esta página traza el mapa de todo el sitio: cuatro pilares temáticos, las guías dentro de cada uno y las herramientas que las apoyan. Es la forma más rápida de encontrar lo que buscas, y al final encontrarás un índice completo de todos los artículos.

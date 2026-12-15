@@ -1,7 +1,7 @@
 ---
-title: "Investment"
-description: "Data-driven investing: ETF strategy, automated dashboards, backtesting, and portfolio tracking. Build a repeatable investment system instead of guessing."
+title: "Inversión"
+description: "Inversión basada en datos: estrategia con ETF, paneles automatizados, backtesting y seguimiento de cartera. Construye un sistema de inversión repetible en lugar de adivinar."
 category: investment
 ---
 
-Investment decisions are better when they are driven by data, rules, and automation — not emotion. This pillar covers ETF strategy, automated portfolio tracking, and the dashboards that keep your holdings visible in real time.
+Las decisiones de inversión son mejores cuando las guían los datos, las reglas y la automatización, no la emoción. Este pilar cubre la estrategia con ETF, el seguimiento automatizado de carteras y los paneles que mantienen tus posiciones visibles en tiempo real.
