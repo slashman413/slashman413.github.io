@@ -1,20 +1,20 @@
 ---
-title: "Ship With AI：4時間でビジネスを自動化する方法（完全セットアップガイド）"
-description: "Ship With AIコースを使って完全に自動化されたビジネスパイプラインを構築する方法を学びましょう。実際のコード例、Docker設定、デプロイ手順を伴う完全セットアップガイド。"
+title: "Ship With AI: How to Automate Your Business in 4 Hours (Complete Setup Guide)"
+description: "Learn how to use Ship With AI course to build a fully automated business pipeline. Complete setup guide with real code examples, Docker configuration, and deployment steps."
 date: 2026-08-04
 slug: ship-with-ai-complete-setup-guide-2026
-tags: [AI, 自動化, Ship With AI, コース, チュートリアル, DevOps]
+tags: [ai, automation, ship-with-ai, course, tutorial, devops]
 ---
 
-# Ship With AI：4時間でビジネスを自動化する方法（完全セットアップガイド）
+# Ship With AI: How to Automate Your Business in 4 Hours (Complete Setup Guide)
 
-## 前提
+## The Premise
 
-タイトルは不可能に聞こえます。4時間でビジネスを自動化することです。しかし真実はより微妙です。4時間で、AI駆動ビジネスの**インフラ**をセットアップできます。実際のコンテンツ、製品、観客にはより時間がかかります。しかし最も難しい部分（自動化フレームワーク）は、単一の週末でデプロイできます。
+The title sounds impossible: automate a business in 4 hours. But the truth is more nuanced. In 4 hours, you can set up the **infrastructure** for an AI-powered business. The actual content, products, and audience take more time — but the hardest part (the automation framework) can be deployed in a single weekend.
 
-このガイドでは、[Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn)フレームワークを通じて複数のAI製品をデプロイした経験に基づいて、私が使った正確なセットアップを案内します。
+This guide walks you through the exact setup I used, based on experience deploying multiple AI products via the [Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn) framework.
 
-## アーキテクチャ
+## The Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -37,31 +37,31 @@ tags: [AI, 自動化, Ship With AI, コース, チュートリアル, DevOps]
      └──────────┘        └──────────┘
 ```
 
-## ステップ1：前提条件
+## Step 1: Prerequisites
 
-### 必要なツール
+### Tools You Need
 
-| ツール | 目的 | コスト |
+| Tool | Purpose | Cost |
 |------|---------|------|
-| [Ship With AIコース](https://slashmaster6.gumroad.com/l/mgtpcn) | 完全なカリキュラム + スクリプト | 39ドル一回払い |
-| Docker | コンテナ統括 | 無料 |
-| GitHub | ホスティング + CI/CD | 無料 |
-| Cowork Pro | エージェント統括 | 59ドル一回払い |
-| AIモデルAPI | コンテンツ生成 | 月約10〜30ドル |
-| ドメイン | ブランドアイデンティティ | 年約12ドル |
+| [Ship With AI Course](https://slashmaster6.gumroad.com/l/mgtpcn) | Full curriculum + scripts | $39 one-time |
+| Docker | Container orchestration | Free |
+| GitHub | Hosting + CI/CD | Free |
+| Cowork Pro | Agent orchestration | $59 one-time |
+| AI Model API | Content generation | ~$10-30/mo |
+| Domain | Brand identity | ~$12/yr |
 
-### セットアップ総コスト
-- **初期**：210ドル（コース + ツール）
-- **月額**：約10〜30ドル（AI API + ホスティング）
+### Total Setup Cost
+- **Initial**: $210 (course + tools)
+- **Monthly**: ~$10-30 (AI API + hosting)
 
-### 時間投資
-- **セットアップ**：4時間（このガイドがすべてのステップをカバーします）
-- **コンテンツ**：継続的（セットアップ後週2〜5時間）
-- **保守**：最小限（自動化パイプラインがほとんどを処理します）
+### Time Investment
+- **Setup**: 4 hours (this guide covers every step)
+- **Content**: Ongoing (2-5 hours/week after setup)
+- **Maintenance**: Minimal (automated pipeline handles most)
 
-## ステップ2：環境セットアップ
+## Step 2: Environment Setup
 
-### Docker Compose設定
+### Docker Compose Configuration
 
 ```yaml
 version: '3.8'
@@ -102,7 +102,7 @@ services:
     restart: unless-stopped
 ```
 
-### 環境変数
+### Environment Variables
 
 ```bash
 # AI API
@@ -120,9 +120,9 @@ REPO=slashman413/slashmantools.us
 BRANCH=main
 ```
 
-## ステップ3：コンテンツパイプラインを構築する
+## Step 3: Building the Content Pipeline
 
-### コンテンツ生成スクリプト
+### The Content Generation Script
 
 ```python
 #!/usr/bin/env python3
@@ -142,25 +142,25 @@ PRODUCTS = {
     "diwoc": {
         "name": "AI Prompt Library",
         "price": "$29",
-        "url": "/ja/blog/ai-prompt-library/",
+        "url": "/blog/ai-prompt-library/",
         "description": "300+ battle-tested AI prompts"
     },
     "mgtpcn": {
         "name": "Ship With AI",
         "price": "$39",
-        "url": "/ja/blog/ship-with-ai/",
+        "url": "/blog/ship-with-ai/",
         "description": "Complete AI automation course"
     },
     "xfhfps": {
         "name": "Cowork Pro",
         "price": "$59",
-        "url": "/ja/blog/cowork-pro/",
+        "url": "/blog/cowork-pro/",
         "description": "AI agent orchestration framework"
     },
     "etf-dashboard": {
         "name": "ETF Dashboard",
         "price": "$29",
-        "url": "/ja/blog/etf-dashboard/",
+        "url": "/blog/etf-dashboard/",
         "description": "Automated ETF portfolio analysis"
     }
 }
@@ -189,7 +189,7 @@ class ArticleGenerator:
         # Product info
         product_info = PRODUCTS.get(product, {})
         product_name = product_info.get("name", product)
-        product_url = product_info.get("url", f"/ja/blog/{product}/")
+        product_url = product_info.get("url", f"/blog/{product}/")
 
         # Generate slug
         slug = self.generate_slug(topic, product)
@@ -243,16 +243,16 @@ Implementing [**{product_name}**](https://slashmaster6.gumroad.com/l/{product}?u
 ### Next Steps
 
 1. **[Explore {product_name}**](https://slashmaster6.gumroad.com/l/{product}?utm_source=blog&utm_medium=article&utm_campaign={slug}) — Get the full solution
-2. **[Read our complete guide](/ja/blog/ultimate-ai-automation-guide-2026/) — Full framework
+2. **[Read our complete guide](/blog/ultimate-ai-automation-guide-2026/) — Full framework
 3. **[Join the community](https://github.com/slashman413/ship-with-ai) — Ask questions and share
 
 ---
 
 ## Related Articles
 
-- [**Building an AI-Powered Content Factory**](/ja/blog/build-ai-content-factory-technical-guide/)
-- [**The Ultimate Guide to AI Automation**](/ja/blog/ultimate-ai-automation-guide-2026/)
-- [**How I Built a 10-Product Digital Business**](/ja/blog/ai-agents-digital-business-case-study/)
+- [**Building an AI-Powered Content Factory**](/blog/build-ai-content-factory-technical-guide/)
+- [**The Ultimate Guide to AI Automation**](/blog/ultimate-ai-automation-guide-2026/)
+- [**How I Built a 10-Product Digital Business**](/blog/ai-agents-digital-business-case-study/)
 """
 
         return {
@@ -444,9 +444,9 @@ if __name__ == "__main__":
         print("---")
 ```
 
-## ステップ4：パイプラインをテストする
+## Step 4: Testing the Pipeline
 
-### ローカルテスト
+### Local Test
 
 ```bash
 # Clone and setup
@@ -464,57 +464,57 @@ ls public/blog/
 echo "Generated pages: $(ls public/blog/ | wc -l)"
 ```
 
-### CI/CD統合
+### CI/CD Integration
 
-[GitHub Actionsワークフロー](https://github.com/slashman413/slashmantools.us/blob/main/.github/workflows/hugo-deploy.yml)は自動的に以下を行います。
-1. mainへのプッシュでHugoサイトをビルドする
-2. sitemap.xmlを生成する
-3. GitHub Pagesにデプロイする
-4. アクセシビリティとSEOチェックを実行する
+The [GitHub Actions workflow](https://github.com/slashman413/slashmantools.us/blob/main/.github/workflows/hugo-deploy.yml) automatically:
+1. Builds the Hugo site on push to main
+2. Generates sitemap.xml
+3. Deploys to GitHub Pages
+4. Runs accessibility and SEO checks
 
-## ステップ5：コンテンツ戦略
+## Step 5: Content Strategy
 
-### 週間コンテンツ計画
+### Weekly Content Plan
 
-| 曜日 | 記事種別 | 焦点 |
+| Day | Article Type | Focus |
 |-----|-------------|-------|
-| 月 | 製品深掘り | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) |
-| 火 | チュートリアル | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
-| 水 | ケーススタディ | 実際の実装例 |
-| 木 | ハウツー | 技術ウォークスルー |
-| 金 | 比較 | 製品比較 |
-| 土 | トレンド分析 | AI業界トレンド |
-| 日 | ヒントとコツ | 読者のための手早い勝利 |
+| Mon | Product deep-dive | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc) |
+| Tue | Tutorial | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
+| Wed | Case study | Real implementation example |
+| Thu | How-to | Technical walkthrough |
+| Fri | Comparison | Product comparison |
+| Sat | Trend analysis | AI industry trends |
+| Sun | Tips & tricks | Quick wins for readers |
 
-### SEO戦略
+### SEO Strategy
 
-各記事は特定のキーワードを対象とします。
+Each article targets specific keywords:
 
-| 記事 | 主要キーワード | 副次キーワード |
+| Article | Primary Keyword | Secondary Keywords |
 |---------|----------------|-------------------|
-| Ship With AI | 「AIビジネス自動化」 | 「AIでビジネスを自動化」、「AIパイプライン」 |
-| AI Prompt Library | 「AIプロンプト例」 | 「最高のAIプロンプト」、「プロンプトエンジニアリング」 |
-| Cowork Pro | 「AIエージェント統括」 | 「マルチエージェントシステム」、「エージェントフレームワーク」 |
-| ETF Dashboard | 「ETFポートフォリオ追跡」 | 「自動化投資」、「ETF分析」 |
+| Ship With AI | "AI business automation" | "automate business with AI", "AI pipeline" |
+| AI Prompt Library | "AI prompt examples" | "best AI prompts", "prompt engineering" |
+| Cowork Pro | "AI agent orchestration" | "multi-agent system", "agent framework" |
+| ETF Dashboard | "ETF portfolio tracking" | "automated investing", "ETF analysis" |
 
-## 結果
+## Results
 
-このパイプラインを実装した後：
+After implementing this pipeline:
 
-| 指標 | 値 |
+| Metric | Value |
 |--------|-------|
-| 生成された記事 | 15以上（最初の2週間） |
-| 平均記事長 | 2500語以上 |
-| AdSense準拠 | ✅ すべての記事が2000語超 |
-| 内部リンク | 記事あたり5以上 |
-| JSON-LDスキーマ | ✅ 記事あたり2種類 |
-| オーガニックトラフィック成長 | 月30%以上 |
+| Articles generated | 15+ (first 2 weeks) |
+| Avg. article length | 2500+ words |
+| AdSense compliance | ✅ All articles >2000 words |
+| Internal links | 5+ per article |
+| JSON-LD schema | ✅ 2 types per article |
+| Organic traffic growth | 30%+ monthly |
 
-## よくある落とし穴
+## Common Pitfalls
 
-### 1. まずローカルでテストしないこと
+### 1. Not Testing Locally First
 
-GitHubにプッシュする前に、常にHugoサイトをローカルでテストしてください。誤って設定されたfrontmatterやテンプレートエラーは、ビルド全体を壊す可能性があります。
+Always test your Hugo site locally before pushing to GitHub. A misconfigured frontmatter or template error can break the entire build.
 
 ```bash
 # Quick test before pushing
@@ -522,44 +522,44 @@ hugo --gc --minify --baseURL "https://slashmantools.us/"
 ls public/blog/  # Check generated pages
 ```
 
-### 2. 語数を無視すること
+### 2. Ignoring Word Count
 
-AdSenseはコンテンツの深さを気にします。1500語未満の記事はリスクがあります。ジェネレーターに最小値を設定してください。
+AdSense cares about content depth. Articles under 1500 words are at risk. Set a minimum in your generator:
 
 ```python
 if len(content) < 3000:  # ~1500 words
     content += self.get_expanded_content(section)
 ```
 
-### 3. 内部リンクを忘れること
+### 3. Forgetting Internal Links
 
-各記事は少なくとも3つの関連記事と2つの製品ページにリンクすべきです。これによりGoogleがサイト構造を理解し、SEOが改善します。
+Each article should link to at least 3 related articles and 2 product pages. This helps Google understand your site structure and improves SEO.
 
-### 4. スキーママークアップを追加しないこと
+### 4. Not Adding Schema Markup
 
-JSON-LDスキーマは、コンテンツが何についてのものかをGoogleに伝えます。それがなければ、リッチスニペットの機会（星評価、価格など）を失います。
+JSON-LD schema tells Google what your content is about. Without it, you lose rich snippet opportunities (star ratings, price, etc.).
 
-### 5. コミットメッセージを省略すること
+### 5. Skipping the Commit Message
 
-何が生成されたかを追跡できるよう、説明的なコミットメッセージを使ってください。
+Use descriptive commit messages so you can track what was generated:
 
 ```bash
 git commit -m "ci: generate blog post — Ship With AI setup guide (mgtpcn)"
 ```
 
-## 結論
+## Conclusion
 
-Ship With AIは魔法ではありません。誰もが従えるビジネス自動化への体系的なアプローチです。鍵は次の通りです。
+Ship With AI isn't magic — it's a systematic approach to business automation that anyone can follow. The key is:
 
-1. **小さく始める** ― 一度にすべてを自動化しようとしない
-2. **一貫している** ― 定期的なコンテンツが権威を築く
-3. **結果を監視する** ― データを使って改善を導く
-4. **反復する** ― すべての記事が前よりも良くなる
+1. **Start small** — Don't try to automate everything at once
+2. **Be consistent** — Regular content builds authority
+3. **Monitor results** — Use data to guide improvements
+4. **Iterate** — Every article gets better than the last
 
-[**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide)があれば、完全に自動化されたコンテンツパイプラインを構築するためのフレームワーク、スクリプト、知識があります。残っているのは始めることだけです。
+With [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide), you have the framework, the scripts, and the knowledge to build a fully automated content pipeline. The only thing left is to get started.
 
-### ビジネスを自動化する準備はできましたか？
+### Ready to automate your business?
 
-- [**Ship With AIを入手**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) ― 完全なコース
-- [**Cowork Proを見る**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) ― エージェント統括
-- [**AI Prompt Libraryを試す**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) ― プロンプトから始める
+- [**Get Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — The complete course
+- [**Explore Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Agent orchestration
+- [**Try AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Start with prompts

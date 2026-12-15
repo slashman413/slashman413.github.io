@@ -6,8 +6,8 @@ slug: "cowork-pro"
 tags: [ai, agents, automation, orchestration, mcp, saas, cowpro]
 draft: false
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
-product_price: "59"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
+product_price: "19"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
 product_category: "Software > AI Tools"
@@ -35,7 +35,7 @@ AIエージェントを1つ動かすのは簡単です。10個を——異なる
 
 **Cowork Pro**はまさにそれを解決します。ファイルシステムベースの**MCPサーバー**とWebダッシュボードで、Claude Code、Antigravity（AGY）、Hermes、そしてあらゆるローカル／リモートモデルなど、複数プラットフォームのAIエージェントを一つの画面で調整できます。ここでは、その機能、対象ユーザー、そして2026年に$59の価格に見合うかどうかを、深く実践的にレビューします。
 
-👉 [**GumroadでCowork Proを今すぐ入手（$59）**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**GumroadでCowork Proを今すぐ入手（$59）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## Cowork Proとは？
 
@@ -85,7 +85,7 @@ COWORK_URL=http://<host>:6868 HOST=<you> node cowork/deploy/remote-brain-client.
 
 ライブのCPU/GPU/メモリ/温度メトリクス、未完了タスクと名簿のカウンター、ディスパッチャーの現在のチェーン、アクティビティフィード。ヘッドレスなマシンではブラウザでダッシュボードを実行し、デスクトップではピン留めしたタブに置いておきます。
 
-👉 [**統括を始めよう — Cowork Proを購入（$59）**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**統括を始めよう — Cowork Proを購入（$59）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## Cowork Proは誰向け？
 
@@ -116,7 +116,7 @@ Cowork ProはGumroadで**$59の買い切り**です。サブスクリプショ�
 
 **評価**：3つ以上のAIエージェントを日常的に動かす人には価値があります。週末にセットアップすれば、月曜にはエージェントが受信トレイではなくキューからタスクを受け取るようになります。
 
-👉 [**GumroadでCowork Proを購入 — $59買い切り**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**GumroadでCowork Proを購入 — $59買い切り**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ---
 

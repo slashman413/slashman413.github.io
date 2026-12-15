@@ -478,7 +478,7 @@ echo "Generated pages: $(ls public/blog/ | wc -l)"
 
 | 日 | 文章類型 | 焦點 |
 |-----|-------------|-------|
-| 週一 | 產品深入 | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) |
+| 週一 | 產品深入 | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc) |
 | 週二 | 教學 | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
 | 週三 | 案例研究 | 真實實作範例 |
 | 週四 | 如何做 | 技術逐步說明 |
@@ -561,5 +561,5 @@ Ship With AI 不是魔法——它是任何人都能遵循的事業自動化系�
 ### 準備自動化你的事業嗎？
 
 - [**取得 Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — 完整課程
-- [**探索 Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Agent 編排
+- [**探索 Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Agent 編排
 - [**Try AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Start with prompts

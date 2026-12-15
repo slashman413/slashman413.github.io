@@ -56,7 +56,7 @@ Pythonスクリプトをいじってカスタムオーケストレーション�
 
 壊れたPythonスクリプトやインフラの頭痛に悩むのはやめましょう。自動化されたデジタルビジネスを支える本番対応フレームワークを入手してください。
 
-[**Cowork Proフレームワークを入手**](https://slashmaster6.gumroad.com/l/cowork-pro?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-comparison-2026) - 2026年の完全なマルチエージェントツールキット。
+[**Cowork Proフレームワークを入手**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-comparison-2026) - 2026年の完全なマルチエージェントツールキット。
 
 ---
 

@@ -464,6 +464,6 @@ Cowork Pro 不只是另一个 AI 包装。它是为真实事业工作负载打�
 
 准备自动化你的事业吗？
 
-- [**取得 Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) — 今天开始自动化
+- [**取得 Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc) — 今天开始自动化
 - [**试试 Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn) — 学习框架
 - [**加入社区**](https://github.com/slashman413/cowork) — 取得支持

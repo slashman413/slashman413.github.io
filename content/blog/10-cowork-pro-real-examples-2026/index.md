@@ -464,6 +464,6 @@ Cowork Pro isn't just another AI wrapper. It's a production framework built for 
 
 Ready to automate your business?
 
-- [**Get Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) — Start automating today
+- [**Get Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc) — Start automating today
 - [**Try Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn) — Learn the framework
 - [**Join the community**](https://github.com/slashman413/cowork) — Get support

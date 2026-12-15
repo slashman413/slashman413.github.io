@@ -6,7 +6,7 @@ slug: "ai-starter"
 draft: false
 schema: "ProductReview"
 tags: [ai, bundle, beginners, prompts, learning, course]
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-AIS"
@@ -33,7 +33,7 @@ sitemap:
 
 Starting with AI in 2026 is overwhelming: dozens of tools, endless tutorials, and no clear path from "curious" to "competent." The **AI Developer Stack Bundle** solves that with a curated package — a foundation course, a 100+ prompt library, and practical guides — designed to take a complete beginner to real AI skills in one purchase. Here is our hands-on review of the **$79** bundle.
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
 
 ## What's Inside
 
@@ -63,6 +63,6 @@ The bundle combines everything a beginner needs to get from zero to productive:
 
 At **$79**, the AI Developer Stack Bundle prices itself as a complete solution rather than a single course — and that is exactly what it delivers. If you want to skip the months of random tutorials and start with a structured, all-in-one kit, this is the package to start with in 2026.
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
 
 *Ready to go beyond the basics? Level up with the [AI Course](/blog/ai-course/) for advanced applied skills, or the [AI Developer Stack Bundle](/blog/ai-dev-stack/) for the full development toolchain.*

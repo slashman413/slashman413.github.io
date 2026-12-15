@@ -14,7 +14,7 @@ author: "Wayne Chang"
 
 到了 2026 年，AI 自動化早已不是流行口號，而是每一間成功數位企業的骨幹。不論你是一人創業者、小型團隊，還是正在成長的新創公司，懂得如何運用 AI 工具與框架，往往就是卡在手工作業、與順利擴大規模之間的關鍵差別。
 
-這篇文章會深入介紹 [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)——不只談它能做什麼，更談它如何融入一套真正能在正式環境運作的完整 AI 商業管線。
+這篇文章會深入介紹 [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)——不只談它能做什麼，更談它如何融入一套真正能在正式環境運作的完整 AI 商業管線。
 
 這些工作流程是我們經過好幾個月真實上線使用，不斷建置、測試與調整出來的。每一個範例、每一個數字、每一項建議，都來自實際經驗，不是理論，也不是行銷文案。
 
@@ -187,11 +187,11 @@ python3 scripts/test_pipeline.py
 這些數字來自實際的正式環境部署，不是行銷預測。
 ## 結論
 
-這篇文章的核心洞見很簡單：只要有對的框架，加上確實執行的紀律，AI 自動化就能發揮作用。[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms) 提供的正是這個框架。
+這篇文章的核心洞見很簡單：只要有對的框架，加上確實執行的紀律，AI 自動化就能發揮作用。[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms) 提供的正是這個框架。
 
 ### 下一步該做什麼
 
-1. **[取得 AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms) - $199 一次性付款
+1. **[取得 AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms) - $199 一次性付款
 2. **[探索我們的相關指南](/blog/ultimate-ai-automation-guide-2026/) - 完整框架與教學
 3. **[加入我們的社群](https://github.com/slashman413) - 取得支援並分享你的經驗
 

@@ -4,8 +4,8 @@ description: "AI 開發者工具組整合本地 LLM 部署、AI 應用開發框�
 date: 2026-08-02
 slug: ai-dev-stack
 tags: [ai, development, tools, bundle, deployment, llm]
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
-product_price: "79"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
+product_price: "199"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
 product_category: "Software > Developer Tools"
@@ -39,7 +39,7 @@ sitemap:
 <li>真實故障排除手冊</li>
 <li>終身更新與社群支援</li>
     </ul>
-    <a href="https://slashmaster6.gumroad.com/l/nulyms?utm_source=slashmantools&utm_medium=product-page&utm_campaign=ai-dev-stack" target="_blank" rel="noopener" class="cta-button">
+    <a href="https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=product-page&utm_campaign=ai-dev-stack" target="_blank" rel="noopener" class="cta-button">
       立即購買 $79 →
     </a>
   </div>

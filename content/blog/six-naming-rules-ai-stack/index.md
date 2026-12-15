@@ -7,7 +7,7 @@ slug: "six-naming-rules-ai-stack"
 author: "Wayne Chang"
 tags: ["naming", "ai-stack", "conventions", "maintenance", "bundles"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -107,11 +107,11 @@ There is a second payoff when the bundle is sold or handed over. Naming is what 
 2. Run the collision check above on your current tree and fix the top hits — usually `config.yaml`, `run.py`, `utils.py`, `main.py` and a `templates/` directory.
 3. Create `NAMING.md` with two lists: the names marked frozen, and the single scratch namespace where renaming is free.
 4. Rename one seam file to a version-free name and move the version inside the file. Update both sides in the same commit.
-5. If you would rather start from pieces that already follow these rules, the AI Developer Stack Bundle — prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together — is $79 USD one-time at https://slashmaster6.gumroad.com/l/nulyms.
+5. If you would rather start from pieces that already follow these rules, the AI Developer Stack Bundle — prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together — is $79 USD one-time at https://slashmaster6.gumroad.com/l/everything-bundle.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=six-naming-rules-ai-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=six-naming-rules-ai-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

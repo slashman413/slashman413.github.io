@@ -464,6 +464,6 @@ Cowork Pro no es solo otro envoltorio de IA. Es un framework de producción cons
 
 ¿Listo para automatizar tu negocio?
 
-- [**Consigue Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps): empieza a automatizar hoy
+- [**Consigue Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc): empieza a automatizar hoy
 - [**Prueba Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn): aprende el framework
 - [**Únete a la comunidad**](https://github.com/slashman413/cowork): obtén soporte

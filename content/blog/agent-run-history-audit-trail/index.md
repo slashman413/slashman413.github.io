@@ -7,7 +7,7 @@ slug: "agent-run-history-audit-trail"
 author: "Wayne Chang"
 tags: ["ai-agents", "audit-trail", "observability", "automation", "run-history"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -158,11 +158,11 @@ Reconcile in this order: hash the file and compare it to the artifact hash in th
 2. Run the zero-changed-artifacts query daily for a week and read the results. You will find at least one agent that has been reporting success into an empty file.
 3. Rebuild one recent run by hand using the five steps above, and write down every place the record was silent. That list is your schema backlog.
 4. Put the trust order in writing wherever your team handles incidents: artifact, then run record, then dashboard. When they disagree, open the file first.
-5. If run history is scattered across cron jobs and shell scripts, Cowork Pro ($59 USD, one-time) is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is available at https://slashmaster6.gumroad.com/l/xfhfps.
+5. If run history is scattered across cron jobs and shell scripts, Cowork Pro ($59 USD, one-time) is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is available at https://slashmaster6.gumroad.com/l/cqruyc.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=agent-run-history-audit-trail) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=agent-run-history-audit-trail) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

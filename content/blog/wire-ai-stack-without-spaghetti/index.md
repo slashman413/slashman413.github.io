@@ -7,7 +7,7 @@ slug: "wire-ai-stack-without-spaghetti"
 author: "Wayne Chang"
 tags: ["prompt-library", "agent-framework", "deployment", "architecture"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -154,11 +154,11 @@ Three symptoms mean the seam has already moved: a prompt that grows an `if` bloc
 2. Rename one prompt file to the `<task>.<variant>.v<N>.md` pattern and add the matching frontmatter `id`. Do it for the one prompt you edit most, not all of them at once.
 3. Move every retry, fallback and tool call out of prompt text and into the agent module, then delete the instruction from the file.
 4. Add `prompts_required` to your deploy config and make the build fail when a referenced prompt version is missing.
-5. If you would rather start from a stack that already keeps these layers apart, the AI Developer Stack Bundle ($79, one-time) bundles a prompt library, agent framework, deployment tooling and tutorials pre-configured to work together; it is a download from https://slashmaster6.gumroad.com/l/nulyms. For the wider picture of where automation fits, the [automation guide](/blog/ultimate-ai-automation-guide-2026/) is a reasonable next read.
+5. If you would rather start from a stack that already keeps these layers apart, the AI Developer Stack Bundle ($79, one-time) bundles a prompt library, agent framework, deployment tooling and tutorials pre-configured to work together; it is a download from https://slashmaster6.gumroad.com/l/everything-bundle. For the wider picture of where automation fits, the [automation guide](/blog/ultimate-ai-automation-guide-2026/) is a reasonable next read.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=wire-ai-stack-without-spaghetti) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=wire-ai-stack-without-spaghetti) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

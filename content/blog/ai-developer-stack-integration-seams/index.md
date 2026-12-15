@@ -7,7 +7,7 @@ slug: "ai-developer-stack-integration-seams"
 author: "Wayne Chang"
 tags: ["ai-agents", "developer-tools", "configuration", "deployment", "versioning"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -137,7 +137,7 @@ The failure modes this prevents are boring and expensive. A renamed variable rai
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-developer-stack-integration-seams) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-developer-stack-integration-seams) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

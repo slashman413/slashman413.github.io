@@ -7,7 +7,7 @@ slug: "ai-literacy-skills-before-tools"
 author: "Wayne Chang"
 tags: ["ai-literacy", "prompting", "automation", "beginners", "evaluation"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "49"
 product_brand: "Slashman Tools"
 product_sku: "SMT-AIS"
@@ -131,7 +131,7 @@ If you would rather start from prepared material than assemble it yourself, the 
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-literacy-skills-before-tools) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-literacy-skills-before-tools) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
 
 ## Related reading
 

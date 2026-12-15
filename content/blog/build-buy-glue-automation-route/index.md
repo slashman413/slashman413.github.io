@@ -8,7 +8,7 @@ slug: "build-buy-glue-automation-route"
 author: "Wayne Chang"
 tags: ["automation", "build-vs-buy", "maintenance", "lock-in", "tooling"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -114,7 +114,7 @@ Build locks you in the opposite way. No vendor can raise prices or deprecate the
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=build-buy-glue-automation-route) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=build-buy-glue-automation-route) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

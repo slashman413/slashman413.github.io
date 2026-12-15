@@ -464,6 +464,6 @@ Cowork Proは単なる別のAIラッパーではありません。実際のビ�
 
 ビジネスを自動化する準備はできましたか？
 
-- [**Cowork Proを入手**](https://slashmaster6.gumroad.com/l/xfhfps) — 今日から自動化を始めましょう
+- [**Cowork Proを入手**](https://slashmaster6.gumroad.com/l/cqruyc) — 今日から自動化を始めましょう
 - [**Ship With AIを試す**](https://slashmaster6.gumroad.com/l/mgtpcn) — フレームワークを学びましょう
 - [**コミュニティに参加**](https://github.com/slashman413/cowork) — サポートを受けましょう

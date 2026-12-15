@@ -5,7 +5,7 @@ lastmod: 2026-11-23
 date: 2026-08-02
 slug: ai-starter
 tags: [ai, bundle, beginners, prompts, learning]
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-AST"
@@ -42,7 +42,7 @@ sitemap:
 <li>從入門到進階的學習路徑</li>
 <li>一次購買，永久使用</li>
     </ul>
-    <a href="https://slashmaster6.gumroad.com/l/nulyms?utm_source=slashmantools&utm_medium=product-page&utm_campaign=ai-starter" target="_blank" rel="noopener" class="cta-button">
+    <a href="https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=product-page&utm_campaign=ai-starter" target="_blank" rel="noopener" class="cta-button">
       立即購買 $79 →
     </a>
   </div>

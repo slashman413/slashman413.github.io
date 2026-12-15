@@ -5,8 +5,8 @@ description: "Cowork Pro 是一套多代理 AI 協調框架，內建 MCP 伺服�
 slug: "cowork-pro"
 draft: false
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
-product_price: "59"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
+product_price: "19"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
 product_category: "Software > AI Tools"
@@ -23,7 +23,7 @@ sitemap:
 
 **Cowork Pro** 正是為了解決這個問題而生。它是一套基於檔案系統的 **MCP 伺服器** 加上網頁儀表板，讓你可以從單一視窗協調來自多個平台的 AI 代理——Claude Code、Antigravity (AGY)、Hermes，以及任何本地或遠端模型。以下是我對它的功能、適合對象，以及 2026 年這 $59 到底值不值得的深入評測。
 
-👉 [**立即在 Gumroad 購買 Cowork Pro（$59）**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**立即在 Gumroad 購買 Cowork Pro（$59）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## 什麼是 Cowork Pro？
 
@@ -73,7 +73,7 @@ COWORK_URL=http://<host>:6868 HOST=<you> node cowork/deploy/remote-brain-client.
 
 即時 CPU/GPU/記憶體/溫度指標、任務與名冊計數器、派發器目前鏈路、活動訊息流。無頭伺服器上你開瀏覽器看儀表板；桌機上就釘一個分頁。
 
-👉 [**開始編排——購買 Cowork Pro（$59）**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**開始編排——購買 Cowork Pro（$59）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## Cowork Pro 適合誰？
 
@@ -104,7 +104,7 @@ Cowork Pro 在 Gumroad 上 **$59 一次買斷**——沒有月費、沒有按席
 
 **評語**：只要你固定跑 3 個以上的 AI 代理，就值得買。花一個週末設定好，週一起你的代理就是從佇列接任務，而不是從你的收件匣。
 
-👉 [**在 Gumroad 購買 Cowork Pro——$59 一次買斷**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**在 Gumroad 購買 Cowork Pro——$59 一次買斷**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ---
 

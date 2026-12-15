@@ -7,7 +7,7 @@ slug: "multi-agent-dashboard-vs-task-list"
 author: "Wayne Chang"
 tags: ["ai-agents", "orchestration", "tooling", "workflow"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -132,11 +132,11 @@ Three small files get you most of the value: a log you can grep, a routing table
 2. **Add the wrapper this week.** Even if you never adopt a dashboard, the `logs/runs.jsonl` file from the script above answers more questions than any chart.
 3. **Write the gate before the next unattended run.** If you cannot name a single check that should fail, you are not auditing, you are generating.
 4. **Write your routing table as a file,** even if you apply it by hand. It is the artifact that survives a tool change.
-5. **Only then consider a dashboard.** If your peak is four-plus agents and you do read the output, Cowork Pro is a $59 one-time dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history, available at https://slashmaster6.gumroad.com/l/xfhfps. If your peak is one, spend nothing this week and go read the outputs instead.
+5. **Only then consider a dashboard.** If your peak is four-plus agents and you do read the output, Cowork Pro is a $59 one-time dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history, available at https://slashmaster6.gumroad.com/l/cqruyc. If your peak is one, spend nothing this week and go read the outputs instead.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=multi-agent-dashboard-vs-task-list) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=multi-agent-dashboard-vs-task-list) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

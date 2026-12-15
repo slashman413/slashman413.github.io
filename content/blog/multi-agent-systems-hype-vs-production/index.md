@@ -7,7 +7,7 @@ slug: "multi-agent-systems-hype-vs-production"
 author: "Wayne Chang"
 tags: ["multi-agent", "orchestration", "llmops", "evaluation", "ai-agents"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -134,7 +134,7 @@ My honest maturity read: single agent plus tools is production-ready; a supervis
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-systems-hype-vs-production) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-systems-hype-vs-production) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

@@ -478,7 +478,7 @@ El [flujo de trabajo de GitHub Actions](https://github.com/slashman413/slashmant
 
 | Día | Tipo de artículo | Enfoque |
 |-----|-------------|-------|
-| Lun | Análisis profundo de producto | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) |
+| Lun | Análisis profundo de producto | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc) |
 | Mar | Tutorial | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
 | Mié | Caso de estudio | Ejemplo real de implementación |
 | Jue | Cómo hacerlo | Recorrido técnico |
@@ -561,5 +561,5 @@ Con [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog
 ### ¿Listo para automatizar tu negocio?
 
 - [**Consigue Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide): el curso completo
-- [**Explora Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide): orquestación de agentes
+- [**Explora Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide): orquestación de agentes
 - [**Prueba AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide): empieza con prompts

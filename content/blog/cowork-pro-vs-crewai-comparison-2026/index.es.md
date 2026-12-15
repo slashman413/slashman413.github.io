@@ -56,7 +56,7 @@ Sin embargo, si tu objetivo es construir un negocio digital rentable y quieres u
 
 Deja de luchar con scripts de Python rotos y dolores de cabeza de infraestructura. Consigue el framework listo para producción que impulsa los negocios digitales automatizados.
 
-[**Consigue el framework Cowork Pro**](https://slashmaster6.gumroad.com/l/cowork-pro?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-comparison-2026): el kit de herramientas multiagente completo para 2026.
+[**Consigue el framework Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-comparison-2026): el kit de herramientas multiagente completo para 2026.
 
 ---
 

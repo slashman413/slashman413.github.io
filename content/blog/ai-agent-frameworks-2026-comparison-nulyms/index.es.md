@@ -14,7 +14,7 @@ author: "Wayne Chang"
 
 En 2026, la automatización con IA ya no es una palabra de moda: es la columna vertebral de todo negocio digital exitoso. Ya seas un emprendedor en solitario, un equipo pequeño o una startup en crecimiento, entender cómo aprovechar las herramientas y los frameworks de IA puede marcar la diferencia entre luchar con procesos manuales y escalar con eficiencia.
 
-Este artículo aborda [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) en profundidad: no solo qué hace, sino cómo encaja en un pipeline de negocio completo impulsado por IA que realmente funciona en producción.
+Este artículo aborda [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) en profundidad: no solo qué hace, sino cómo encaja en un pipeline de negocio completo impulsado por IA que realmente funciona en producción.
 
 Hemos construido, probado y refinado estos flujos de trabajo durante muchos meses de uso real en producción. Cada ejemplo, cada número y cada recomendación proviene de la experiencia real, no de la teoría ni de textos de marketing.
 
@@ -188,11 +188,11 @@ Estos números provienen de despliegues reales en producción, no de proyeccione
 
 ## Conclusión
 
-La idea clave de este artículo es simple: la automatización con IA funciona cuando tienes el framework adecuado y la disciplina para ejecutar. [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) proporciona ese framework.
+La idea clave de este artículo es simple: la automatización con IA funciona cuando tienes el framework adecuado y la disciplina para ejecutar. [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) proporciona ese framework.
 
 ### Qué hacer a continuación
 
-1. **[Consigue AI Developer Stack](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms)**: pago único de $79
+1. **[Consigue AI Developer Stack](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms)**: pago único de $79
 2. **[Explora nuestras guías relacionadas](/es/blog/ultimate-ai-automation-guide-2026/)**: frameworks y tutoriales completos
 3. **[Únete a nuestra comunidad](https://github.com/slashman413)**: obtén soporte y comparte tu experiencia
 

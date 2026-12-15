@@ -7,7 +7,7 @@ slug: "solo-consultant-intake-follow-up"
 author: "Wayne Chang"
 tags: ["automation", "consulting", "intake", "follow-up", "workflow"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "49"
 product_brand: "Slashman Tools"
 product_sku: "SMT-AIS"
@@ -149,7 +149,7 @@ A quieter break came earlier. The normalizer filled `budget_band` with `10k_to_2
 
 ## Get AI Starter Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=solo-consultant-intake-follow-up) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=solo-consultant-intake-follow-up) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
 
 ## Related reading
 

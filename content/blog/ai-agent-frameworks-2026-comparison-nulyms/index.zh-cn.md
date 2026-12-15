@@ -14,7 +14,7 @@ author: "Wayne Chang"
 
 2026 年，AI 自动化不再只是流行词——它是每个成功数字事业的骨干。无论你是一人创业者、小型团队，还是成长中的初创公司，理解如何运用 AI 工具与框架，决定了你是在手动流程中挣扎，还是能高效地扩展。
 
-本文深入探讨 [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) ——不只是它做什么，而是它如何融入一条真正在生产环境运作的完整 AI 驱动事业流水线。
+本文深入探讨 [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) ——不只是它做什么，而是它如何融入一条真正在生产环境运作的完整 AI 驱动事业流水线。
 
 我们在许多个月的真实生产环境使用中，打造、测试并改进了这些工作流。每个示例、每个数字、每项建议都来自实际经验——不是理论或营销文案。
 
@@ -187,11 +187,11 @@ python3 scripts/test_pipeline.py
 这些数字来自实际的生产环境部署，不是营销预测。
 ## 结论
 
-本文的关键洞察很简单：当你有正确的框架与执行的纪律时，AI 自动化就会奏效。 [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) 提供了那个框架。
+本文的关键洞察很简单：当你有正确的框架与执行的纪律时，AI 自动化就会奏效。 [**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) 提供了那个框架。
 
 ### 下一步做什么
 
-1. **[Get AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) - $79 一次性付费
+1. **[Get AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) - $79 一次性付费
 2. **[探索我们相关指南](/zh-cn/blog/ultimate-ai-automation-guide-2026/) - 完整框架与教学
 3. **[加入我们的社区](https://github.com/slashman413) - 获取支持并分享你的经验
 

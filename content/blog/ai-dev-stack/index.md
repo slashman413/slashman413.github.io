@@ -9,8 +9,8 @@ slug: "ai-dev-stack"
 draft: false
 schema: "Product"
 tags: [ai, development, tools, bundle, deployment, llm]
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
-product_price: "79"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
+product_price: "199"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
 product_category: "Software > Developer Tools"
@@ -38,9 +38,9 @@ sitemap:
 
 Building an AI product in 2026 is rarely blocked by model intelligence. It stalls at the **seams between tools**: unversioned prompts drifting out of sync with code, agents looping without guardrails, Docker deployments breaking between localhost and staging, and zero visibility into why a response failed or what it cost.
 
-This guide breaks down every layer of the modern **AI developer stack**, compares the top tools side by side so you can pick the right setup for your team size, and reviews how our pre-wired [**AI Developer Stack Bundle ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms) compares against piecemeal assembly and enterprise platforms.
+This guide breaks down every layer of the modern **AI developer stack**, compares the top tools side by side so you can pick the right setup for your team size, and reviews how our pre-wired [**AI Developer Stack Bundle ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms) compares against piecemeal assembly and enterprise platforms.
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79 — One-Time)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79 — One-Time)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
 
 ---
 
@@ -162,7 +162,7 @@ observability:
 
 ## What's Inside the AI Developer Stack Bundle ($79)
 
-The [**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms) packages the four layers that consume the most repetitive engineering time into one cohesive download:
+The [**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms) packages the four layers that consume the most repetitive engineering time into one cohesive download:
 
 ### 1. Unified Prompt Library & Specification Framework
 Production-tested prompt templates paired with structured specification workflows (including patterns from our [Grill-Me Prompt & Interaction Specification Design](/blog/grill-me-spec-design/)). Instead of guessing prompt phrasing or debugging ambiguous agent instructions, you start with modular templates designed for deterministic JSON output, code review, and multi-step reasoning.
@@ -188,4 +188,4 @@ Structured tracing patterns to log prompts, model versions, latency, token spend
 - [Best Practices for AI Software Development](/blog/best-practices-ai-software-development-guide-nulyms/) — Production architecture patterns for AI-powered teams
 - [AI Starter Bundle Guide](/blog/ai-starter/) — Looking for a non-coding beginner path instead? Start here
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79 — One-Time)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79 — One-Time)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)

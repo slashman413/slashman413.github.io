@@ -26,14 +26,14 @@ One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.
   Turns complex prompts into production-ready, multi-agent workflows. Stop wrestling with syntax: the builder generates a validated DAG plus the Python project that runs it.
 - **[Ship With AI — $39](https://slashmaster6.gumroad.com/l/mgtpcn)**
   A 4-hour, no-code course: the exact blueprint we use to automate hours of manual work, from first workflow to a running automated pipeline.
-- **[Cowork Pro — $59](https://slashmaster6.gumroad.com/l/xfhfps)**
+- **[Cowork Pro — $59](https://slashmaster6.gumroad.com/l/cqruyc)**
   One workspace to manage your team's autonomous AI agents: schedule tasks, dispatch workflows, and review artifacts without leaving the platform.
 
 ## Developer tooling & LLM infrastructure
 
 - **[DGX Spark Deployment Kit — $79](https://slashmaster6.gumroad.com/l/bppdqp)**
   Run two LLMs on one DGX Spark (GB10) without OOM-killing it: the configs and a 9-incident playbook from a GB10 serving a vLLM + SGLang pair.
-- **[AI Developer Stack Bundle — $79](https://slashmaster6.gumroad.com/l/nulyms)**
+- **[AI Developer Stack Bundle — $79](https://slashmaster6.gumroad.com/l/everything-bundle)**
   Orchestrate, ship, and host: the complete developer bundle — the exact templates we use to launch SaaS-grade AI applications faster.
 
 ## Finance & dashboards

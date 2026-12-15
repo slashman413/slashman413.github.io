@@ -7,7 +7,7 @@ slug: "agent-output-handle-verification-rule"
 author: "Wayne Chang"
 tags: ["ai-agents", "verification", "automation", "orchestration", "workflow"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -152,11 +152,11 @@ One more failure worth naming: a valid handle can point at the wrong artifact. T
 2. Write the gate script for your three most common artifact types. File, URL, database row. Run it manually against the last five agent reports you accepted and see which ones fail. Fix nothing yet, just count.
 3. Rewrite one acceptance check so it reads the artifact instead of the claim. Replace "agent confirmed sent" with a provider API lookup on the message ID.
 4. Put the question on the team wall: does this check read the artifact, or the description of it?
-5. If you are tracking several agents by hand across a shared drive, a dashboard with task routing and run history saves the bookkeeping. Cowork Pro is a one-time $59 download at https://slashmaster6.gumroad.com/l/xfhfps that does exactly that. It does not replace the check, but it gives the check a place to live.
+5. If you are tracking several agents by hand across a shared drive, a dashboard with task routing and run history saves the bookkeeping. Cowork Pro is a one-time $59 download at https://slashmaster6.gumroad.com/l/cqruyc that does exactly that. It does not replace the check, but it gives the check a place to live.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=agent-output-handle-verification-rule) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=agent-output-handle-verification-rule) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

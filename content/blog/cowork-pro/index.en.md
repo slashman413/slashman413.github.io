@@ -7,8 +7,8 @@ slug: "cowork-pro"
 tags: [ai, agents, automation, orchestration, mcp, saas, cowpro]
 draft: false
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
-product_price: "59"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
+product_price: "19"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
 product_category: "Software > AI Tools"
@@ -38,7 +38,7 @@ Running one AI agent is easy. Running ten — across different models, machines,
 
 > **🎁 Free sample:** see a real validated multi-agent workflow and the Python project generated from it — [download the free AI Workflow Builder sample](#free-sample-cta).
 
-👉 [**Get Cowork Pro on Gumroad now ($59)**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**Get Cowork Pro on Gumroad now ($59)**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## What Is Cowork Pro?
 
@@ -88,7 +88,7 @@ Workflows define ordered steps with dependencies — the orchestrator splits a b
 
 Live CPU/GPU/memory/temperature metrics, open-task and roster counters, the dispatcher's current chain, and an activity feed. On a headless box you run the dashboard in a browser; on a desktop you keep it in a pinned tab.
 
-👉 [**Start orchestrating — buy Cowork Pro ($59)**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**Start orchestrating — buy Cowork Pro ($59)**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## Who Is Cowork Pro For?
 
@@ -119,7 +119,7 @@ If you have outgrown single-agent workflows, Cowork Pro is the missing control p
 
 **Verdict**: worth it for anyone running 3+ AI agents on a regular basis. Set it up over a weekend, and by Monday your agents are taking tasks from a queue instead of from your inbox.
 
-👉 [**Buy Cowork Pro on Gumroad — $59 one-time**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**Buy Cowork Pro on Gumroad — $59 one-time**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ---
 

@@ -103,7 +103,7 @@ The tool landscape is noisy, and the "right" answer is boring: **start with the 
 1. **Does your existing software do it?** Email software has drip campaigns. Your CRM has templates. Your spreadsheet has formulas. Use them first.
 2. **Do you need an integration layer?** Only when data must move between systems automatically do you need Zapier/Make/n8n-class tools. One integration at a time.
 3. **Do you need AI judgment inside the flow?** (Summarizing, classifying, drafting, deciding.) That is where a workflow builder or LLM API enters. If the step is deterministic — always the same transformation — a plain integration is cheaper and more reliable than AI.
-4. **Is the process long-running and autonomous?** (A week-long content operation, a research project with monitoring.) Then you want a task-orchestration system like [Cowork Pro](https://slashmaster6.gumroad.com/l/cowork-pro) rather than a linear workflow.
+4. **Is the process long-running and autonomous?** (A week-long content operation, a research project with monitoring.) Then you want a task-orchestration system like [Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc) rather than a linear workflow.
 
 A rule of thumb on budget: if the tool costs more per month than the hours it saves you per month (at your own hourly rate), it is a hobby, not infrastructure. Most small businesses should land at $30-80/month total for their entire automation stack.
 
@@ -129,6 +129,6 @@ Keep a one-page scorecard. Two workflows that each save 3 hours a week and hold 
 
 ## Next steps
 
-- Start with the [AI Workflow Builder ($99)](https://slashmaster6.gumroad.com/l/ai-workflow-builder) — one-time purchase, includes the free sample workflow — or cover orchestration, shipping and hosting with the [AI Developer Stack Bundle ($79)](https://slashmaster6.gumroad.com/l/ai-dev-stack).
+- Start with the [AI Workflow Builder ($99)](https://slashmaster6.gumroad.com/l/ai-workflow-builder) — one-time purchase, includes the free sample workflow — or cover orchestration, shipping and hosting with the [AI Developer Stack Bundle ($79)](https://slashmaster6.gumroad.com/l/everything-bundle).
 - Read the [ultimate AI automation guide](/blog/ultimate-ai-automation-guide-2026/) for the bigger picture, and [solopreneur automation](/blog/solopreneur-ai-automation-2026-guide/) for the one-person perspective.
 - Need the specific tools ranked? See [best AI tools for small business in 2026](/blog/best-ai-tools-small-business-2026/).

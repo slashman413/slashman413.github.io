@@ -7,7 +7,7 @@ slug: "specialist-agents-vs-one-general-agent"
 author: "Wayne Chang"
 tags: ["ai-agents", "orchestration", "multi-agent", "prompting", "workflow-design"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -132,11 +132,11 @@ One honest caveat: a general agent will not reliably catch its own mistakes in t
 2. List the verification oracles per step. Any proposed role without its own machine-runnable check is coordinator overhead wearing a job title; fold it back into the main agent.
 3. Start with one agent and add a second only when you can name both the boundary and the check that sits on it. Two agents is a commitment, not a starting point.
 4. Log one JSONL file per run with agent id, input artifact hash, output artifact hash and exit status. That single habit makes the multi-agent version debuggable instead of mysterious.
-5. If you are already juggling several agents across projects and cannot say which run produced which file, Cowork Pro is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is $59 USD, one-time, and downloads from https://slashmaster6.gumroad.com/l/xfhfps.
+5. If you are already juggling several agents across projects and cannot say which run produced which file, Cowork Pro is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is $59 USD, one-time, and downloads from https://slashmaster6.gumroad.com/l/cqruyc.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=specialist-agents-vs-one-general-agent) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=specialist-agents-vs-one-general-agent) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

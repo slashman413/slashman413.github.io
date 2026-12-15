@@ -56,7 +56,7 @@ author: "Wayne Chang"
 
 別再與壞掉的 Python 腳本和基礎設施頭痛問題搏鬥了。取得驅動自動化數位事業的可上線框架。
 
-[**取得 Cowork Pro 框架**](https://slashmaster6.gumroad.com/l/cowork-pro?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-comparison-2026) - 2026 年完整的多代理工具組。
+[**取得 Cowork Pro 框架**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-comparison-2026) - 2026 年完整的多代理工具組。
 
 ---
 

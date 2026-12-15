@@ -6,7 +6,7 @@ slug: "ai-starter"
 draft: false
 schema: "ProductReview"
 tags: [ai, bundle, beginners, prompts, learning, course]
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-AIS"
@@ -33,7 +33,7 @@ sitemap:
 
 Empezar con la IA en 2026 es abrumador: decenas de herramientas, tutoriales interminables y ninguna ruta clara de «curioso» a «competente». El **paquete AI Developer Stack** lo resuelve con un paquete curado —un curso de fundamentos, una biblioteca de más de 100 prompts y guías prácticas— diseñado para llevar a un principiante absoluto a habilidades reales de IA en una sola compra. Aquí tienes nuestra reseña práctica del paquete de **$79**.
 
-👉 [**Consigue el paquete AI Developer Stack en Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
+👉 [**Consigue el paquete AI Developer Stack en Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
 
 ## Qué incluye
 
@@ -63,6 +63,6 @@ El paquete combina todo lo que un principiante necesita para pasar de cero a pro
 
 Por **$79**, el paquete AI Developer Stack se posiciona como una solución completa en lugar de un solo curso, y eso es exactamente lo que entrega. Si quieres saltarte los meses de tutoriales aleatorios y empezar con un kit estructurado y todo en uno, este es el paquete con el que empezar en 2026.
 
-👉 [**Consigue el paquete AI Developer Stack en Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
+👉 [**Consigue el paquete AI Developer Stack en Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=lapcqb)
 
 *¿Listo para ir más allá de lo básico? Sube de nivel con el [curso de IA](/es/blog/ai-course/) para habilidades aplicadas avanzadas, o con el [paquete AI Developer Stack](/es/blog/ai-dev-stack/) para la cadena completa de herramientas de desarrollo.*

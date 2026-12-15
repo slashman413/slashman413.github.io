@@ -7,7 +7,7 @@ slug: "change-discipline-multi-layer-stacks"
 author: "Wayne Chang"
 tags: ["devops", "change-management", "ai-stacks", "testing", "versioning"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -149,11 +149,11 @@ Notice what is absent: prose about intent, and examples of every call site. Both
 2. Write one seam test before your next change, and watch it pass against the current code before you touch anything. A test you write afterward is documentation with extra steps.
 3. Add a revert-note template to your PR template. Make it mergeable only if every touched layer has a recorded value, including config, model IDs and pinned prompt IDs.
 4. Bump contract versions on shape changes only, and wire the bump into the neighbor's seam test so the two move together.
-5. If you would rather start from a stack where the seams are already named, the AI Developer Stack Bundle is $79 one-time at https://slashmaster6.gumroad.com/l/nulyms: a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together. You still owe it a dependency map, but the edges are at least drawn for you.
+5. If you would rather start from a stack where the seams are already named, the AI Developer Stack Bundle is $79 one-time at https://slashmaster6.gumroad.com/l/everything-bundle: a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together. You still owe it a dependency map, but the edges are at least drawn for you.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=change-discipline-multi-layer-stacks) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=change-discipline-multi-layer-stacks) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

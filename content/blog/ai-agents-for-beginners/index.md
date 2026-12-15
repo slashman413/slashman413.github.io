@@ -106,4 +106,4 @@ For most small businesses, 80% of wins come from workflows with a couple of agen
 
 - Practice with the [free workflow sample](#free-sample-cta), then scale with the [AI Workflow Builder](https://slashmaster6.gumroad.com/l/ai-workflow-builder).
 - Read [how to design multi-agent workflows](/blog/designing-multi-agent-ai-workflows-guide/) and the [agent frameworks comparison](/blog/ai-agent-frameworks-2026-comparison-nulyms/).
-- If your first "agent" is really a long-running operation, look at [Cowork Pro](https://slashmaster6.gumroad.com/l/cowork-pro) — a task-based multi-agent server for exactly that.
+- If your first "agent" is really a long-running operation, look at [Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc) — a task-based multi-agent server for exactly that.

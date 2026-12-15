@@ -144,7 +144,7 @@ Our library is a carefully curated, constantly updated collection of battle-test
 
 ### Premium Workflows and Toolkits on Gumroad
 
-For developers, technical founders, and engineering teams ready to take their productivity to the absolute limit, we offer premium, production-ready systems. Head over to our [Gumroad store](https://slashman.gumroad.com/) to explore our advanced products.
+For developers, technical founders, and engineering teams ready to take their productivity to the absolute limit, we offer premium, production-ready systems. Head over to our [Gumroad store](https://slashmaster6.gumroad.com/) to explore our advanced products.
 
 One of our flagship offerings is the **Cowork Pro** framework. This isn't a toy or a simple wrapper API; it is a robust, enterprise-grade multi-agent orchestration system designed to run entirely on your local hardware (ensuring total privacy) or deployed in the cloud. With Cowork Pro, you can configure extremely powerful slash commands that trigger entire teams of specialized AI agents. Imagine typing a single command and having one agent research a third-party API, another agent write the integration code, a third agent write the exhaustive documentation, and a final agent deploy the changes to a staging server for your review. 
 

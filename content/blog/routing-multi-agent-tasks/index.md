@@ -7,7 +7,7 @@ slug: "routing-multi-agent-tasks"
 author: "Wayne Chang"
 tags: ["ai-agents", "routing", "orchestration", "automation"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -140,11 +140,11 @@ If one agent holds most of the runs, routing is decoration. If the default fires
 2. Replace agent names with capabilities in the router, then put every rule in one ordered file where the first match wins and each rule carries a written reason.
 3. Give your strongest agent a capability ceiling, an explicit `max_concurrent`, and an overflow policy of either queue or spill.
 4. Log route and reason on every dispatch, and read the run history once a week for pass rate per route and how often the default fired.
-5. If you would rather keep routing and run history in a dashboard than in a YAML file plus a grep, Cowork Pro is a $59 one-time dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is available at https://slashmaster6.gumroad.com/l/xfhfps.
+5. If you would rather keep routing and run history in a dashboard than in a YAML file plus a grep, Cowork Pro is a $59 one-time dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is available at https://slashmaster6.gumroad.com/l/cqruyc.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=routing-multi-agent-tasks) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=routing-multi-agent-tasks) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

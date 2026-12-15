@@ -7,7 +7,7 @@ slug: "upgrade-one-layer-ai-stack"
 author: "Wayne Chang"
 tags: ["ai-stack", "change-control", "prompts", "versioning", "testing"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -147,11 +147,11 @@ Plan around the asymmetry. Model and framework reverts are cheap because they ar
 4. Add the lock-file diff to your review checklist: a prompt or model change without a matching lock-file change gets sent back.
 5. Swap the smallest layer first, usually the model ID, and leave the prompt set untouched for a week before you change that too.
 
-If you would rather start from pieces that are already pinned to each other, the AI Developer Stack Bundle ($79, one-time) is a prompt library, agent framework, deployment tooling and tutorials pre-configured to work together, available at https://slashmaster6.gumroad.com/l/nulyms. The routine above still applies to it: the bundle removes the setup work, not the need to test your own seams.
+If you would rather start from pieces that are already pinned to each other, the AI Developer Stack Bundle ($79, one-time) is a prompt library, agent framework, deployment tooling and tutorials pre-configured to work together, available at https://slashmaster6.gumroad.com/l/everything-bundle. The routine above still applies to it: the bundle removes the setup work, not the need to test your own seams.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=upgrade-one-layer-ai-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=upgrade-one-layer-ai-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

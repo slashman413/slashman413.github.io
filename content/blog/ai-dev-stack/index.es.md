@@ -6,8 +6,8 @@ slug: "ai-dev-stack"
 draft: false
 schema: "Product"
 tags: [ai, development, tools, bundle, deployment, llm]
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
-product_price: "79"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
+product_price: "199"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
 product_category: "Software > Developer Tools"
@@ -31,7 +31,7 @@ sitemap:
 
 Building an AI product in 2026 means assembling a dozen tools: a prompt strategy, a development framework, deployment infrastructure, monitoring, and the knowledge to glue it all together. The **AI Developer Stack Bundle** packages that entire toolchain — plus the tutorials to use it — into one complete, ready-to-use download. Here is our hands-on review of why this $79 bundle is the definitive AI development stack for serious builders.
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
 
 ## Unified Prompt Library & Framework
 
@@ -62,4 +62,4 @@ Unlike enterprise platforms that lock you into a costly monthly subscription, or
 - [Best Practices for AI Software Development](/blog/best-practices-ai-software-development-guide-nulyms/)
 - [AI Starter Bundle Guide](/blog/ai-starter/)
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)

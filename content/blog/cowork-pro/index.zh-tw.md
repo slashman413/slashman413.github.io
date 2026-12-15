@@ -4,8 +4,8 @@ description: "Cowork Pro 是功能強大的多智能體 AI 編排框架，提供
 date: 2026-08-02
 slug: cowork-pro
 tags: [ai, agents, automation, orchestration, mcp, saas]
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
-product_price: "59"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
+product_price: "19"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
 product_category: "Software > AI Tools"
@@ -39,7 +39,7 @@ sitemap:
 <li>任務追蹤與結果匯報</li>
 <li>API 可擴展設計</li>
     </ul>
-    <a href="https://slashmaster6.gumroad.com/l/xfhfps?utm_source=slashmantools&utm_medium=product-page&utm_campaign=cowork-pro" target="_blank" rel="noopener" class="cta-button">
+    <a href="https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=product-page&utm_campaign=cowork-pro" target="_blank" rel="noopener" class="cta-button">
       立即購買 $59 →
     </a>
   </div>

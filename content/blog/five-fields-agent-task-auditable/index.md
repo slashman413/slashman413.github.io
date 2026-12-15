@@ -7,7 +7,7 @@ slug: "five-fields-agent-task-auditable"
 author: "Wayne Chang"
 tags: ["ai-agents", "task-design", "automation", "audit", "run-history"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -131,11 +131,11 @@ Omit a field and the task becomes a guess with a prompt attached. Keep all five 
 4. Pick one row from the failure table and write it into the task, including a maximum runtime. A task with no timeout is a task that can hang all weekend.
 5. Query last week's runs for two lists: tasks with no verification, and tasks whose destination is a chat channel. Fix the second list first.
 
-If you would rather not maintain the schema and the run history by hand, Cowork Pro is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is a one-time $59 USD and downloads from https://slashmaster6.gumroad.com/l/xfhfps. The reason it is relevant here is the run history, not the routing: it is the part that makes the five fields pay off.
+If you would rather not maintain the schema and the run history by hand, Cowork Pro is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. It is a one-time $59 USD and downloads from https://slashmaster6.gumroad.com/l/cqruyc. The reason it is relevant here is the run history, not the routing: it is the part that makes the five fields pay off.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=five-fields-agent-task-auditable) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=five-fields-agent-task-auditable) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

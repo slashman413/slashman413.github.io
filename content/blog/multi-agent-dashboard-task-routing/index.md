@@ -7,7 +7,7 @@ slug: "multi-agent-dashboard-task-routing"
 author: "Wayne Chang"
 tags: ["ai-agents", "orchestration", "task-routing", "observability", "automation"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/xfhfps"
+product_url: "https://slashmaster6.gumroad.com/l/cqruyc"
 product_price: "59"
 product_brand: "Slashman Tools"
 product_sku: "SMT-CWP"
@@ -143,7 +143,7 @@ Cowork Pro is a $59 one-time dashboard for organising and orchestrating multiple
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-dashboard-task-routing) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-dashboard-task-routing) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

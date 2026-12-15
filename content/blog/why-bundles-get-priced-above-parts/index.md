@@ -7,7 +7,7 @@ slug: "why-bundles-get-priced-above-parts"
 author: "Wayne Chang"
 tags: ["pricing", "bundles", "ai-tools", "maintenance", "product-strategy"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -103,11 +103,11 @@ The line to draw for yourself: a bundle premium is defensible while the bundle's
 2. Ask two questions before paying: what versions were verified together and on what date, and how long updates are included. A seller who cannot answer both is selling a discount, not a bundle.
 3. Put the verification date on your calendar next to the provider's deprecation page. When either moves, re-check the bundle before you build on it.
 4. Keep a pin file in your repo so drift shows up in a diff instead of in production. It is the same habit that makes [versioning a template](/blog/selling-a-feishu-template-product/) survivable.
-5. If you want a head start on a stack that is already wired together, the AI Developer Stack Bundle is $79 one-time and packages a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together. It is available at https://slashmaster6.gumroad.com/l/nulyms, and you should apply the same test as to any bundle: ask what was verified, and when.
+5. If you want a head start on a stack that is already wired together, the AI Developer Stack Bundle is $79 one-time and packages a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together. It is available at https://slashmaster6.gumroad.com/l/everything-bundle, and you should apply the same test as to any bundle: ask what was verified, and when.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=why-bundles-get-priced-above-parts) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=why-bundles-get-priced-above-parts) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

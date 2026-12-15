@@ -14,7 +14,7 @@ author: "Wayne Chang"
 
 2026年、AI自動化はもはやバズワードではありません。成功するあらゆるデジタルビジネスの背骨です。ソロプレナーであれ、小さなチームであれ、成長中のスタートアップであれ、AIツールとフレームワークをどう活用するかを理解することが、手作業のプロセスに苦しむか、効率的にスケールするかの分かれ目になります。
 
-この記事では、[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)を深く掘り下げます。単に何をするかだけでなく、本番環境で実際に機能する完全なAI駆動のビジネスパイプラインにどう組み込まれるかまで解説します。
+この記事では、[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)を深く掘り下げます。単に何をするかだけでなく、本番環境で実際に機能する完全なAI駆動のビジネスパイプラインにどう組み込まれるかまで解説します。
 
 私たちは何か月にもわたる実際の本番運用を通じて、これらのワークフローを構築し、テストし、磨き上げてきました。すべての例、すべての数字、すべての推奨は、理論やマーケティングコピーではなく、実際の経験から来ています。
 
@@ -152,11 +152,11 @@ python3 scripts/test_pipeline.py
 
 ## まとめ
 
-この記事の重要な洞察はシンプルです。AI自動化は、適切なフレームワークと実行する規律があるときに機能します。[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)はそのフレームワークを提供します。
+この記事の重要な洞察はシンプルです。AI自動化は、適切なフレームワークと実行する規律があるときに機能します。[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)はそのフレームワークを提供します。
 
 ### 次にやること
 
-1. **[AI Developer Stackを入手する](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)** - $199の一回限りの支払い
+1. **[AI Developer Stackを入手する](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-trends-2026-working-next-nulyms)** - $199の一回限りの支払い
 2. **[関連ガイドを探索する](/ja/blog/ultimate-ai-automation-guide-2026/)** - 完全なフレームワークとチュートリアル
 3. **[コミュニティに参加する](https://github.com/slashman413)** - サポートを受け、経験を共有する
 

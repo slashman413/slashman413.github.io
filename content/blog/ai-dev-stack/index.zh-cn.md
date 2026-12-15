@@ -6,8 +6,8 @@ slug: "ai-dev-stack"
 draft: false
 schema: "ProductReview"
 tags: [ai, development, tools, bundle, deployment, llm]
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
-product_price: "79"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
+product_price: "199"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
 product_category: "Software > Developer Tools"
@@ -33,7 +33,7 @@ sitemap:
 
 Building an AI product in 2026 means assembling a dozen tools: a prompt strategy, a development framework, deployment infrastructure, monitoring, and the knowledge to glue it all together. The **AI Developer Stack Bundle** packages that entire toolchain — plus the tutorials to use it — into one download. Here is our hands-on review of the **$79** bundle.
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
 
 ## What's Inside
 
@@ -63,6 +63,6 @@ The bundle covers the full lifecycle of an AI project, from first commit to prod
 
 At **$79**, the AI Developer Stack Bundle is aimed squarely at developers who want a complete, integrated AI toolchain without weeks of assembly and research. If you are building AI products in 2026, having a battle-tested stack — prompt library, framework, deployment and monitoring — is worth the price of the bundle many times over.
 
-👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
+👉 [**Get the AI Developer Stack Bundle on Gumroad ($79)**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=seo&utm_campaign=nulyms)
 
 *Pair it with the [DGX Spark Deployment Kit](/blog/dgx-spark-kit/) to run your models on your own hardware, or start smaller with the [AI Starter Bundle](/blog/ai-starter/).*

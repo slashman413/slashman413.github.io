@@ -7,7 +7,7 @@ slug: "bundle-vs-diy-ai-dev-stack"
 author: "Wayne Chang"
 tags: ["ai-dev-stack", "automation", "developer-tools", "prompt-library", "deployment"]
 schema: "ProductReview"
-product_url: "https://slashmaster6.gumroad.com/l/nulyms"
+product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
 product_price: "79"
 product_brand: "Slashman Tools"
 product_sku: "SMT-ADS"
@@ -31,7 +31,7 @@ A pre-wired bundle shortens the first run because the pieces are already expecte
 
 A DIY stack gives you control, but the first run is a sequence of integration tasks. You choose the prompt store, agent runtime, deployment target, and test harness. Each choice adds configuration. The work is not only writing code; it is making the layers agree on inputs, outputs, error handling, and observability.
 
-For example, our own [AI Developer Stack Bundle](https://slashmaster6.gumroad.com/l/nulyms) is not a hosted repo you clone. It is a single download from Gumroad, `ai-developer-stack-bundle.zip` (about 160 KB), and it unpacks to three folders:
+For example, our own [AI Developer Stack Bundle](https://slashmaster6.gumroad.com/l/everything-bundle) is not a hosted repo you clone. It is a single download from Gumroad, `ai-developer-stack-bundle.zip` (about 160 KB), and it unpacks to three folders:
 
 ```text
 nulyms_bundle/
@@ -114,7 +114,7 @@ Do these this week:
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/nulyms?utm_source=blog&utm_medium=article&utm_campaign=bundle-vs-diy-ai-dev-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=bundle-vs-diy-ai-dev-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 
