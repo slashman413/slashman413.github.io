@@ -1,38 +1,38 @@
 ---
-title: "How to Launch a Multi-Tenant SaaS in a Weekend — A Next.js 16 Playbook"
-description: "A practical playbook for shipping a multi-tenant SaaS on Next.js 16 in one weekend: tenancy models, auth, billing, deployment, and the mistakes that eat weekends."
+title: "Cómo lanzar un SaaS multiinquilino en un fin de semana: un manual con Next.js 16"
+description: "Un manual práctico para publicar un SaaS multiinquilino con Next.js 16 en un fin de semana: modelos de tenencia, autenticación, facturación, despliegue y los errores que devoran fines de semana."
 date: 2026-08-03
 slug: multi-tenant-saas-nextjs-guide
 tags: [saas, nextjs, development, boilerplate, code, startup]
 ---
 
-# How to Launch a Multi-Tenant SaaS in a Weekend — A Next.js 16 Playbook
+# Cómo lanzar un SaaS multiinquilino en un fin de semana: un manual con Next.js 16
 
-## The Weekend Thesis
+## La tesis del fin de semana
 
-Most SaaS projects die in the two-month window between "great idea" and "first paying customer." The antidote is ruthless scope control: a multi-tenant SaaS with real architecture — isolated customer data, authentication, billing, and a deployable build — can ship in a weekend if you make the right structural choices on Friday night.
+La mayoría de los proyectos SaaS mueren en la ventana de dos meses entre la «gran idea» y el «primer cliente que paga». El antídoto es un control despiadado del alcance: un SaaS multiinquilino con arquitectura real (datos de clientes aislados, autenticación, facturación y una compilación desplegable) puede publicarse en un fin de semana si tomas las decisiones estructurales correctas el viernes por la noche.
 
-This playbook is the one we actually used: the tenancy model, the auth flow, the billing integration, the deployment, and the three mistakes that quietly eat weekends if you do not see them coming.
+Este manual es el que usamos realmente: el modelo de tenencia, el flujo de autenticación, la integración de facturación, el despliegue y los tres errores que devoran fines de semana en silencio si no los ves venir.
 
-## Chapter 1: Choose Your Tenancy Model Before You Write Code
+## Capítulo 1: Elige tu modelo de tenencia antes de escribir código
 
-Multi-tenancy is a data-isolation decision, not a code feature. There are three models, and the choice is nearly impossible to change later:
+La multitenencia es una decisión de aislamiento de datos, no una función de código. Hay tres modelos, y la elección es casi imposible de cambiar después:
 
-1. **Database-per-tenant** — strongest isolation, easiest compliance story, but the most operational overhead (migrations × N).
-2. **Schema-per-tenant** — one database, separate schemas per tenant. Good isolation, but ORM and migration tooling support is patchy.
-3. **Row-level tenancy (shared schema)** — every table carries a `tenant_id`; queries filter by it. The default for 95% of early SaaS: simplest to operate, and the risk — accidentally leaking rows across tenants — is manageable with discipline.
+1. **Base de datos por inquilino**: aislamiento más fuerte, historia de cumplimiento más fácil, pero la mayor carga operativa (migraciones × N).
+2. **Esquema por inquilino**: una base de datos, esquemas separados por inquilino. Buen aislamiento, pero el soporte de herramientas ORM y de migración es irregular.
+3. **Tenencia a nivel de fila (esquema compartido)**: cada tabla lleva un `tenant_id`; las consultas filtran por él. El predeterminado para el 95% de los SaaS tempranos: el más sencillo de operar, y el riesgo (filtrar accidentalmente filas entre inquilinos) es manejable con disciplina.
 
-**The decision rule:** start with row-level tenancy plus a hard rule that *every* query includes the tenant scope. You can graduate to schema/database-per-tenant later for enterprise customers who demand it. Going the other direction — starting with per-tenant databases and consolidating — is a migration you do not want.
+**La regla de decisión:** empieza con tenencia a nivel de fila más una regla dura de que *cada* consulta incluya el ámbito del inquilino. Puedes graduarte a esquema/base de datos por inquilino después para clientes empresariales que lo exijan. Ir en la otra dirección (empezar con bases de datos por inquilino y consolidar) es una migración que no quieres.
 
-### The Tenant ID Discipline
+### La disciplina del ID de inquilino
 
-- Derive the tenant from the authenticated session, never from user input.
-- A small middleware or wrapper that injects the tenant scope into every query.
-- Tests that assert tenant A cannot see tenant B's data — write these on day one, not day ninety.
+- Deriva el inquilino de la sesión autenticada, nunca de la entrada del usuario.
+- Un pequeño middleware o envoltorio que inyecte el ámbito del inquilino en cada consulta.
+- Pruebas que afirmen que el inquilino A no puede ver los datos del inquilino B: escríbelas el primer día, no el día noventa.
 
-### The Minimal Schema Sketch
+### El esquema mínimo
 
-A weekend-scope multi-tenant schema is four tables, and no more:
+Un esquema multiinquilino con alcance de fin de semana son cuatro tablas, y no más:
 
 ```
 users          id, email, password_hash, name, created_at
@@ -41,11 +41,11 @@ memberships    user_id, org_id, role (owner/admin/member)
 invitations    id, org_id, email, role, token, expires_at
 ```
 
-Everything else — projects, posts, settings — hangs off `org_id` and inherits its tenancy. Notice what is deliberately absent: no per-tenant database, no per-tenant schema, no ORM gymnastics. The whole tenancy model fits on one page of schema, which is exactly the size a tenancy model should be when you are trying to ship in a weekend. If your tenancy design needs a diagram with more than four boxes, it is too big.
+Todo lo demás (proyectos, publicaciones, ajustes) cuelga de `org_id` y hereda su tenencia. Observa lo que está deliberadamente ausente: sin base de datos por inquilino, sin esquema por inquilino, sin gimnasia ORM. Todo el modelo de tenencia cabe en una página de esquema, que es exactamente el tamaño que debe tener un modelo de tenencia cuando intentas publicar en un fin de semana. Si tu diseño de tenencia necesita un diagrama con más de cuatro cajas, es demasiado grande.
 
-## Chapter 2: The App Router Structure That Scales
+## Capítulo 2: La estructura App Router que escala
 
-Next.js 16's App Router gives you the layout for multi-tenancy almost for free — if you structure routes around the tenant boundary. Two patterns dominate:
+El App Router de Next.js 16 te da la estructura para la multitenencia casi gratis, si organizas las rutas alrededor del límite del inquilino. Dominan dos patrones:
 
 ```
 # Subdomain-per-tenant (e.g., acme.yourapp.com)
@@ -62,87 +62,87 @@ app/
     ...
 ```
 
-Subdomains feel more "SaaS" and isolate cookies nicely, but they complicate local development and wildcard TLS. Path-based tenancy keeps everything in one origin — simpler cookies, simpler auth, simpler deploy — and is the right default for a weekend launch. You can add per-tenant domains later via a lookup table that maps custom domains to tenant slugs.
+Los subdominios se sienten más «SaaS» y aíslan bien las cookies, pero complican el desarrollo local y el TLS comodín. La tenencia basada en ruta mantiene todo en un solo origen (cookies más sencillas, autenticación más sencilla, despliegue más sencillo) y es el predeterminado correcto para un lanzamiento de fin de semana. Puedes añadir dominios por inquilino después mediante una tabla de búsqueda que mapee dominios personalizados a slugs de inquilino.
 
-### Server Components Change the Rules
+### Los Server Components cambian las reglas
 
-With React Server Components, most data access happens on the server — which is a gift for tenancy: the tenant scope lives in server middleware, and only serialized, already-filtered data ever reaches the client. Keep an explicit server-only boundary (e.g., a `server/` directory that client components cannot import) so the tenant filter cannot be bypassed.
+Con React Server Components, la mayoría del acceso a datos ocurre en el servidor, lo cual es un regalo para la tenencia: el ámbito del inquilino vive en el middleware del servidor, y solo datos serializados y ya filtrados llegan al cliente. Mantén un límite explícito solo-servidor (p. ej., un directorio `server/` que los componentes cliente no puedan importar) para que el filtro de inquilino no pueda saltarse.
 
-## Chapter 3: Auth — The Part Everyone Rushes
+## Capítulo 3: Autenticación, la parte que todo el mundo acelera
 
-Authentication is where weekend projects bleed into week two. The pragmatic stack:
+La autenticación es donde los proyectos de fin de semana sangran hasta la segunda semana. El stack pragmático:
 
-1. **Managed auth** (NextAuth/Auth.js or a hosted auth provider) — sessions, OAuth, and password flows handled; you keep the tenant mapping.
-2. **Session ↔ tenant binding** — the session carries the user; the user row carries the active tenant; the layout validates membership on every request.
-3. **Invitations** — one invite flow (email link → accept → membership row) pays for itself the first time a founder wants to add a teammate.
+1. **Autenticación gestionada** (NextAuth/Auth.js o un proveedor de autenticación alojado): sesiones, OAuth y flujos de contraseña resueltos; tú conservas el mapeo de inquilinos.
+2. **Vinculación sesión ↔ inquilino**: la sesión lleva al usuario; la fila del usuario lleva el inquilino activo; el layout valida la membresía en cada solicitud.
+3. **Invitaciones**: un flujo de invitación (enlace por correo → aceptar → fila de membresía) se amortiza la primera vez que un fundador quiere añadir a un compañero.
 
-The two rules that prevent the classic auth bugs: **never trust client-side state for authorization** (server-validate membership on every route), and **scope session invalidation to tenant changes** (leaving a tenant must kill the old session's access instantly).
+Las dos reglas que previenen los errores clásicos de autenticación: **nunca confíes en el estado del lado cliente para la autorización** (valida la membresía en el servidor en cada ruta) y **limita la invalidación de sesión a los cambios de inquilino** (salir de un inquilino debe matar al instante el acceso de la sesión anterior).
 
-## Chapter 4: Billing — Stripe in the Afternoon
+## Capítulo 4: Facturación, Stripe en una tarde
 
-Billing does not need to be custom — it needs to be integrated. The standard shape:
+La facturación no necesita ser personalizada: necesita estar integrada. La forma estándar:
 
-- **Stripe Checkout** for signup → creates a customer + subscription.
-- **Webhook endpoint** (`checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`) that updates your `organizations` table.
-- **Entitlements** — plan tier stored on the org row; feature flags read it server-side.
+- **Stripe Checkout** para el registro → crea un cliente + suscripción.
+- **Endpoint de webhook** (`checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`) que actualiza tu tabla `organizations`.
+- **Derechos (entitlements)**: nivel de plan almacenado en la fila de la organización; las banderas de función lo leen en el servidor.
 
-The webhook is the part that gets hacked together wrong: **verify the signature** (Stripe sends a signature header — check it or your billing can be forged), and **make the handler idempotent** (webhooks retry; processing the same event twice must be harmless). Store the event ID in your DB to deduplicate.
+El webhook es la parte que se monta mal a toda prisa: **verifica la firma** (Stripe envía un encabezado de firma: compruébalo o tu facturación puede falsificarse) y **haz el manejador idempotente** (los webhooks reintentan; procesar el mismo evento dos veces debe ser inofensivo). Guarda el ID del evento en tu base de datos para deduplicar.
 
-## Chapter 5: Deployment — One Weekend, One Command
+## Capítulo 5: Despliegue, un fin de semana, un comando
 
-A deployable SaaS on day two beats a perfect SaaS on day thirty. The target architecture:
+Un SaaS desplegable el segundo día supera a un SaaS perfecto el día treinta. La arquitectura objetivo:
 
-1. **Postgres database** — managed (or a solid self-host), with migrations checked into the repo.
-2. **The app** — built with `next build` and served as a Node server (the App Router needs a server for SSR and API routes; a static export will not work for a real SaaS).
-3. **Migrations in CI** — run `prisma migrate deploy` (or equivalent) in the deploy pipeline, before the new build goes live.
-4. **Environment secrets** — database URL, auth secret, Stripe keys in the platform's secret store; never in the repo.
+1. **Base de datos Postgres**: gestionada (o un autoalojamiento sólido), con migraciones registradas en el repositorio.
+2. **La aplicación**: compilada con `next build` y servida como servidor Node (el App Router necesita un servidor para SSR y rutas API; una exportación estática no funcionará para un SaaS real).
+3. **Migraciones en CI**: ejecuta `prisma migrate deploy` (o equivalente) en el pipeline de despliegue, antes de que la nueva compilación salga en vivo.
+4. **Secretos de entorno**: URL de la base de datos, secreto de autenticación, claves de Stripe en el almacén de secretos de la plataforma; nunca en el repositorio.
 
-### The Weekend Deployment Checklist
+### La lista de verificación de despliegue del fin de semana
 
-- [ ] `next build` passes cleanly
-- [ ] Migrations run in CI on deploy
-- [ ] Health check endpoint (e.g., `/api/health`) that touches the database
-- [ ] Stripe webhook endpoint reachable from the internet (test mode first)
-- [ ] A smoke test: sign up → create org → invite user → upgrade plan
+- [ ] `next build` pasa limpiamente
+- [ ] Las migraciones se ejecutan en CI al desplegar
+- [ ] Endpoint de comprobación de salud (p. ej., `/api/health`) que toca la base de datos
+- [ ] Endpoint de webhook de Stripe alcanzable desde internet (primero en modo de prueba)
+- [ ] Una prueba de humo: registrarse → crear organización → invitar usuario → mejorar plan
 
-## Day Two: The First Improvements
+## Día dos: las primeras mejoras
 
-You shipped. Do not let the second weekend turn into architecture season — the next round of work should be the highest-leverage *product* improvements, in this order:
+Ya publicaste. No dejes que el segundo fin de semana se convierta en temporada de arquitectura: la siguiente ronda de trabajo deberían ser las mejoras de *producto* de mayor apalancamiento, en este orden:
 
-1. **Tenant-isolation tests in CI** — the single most valuable thing you can add. A test suite that proves tenant A cannot read tenant B's data makes every future feature safe to build. Run it on every pull request.
-2. **The 80/20 admin panel** — a minimal admin to view orgs, plans, and revenue; you will need it the first time a customer emails you.
-3. **Onboarding flow** — signup → first project → invite teammate, measured. Abandonment data here is worth more than any feature idea.
-4. **Observability** — request logs, error tracking, and uptime alerts. You cannot fix what you cannot see, and "the weekend SaaS" becomes "the business" exactly when you can see it failing.
+1. **Pruebas de aislamiento de inquilinos en CI**: lo más valioso que puedes añadir. Un conjunto de pruebas que demuestre que el inquilino A no puede leer los datos del inquilino B hace segura cada función futura. Ejecútalo en cada pull request.
+2. **El panel de administración 80/20**: un admin mínimo para ver organizaciones, planes e ingresos; lo necesitarás la primera vez que un cliente te escriba.
+3. **Flujo de incorporación**: registro → primer proyecto → invitar compañero, medido. Los datos de abandono aquí valen más que cualquier idea de función.
+4. **Observabilidad**: registros de solicitudes, seguimiento de errores y alertas de disponibilidad. No puedes arreglar lo que no puedes ver, y «el SaaS de fin de semana» se convierte en «el negocio» exactamente cuando puedes verlo fallar.
 
-Resist the urge to rebuild auth, swap the tenancy model, or add a microservice. The product that exists and has customers is worth more than the architecture that is perfect and has none.
+Resiste el impulso de reconstruir la autenticación, cambiar el modelo de tenencia o añadir un microservicio. El producto que existe y tiene clientes vale más que la arquitectura perfecta que no tiene ninguno.
 
-## The Cost Reality Check
+## La comprobación de realidad de costes
 
-A weekend launch implies cloud bills, and surprise bills kill more side projects than technical debt. The honest 2026 budget for a small multi-tenant SaaS:
+Un lanzamiento de fin de semana implica facturas en la nube, y las facturas sorpresa matan más proyectos secundarios que la deuda técnica. El presupuesto honesto de 2026 para un SaaS multiinquilino pequeño:
 
-| Item | Lean setup | Notes |
+| Elemento | Configuración ligera | Notas |
 |------|-----------|-------|
-| Database | Managed Postgres, smallest tier | The biggest line item; right-size it |
-| App hosting | One small Node instance | Serverless can be cheaper at near-zero traffic |
-| Email | Transactional provider free tier | 100–300 emails/day free |
-| Billing | Stripe fees only (no monthly cost) | Fee = % of revenue, which you want |
-| Domain + CDN | ~$10–15/year | Non-negotiable, negligible |
+| Base de datos | Postgres gestionado, nivel más pequeño | La partida más grande; ajústala bien |
+| Alojamiento de la app | Una instancia Node pequeña | Serverless puede ser más barato con tráfico casi nulo |
+| Correo | Nivel gratuito de proveedor transaccional | 100–300 correos/día gratis |
+| Facturación | Solo comisiones de Stripe (sin coste mensual) | Comisión = % de los ingresos, que es lo que quieres |
+| Dominio + CDN | ~$10–15/año | Innegociable, insignificante |
 
-Two rules: **set a budget alert on day one** (cloud providers will happily bill you $200/month for a prototype), and **keep the database off the app server** — co-locating them is how a weekend project becomes a data-loss incident when the host restarts.
+Dos reglas: **configura una alerta de presupuesto el primer día** (los proveedores en la nube te facturarán alegremente $200/mes por un prototipo) y **mantén la base de datos fuera del servidor de la app**: ubicarlas juntas es cómo un proyecto de fin de semana se convierte en un incidente de pérdida de datos cuando el anfitrión se reinicia.
 
-## Chapter 6: The Three Mistakes That Eat Weekends
+## Capítulo 6: Los tres errores que devoran fines de semana
 
-1. **Refactoring tenancy "later"** — every table, every query, every component designed without tenant scope is a debt payment due at the worst moment. There is no later; there is only now.
-2. **Skipping the webhook signature check** — billing endpoints that trust unauthenticated callers are a live security hole, not a TODO.
-3. **Custom auth from scratch** — rolling your own session/refresh/token machinery is the single most reliable way to turn a weekend into a month. Use the managed layer; your differentiator is the product, not session rotation.
+1. **Refactorizar la tenencia «después»**: cada tabla, cada consulta, cada componente diseñado sin ámbito de inquilino es un pago de deuda que vence en el peor momento. No hay después; solo hay ahora.
+2. **Saltarse la comprobación de firma del webhook**: los endpoints de facturación que confían en llamantes no autenticados son un agujero de seguridad en vivo, no un TODO.
+3. **Autenticación personalizada desde cero**: montar tu propia maquinaria de sesión/renovación/token es la forma más fiable de convertir un fin de semana en un mes. Usa la capa gestionada; tu diferenciador es el producto, no la rotación de sesiones.
 
-## Conclusion
+## Conclusión
 
-A multi-tenant SaaS in a weekend is achievable when the architecture is decided before the code: row-level tenancy with a hard query discipline, App Router routes scoped by tenant, managed auth with server-side membership checks, Stripe with verified idempotent webhooks, and a deployment pipeline that runs migrations in CI.
+Un SaaS multiinquilino en un fin de semana es alcanzable cuando la arquitectura se decide antes que el código: tenencia a nivel de fila con una disciplina dura de consultas, rutas App Router con ámbito de inquilino, autenticación gestionada con comprobaciones de membresía en el servidor, Stripe con webhooks verificados e idempotentes, y un pipeline de despliegue que ejecuta migraciones en CI.
 
-Make the structural choices on Friday night, write the tenant-isolation tests before the features, and deploy something real on Sunday. The second weekend is for polish — the first is for proof.
+Toma las decisiones estructurales el viernes por la noche, escribe las pruebas de aislamiento de inquilinos antes que las funciones y despliega algo real el domingo. El segundo fin de semana es para pulir; el primero es para demostrar.
 
-**Related:**
-- [Self-Hosting LLMs on DGX Spark](/blog/self-hosting-llm-dgx-spark-complete-guide/) — Add local inference to your stack
-- [AI Dev Stack](/blog/ai-dev-stack/) — The complete AI development toolchain
-- [Developer Tools Topic Hub](/categories/developer-tools/) — All developer tools guides
+**Relacionado:**
+- [Autoalojar LLM en DGX Spark](/es/blog/self-hosting-llm-dgx-spark-complete-guide/): añade inferencia local a tu stack
+- [AI Dev Stack](/es/blog/ai-dev-stack/): la cadena completa de herramientas de desarrollo de IA
+- [Centro temático de herramientas para desarrolladores](/es/categories/developer-tools/): todas las guías de herramientas para desarrolladores

@@ -1,73 +1,73 @@
 ---
-title: "Local LLMs in 2026: Complete Model Benchmark, VRAM Matrix & Cloud Break-Even Guide"
-description: "The 2026 guide to Local LLMs: benchmark comparison of Qwen 3/3.5, Llama 3.3 70B, and DeepSeek-R1 across coding, agentic tool calling, reasoning, and EN/ZH-TW tasks by VRAM tier (16GB to 128GB), plus cloud vs local break-even math."
+title: "LLM locales en 2026: benchmark completo de modelos, matriz de VRAM y guía de punto de equilibrio frente a la nube"
+description: "La guía 2026 de LLM locales: comparación de benchmarks de Qwen 3/3.5, Llama 3.3 70B y DeepSeek-R1 en programación, llamadas a herramientas agénticas, razonamiento y tareas EN/ZH-TW por nivel de VRAM (16GB a 128GB), más el cálculo de punto de equilibrio entre nube y local."
 date: 2026-08-07
 lastmod: 2026-11-03
 slug: local-llms-2026-running-own-hardware-bppdqp
 tags: ["local llms", "local llm", "qwen", "llama 3.3", "deepseek r1", "dgx spark", "vllm", "self-hosted ai"]
 author: "Wayne Chang"
 faq:
-  - q: "What are the best local LLMs to run in 2026 by VRAM tier?"
-    a: "On 16–24GB VRAM (RTX 4080/4090), Qwen2.5-Coder-14B-AWQ and DeepSeek-R1-Distill-Qwen-14B lead for coding and reasoning. On 48–64GB unified memory (Mac Studio or dual 3090), Qwen3-32B-AWQ and DeepSeek-R1-Distill-Qwen-32B offer the best quality-per-gigabyte. On 96–128GB unified memory (NVIDIA DGX Spark GB10), Llama-3.3-70B-Instruct-AWQ and Qwen2.5-72B-Instruct-AWQ deliver near-frontier multi-agent and bilingual performance."
-  - q: "Which local LLM is best for bilingual English and Traditional Chinese (EN / ZH-TW) workloads?"
-    a: "The Qwen family (Qwen3-32B and Qwen2.5-72B-Instruct) and DeepSeek-R1-Distill-Qwen-32B consistently outperform Llama-family models on Traditional Chinese (繁體中文) terminology, CJK token efficiency (using ~30% fewer tokens per Chinese paragraph), and bilingual translation."
-  - q: "When do local LLMs beat cloud APIs on cost?"
-    a: "At 10M+ blended tokens per day (~300M tokens/month), cloud frontier APIs cost $450–$1,350/month. A $1,600 24GB GPU workstation breaks even in 2–4 months, and a $3,999 128GB DGX Spark server breaks even in 3.5–7 months while running 70B models at $0 per token."
+  - q: "¿Cuáles son los mejores LLM locales para ejecutar en 2026 por nivel de VRAM?"
+    a: "Con 16–24GB de VRAM (RTX 4080/4090), Qwen2.5-Coder-14B-AWQ y DeepSeek-R1-Distill-Qwen-14B lideran en programación y razonamiento. Con 48–64GB de memoria unificada (Mac Studio o dual 3090), Qwen3-32B-AWQ y DeepSeek-R1-Distill-Qwen-32B ofrecen la mejor calidad por gigabyte. Con 96–128GB de memoria unificada (NVIDIA DGX Spark GB10), Llama-3.3-70B-Instruct-AWQ y Qwen2.5-72B-Instruct-AWQ ofrecen un rendimiento multiagente y bilingüe cercano al de frontera."
+  - q: "¿Qué LLM local es mejor para cargas de trabajo bilingües en inglés y chino tradicional (EN / ZH-TW)?"
+    a: "La familia Qwen (Qwen3-32B y Qwen2.5-72B-Instruct) y DeepSeek-R1-Distill-Qwen-32B superan sistemáticamente a los modelos de la familia Llama en terminología en chino tradicional (繁體中文), eficiencia de tokens CJK (usando ~30% menos tokens por párrafo en chino) y traducción bilingüe."
+  - q: "¿Cuándo superan los LLM locales a las API en la nube en coste?"
+    a: "Con más de 10M de tokens combinados al día (~300M de tokens/mes), las API de frontera en la nube cuestan $450–$1,350/mes. Una estación de trabajo con GPU de 24GB de $1,600 alcanza el punto de equilibrio en 2–4 meses, y un servidor DGX Spark de 128GB de $3,999 lo alcanza en 3.5–7 meses ejecutando modelos 70B a $0 por token."
 ---
 
-Two years ago, running **local LLMs** meant compromising heavily on reasoning, tool-calling reliability, and context length. In 2026, open-weight models—led by **Qwen 3 / 2.5 (14B–72B)**, **Llama 3.3 70B**, and **DeepSeek-R1 Distill (14B–70B)**—routinely match or beat mid-tier commercial cloud APIs on coding, structured JSON extraction, and multi-agent workflows.
+Hace dos años, ejecutar **LLM locales** significaba comprometer mucho en razonamiento, fiabilidad de llamadas a herramientas y longitud de contexto. En 2026, los modelos de pesos abiertos —liderados por **Qwen 3 / 2.5 (14B–72B)**, **Llama 3.3 70B** y **DeepSeek-R1 Distill (14B–70B)**— igualan o superan habitualmente a las API comerciales en la nube de nivel medio en programación, extracción estructurada de JSON y flujos de trabajo multiagente.
 
-This guide replaces generic hype with the numbers you actually need to choose and run **local LLMs** on your own hardware:
-1. **The 2026 Local LLMs Workload & Benchmark Matrix** (Coding, Agentic Tool Calling, Math/Reasoning, and Bilingual `EN`/`ZH-TW` performance across 16GB, 24GB, 64GB, and 128GB hardware tiers).
-2. **Home LLM Server vs Cloud API Break-Even Math** (consolidating our [DGX Spark vs Cloud LLM Services Analysis](/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) and [Home LLM Server vs Cloud](/blog/home-llm-server-vs-cloud/) data).
-3. **Production Dual-Model Routing Architecture** and links to our step-by-step **[Local LLM Deployment Guide (2026)](/blog/local-llm-deployment-guide-2026/)** and **[Self-Hosting AI Models on DGX Spark Guide](/blog/self-hosting-llm-dgx-spark-complete-guide/)**.
+Esta guía sustituye el bombo genérico por las cifras que realmente necesitas para elegir y ejecutar **LLM locales** en tu propio hardware:
+1. **La matriz 2026 de cargas de trabajo y benchmarks de LLM locales** (programación, llamadas a herramientas agénticas, matemáticas/razonamiento y rendimiento bilingüe `EN`/`ZH-TW` en niveles de hardware de 16GB, 24GB, 64GB y 128GB).
+2. **El cálculo de punto de equilibrio entre servidor LLM doméstico y API en la nube** (consolidando nuestros datos de [DGX Spark frente a los servicios LLM en la nube](/es/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) y [Servidor LLM doméstico frente a la nube](/es/blog/home-llm-server-vs-cloud/)).
+3. **Arquitectura de producción de enrutamiento con doble modelo** y enlaces a nuestra **[Guía de despliegue de LLM locales (2026)](/es/blog/local-llm-deployment-guide-2026/)** paso a paso y a la **[Guía de autoalojamiento de modelos de IA en DGX Spark](/es/blog/self-hosting-llm-dgx-spark-complete-guide/)**.
 
 ---
 
-## 1. The 2026 Local LLMs Benchmark & Workload Matrix (By VRAM Tier)
+## 1. La matriz 2026 de benchmarks y cargas de trabajo de LLM locales (por nivel de VRAM)
 
-Every model family has distinct strengths. Picking the wrong model for your hardware tier wastes VRAM and cripples throughput. Here is how the top open-weight **local LLMs** perform across four production workloads in 2026:
+Cada familia de modelos tiene fortalezas distintas. Elegir el modelo equivocado para tu nivel de hardware desperdicia VRAM y paraliza el rendimiento. Así rinden los principales **LLM locales** de pesos abiertos en cuatro cargas de trabajo de producción en 2026:
 
-| Model (4-Bit AWQ / Q4_K_M) | Min VRAM / Unified RAM (16k Context) | Coding & Patch Generation | Agentic Tool Calling & JSON Schema | Deep Reasoning / Chain-of-Thought | Bilingual `EN` + `ZH-TW` (繁體中文) | Measured Tok/s (RTX 4090 / DGX Spark GB10) | Best Production Role |
+| Modelo (4-Bit AWQ / Q4_K_M) | VRAM / RAM unificada mínima (contexto 16k) | Programación y generación de parches | Llamadas a herramientas agénticas y esquema JSON | Razonamiento profundo / cadena de pensamiento | Bilingüe `EN` + `ZH-TW` (繁體中文) | Tok/s medidos (RTX 4090 / DGX Spark GB10) | Mejor rol en producción |
 |---|---|---|---|---|---|---|---|
-| **`Qwen2.5-Coder-7B-Instruct`** | **8–12 GB** | ★★★★☆ | ★★★★☆ | ★★★☆☆ | ★★★★☆ | `118 / 68 tok/s` | Fast IDE autocomplete, commit/diff linter, secondary worker |
-| **`Llama-3.1-8B-Instruct`** | **10–12 GB** | ★★★☆☆ | ★★★★☆ | ★★★☆☆ | ★★☆☆☆ | `115 / 64 tok/s` | High-speed English classification, routing, summarization |
-| **`Qwen3-14B` / `Qwen2.5-14B-Instruct`** | **14–16 GB** | ★★★★☆ | ★★★★★ | ★★★★☆ | ★★★★★ | `68 / 41 tok/s` | Sweet spot for 16GB–24GB GPUs; structured JSON & bilingual agents |
-| **`DeepSeek-R1-Distill-Qwen-14B`** | **14–16 GB** | ★★★★☆ | ★★★☆☆ | ★★★★★ | ★★★★☆ | `65 / 39 tok/s` | Root-cause debugging, math, logic verification on 16–24GB cards |
-| **`Qwen3-32B` / `Qwen2.5-32B-Instruct`** | **24–32 GB** | ★★★★★ | ★★★★★ | ★★★★☆ | ★★★★★ | `38* / 23.4 tok/s` | Primary workhorse for multi-agent DAGs, code generation & CJK |
-| **`DeepSeek-R1-Distill-Qwen-32B`** | **24–32 GB** | ★★★★★ | ★★★★☆ | ★★★★★ | ★★★★★ | `36* / 22.8 tok/s` | Complex architectural planning, specification critique |
-| **`Llama-3.3-70B-Instruct`** | **46–64 GB** | ★★★★☆ | ★★★★★ | ★★★★★ | ★★★☆☆ | `OOM / 11.6 tok/s` | Long-context English synthesis, strict multi-step tool calling |
-| **`Qwen2.5-72B-Instruct`** | **48–64 GB** | ★★★★★ | ★★★★★ | ★★★★★ | ★★★★★ | `OOM / 11.2 tok/s` | Flagship bilingual (`EN`/`ZH-TW`/`JA`) enterprise & RAG server |
+| **`Qwen2.5-Coder-7B-Instruct`** | **8–12 GB** | ★★★★☆ | ★★★★☆ | ★★★☆☆ | ★★★★☆ | `118 / 68 tok/s` | Autocompletado rápido en IDE, linter de commits/diffs, trabajador secundario |
+| **`Llama-3.1-8B-Instruct`** | **10–12 GB** | ★★★☆☆ | ★★★★☆ | ★★★☆☆ | ★★☆☆☆ | `115 / 64 tok/s` | Clasificación, enrutamiento y resumen en inglés a alta velocidad |
+| **`Qwen3-14B` / `Qwen2.5-14B-Instruct`** | **14–16 GB** | ★★★★☆ | ★★★★★ | ★★★★☆ | ★★★★★ | `68 / 41 tok/s` | Punto óptimo para GPU de 16GB–24GB; JSON estructurado y agentes bilingües |
+| **`DeepSeek-R1-Distill-Qwen-14B`** | **14–16 GB** | ★★★★☆ | ★★★☆☆ | ★★★★★ | ★★★★☆ | `65 / 39 tok/s` | Depuración de causa raíz, matemáticas, verificación lógica en tarjetas de 16–24GB |
+| **`Qwen3-32B` / `Qwen2.5-32B-Instruct`** | **24–32 GB** | ★★★★★ | ★★★★★ | ★★★★☆ | ★★★★★ | `38* / 23.4 tok/s` | Caballo de batalla principal para DAG multiagente, generación de código y CJK |
+| **`DeepSeek-R1-Distill-Qwen-32B`** | **24–32 GB** | ★★★★★ | ★★★★☆ | ★★★★★ | ★★★★★ | `36* / 22.8 tok/s` | Planificación arquitectónica compleja, crítica de especificaciones |
+| **`Llama-3.3-70B-Instruct`** | **46–64 GB** | ★★★★☆ | ★★★★★ | ★★★★★ | ★★★☆☆ | `OOM / 11.6 tok/s` | Síntesis en inglés de contexto largo, llamadas estrictas a herramientas en varios pasos |
+| **`Qwen2.5-72B-Instruct`** | **48–64 GB** | ★★★★★ | ★★★★★ | ★★★★★ | ★★★★★ | `OOM / 11.2 tok/s` | Servidor empresarial y RAG bilingüe insignia (`EN`/`ZH-TW`/`JA`) |
 
-*\*Note: 32B 4-bit models fit on a single 24GB RTX 4090 only with 4k–8k context; for 16k–32k context alongside an embedding model, 48GB–128GB unified memory (Mac Studio or DGX Spark GB10) avoids KV-cache eviction.*
+*\*Nota: los modelos 32B de 4 bits caben en una sola RTX 4090 de 24GB solo con contexto de 4k–8k; para contexto de 16k–32k junto a un modelo de embeddings, 48GB–128GB de memoria unificada (Mac Studio o DGX Spark GB10) evita la expulsión de la caché KV.*
 
-### Key Takeaways from Our Production Testing
-1. **For Agentic JSON & Tool Calling:** `Qwen3-32B` and `Llama-3.3-70B-Instruct` achieve `>98.5%` schema adherence when paired with vLLM guided decoding (`outlines` / `xgrammar`) and Pydantic validation.
-2. **For Bilingual English + Traditional Chinese (`EN` / `ZH-TW`):** Qwen models tokenize Chinese phrases roughly **28–35% more efficiently** than Llama models, translating directly into faster time-to-first-token and higher effective context length.
-3. **For Reasoning vs Speed:** DeepSeek-R1 distillations emit `<think>...</think>` reasoning chains before answering. Use them for planning and code review nodes, not for low-latency classification where `Qwen2.5-14B` is 3x faster because it skips verbose thinking tokens.
+### Conclusiones clave de nuestras pruebas en producción
+1. **Para JSON agéntico y llamadas a herramientas:** `Qwen3-32B` y `Llama-3.3-70B-Instruct` alcanzan `>98.5%` de adherencia al esquema cuando se combinan con decodificación guiada de vLLM (`outlines` / `xgrammar`) y validación con Pydantic.
+2. **Para bilingüe inglés + chino tradicional (`EN` / `ZH-TW`):** los modelos Qwen tokenizan las frases en chino aproximadamente **28–35% más eficientemente** que los modelos Llama, lo que se traduce directamente en un tiempo hasta el primer token más rápido y una mayor longitud efectiva de contexto.
+3. **Para razonamiento frente a velocidad:** las destilaciones DeepSeek-R1 emiten cadenas de razonamiento `<think>...</think>` antes de responder. Úsalas para nodos de planificación y revisión de código, no para clasificación de baja latencia donde `Qwen2.5-14B` es 3x más rápido porque omite los tokens de pensamiento verbosos.
 
 ---
 
-## 2. Home LLM Server vs Cloud APIs: 2026 Cost Break-Even Analysis
+## 2. Servidor LLM doméstico frente a API en la nube: análisis de punto de equilibrio de costes 2026
 
-*(Consolidating findings from our [DGX Spark vs Cloud LLM Services Analysis](/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) and [Home LLM Server vs Cloud](/blog/home-llm-server-vs-cloud/) benchmarks.)*
+*(Consolidando los hallazgos de nuestros benchmarks [DGX Spark frente a los servicios LLM en la nube](/es/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) y [Servidor LLM doméstico frente a la nube](/es/blog/home-llm-server-vs-cloud/).)*
 
-When does owning **local LLMs** beat paying OpenAI, Anthropic, or OpenRouter per token? The answer depends entirely on your **daily sustained token volume**:
+¿Cuándo supera tener **LLM locales** propios a pagar a OpenAI, Anthropic u OpenRouter por token? La respuesta depende por completo de tu **volumen diario sostenido de tokens**:
 
-| Daily Token Volume (Input + Output) | Monthly Token Volume | Cloud Frontier API Cost (`~$3.50 / 1M` blended) | Cloud Mid-Tier API Cost (`~$0.60 / 1M` blended) | 24GB Home GPU Server (`$1,600` capex + `$14/mo` power) | 128GB DGX Spark GB10 (`$3,999` capex + `$11/mo` power) |
+| Volumen diario de tokens (entrada + salida) | Volumen mensual de tokens | Coste de API de frontera en la nube (`~$3.50 / 1M` combinado) | Coste de API de nivel medio en la nube (`~$0.60 / 1M` combinado) | Servidor GPU doméstico de 24GB (`$1,600` de inversión + `$14/mes` de electricidad) | DGX Spark GB10 de 128GB (`$3,999` de inversión + `$11/mes` de electricidad) |
 |---|---|---|---|---|---|
-| **1M tokens / day** | 30M / mo | `$105 / mo` | `$18 / mo` | Breaks even in **17 mos** vs Frontier | Overkill (use Cloud APIs) |
-| **10M tokens / day** *(Active multi-agent pipeline)* | 300M / mo | `$1,050 / mo` | `$180 / mo` | **1.6 mos** (vs Frontier) / **9.6 mos** (vs Mid) | **3.9 mos** (vs Frontier) |
-| **35M tokens / day** *(24/7 Content Factory + Code Agents)* | 1.05B / mo | `$3,675 / mo` | `$630 / mo` | **0.5 mos** (vs Frontier) / **2.6 mos** (vs Mid) | **1.1 mos** (vs Frontier) / **6.5 mos** (vs Mid) |
+| **1M tokens / día** | 30M / mes | `$105 / mes` | `$18 / mes` | Equilibrio en **17 meses** frente a frontera | Excesivo (usa API en la nube) |
+| **10M tokens / día** *(pipeline multiagente activo)* | 300M / mes | `$1,050 / mes` | `$180 / mes` | **1.6 meses** (frente a frontera) / **9.6 meses** (frente a nivel medio) | **3.9 meses** (frente a frontera) |
+| **35M tokens / día** *(fábrica de contenido 24/7 + agentes de código)* | 1.05B / mes | `$3,675 / mes` | `$630 / mes` | **0.5 meses** (frente a frontera) / **2.6 meses** (frente a nivel medio) | **1.1 meses** (frente a frontera) / **6.5 meses** (frente a nivel medio) |
 
-### Why Continuous Multi-Agent Pipelines Cross Break-Even Fast
-A single human typing in a chat UI rarely exceeds 200,000 tokens a day. A multi-agent workflow running 4 specialized agents (Researcher → Outliner → Writer → Verifier) with 12,000 tokens of context per step consumes **50,000+ tokens per run**. Run that pipeline 200 times a day across code reviews, lead enrichment, and content ops, and you cross **10M tokens/day** immediately.
+### Por qué los pipelines multiagente continuos cruzan el punto de equilibrio rápido
+Un solo humano escribiendo en una interfaz de chat rara vez supera los 200,000 tokens al día. Un flujo de trabajo multiagente que ejecuta 4 agentes especializados (Investigador → Esquematizador → Redactor → Verificador) con 12,000 tokens de contexto por paso consume **más de 50,000 tokens por ejecución**. Ejecuta ese pipeline 200 veces al día entre revisiones de código, enriquecimiento de leads y operaciones de contenido, y cruzas los **10M tokens/día** de inmediato.
 
 ---
 
-## 3. Dual-Model Local Architecture: Primary + Utility Model Routing
+## 3. Arquitectura local de doble modelo: enrutamiento de modelo principal + utilitario
 
-Instead of loading one giant model for every trivial task, our **[DGX Spark LLM Deployment Kit](/blog/dgx-spark-kit/)** configures a dual-model local serving architecture on unified-memory machines:
+En lugar de cargar un modelo gigante para cada tarea trivial, nuestro **[Kit de despliegue LLM para DGX Spark](/es/blog/dgx-spark-kit/)** configura una arquitectura local de servicio con doble modelo en máquinas de memoria unificada:
 
 ```yaml
 # Dual-model routing config for local vLLM + AI Workflow Builder
@@ -89,35 +89,35 @@ monitoring:
   fallback_provider: "openrouter"
 ```
 
-By routing 70% of high-frequency classification and extraction calls to the `7B` utility model (`68–118 tok/s`) and reserving the `32B`/`70B` primary model for deep synthesis, overall pipeline throughput increases by **2.8x** without touching cloud APIs.
+Al enrutar el 70% de las llamadas frecuentes de clasificación y extracción al modelo utilitario `7B` (`68–118 tok/s`) y reservar el modelo principal `32B`/`70B` para la síntesis profunda, el rendimiento total del pipeline aumenta **2.8x** sin tocar las API en la nube.
 
 ---
 
-## 4. Step-by-Step Deployment Guides (Where to Go Next)
+## 4. Guías de despliegue paso a paso (adónde ir después)
 
-We split our production local LLM documentation into three focused guides so you can jump straight to what you need:
+Dividimos nuestra documentación de producción de LLM locales en tres guías centradas para que puedas saltar directamente a lo que necesitas:
 
-1. **[Local LLM Deployment (2026): Complete vLLM, Ollama & Production Server Setup Guide](/blog/local-llm-deployment-guide-2026/)** — Start here for the copy-pasteable `docker-compose.yml`, `systemd` unit files, `vLLM` vs `Ollama` vs `llama.cpp` runtime benchmarks, and the exit-code-classified `healthcheck.py` watchdog.
-2. **[Self-Hosting AI Models in 2026: Complete Local LLM & DGX Spark Guide](/blog/self-hosting-llm-dgx-spark-complete-guide/)** — Read this for the full hardware tier breakdown (24GB RTX 4090/5090 vs 64GB Mac Studio vs 128GB DGX Spark GB10), VRAM-to-parameter quantization formulas, and pre-flight server checklist.
-3. **[Self-Hosted AI in 2026: Complete Stack, Hardware & TCO Guide for Solopreneurs](/blog/self-hosted-ai-solopreneurs/)** — Read this for the complete 4-container business stack (`vLLM` + `Open WebUI` + `n8n`), encrypted `restic` backup scripts, and weekly operator routines.
+1. **[Despliegue de LLM locales (2026): guía completa de configuración de servidor de producción con vLLM, Ollama y más](/es/blog/local-llm-deployment-guide-2026/)**: empieza aquí para el `docker-compose.yml` listo para copiar y pegar, los archivos de unidad `systemd`, los benchmarks de runtime `vLLM` frente a `Ollama` frente a `llama.cpp`, y el watchdog `healthcheck.py` clasificado por código de salida.
+2. **[Autoalojar modelos de IA en 2026: guía completa de LLM locales y DGX Spark](/es/blog/self-hosting-llm-dgx-spark-complete-guide/)**: lee esto para el desglose completo de niveles de hardware (RTX 4090/5090 de 24GB frente a Mac Studio de 64GB frente a DGX Spark GB10 de 128GB), fórmulas de cuantización de VRAM a parámetros y lista de verificación previa del servidor.
+3. **[IA autoalojada en 2026: guía completa de stack, hardware y TCO para emprendedores individuales](/es/blog/self-hosted-ai-solopreneurs/)**: lee esto para el stack empresarial completo de 4 contenedores (`vLLM` + `Open WebUI` + `n8n`), scripts de copia de seguridad cifrada con `restic` y rutinas semanales del operador.
 
 <div style="margin:24px 0;padding:20px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.3);border-radius:12px">
-  <p style="margin:0 0 8px;font-weight:700;font-size:16px;color:#a5b4fc">🚀 Want the packaged production setup?</p>
-  <p style="margin:0 0 12px;font-size:14.5px">The <strong><a href="/blog/dgx-spark-kit/" style="color:#c7c7f0">DGX Spark LLM Deployment Kit ($99)</a></strong> ships with our pre-tuned dual-model <code>docker-compose.yml</code>, automated <code>systemd</code> GPU watchdog, OpenAI-compatible Nginx gateway, and reproducible benchmark harness.</p>
-  <a href="https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=local-llms-2026-running-own-hardware-bppdqp" rel="nofollow sponsored" style="display:inline-block;padding:9px 18px;background:#818cf8;color:#0a0a0f;font-weight:700;border-radius:8px;text-decoration:none;font-size:14px">Get the DGX Spark Deployment Kit ($99) ↗</a>
+  <p style="margin:0 0 8px;font-weight:700;font-size:16px;color:#a5b4fc">🚀 ¿Quieres la configuración de producción empaquetada?</p>
+  <p style="margin:0 0 12px;font-size:14.5px">El <strong><a href="/es/blog/dgx-spark-kit/" style="color:#c7c7f0">Kit de despliegue LLM para DGX Spark ($99)</a></strong> incluye nuestro <code>docker-compose.yml</code> de doble modelo preajustado, watchdog GPU automatizado con <code>systemd</code>, puerta de enlace Nginx compatible con OpenAI y arnés de benchmarks reproducible.</p>
+  <a href="https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=local-llms-2026-running-own-hardware-bppdqp" rel="nofollow sponsored" style="display:inline-block;padding:9px 18px;background:#818cf8;color:#0a0a0f;font-weight:700;border-radius:8px;text-decoration:none;font-size:14px">Consigue el Kit de despliegue para DGX Spark ($99) ↗</a>
 </div>
 
 ---
 
-## Frequently Asked Questions
+## Preguntas frecuentes
 
-### What are the best local LLMs to run in 2026 by VRAM tier?
-- **16–24GB VRAM (RTX 4080/4090):** `Qwen2.5-Coder-14B-AWQ`, `Qwen3-14B`, and `DeepSeek-R1-Distill-Qwen-14B`.
-- **48–64GB Unified Memory (Mac Studio / Dual 3090):** `Qwen3-32B-AWQ` and `DeepSeek-R1-Distill-Qwen-32B`.
-- **96–128GB Unified Memory (NVIDIA DGX Spark GB10):** `Llama-3.3-70B-Instruct-AWQ` and `Qwen2.5-72B-Instruct-AWQ`.
+### ¿Cuáles son los mejores LLM locales para ejecutar en 2026 por nivel de VRAM?
+- **16–24GB de VRAM (RTX 4080/4090):** `Qwen2.5-Coder-14B-AWQ`, `Qwen3-14B` y `DeepSeek-R1-Distill-Qwen-14B`.
+- **48–64GB de memoria unificada (Mac Studio / Dual 3090):** `Qwen3-32B-AWQ` y `DeepSeek-R1-Distill-Qwen-32B`.
+- **96–128GB de memoria unificada (NVIDIA DGX Spark GB10):** `Llama-3.3-70B-Instruct-AWQ` y `Qwen2.5-72B-Instruct-AWQ`.
 
-### Which local LLM is best for bilingual English and Traditional Chinese (EN / ZH-TW) workloads?
-The **Qwen** family (`Qwen3-32B` and `Qwen2.5-72B-Instruct`) and `DeepSeek-R1-Distill-Qwen-32B` consistently outperform Llama-family models on Traditional Chinese (繁體中文) terminology, CJK token efficiency (~30% fewer tokens per paragraph), and bilingual translation. See our Traditional Chinese deployment guide: [自架 AI 與本地 LLM 部署完整指南](/zh-tw/blog/self-hosting-llm-dgx-spark-complete-guide/).
+### ¿Qué LLM local es mejor para cargas de trabajo bilingües en inglés y chino tradicional (EN / ZH-TW)?
+La familia **Qwen** (`Qwen3-32B` y `Qwen2.5-72B-Instruct`) y `DeepSeek-R1-Distill-Qwen-32B` superan sistemáticamente a los modelos de la familia Llama en terminología en chino tradicional (繁體中文), eficiencia de tokens CJK (~30% menos tokens por párrafo) y traducción bilingüe. Mira nuestra guía de despliegue en chino tradicional: [自架 AI 與本地 LLM 部署完整指南](/zh-tw/blog/self-hosting-llm-dgx-spark-complete-guide/).
 
-### When do local LLMs beat cloud APIs on cost?
-At **10M+ blended tokens per day** (~300M tokens/month), cloud frontier APIs cost $450–$1,350/month. A $1,600 24GB GPU workstation breaks even in 2–4 months, and a $3,999 128GB DGX Spark server breaks even in 3.5–7 months while running 70B models at $0 per token.
+### ¿Cuándo superan los LLM locales a las API en la nube en coste?
+Con **más de 10M de tokens combinados al día** (~300M de tokens/mes), las API de frontera en la nube cuestan $450–$1,350/mes. Una estación de trabajo con GPU de 24GB de $1,600 alcanza el punto de equilibrio en 2–4 meses, y un servidor DGX Spark de 128GB de $3,999 lo alcanza en 3.5–7 meses ejecutando modelos 70B a $0 por token.

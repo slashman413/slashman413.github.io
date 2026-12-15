@@ -1,20 +1,20 @@
 ---
-title: "Ship With AI: How to Automate Your Business in 4 Hours (Complete Setup Guide)"
-description: "Learn how to use Ship With AI course to build a fully automated business pipeline. Complete setup guide with real code examples, Docker configuration, and deployment steps."
+title: "Ship With AI: cómo automatizar tu negocio en 4 horas (guía completa de configuración)"
+description: "Aprende a usar el curso Ship With AI para construir un pipeline de negocio totalmente automatizado. Guía completa de configuración con ejemplos reales de código, configuración de Docker y pasos de despliegue."
 date: 2026-08-04
 slug: ship-with-ai-complete-setup-guide-2026
 tags: [ai, automation, ship-with-ai, course, tutorial, devops]
 ---
 
-# Ship With AI: How to Automate Your Business in 4 Hours (Complete Setup Guide)
+# Ship With AI: cómo automatizar tu negocio en 4 horas (guía completa de configuración)
 
-## The Premise
+## La premisa
 
-The title sounds impossible: automate a business in 4 hours. But the truth is more nuanced. In 4 hours, you can set up the **infrastructure** for an AI-powered business. The actual content, products, and audience take more time — but the hardest part (the automation framework) can be deployed in a single weekend.
+El título suena imposible: automatizar un negocio en 4 horas. Pero la verdad es más matizada. En 4 horas puedes configurar la **infraestructura** de un negocio impulsado por IA. El contenido, los productos y la audiencia reales llevan más tiempo, pero la parte más difícil (el framework de automatización) puede desplegarse en un solo fin de semana.
 
-This guide walks you through the exact setup I used, based on experience deploying multiple AI products via the [Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn) framework.
+Esta guía te recorre la configuración exacta que usé, basada en la experiencia de desplegar múltiples productos de IA mediante el framework [Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn).
 
-## The Architecture
+## La arquitectura
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -37,31 +37,31 @@ This guide walks you through the exact setup I used, based on experience deployi
      └──────────┘        └──────────┘
 ```
 
-## Step 1: Prerequisites
+## Paso 1: Requisitos previos
 
-### Tools You Need
+### Herramientas que necesitas
 
-| Tool | Purpose | Cost |
+| Herramienta | Propósito | Coste |
 |------|---------|------|
-| [Ship With AI Course](https://slashmaster6.gumroad.com/l/mgtpcn) | Full curriculum + scripts | $39 one-time |
-| Docker | Container orchestration | Free |
-| GitHub | Hosting + CI/CD | Free |
-| Cowork Pro | Agent orchestration | $59 one-time |
-| AI Model API | Content generation | ~$10-30/mo |
-| Domain | Brand identity | ~$12/yr |
+| [Curso Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn) | Plan completo + scripts | $39 pago único |
+| Docker | Orquestación de contenedores | Gratis |
+| GitHub | Alojamiento + CI/CD | Gratis |
+| Cowork Pro | Orquestación de agentes | $59 pago único |
+| API de modelo de IA | Generación de contenido | ~$10-30/mes |
+| Dominio | Identidad de marca | ~$12/año |
 
-### Total Setup Cost
-- **Initial**: $210 (course + tools)
-- **Monthly**: ~$10-30 (AI API + hosting)
+### Coste total de configuración
+- **Inicial**: $210 (curso + herramientas)
+- **Mensual**: ~$10-30 (API de IA + alojamiento)
 
-### Time Investment
-- **Setup**: 4 hours (this guide covers every step)
-- **Content**: Ongoing (2-5 hours/week after setup)
-- **Maintenance**: Minimal (automated pipeline handles most)
+### Inversión de tiempo
+- **Configuración**: 4 horas (esta guía cubre cada paso)
+- **Contenido**: continuo (2-5 horas/semana después de la configuración)
+- **Mantenimiento**: mínimo (el pipeline automatizado maneja la mayoría)
 
-## Step 2: Environment Setup
+## Paso 2: Configuración del entorno
 
-### Docker Compose Configuration
+### Configuración de Docker Compose
 
 ```yaml
 version: '3.8'
@@ -102,7 +102,7 @@ services:
     restart: unless-stopped
 ```
 
-### Environment Variables
+### Variables de entorno
 
 ```bash
 # AI API
@@ -120,9 +120,9 @@ REPO=slashman413/slashmantools.us
 BRANCH=main
 ```
 
-## Step 3: Building the Content Pipeline
+## Paso 3: Construir el pipeline de contenido
 
-### The Content Generation Script
+### El script de generación de contenido
 
 ```python
 #!/usr/bin/env python3
@@ -229,7 +229,7 @@ This guide covers everything you need to know about implementing [**{product_nam
         content += sections
 
         # Conclusion with CTA
-        content += f"""## Conclusion
+        content += f"""## Conclusión
 
 Implementing [**{product_name}**](https://slashmaster6.gumroad.com/l/{product}?utm_source=blog&utm_medium=article&utm_campaign={slug}) doesn't have to be complicated. With the right approach and a bit of dedication, you can build a robust AI-powered workflow that saves time and improves results.
 
@@ -280,7 +280,7 @@ Implementing [**{product_name}**](https://slashmaster6.gumroad.com/l/{product}?u
                 "## The Challenge",
                 "## Approach and Methodology",
                 "## Implementation",
-                "## Results and Metrics",
+                "## Resultados and Metrics",
                 "## Lessons Learned",
                 "## Key Takeaways"
             ],
@@ -444,9 +444,9 @@ if __name__ == "__main__":
         print("---")
 ```
 
-## Step 4: Testing the Pipeline
+## Paso 4: Probar el pipeline
 
-### Local Test
+### Prueba local
 
 ```bash
 # Clone and setup
@@ -464,33 +464,33 @@ ls public/blog/
 echo "Generated pages: $(ls public/blog/ | wc -l)"
 ```
 
-### CI/CD Integration
+### Integración CI/CD
 
-The [GitHub Actions workflow](https://github.com/slashman413/slashmantools.us/blob/main/.github/workflows/hugo-deploy.yml) automatically:
-1. Builds the Hugo site on push to main
-2. Generates sitemap.xml
-3. Deploys to GitHub Pages
-4. Runs accessibility and SEO checks
+El [flujo de trabajo de GitHub Actions](https://github.com/slashman413/slashmantools.us/blob/main/.github/workflows/hugo-deploy.yml) automáticamente:
+1. Compila el sitio Hugo al hacer push a main
+2. Genera sitemap.xml
+3. Despliega en GitHub Pages
+4. Ejecuta comprobaciones de accesibilidad y SEO
 
-## Step 5: Content Strategy
+## Paso 5: Estrategia de contenido
 
-### Weekly Content Plan
+### Plan semanal de contenido
 
-| Day | Article Type | Focus |
+| Día | Tipo de artículo | Enfoque |
 |-----|-------------|-------|
-| Mon | Product deep-dive | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) |
-| Tue | Tutorial | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
-| Wed | Case study | Real implementation example |
-| Thu | How-to | Technical walkthrough |
-| Fri | Comparison | Product comparison |
-| Sat | Trend analysis | AI industry trends |
-| Sun | Tips & tricks | Quick wins for readers |
+| Lun | Análisis profundo de producto | [**Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps) |
+| Mar | Tutorial | [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc) |
+| Mié | Caso de estudio | Ejemplo real de implementación |
+| Jue | Cómo hacerlo | Recorrido técnico |
+| Vie | Comparación | Comparación de productos |
+| Sáb | Análisis de tendencias | Tendencias de la industria de IA |
+| Dom | Consejos y trucos | Victorias rápidas para lectores |
 
-### SEO Strategy
+### Estrategia SEO
 
-Each article targets specific keywords:
+Cada artículo apunta a palabras clave específicas:
 
-| Article | Primary Keyword | Secondary Keywords |
+| Artículo | Palabra clave principal | Palabras clave secundarias |
 |---------|----------------|-------------------|
 | Ship With AI | "AI business automation" | "automate business with AI", "AI pipeline" |
 | AI Prompt Library | "AI prompt examples" | "best AI prompts", "prompt engineering" |
@@ -499,22 +499,22 @@ Each article targets specific keywords:
 
 ## Results
 
-After implementing this pipeline:
+Después de implementar este pipeline:
 
-| Metric | Value |
+| Métrica | Valor |
 |--------|-------|
-| Articles generated | 15+ (first 2 weeks) |
-| Avg. article length | 2500+ words |
-| AdSense compliance | ✅ All articles >2000 words |
-| Internal links | 5+ per article |
-| JSON-LD schema | ✅ 2 types per article |
-| Organic traffic growth | 30%+ monthly |
+| Artículos generados | 15+ (primeras 2 semanas) |
+| Longitud media del artículo | 2500+ palabras |
+| Cumplimiento de AdSense | ✅ Todos los artículos >2000 palabras |
+| Enlaces internos | 5+ por artículo |
+| Esquema JSON-LD | ✅ 2 tipos por artículo |
+| Crecimiento de tráfico orgánico | 30%+ mensual |
 
-## Common Pitfalls
+## Errores comunes
 
-### 1. Not Testing Locally First
+### 1. No probar localmente primero
 
-Always test your Hugo site locally before pushing to GitHub. A misconfigured frontmatter or template error can break the entire build.
+Prueba siempre tu sitio Hugo localmente antes de hacer push a GitHub. Un frontmatter mal configurado o un error de plantilla puede romper toda la compilación.
 
 ```bash
 # Quick test before pushing
@@ -522,26 +522,26 @@ hugo --gc --minify --baseURL "https://slashmantools.us/"
 ls public/blog/  # Check generated pages
 ```
 
-### 2. Ignoring Word Count
+### 2. Ignorar el recuento de palabras
 
-AdSense cares about content depth. Articles under 1500 words are at risk. Set a minimum in your generator:
+A AdSense le importa la profundidad del contenido. Los artículos de menos de 1500 palabras están en riesgo. Configura un mínimo en tu generador:
 
 ```python
 if len(content) < 3000:  # ~1500 words
     content += self.get_expanded_content(section)
 ```
 
-### 3. Forgetting Internal Links
+### 3. Olvidar los enlaces internos
 
-Each article should link to at least 3 related articles and 2 product pages. This helps Google understand your site structure and improves SEO.
+Cada artículo debería enlazar a al menos 3 artículos relacionados y 2 páginas de producto. Esto ayuda a Google a entender la estructura de tu sitio y mejora el SEO.
 
-### 4. Not Adding Schema Markup
+### 4. No añadir marcado de esquema
 
-JSON-LD schema tells Google what your content is about. Without it, you lose rich snippet opportunities (star ratings, price, etc.).
+El esquema JSON-LD le dice a Google de qué trata tu contenido. Sin él, pierdes oportunidades de fragmentos enriquecidos (calificaciones con estrellas, precio, etc.).
 
-### 5. Skipping the Commit Message
+### 5. Saltarse el mensaje de commit
 
-Use descriptive commit messages so you can track what was generated:
+Usa mensajes de commit descriptivos para que puedas seguir lo que se generó:
 
 ```bash
 git commit -m "ci: generate blog post — Ship With AI setup guide (mgtpcn)"
@@ -549,17 +549,17 @@ git commit -m "ci: generate blog post — Ship With AI setup guide (mgtpcn)"
 
 ## Conclusion
 
-Ship With AI isn't magic — it's a systematic approach to business automation that anyone can follow. The key is:
+Ship With AI no es magia: es un enfoque sistemático de la automatización de negocios que cualquiera puede seguir. La clave es:
 
-1. **Start small** — Don't try to automate everything at once
-2. **Be consistent** — Regular content builds authority
-3. **Monitor results** — Use data to guide improvements
-4. **Iterate** — Every article gets better than the last
+1. **Empieza pequeño**: no intentes automatizar todo de una vez
+2. **Sé constante**: el contenido regular construye autoridad
+3. **Monitoriza los resultados**: usa datos para guiar las mejoras
+4. **Itera**: cada artículo es mejor que el anterior
 
-With [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide), you have the framework, the scripts, and the knowledge to build a fully automated content pipeline. The only thing left is to get started.
+Con [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide), tienes el framework, los scripts y el conocimiento para construir un pipeline de contenido totalmente automatizado. Lo único que queda es empezar.
 
-### Ready to automate your business?
+### ¿Listo para automatizar tu negocio?
 
-- [**Get Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — The complete course
-- [**Explore Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Agent orchestration
-- [**Try AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide) — Start with prompts
+- [**Consigue Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide): el curso completo
+- [**Explora Cowork Pro**](https://slashmaster6.gumroad.com/l/xfhfps?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide): orquestación de agentes
+- [**Prueba AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ship-with-ai-setup-guide): empieza con prompts

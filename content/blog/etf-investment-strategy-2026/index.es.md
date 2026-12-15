@@ -1,139 +1,139 @@
 ---
-title: "ETF Investment Strategy 2026 — How to Build a Data-Driven Portfolio"
-description: "A practical, data-driven ETF investment framework for 2026: core-satellite allocation, ETF selection criteria, rebalancing rules, backtesting, and automation."
+title: "Estrategia de inversión en ETF 2026: cómo construir una cartera basada en datos"
+description: "Un marco práctico de inversión en ETF basado en datos para 2026: asignación core-satellite, criterios de selección de ETF, reglas de rebalanceo, backtesting y automatización."
 date: 2026-08-03
 slug: etf-investment-strategy-2026
 tags: [investment, etf, finance, strategy, portfolio, backtesting]
 ---
 
-# ETF Investment Strategy 2026 — How to Build a Data-Driven Portfolio
+# Estrategia de inversión en ETF 2026: cómo construir una cartera basada en datos
 
-## Why a Strategy Beats Gut Feeling
+## Por qué una estrategia supera a la intuición
 
-Most individual investors lose money not because they pick the wrong stocks, but because they have no system. They buy what is trending, sell what has dropped, and change direction every time a headline moves the market. An ETF portfolio built on a written, testable strategy removes most of that damage — not because it is exciting, but because it is repeatable.
+La mayoría de los inversores individuales pierden dinero no porque elijan las acciones equivocadas, sino porque no tienen un sistema. Compran lo que está de moda, venden lo que ha caído y cambian de rumbo cada vez que un titular mueve el mercado. Una cartera de ETF construida sobre una estrategia escrita y comprobable elimina gran parte de ese daño: no porque sea emocionante, sino porque es repetible.
 
-This guide is the practical framework we use ourselves: core-satellite allocation, concrete ETF selection criteria, rebalancing rules, backtesting before you commit, and automation so the system runs without daily attention.
+Esta guía es el marco práctico que usamos nosotros mismos: asignación core-satellite, criterios concretos de selección de ETF, reglas de rebalanceo, backtesting antes de comprometerte y automatización para que el sistema funcione sin atención diaria.
 
-## Chapter 1: The Core-Satellite Framework
+## Capítulo 1: El marco core-satellite
 
-The core-satellite model is the backbone of most disciplined ETF portfolios. It splits your holdings into two roles:
+El modelo core-satellite es la columna vertebral de la mayoría de las carteras disciplinadas de ETF. Divide tus posiciones en dos roles:
 
-1. **Core (70–85% of the portfolio)** — broad, low-cost index ETFs that capture the market's long-term growth. Your core should be boring: total-market or S&P 500 exposure, held for years.
-2. **Satellite (15–30%)** — smaller positions with a specific thesis: sector ETFs, dividend ETFs, international exposure, or tactical allocations you are willing to actively manage.
+1. **Núcleo (core, 70–85% de la cartera)**: ETF indexados amplios y de bajo coste que capturan el crecimiento a largo plazo del mercado. Tu núcleo debería ser aburrido: exposición al mercado total o al S&P 500, mantenida durante años.
+2. **Satélite (15–30%)**: posiciones más pequeñas con una tesis específica: ETF sectoriales, ETF de dividendos, exposición internacional o asignaciones tácticas que estás dispuesto a gestionar activamente.
 
-The core gives you stability and low fees. The satellite gives you room to act on analysis without risking your entire portfolio. If a satellite thesis breaks, you cut one position — your core is untouched.
+El núcleo te da estabilidad y comisiones bajas. El satélite te da margen para actuar según tu análisis sin arriesgar toda tu cartera. Si una tesis satélite se rompe, cortas una posición: tu núcleo queda intacto.
 
-### Why This Works
+### Por qué funciona
 
-| Portfolio design | Behavioral risk | Fee drag | Upside ceiling |
+| Diseño de cartera | Riesgo conductual | Lastre de comisiones | Techo de rentabilidad |
 |------------------|----------------|----------|----------------|
-| 100% individual stocks | Very high (panic selling) | High | Unlimited (but rare) |
-| 100% single-theme ETF | High (concentration) | Medium | Depends on theme |
-| Core-satellite ETFs | Low | Very low | Market + satellite alpha |
+| 100% acciones individuales | Muy alto (venta por pánico) | Alto | Ilimitado (pero raro) |
+| 100% ETF de un solo tema | Alto (concentración) | Medio | Depende del tema |
+| ETF core-satellite | Bajo | Muy bajo | Mercado + alfa satélite |
 
-A portfolio you can hold through a 20% drawdown is worth more than a portfolio that "wins" on paper but gets sold at the bottom.
+Una cartera que puedes mantener durante una caída del 20% vale más que una cartera que «gana» sobre el papel pero se vende en el mínimo.
 
-## Chapter 2: How to Choose an ETF (The Five Filters)
+## Capítulo 2: Cómo elegir un ETF (los cinco filtros)
 
-Not all ETFs are created equal. Before adding any ETF to your portfolio, run it through five filters:
+No todos los ETF son iguales. Antes de añadir cualquier ETF a tu cartera, pásalo por cinco filtros:
 
-1. **Expense ratio** — Fees compound. A 0.5% expense ratio costs roughly 10% of your final portfolio value over 20 years versus a 0.05% fund. Prefer below 0.3% for broad-market funds.
-2. **AUM (assets under management)** — Funds below roughly $100–200M AUM risk closure, which forces an unwanted taxable sale. Bigger is safer for long-term holds.
-3. **Tracking error** — How closely the fund follows its index. A fund that consistently lags its index is quietly costing you performance.
-4. **Liquidity and spread** — Check average daily volume and bid-ask spread. This matters most if you rebalance or DCA frequently.
-5. **Dividend policy** — Distribution frequency and yield affect your tax situation and cash flow planning. A 4% yield fund and a 1.5% yield fund are different products for different goals.
+1. **Ratio de gastos**: las comisiones se componen. Un ratio de gastos del 0.5% cuesta aproximadamente el 10% del valor final de tu cartera en 20 años frente a un fondo del 0.05%. Prefiere menos del 0.3% para fondos de mercado amplio.
+2. **AUM (activos bajo gestión)**: los fondos por debajo de unos $100–200M de AUM corren riesgo de cierre, lo que fuerza una venta tributable no deseada. Más grande es más seguro para mantener a largo plazo.
+3. **Error de seguimiento**: cuánto sigue el fondo a su índice. Un fondo que se queda sistemáticamente por detrás de su índice te está costando rendimiento en silencio.
+4. **Liquidez y horquilla**: comprueba el volumen medio diario y la horquilla entre compra y venta. Esto importa sobre todo si rebalanceas o haces DCA con frecuencia.
+5. **Política de dividendos**: la frecuencia de distribución y la rentabilidad por dividendo afectan a tu situación fiscal y a la planificación de tu flujo de caja. Un fondo con rentabilidad del 4% y uno del 1.5% son productos distintos para objetivos distintos.
 
-### A Real-World Comparison
+### Una comparación del mundo real
 
-| ETF | Market | Role | Expense ratio | Profile |
+| ETF | Mercado | Rol | Ratio de gastos | Perfil |
 |-----|--------|------|---------------|---------|
-| 0050 | Taiwan TAIEX | Core | ~0.32% | Large-cap Taiwan exposure |
-| 0056 | Taiwan | Dividend/satellite | ~0.5% | High-dividend, income focus |
-| VTI | US total market | Core | ~0.03% | Whole US market in one ticker |
-| VOO | S&P 500 | Core | ~0.03% | US large caps |
-| QQQ | Nasdaq-100 | Satellite | ~0.20% | Growth/tech tilt |
+| 0050 | TAIEX de Taiwán | Núcleo | ~0.32% | Exposición a grandes empresas de Taiwán |
+| 0056 | Taiwán | Dividendos/satélite | ~0.5% | Altos dividendos, enfoque en ingresos |
+| VTI | Mercado total de EE. UU. | Núcleo | ~0.03% | Todo el mercado estadounidense en un solo ticker |
+| VOO | S&P 500 | Núcleo | ~0.03% | Grandes empresas de EE. UU. |
+| QQQ | Nasdaq-100 | Satélite | ~0.20% | Sesgo a crecimiento/tecnología |
 
-There is no "best" ETF in the abstract — only the right fund for the role you assign it in your portfolio.
+No existe el «mejor» ETF en abstracto: solo el fondo adecuado para el rol que le asignas en tu cartera.
 
-## Chapter 3: Rebalancing — The Only Free Lunch
+## Capítulo 3: Rebalanceo, el único almuerzo gratis
 
-Rebalancing is the discipline of returning your portfolio to its target allocation. It forces you to sell what has gone up and buy what has gone down — mechanically, without emotion. That is why it is called the only free lunch in investing: it systematically buys low and sells high.
+El rebalanceo es la disciplina de devolver tu cartera a su asignación objetivo. Te obliga a vender lo que ha subido y comprar lo que ha bajado, mecánicamente, sin emoción. Por eso se le llama el único almuerzo gratis de la inversión: compra barato y vende caro de forma sistemática.
 
-Two practical approaches:
+Dos enfoques prácticos:
 
-1. **Calendar rebalancing** — Rebalance on a fixed schedule (quarterly or semi-annually). Simple, predictable, and good enough for most investors.
-2. **Threshold rebalancing** — Rebalance whenever any asset class drifts more than 5 percentage points from target. More responsive, slightly more work.
+1. **Rebalanceo por calendario**: rebalancea con una frecuencia fija (trimestral o semestral). Sencillo, predecible y suficiente para la mayoría de los inversores.
+2. **Rebalanceo por umbral**: rebalancea cuando cualquier clase de activo se desvíe más de 5 puntos porcentuales del objetivo. Más reactivo, un poco más de trabajo.
 
-Whichever you choose, write the rule down. The rule, not your mood, decides when you trade.
+Elijas lo que elijas, escribe la regla. La regla, no tu estado de ánimo, decide cuándo operas.
 
-## Chapter 4: Backtest Before You Commit
+## Capítulo 4: Haz backtesting antes de comprometerte
 
-A strategy that only sounds good is not good. Before funding a new allocation, test it against historical data. Backtesting answers three questions:
+Una estrategia que solo suena bien no es buena. Antes de financiar una nueva asignación, pruébala frente a datos históricos. El backtesting responde a tres preguntas:
 
-- Would this portfolio have survived the 2022 drawdown?
-- Does the rebalancing rule actually improve returns, or just add work?
-- How much would fees have eaten over 10 years?
+- ¿Habría sobrevivido esta cartera a la caída de 2022?
+- ¿La regla de rebalanceo realmente mejora la rentabilidad o solo añade trabajo?
+- ¿Cuánto habrían devorado las comisiones en 10 años?
 
-You do not need a finance degree to do this. Free or low-cost backtesting tools let you paste in your allocation and see decade-long results in minutes. What matters is that you test the *whole system* — allocation, rebalancing rule, and fees — not just the individual ETFs.
+No necesitas un título en finanzas para hacerlo. Las herramientas de backtesting gratuitas o de bajo coste te permiten pegar tu asignación y ver resultados de una década en minutos. Lo importante es probar el *sistema completo* (asignación, regla de rebalanceo y comisiones), no solo los ETF individuales.
 
-### What to Look For in Backtest Output
+### Qué buscar en los resultados del backtesting
 
-- **Max drawdown** — the worst peak-to-trough decline. Can you emotionally survive it?
-- **Sharpe ratio** — return per unit of risk. Higher is better, but 1.0+ is already solid.
-- **Rolling returns** — not just the average, but the range. If 20% of 10-year windows lose money, size your expectations accordingly.
+- **Caída máxima (max drawdown)**: el peor descenso de máximo a mínimo. ¿Podrías soportarlo emocionalmente?
+- **Ratio de Sharpe**: rentabilidad por unidad de riesgo. Más alto es mejor, pero 1.0+ ya es sólido.
+- **Rentabilidades móviles**: no solo la media, sino el rango. Si el 20% de las ventanas de 10 años pierden dinero, ajusta tus expectativas en consecuencia.
 
-## Chapter 5: Automate the Monitoring, Not Just the Buying
+## Capítulo 5: Automatiza la monitorización, no solo la compra
 
-Automation is where ETF investing becomes sustainable. A portfolio that depends on you remembering to check it will be neglected; one that reports to you weekly gets managed.
+La automatización es lo que hace sostenible invertir en ETF. Una cartera que depende de que te acuerdes de revisarla será descuidada; una que te informa semanalmente se gestiona.
 
-The practical minimum for an automated investment workflow:
+El mínimo práctico para un flujo de trabajo de inversión automatizado:
 
-1. **Scheduled data pulls** — prices, NAVs, and dividends update automatically from public sources.
-2. **A single dashboard** — all holdings, weights, and drift from target in one view, not five broker screens.
-3. **Drift alerts** — a notification when an asset class crosses your rebalancing threshold.
-4. **A log** — every rebalance recorded with the reason, so you can audit your own decisions.
+1. **Extracciones de datos programadas**: precios, valores liquidativos y dividendos se actualizan automáticamente desde fuentes públicas.
+2. **Un único panel**: todas las posiciones, pesos y desviaciones del objetivo en una sola vista, no en cinco pantallas de bróker.
+3. **Alertas de desviación**: una notificación cuando una clase de activo cruza tu umbral de rebalanceo.
+4. **Un registro**: cada rebalanceo anotado con el motivo, para que puedas auditar tus propias decisiones.
 
-This is exactly the gap our [ETF Dashboard](/blog/etf-dashboard/) fills: Taiwan ETF data, technical indicators, and portfolio tracking in one place, updated automatically — so the discipline lives in the tool, not in your calendar.
+Este es exactamente el hueco que llena nuestro [ETF Dashboard](/es/blog/etf-dashboard/): datos de ETF de Taiwán, indicadores técnicos y seguimiento de cartera en un solo lugar, actualizados automáticamente, para que la disciplina viva en la herramienta, no en tu calendario.
 
-## Dollar-Cost Averaging vs Lump Sum — The Timing Question
+## Promedio de coste en dólares (DCA) frente a suma global: la cuestión del momento
 
-A question every new investor asks: should I invest everything now, or spread it out? The research is consistent — lump sum beats dollar-cost averaging (DCA) roughly two-thirds of the time in historical backtests, because markets trend upward and time in the market wins. But that statistic misses the behavioral point: the best strategy is the one you actually execute.
+Una pregunta que hace todo inversor nuevo: ¿debería invertir todo ahora o repartirlo? La investigación es consistente: la suma global supera al promedio de coste en dólares (DCA) aproximadamente dos tercios de las veces en los backtests históricos, porque los mercados tienden a subir y el tiempo en el mercado gana. Pero esa estadística pasa por alto el punto conductual: la mejor estrategia es la que realmente ejecutas.
 
-- **Lump sum** wins on expected returns, and is the right default if the money is earmarked for a 10+ year horizon and you can stomach a 20% drawdown in year one without selling.
-- **DCA** wins on psychology and on irregular income. Contributing a fixed amount monthly (automatically, from payroll or a scheduled transfer) removes the decision entirely — and consistency beats timing over a decade.
+- **La suma global** gana en rentabilidad esperada y es la opción por defecto adecuada si el dinero está destinado a un horizonte de más de 10 años y puedes soportar una caída del 20% en el primer año sin vender.
+- **El DCA** gana en psicología y con ingresos irregulares. Aportar una cantidad fija cada mes (automáticamente, desde la nómina o una transferencia programada) elimina la decisión por completo, y la constancia supera al momento elegido a lo largo de una década.
 
-The practical compromise used by most disciplined investors: **lump sum what you already have, DCA what you earn.** Put existing savings to work immediately; keep contributing monthly out of income. The automatic contribution is what makes the system run without willpower — and automation is exactly what turns DCA from a resolution into a routine.
+El compromiso práctico que usa la mayoría de los inversores disciplinados: **invierte de golpe lo que ya tienes, haz DCA con lo que ganas.** Pon los ahorros existentes a trabajar de inmediato; sigue aportando cada mes desde tus ingresos. La aportación automática es lo que hace que el sistema funcione sin fuerza de voluntad, y la automatización es exactamente lo que convierte el DCA de un propósito en una rutina.
 
-### What This Means for Your Dashboard
+### Qué significa esto para tu panel
 
-Whatever you choose, your tracking must reflect it. A dashboard that shows total value only hides whether your gains came from contributions or returns. Track both: contributions in, and portfolio value — the gap is your actual performance. Every serious portfolio-tracking tool, including our [ETF Dashboard](/blog/etf-dashboard/), separates the two, because you cannot evaluate a strategy you cannot measure.
+Elijas lo que elijas, tu seguimiento debe reflejarlo. Un panel que solo muestra el valor total oculta si tus ganancias vinieron de las aportaciones o de la rentabilidad. Sigue ambas cosas: aportaciones que entran y valor de la cartera; la diferencia es tu rendimiento real. Toda herramienta seria de seguimiento de carteras, incluido nuestro [ETF Dashboard](/es/blog/etf-dashboard/), separa las dos, porque no puedes evaluar una estrategia que no puedes medir.
 
-## Chapter 6: Common Mistakes That Kill ETF Returns
+## Capítulo 6: Errores comunes que matan la rentabilidad de los ETF
 
-- **Chasing last year's winner** — By the time a theme ETF is famous, its cheap entry is gone.
-- **Too many overlapping funds** — Owning VOO, VTI, and five S&P 500 funds is one position with extra paperwork.
-- **Checking prices daily** — Noise. Your horizon is years; your data cadence should match it.
-- **Ignoring taxes** — In many jurisdictions, rebalancing in taxable accounts triggers capital gains. Prefer tax-advantaged accounts for active rebalancing.
-- **No written plan** — A portfolio without a written policy is a collection of hopes. Write one page: target allocation, rebalancing rule, and what would make you change strategy.
+- **Perseguir al ganador del año pasado**: cuando un ETF temático se hace famoso, su entrada barata ya desapareció.
+- **Demasiados fondos solapados**: tener VOO, VTI y cinco fondos del S&P 500 es una sola posición con papeleo extra.
+- **Revisar los precios a diario**: ruido. Tu horizonte son años; tu cadencia de datos debería coincidir.
+- **Ignorar los impuestos**: en muchas jurisdicciones, rebalancear en cuentas tributables genera plusvalías. Prefiere cuentas con ventajas fiscales para el rebalanceo activo.
+- **Sin plan escrito**: una cartera sin una política escrita es una colección de esperanzas. Escribe una página: asignación objetivo, regla de rebalanceo y qué te haría cambiar de estrategia.
 
-## The One-Page Investment Policy (Copy This)
+## La política de inversión de una página (copia esto)
 
-Create a document with:
+Crea un documento con:
 
-1. **Goal** — what this portfolio is for, and the horizon (e.g., retirement in 2045).
-2. **Target allocation** — core 80% / satellite 20%, with the specific ETFs.
-3. **Rebalancing rule** — quarterly + 5% threshold.
-4. **Review cadence** — quarterly review of satellite theses; annual full strategy review.
-5. **Change criteria** — a written list of conditions that justify changing the allocation (e.g., "satellite thesis invalidated," "expense ratio change"), so changes are reasons, not reactions.
+1. **Objetivo**: para qué es esta cartera y el horizonte (p. ej., jubilación en 2045).
+2. **Asignación objetivo**: núcleo 80% / satélite 20%, con los ETF específicos.
+3. **Regla de rebalanceo**: trimestral + umbral del 5%.
+4. **Cadencia de revisión**: revisión trimestral de las tesis satélite; revisión anual completa de la estrategia.
+5. **Criterios de cambio**: una lista escrita de condiciones que justifican cambiar la asignación (p. ej., «tesis satélite invalidada», «cambio del ratio de gastos»), para que los cambios sean motivos, no reacciones.
 
-## Conclusion
+## Conclusión
 
-A data-driven ETF portfolio is not about finding the perfect fund. It is about building a system — allocation, selection filters, rebalancing rules, backtesting, and automation — and then letting the system run. Markets will be noisy; your system should not be.
+Una cartera de ETF basada en datos no consiste en encontrar el fondo perfecto. Consiste en construir un sistema (asignación, filtros de selección, reglas de rebalanceo, backtesting y automatización) y luego dejar que el sistema funcione. Los mercados serán ruidosos; tu sistema no debería serlo.
 
-Start with the one-page policy, backtest your allocation, and put the monitoring on autopilot. The boring portfolio you can hold is the one that compounds.
+Empieza con la política de una página, haz backtesting de tu asignación y pon la monitorización en piloto automático. La cartera aburrida que puedes mantener es la que se compone.
 
-**Related:**
-- [ETF Dashboard](/blog/etf-dashboard/) — Automated Taiwan ETF analysis and portfolio tracking
-- [Automated Investment Dashboards](/blog/automated-investment-dashboard-guide/) — How to build and run your own tracking setup
-- [The Complete Guide to ETF Automated Investment](/blog/complete-etf-automated-investment-guide/) — Building your own dashboard step by step
-- [Investment Topic Hub](/categories/investment/) — All investing guides & tools
+**Relacionado:**
+- [ETF Dashboard](/es/blog/etf-dashboard/): análisis automatizado de ETF de Taiwán y seguimiento de cartera
+- [Paneles de inversión automatizados](/es/blog/automated-investment-dashboard-guide/): cómo construir y operar tu propio sistema de seguimiento
+- [La guía completa de inversión automatizada en ETF](/es/blog/complete-etf-automated-investment-guide/): construir tu propio panel paso a paso
+- [Centro temático de inversión](/es/categories/investment/): todas las guías y herramientas de inversión

@@ -1,52 +1,52 @@
 ---
-title: "Feishu Template Marketplace (Retired): What the 20+ Template Pack Covered"
+title: "Mercado de plantillas de Feishu (retirado): qué cubría el paquete de más de 20 plantillas"
 date: "2026-08-02T08:00:00+08:00"
-description: "The Feishu Template Marketplace is no longer sold. This page records what the pack covered: project management, CRM and data analysis templates for Feishu (Lark) and DingTalk."
+description: "El mercado de plantillas de Feishu ya no se vende. Esta página registra lo que cubría el paquete: plantillas de gestión de proyectos, CRM y análisis de datos para Feishu (Lark) y DingTalk."
 slug: "feishu-templates"
 draft: false
 tags: [templates, productivity, feishu, lark, dingtalk, project-management, teams]
-seo_title: 'Feishu Template Marketplace (Retired)'
+seo_title: 'Mercado de plantillas de Feishu (retirado)'
 keywords: ['feishu templates', 'lark templates', 'feishu project management', 'dingtalk templates', 'team productivity']
 sitemap:
   priority: 0.9
   changefreq: monthly
 ---
 
-# Feishu Template Marketplace (Retired): What the 20+ Template Pack Covered
+# Mercado de plantillas de Feishu (retirado): qué cubría el paquete de más de 20 plantillas
 
-> **This product is retired and no longer for sale.** This page stays up for reference and describes the pack as it was sold.
+> **Este producto está retirado y ya no está a la venta.** Esta página se mantiene como referencia y describe el paquete tal como se vendía.
 
 
-Feishu (Lark) and DingTalk are the collaboration platforms of choice for most teams in Taiwan and China — but a blank workspace is not a system. The **Feishu Template Marketplace** was a pack of 20+ professionally designed, copy-paste-ready templates that turn a raw Feishu/DingTalk account into an organized operation.
+Feishu (Lark) y DingTalk son las plataformas de colaboración preferidas por la mayoría de los equipos en Taiwán y China, pero un espacio de trabajo en blanco no es un sistema. El **mercado de plantillas de Feishu** era un paquete de más de 20 plantillas diseñadas profesionalmente y listas para copiar y pegar que convierten una cuenta básica de Feishu/DingTalk en una operación organizada.
 
-## What's Inside
+## Qué incluye
 
-The marketplace covers the workflows every team actually runs, with templates for:
+El mercado cubre los flujos de trabajo que todo equipo ejecuta realmente, con plantillas para:
 
-- **Project management** — task boards, sprint tracking, milestone roadmaps
-- **Customer relationship management (CRM)** — pipeline stages, contact tracking, follow-up queues
-- **Data analysis** — reporting dashboards and weekly review sheets that update as your team fills them in
-- **Team collaboration** — meeting notes, decision logs, OKR trackers and knowledge bases
+- **Gestión de proyectos**: tableros de tareas, seguimiento de sprints, hojas de ruta de hitos
+- **Gestión de relaciones con clientes (CRM)**: etapas del pipeline, seguimiento de contactos, colas de seguimiento
+- **Análisis de datos**: paneles de informes y hojas de revisión semanal que se actualizan a medida que tu equipo los completa
+- **Colaboración en equipo**: notas de reuniones, registros de decisiones, rastreadores de OKR y bases de conocimiento
 
-Every template is designed by an experienced PM and ships with usage instructions, so a non-technical team member can adopt it without a setup session.
+Cada plantilla está diseñada por un PM con experiencia e incluye instrucciones de uso, para que un miembro del equipo sin perfil técnico pueda adoptarla sin una sesión de configuración.
 
-## Who Is It For?
+## ¿Para quién es?
 
-- **Teams and companies** already using Feishu or DingTalk that want structure, fast
-- **Project managers and team leads** standardizing how work is tracked
-- **Operations and sales people** who need CRM and follow-up systems without buying a heavyweight tool
-- **Organizations** that need consistent processes across multiple teams
+- **Equipos y empresas** que ya usan Feishu o DingTalk y quieren estructura, rápido
+- **Gestores de proyectos y líderes de equipo** que estandarizan cómo se sigue el trabajo
+- **Personal de operaciones y ventas** que necesita sistemas de CRM y seguimiento sin comprar una herramienta pesada
+- **Organizaciones** que necesitan procesos consistentes entre varios equipos
 
-## Key Benefits
+## Beneficios clave
 
-- **Copy-paste ready** — no technical background required; import and start using
-- **Professionally designed** — built by senior PMs who have run these exact workflows
-- **Broad coverage** — project management, CRM, analytics and collaboration in one pack
+- **Listo para copiar y pegar**: no se requiere experiencia técnica; importa y empieza a usarlo
+- **Diseñado profesionalmente**: creado por PM sénior que han ejecutado exactamente estos flujos de trabajo
+- **Cobertura amplia**: gestión de proyectos, CRM, análisis y colaboración en un solo paquete
 
-## Where to Go Instead
+## Adónde ir en su lugar
 
-This pack is no longer available. For ready-made prompts you can use with your team today, start with the free sample below.
+Este paquete ya no está disponible. Para prompts listos que puedes usar hoy con tu equipo, empieza con la muestra gratuita siguiente.
 
-👉 [**Get the Free AI Prompt Library Sample**](#free-sample-cta)
+👉 [**Consigue la muestra gratuita de AI Prompt Library**](#free-sample-cta)
 
-*Looking for more ways to systematize your work? See [Cowork Pro](/blog/cowork-pro/) for AI agent orchestration.*
+*¿Buscas más formas de sistematizar tu trabajo? Mira [Cowork Pro](/es/blog/cowork-pro/) para orquestación de agentes de IA.*
