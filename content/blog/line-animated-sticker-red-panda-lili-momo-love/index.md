@@ -11,7 +11,7 @@ tags: ["line stickers", "animated stickers", "couple stickers", "flux", "lora", 
 
 Meet a brand-new couple: **Lili (栗栗)**, a red panda boy in a green knitted scarf, and his girlfriend **Momo (桃桃)** with a pink flower clip. Together they act out everyday love: tight hugs, building a snowman, sharing one umbrella, wrapping his big fluffy tail around her like a scarf, feeding her a strawberry, a piggyback ride, a back-to-back sulk that ends in making up, a sneaky cheek kiss, sharing hot cocoa, stargazing on his shoulder and sleeping under one blanket.
 
-> **Get it on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=redpanda-lilimomo-love824&utm_content=author-6564520) (NT$60, 24 animated stickers; entered in LINE's "Love Days" couple-sticker feature, on sale once approved)
+> **Buy it on LINE Store:** [Red Pandas Lili & Momo: Love Days](https://line.me/S/sticker/38670604?utm_source=slashmantools&utm_medium=blog&utm_campaign=redpanda-lilimomo-love824&utm_content=sticker-38670604) (NT$60, 24 animated stickers; entered in LINE's "Love Days" couple-sticker feature, now on sale)
 
 ![Red Pandas Lili & Momo Love Days — 24 animated stickers](sheet.webp)
 

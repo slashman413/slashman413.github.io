@@ -11,8 +11,8 @@ tags: ["line stickers", "frog", "year-end party", "flux", "comfyui", "line store
 
 The deadpan green frog with the office lanyard is back for its year-end edition: **Grumpy Frog Year-End Party (微厭世青蛙的年末尾牙)**, **40 brand-new poses** (not reused from the first two frog packs) for Taiwan's 尾牙 office-party season, year-end bonuses, overtime, and the countdown to the holidays.
 
-> **Browse on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=grumpy-frog-yearend-40&utm_content=author-6564520)  
-> **Pack ID:** `49973653`, submitted for review on 2026-12-10 with auto-release enabled ([direct store link](https://store.line.me/stickershop/product/49973653/en?utm_source=slashmantools&utm_medium=blog&utm_campaign=grumpy-frog-yearend-40&utm_content=sticker-49973653)).
+> **Buy it on LINE Store:** [Grumpy Frog Year-End Party](https://line.me/S/sticker/38648970?utm_source=slashmantools&utm_medium=blog&utm_campaign=grumpy-frog-yearend-40&utm_content=sticker-38648970)  
+> **Pack ID:** `49973653`, submitted for review on 2026-12-10 and now on sale ([direct store link](https://store.line.me/stickershop/product/38648970/en?utm_source=slashmantools&utm_medium=blog&utm_campaign=grumpy-frog-yearend-40&utm_content=sticker-49973653)).
 
 ![Grumpy Frog Year-End Party — 40 LINE stickers](sheet.webp)
 

@@ -11,7 +11,7 @@ tags: ["line stickers", "animated stickers", "lunar new year", "year of the goat
 
 2027 is the **Year of the Goat (Sheep)**, and the best-selling New Year sticker sets this season dress their characters up as lambs. So **Paopao (泡泡)**, our little blue whale, puts on a fluffy lamb hood with tiny curled horns. The 24 animated stickers cover the whole season, from the **New Year countdown** to the **Lantern Festival**: fireworks, spring couplets, dumplings, grabbing and giving red envelopes, a spring walk, back-to-work day, sweet rice balls, lantern riddles and a sky lantern. 19 of them are New Year themed.
 
-> **Get it on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=whale-paopao-goat841&utm_content=author-6564520) (NT$60, 24 animated stickers; entered in LINE's "Year of the Goat" feature, on sale once approved)
+> **Buy it on LINE Store:** [Whale Paopao: Goat Year Costume](https://line.me/S/sticker/38827919?utm_source=slashmantools&utm_medium=blog&utm_campaign=whale-paopao-goat841&utm_content=sticker-38827919) (NT$60, 24 animated stickers; entered in LINE's "Year of the Goat" feature, now on sale)
 
 ![Whale Paopao Goat Year — 24 animated stickers](sheet.webp)
 

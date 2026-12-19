@@ -11,7 +11,7 @@ tags: ["line stickers", "animated stickers", "couple stickers", "flux", "lora", 
 
 **Paopao (小鯨魚泡泡)** the little blue whale is back for vol.8 of the love-daily series, and this time there's no playing it cool with partner **Bobo**: hug me right now, I miss you, cheek-to-cheek clinging, a straight-up "I like you!", jealous pouting, waiting for a reply, replying instantly, and sleeping cuddled up. Plus a few deadpan ones: "Huh?" and "...speechless".
 
-> **Get it on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=paopao-love824-clingy&utm_content=author-6564520) (NT$60, 24 animated stickers; entered in LINE's "Love Days" couple-sticker feature, on sale once approved)
+> **Buy it on LINE Store:** [Whale Paopao: Clingy Love Days 8](https://line.me/S/sticker/38649578?utm_source=slashmantools&utm_medium=blog&utm_campaign=paopao-love824-clingy&utm_content=sticker-38649578) (NT$60, 24 animated stickers; entered in LINE's "Love Days" couple-sticker feature, now on sale)
 
 ![Whale Paopao Clingy Love Days — 24 animated stickers](sheet.webp)
 

@@ -11,7 +11,7 @@ tags: ["line stickers", "animated stickers", "lunar new year", "year of the goat
 
 2027 is the **Year of the Goat**, and this season's best-selling New Year stickers dress characters in a **tang jacket** with **lamb ears**. Our new character **Niannian (年年)**, a chubby orange tabby kitten, wears both. The 24 animated stickers work for the family group chat and for friends: a traditional clasped-paw greeting, "Baa-come rich" (咩天發財), "red envelope please!", peace every year, lion dance, hot-pot reunion dinner, New Year shopping, spring cleaning, firecrackers, back-to-work day, plus a few honest jokes (relatives asking your salary, the pain of handing out red envelopes). 20 of them are New Year themed.
 
-> **Get it on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=cat841&utm_content=author-6564520) (NT$60, 24 animated stickers; entered in LINE's "Year of the Goat" feature, on sale once approved)
+> **Buy it on LINE Store:** [Orange Cat Niannian: Goat Year](https://line.me/S/sticker/38870905?utm_source=slashmantools&utm_medium=blog&utm_campaign=cat841&utm_content=sticker-38870905) (NT$60, 24 animated stickers; entered in LINE's "Year of the Goat" feature, now on sale)
 
 ![Niannian Goat Year — 24 animated stickers](sheet.webp)
 

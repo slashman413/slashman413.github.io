@@ -11,7 +11,7 @@ tags: ["line stickers", "animated stickers", "couple stickers", "christmas", "fl
 
 **Paopao (小鯨魚泡泡)** the baby blue whale is back for vol.7 of the love-daily series. It's Christmas, so Paopao and partner **Bobo** exchange gifts: a shy hand-over, sparkly-eyed unwrapping, one long scarf for two, blushing under the mistletoe, feeding Christmas cake, and the cheekiest one of all: "the gift is me".
 
-> **Get it on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=paopao-love824-xmasgift&utm_content=author-6564520) (NT$60, 24 animated stickers; entered in LINE's "Love Days" couple-sticker feature, on sale once approved)
+> **Buy it on LINE Store:** [Whale Paopao: Xmas Gift Love 7](https://line.me/S/sticker/38649291?utm_source=slashmantools&utm_medium=blog&utm_campaign=paopao-love824-xmasgift&utm_content=sticker-38649291) (NT$60, 24 animated stickers; entered in LINE's "Love Days" couple-sticker feature, now on sale)
 
 ![Whale Paopao Christmas Gift Exchange Love — 24 animated stickers](sheet.webp)
 

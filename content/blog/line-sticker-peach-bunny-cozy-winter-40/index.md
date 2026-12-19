@@ -11,8 +11,8 @@ tags: ["line stickers", "bunny", "winter", "christmas", "flux", "comfyui", "line
 
 The pastel peach lop bunny is back in winter gear: **Peach Lop Bunny Cozy Winter (水蜜桃垂耳兔的冬日暖呼呼)**, **40 brand-new poses** with scarves, earmuffs, sleds, snowmen, hot cocoa and roasted sweet potatoes.
 
-> **Browse on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=peach-bunny-winter-40&utm_content=author-6564520)  
-> **Pack ID:** `50171823`, submitted for review on 2026-12-15 with auto-release enabled.
+> **Buy it on LINE Store:** [Peach Lop Bunny Cozy Winter](https://line.me/S/sticker/38783013?utm_source=slashmantools&utm_medium=blog&utm_campaign=peach-bunny-winter-40&utm_content=sticker-38783013)  
+> **Pack ID:** `50171823`, submitted for review on 2026-12-15 and now on sale.
 
 ![Peach Lop Bunny Cozy Winter — 40 LINE stickers](sheet.webp)
 

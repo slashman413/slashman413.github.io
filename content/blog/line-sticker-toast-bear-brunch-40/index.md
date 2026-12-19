@@ -11,8 +11,8 @@ tags: ["line stickers", "bear", "food", "brunch", "flux", "comfyui", "line store
 
 The toast-colored bear cub opened a brunch cafe: **Toast Bear Brunch Big Reactions (吐司小熊的早午餐爆表情)**, **40 brand-new poses** with toast, jam, pancakes, fried eggs, croissants and coffee, all drawn with big exaggerated reactions.
 
-> **Browse on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=toast-bear-brunch-40&utm_content=author-6564520)  
-> **Pack ID:** `50260387`, submitted for review on 2026-12-17 with auto-release enabled.
+> **Buy it on LINE Store:** [Toast Bear Brunch Big Reactions](https://line.me/S/sticker/38842682?utm_source=slashmantools&utm_medium=blog&utm_campaign=toast-bear-brunch-40&utm_content=sticker-38842682)  
+> **Pack ID:** `50260387`, submitted for review on 2026-12-17 and now on sale.
 
 ![Toast Bear Brunch Big Reactions — 40 LINE stickers](sheet.webp)
 

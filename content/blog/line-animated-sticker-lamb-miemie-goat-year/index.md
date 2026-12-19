@@ -11,7 +11,7 @@ tags: ["line stickers", "animated stickers", "lunar new year", "year of the goat
 
 2027 is the **Year of the Goat (Sheep)** in the lunar calendar, so the New Year greetings come from a lamb this time. **Miemie (咩咩)** is a brand-new character: curly cream wool, tiny curled horns and a red knitted scarf. 19 of the 24 animated stickers are New Year themed: a traditional greeting bow, "red envelope please!", proud "羊羊得意" (a goat pun on 洋洋得意), hugging lucky gold coins, a lion-dance head, covering its ears at firecrackers, chewy rice cake, mandarin oranges for luck, hot pot with the family, a too-full belly, sweating when relatives ask about salary, pre-New-Year cleaning and a gold ingot.
 
-> **Get it on LINE Store:** [Massor's LINE Sticker Shop](https://line.me/S/shop/sticker/author/6564520?utm_source=slashmantools&utm_medium=blog&utm_campaign=lamb-miemie-goat841&utm_content=author-6564520) (NT$60, 24 animated stickers; entered in LINE's "Year of the Goat" feature, on sale once approved)
+> **Buy it on LINE Store:** [Lamb Miemie: Year of the Goat](https://line.me/S/sticker/38799413?utm_source=slashmantools&utm_medium=blog&utm_campaign=lamb-miemie-goat841&utm_content=sticker-38799413) (NT$60, 24 animated stickers; entered in LINE's "Year of the Goat" feature, now on sale)
 
 ![Lamb Miemie — 24 animated stickers](sheet.webp)
 
