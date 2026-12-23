@@ -1,0 +1,7 @@
+Wed Dec 23 03:27:36 PM UTC 2026
+               total        used        free      shared  buff/cache   available
+Mem:          124546       29402       72707         436       23991       95143
+Swap:          16383        8073        8310
+pid, process_name, used_gpu_memory [MiB]
+5689, /usr/bin/sunshine, 174 MiB
+2025925, python, 17079 MiB
