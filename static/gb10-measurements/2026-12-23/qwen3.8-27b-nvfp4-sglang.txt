@@ -1,0 +1,53 @@
+# Qwen3.8-27B NVFP4 on SGLang (already-running production brain on :8001)
+Wed Dec 23 11:55:23 AM UTC 2026
+$ docker inspect image
+qwen38-dflash2:v1.2.2
+sglang 0.0.0.dev0+qwen38.27b.g561c8f3 torch 2.13.0+cu130 cuda 13.0
+$ launch args
+["-m","sglang.launch_server","--trust-remote-code","--model-path","gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090","--served-model-name","qwen3.8-27b","--tp-size","1","--quantization","modelopt_fp4","--mem-fraction-static","0.75","--context-length","131072","--attention-backend","flashinfer","--disable-flashinfer-autotune","--chunked-prefill-size","8192","--disable-prefill-cuda-graph","--cuda-graph-max-bs","8","--speculative-algorithm","DFLASH","--speculative-draft-model-path","z-lab/Qwen3.8-27B-DFlash2","--speculative-num-draft-tokens","8","--speculative-draft-model-quantization","unquant","--mamba-radix-cache-strategy","extra_buffer","--mamba-ssm-dtype","bfloat16","--max-mamba-cache-size","96","--max-running-requests","4","--reasoning-parser","qwen3","--tool-call-parser","qwen3_coder","--host","0.0.0.0","--port","8001","--api-key","<redacted>","--max-total-tokens","524288","--sleep-on-idle"]
+$ server load before run (sglang metrics)
+$ nvidia-smi process memory
+pid, process_name, used_gpu_memory [MiB]
+5689, /usr/bin/sunshine, 174 MiB
+2020268, python3, 1534 MiB
+2021814, sglang::scheduler, 62985 MiB
+2025925, python, 17851 MiB
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:          124546      103803       15563         906        7202       20742
+Swap:          16383        7205        9178
+## short context (~1k prompt tokens), 3 runs, 256 output tokens
+{"run": 1, "prompt_tokens": 850, "completion_tokens": 256, "ttft_s": 0.519, "prefill_tok_s": 1636.7, "decode_s": 13.344, "decode_tok_s": 19.1, "total_s": 13.863}
+{"run": 2, "prompt_tokens": 826, "completion_tokens": 256, "ttft_s": 0.763, "prefill_tok_s": 1083.3, "decode_s": 12.251, "decode_tok_s": 20.8, "total_s": 13.014}
+{"run": 3, "prompt_tokens": 842, "completion_tokens": 256, "ttft_s": 0.495, "prefill_tok_s": 1701.2, "decode_s": 12.06, "decode_tok_s": 21.1, "total_s": 12.555}
+## long context (~16k prompt tokens), 3 runs, 256 output tokens
+{"run": 1, "prompt_tokens": 12158, "completion_tokens": 256, "ttft_s": 10.827, "prefill_tok_s": 1122.9, "decode_s": 13.317, "decode_tok_s": 19.1, "total_s": 24.144}
+{"run": 2, "prompt_tokens": 12135, "completion_tokens": 256, "ttft_s": 6.731, "prefill_tok_s": 1802.8, "decode_s": 11.23, "decode_tok_s": 22.7, "total_s": 17.962}
+{"run": 3, "prompt_tokens": 12123, "completion_tokens": 256, "ttft_s": 6.73, "prefill_tok_s": 1801.3, "decode_s": 11.838, "decode_tok_s": 21.5, "total_s": 18.568}
+$ server load after run
+$ free -m after
+               total        used        free      shared  buff/cache   available
+Mem:          124546      102309       17940         899        6314       22236
+Swap:          16383        7383        9000
+Wed Dec 23 11:57:14 AM UTC 2026
+$ du -shL HF snapshot (weights on disk)
+17G	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/4b8533275c5e5e267838c0312737f5a4323c01d0/
+4.0K	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/4bcfcb843112e791c0b4618faa3e4ead3309689b/
+4.0K	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/5b7a687fc8211a5d631c8ca6a593dd37eb26ce33/
+4.0K	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/8e2c0cd25468ac5c1f85f621c2b8edb15ea1f03a/
+1.6M	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/b8ca3826548c9a7735642feb05c3c473f1fede1f/
+3.6G	/home/wayne/.cache/huggingface/hub/models--z-lab--Qwen3.8-27B-DFlash2/snapshots/50307d4c4cde6860d4eee73e2547cd786fe8e8a4/
+17939265147	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/4b8533275c5e5e267838c0312737f5a4323c01d0/
+0	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/4bcfcb843112e791c0b4618faa3e4ead3309689b/
+0	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/5b7a687fc8211a5d631c8ca6a593dd37eb26ce33/
+0	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/8e2c0cd25468ac5c1f85f621c2b8edb15ea1f03a/
+1634503	/home/wayne/.cache/huggingface/hub/models--gittensor-model-hub--Qwen3.8-27B-NVFP4-RTX5090/snapshots/b8ca3826548c9a7735642feb05c3c473f1fede1f/
+$ journalctl sglang-qwen38 last start/ready
+Dec 23 12:36:28 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:36:28] Load weight end. elapsed=27.03 s, type=DFlash2DraftModel, avail mem=86.49 GB, mem usage=2.96 GB.
+Dec 23 12:36:31 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:36:31] KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 524288, K size: 8.00 GB, V size: 8.00 GB
+Dec 23 12:36:31 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:36:31] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 524288, K size: 5.00 GB, V size: 5.00 GB
+Dec 23 12:36:56 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:36:56] max_total_num_tokens=524288, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=4, context_len=131072, available_gpu_mem=47.03 GB
+Dec 23 12:36:57 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:36:57] INFO:     Started server process [1]
+Dec 23 12:37:08 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:37:08] The server is fired up and ready to roll!
+Dec 23 12:35:54 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:35:54] Load weight end. elapsed=126.98 s, type=Qwen3_5ForConditionalGeneration, quant=modelopt_fp4, quant_algo=NVFP4, avail mem=89.63 GB, mem usage=18.79 GB.
+Dec 23 12:36:28 aitopatom-a4e2 sglang-qwen38[2020202]: [2026-12-23 04:36:28] Load weight end. elapsed=27.03 s, type=DFlash2DraftModel, avail mem=86.49 GB, mem usage=2.96 GB.

@@ -1,0 +1,35 @@
+# load test /home/wayne/models/gguf-bench/qwen3-8b/Qwen3-8B-Q4_K_M.gguf ctx=8192
+Wed Dec 23 12:00:37 PM UTC 2026
+$ free -m (before)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       99546       21728         845        5235       24999
+Swap:          16383        8257        8126
+$ llama-server -m /home/wayne/models/gguf-bench/qwen3-8b/Qwen3-8B-Q4_K_M.gguf -ngl 99 -fa on -c 8192 -np 1 --host 127.0.0.1 --port 18089
+LOAD: success, ready after 4.064832814 s
+completion timings: {"cache_n": 0, "prompt_n": 5, "prompt_ms": 31.464, "prompt_per_token_ms": 6.2928, "prompt_per_second": 158.91177218408342, "predicted_n": 64, "predicted_ms": 1757.441, "predicted_per_token_ms": 27.89588888888889, "predicted_per_second": 35.84757610639561}
+2895978, 5902 MiB
+host MemAvailable MiB: 18417
+0.03.709.074 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+$ free -m (after)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       99396       18095         845        9017       25149
+Swap:          16383        8255        8128
+
+# load test /home/wayne/models/gguf-bench/qwen3-8b/Qwen3-8B-Q4_K_M.gguf ctx=32768
+Wed Dec 23 12:00:43 PM UTC 2026
+$ free -m (before)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       99396       18095         845        9017       25149
+Swap:          16383        8255        8128
+$ llama-server -m /home/wayne/models/gguf-bench/qwen3-8b/Qwen3-8B-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --host 127.0.0.1 --port 18089
+LOAD: success, ready after 3.056044387 s
+completion timings: {"cache_n": 0, "prompt_n": 5, "prompt_ms": 43.682, "prompt_per_token_ms": 8.7364, "prompt_per_second": 114.46362346046426, "predicted_n": 64, "predicted_ms": 1934.478, "predicted_per_token_ms": 30.706, "predicted_per_second": 32.56692503093858}
+2896124, 9382 MiB
+host MemAvailable MiB: 14873
+0.02.504.816 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+$ free -m (after)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       99425       21330         845        5753       25120
+Swap:          16383        8254        8129
+
+NOTE: in the two runs above the line '$ nvidia-smi per-process memory' went to stdout (script bug, fixed afterwards); the '<pid>, <MiB> MiB' line under each run is that nvidia-smi query output.

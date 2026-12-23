@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# load_test.sh <gguf> <ctx> <outlog> : start llama-server with -c <ctx> -np 1, wait for /health,
+# record per-process GPU memory + host MemAvailable, run one 64-token completion, stop.
+set -u
+gguf=$1; ctx=$2; log=$3; port=18089
+B=$HOME/.cache/gb10-bench/llama.cpp/build/bin
+{ echo "# load test $gguf ctx=$ctx"; date -u; echo "\$ free -m (before)"; free -m
+  echo "\$ llama-server -m $gguf -ngl 99 -fa on -c $ctx -np 1 --host 127.0.0.1 --port $port"; } >> "$log"
+$B/llama-server -m "$gguf" -ngl 99 -fa on -c "$ctx" -np 1 --host 127.0.0.1 --port $port > /tmp/llama-server-$$.log 2>&1 &
+pid=$!; t0=$(date +%s.%N); ok=0
+for i in $(seq 1 240); do
+  if ! kill -0 $pid 2>/dev/null; then break; fi
+  if curl -sf localhost:$port/health >/dev/null; then ok=1; break; fi; sleep 0.5; done
+t1=$(date +%s.%N)
+if [ $ok = 1 ]; then
+  echo "LOAD: success, ready after $(echo "$t1 - $t0" | bc) s" >> "$log"
+  curl -s localhost:$port/completion -d '{"prompt":"The GB10 has","n_predict":64}' | python3 -c "import sys,json;j=json.load(sys.stdin);print('completion timings:',json.dumps(j.get('timings')))" >> "$log"
+  echo "\$ nvidia-smi per-process memory (MiB) for pid $pid" >> "$log"; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader | grep "^$pid" >> "$log"
+  awk '/MemAvailable/{print "host MemAvailable MiB:", int($2/1024)}' /proc/meminfo >> "$log"
+else
+  echo "LOAD: FAILED (server exited or not ready in 120 s)" >> "$log"
+fi
+grep -iE "model buffer size|KV buffer size|compute buffer size|n_ctx|error|failed|out of memory" /tmp/llama-server-$$.log | head -20 >> "$log"
+kill $pid 2>/dev/null; wait $pid 2>/dev/null; rm -f /tmp/llama-server-$$.log
+echo "\$ free -m (after)" >> "$log"; free -m >> "$log"; echo >> "$log"

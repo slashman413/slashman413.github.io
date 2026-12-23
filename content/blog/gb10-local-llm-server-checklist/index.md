@@ -3,7 +3,7 @@ title: "GB10 Local LLM Server: A DGX Spark Setup Checklist"
 seo_title: "GB10 Local LLM Server: DGX Spark Setup Checklist (2026)"
 description: "GB10 local LLM server checklist for DGX Spark: size models for 128 GB unified memory, pick vLLM, SGLang or llama.cpp, run it under systemd, then benchmark it."
 date: "2026-09-14T08:00:00+08:00"
-lastmod: "2026-12-23T19:30:00+08:00"
+lastmod: "2026-12-23T21:00:00+08:00"
 draft: false
 slug: "gb10-local-llm-server-checklist"
 author: "Wayne Chang"
@@ -115,6 +115,8 @@ Rules of thumb:
 - Prefer a checkpoint quantized by its publisher (or by NVIDIA's ModelOpt) over one you quantize yourself at 2am. The model card tells you the format; our SGLang unit needs `--quantization modelopt_fp4` for an NVFP4 ModelOpt checkpoint.
 - If no 4-bit checkpoint exists and its quality loss is unproven for your task, run FP8 and shrink the context instead. Context is the cheaper dial to turn.
 - Mixture-of-experts models read only their *active* parameters per token, so they decode far faster than a dense model of the same file size. They still need the *total* size in memory.
+
+The table above is arithmetic. For **measured** results from this box (load success, peak memory, and prefill and decode tokens/s at two context lengths per model), see [Which LLMs fit a DGX Spark (128 GB): a measured fit table](/blog/dgx-spark-which-llms-fit-128gb/).
 
 ## 4. Pick a serving stack
 
@@ -305,6 +307,7 @@ If you want the systemd units, memory-planning worksheet, watchdog and a trouble
 
 ## Related reading
 
+- [Which LLMs fit a DGX Spark (128 GB)? A measured fit table](/blog/dgx-spark-which-llms-fit-128gb/)
 - [Self-hosting AI models in 2026: the complete local LLM and DGX Spark guide](/blog/self-hosting-llm-dgx-spark-complete-guide/)
 - [Docker vs systemd on a GB10: reboots, logs and GPU memory](/blog/docker-vs-systemd-gb10/)
 - [Plan model load time so the server comes up predictably](/blog/plan-model-load-time/)

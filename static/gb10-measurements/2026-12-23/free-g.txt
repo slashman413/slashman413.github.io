@@ -1,0 +1,9 @@
+Wed Dec 23 11:53:51 AM UTC 2026
+$ free -g
+               total        used        free      shared  buff/cache   available
+Mem:             121         101          14           0           7          19
+Swap:             15           7           8
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:          124546      104399       14590         906        7579       20146
+Swap:          16383        7191        9192
