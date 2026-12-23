@@ -8,21 +8,8 @@
 mt('send','pageview');
 </script>
 <noscript><img src="https://leads.slashmantools.us/mtracking.gif?d=&amp;lang={{ .Site.LanguageCode | default "en" }}" style="display:none" alt="" width="1" height="1" /></noscript>
-<script>
-/* Blog → product click tracking. Fires a virtual pageview (mt('send','pageview',{url}))
-   on clicks of Gumroad / product / toolkit links so Mautic stores the hit on the
-   contact record and the Blog Visitors segment can see the path to purchase. */
-(function(){
-  function vpv(url){ try{ if(window.mt){ mt('send','pageview',{url:url}); } }catch(e){} }
-  document.addEventListener('click', function(e){
-    var el = e.target;
-    while (el && el !== document && !(el.tagName && el.tagName.toLowerCase() === 'a')) { el = el.parentNode; }
-    if (!el || !el.href) { return; }
-    var h = el.href;
-    if (h.indexOf('gumroad.com') === -1 && h.indexOf('/products/') === -1 && h.indexOf('/toolkit/') === -1) { return; }
-    var label = (el.getAttribute('data-track') || el.textContent || '').replace(/\s+/g,' ').trim().slice(0,80);
-    vpv('/blog/outbound/' + encodeURIComponent(label || 'product-link'));
-  }, true);
-})();
-</script>
+<!-- Blog → product click tracking: virtual pageview per Gumroad/product/toolkit click,
+     stored by Mautic as page_url=/blog/outbound/<gumroad-permalink> (shared with static
+     tool pages such as /tools/). See static/js/mautic-outbound.js. -->
+<script src="/js/mautic-outbound.js" defer></script>
 {{ end }}
