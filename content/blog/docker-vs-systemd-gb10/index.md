@@ -147,7 +147,7 @@ Choose systemd when the box has one job, when you want the shortest path from ed
 
 Choose Docker when you want the running artifact pinned, when a compose file doubles as your inventory of services on the box, when a reinstall or hardware move is likely, or when you want to test a new vLLM version next to the one that works.
 
-There is a hybrid worth knowing: run the container from a systemd unit so PID 1 owns the lifecycle. You get the pinned image without inheriting dockerd restarts that silently change the model server's state. It is a few lines and it removes the worst Docker failure mode on a single-purpose box.
+There is a hybrid worth knowing: run the container from a systemd unit so PID 1 owns the lifecycle. You get the pinned image without inheriting dockerd restarts that silently change the model server's state. It is a few lines and it removes the worst Docker failure mode on a single-purpose box. The full unit file for that hybrid, plus the memory budget, readiness probe and benchmark that go with it, is in the [GB10 local LLM server setup checklist](/blog/gb10-local-llm-server-checklist/).
 
 ## What to do next
 

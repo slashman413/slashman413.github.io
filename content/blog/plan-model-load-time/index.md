@@ -27,7 +27,7 @@ Model load time is a budget line, not a mystery. It is disk read, memory placeme
 
 ## What moving weights into unified memory actually costs
 
-Weights are bytes: parameters times bytes per parameter. At fp16 that is 2 bytes per parameter, at fp8 one byte, at 4-bit roughly half a byte. A 32B model is about 64 GB of weights at fp16 and about 32 GB at fp8, before any cache. On a GB10, CPU and GPU share one 128 GB pool of unified memory, so weights, KV cache and runtime overhead come out of the same number. A configuration that fits with a short context can fail with a long one, and it fails slowly, after a long load.
+Weights are bytes: parameters times bytes per parameter. At fp16 that is 2 bytes per parameter, at fp8 one byte, at 4-bit roughly half a byte. A 32B model is about 64 GB of weights at fp16 and about 32 GB at fp8, before any cache. On a GB10, CPU and GPU share one 128 GB pool of unified memory, so weights, KV cache and runtime overhead come out of the same number. A configuration that fits with a short context can fail with a long one, and it fails slowly, after a long load. For a worked sizing table by model size and quantization format, with the KV-cache arithmetic, see the [GB10 local LLM server checklist](/blog/gb10-local-llm-server-checklist/#3-size-the-model-and-quantization-to-the-pool).
 
 The load runs in three phases:
 
