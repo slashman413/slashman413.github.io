@@ -1,0 +1,68 @@
+Wed Dec 23 11:53:51 AM UTC 2026
+$ nvidia-smi
+Wed Dec 23 19:53:51 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.173.02             Driver Version: 580.173.02     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |
+| N/A   45C    P0              6W /  N/A  | Not Supported          |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4059      G   /usr/lib/xorg/Xorg                       54MiB |
+|    0   N/A  N/A            5689      C   /usr/bin/sunshine                       174MiB |
+|    0   N/A  N/A            6284      G   /usr/bin/gnome-shell                    107MiB |
+|    0   N/A  N/A         2020268      C   python3                                1534MiB |
+|    0   N/A  N/A         2021814      C   sglang::scheduler                     62985MiB |
+|    0   N/A  N/A         2025925      C   python                                17851MiB |
++-----------------------------------------------------------------------------------------+
+$ nvidia-smi -q (head)
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Wed Dec 23 19:53:51 2026
+Driver Version                                         : 580.173.02
+CUDA Version                                           : 13.0
+
+Attached GPUs                                          : 1
+GPU 0000000F:01:00.0
+    Product Name                                       : NVIDIA GB10
+    Product Brand                                      : NVIDIA RTX
+    Product Architecture                               : Blackwell
+    Display Mode                                       : Requested functionality has been deprecated
+    Display Attached                                   : Yes
+    Display Active                                     : Disabled
+    Persistence Mode                                   : Enabled
+    Addressing Mode                                    : ATS
+    MIG Mode
+        Current                                        : N/A
+        Pending                                        : N/A
+    Accounting Mode                                    : Disabled
+    Accounting Mode Buffer Size                        : 4000
+    Driver Model
+        Current                                        : N/A
+        Pending                                        : N/A
+    Serial Number                                      : N/A
+    GPU UUID                                           : GPU-<redacted>
+    GPU PDI                                            : 0xd8c24a84067b6b6e
+    Minor Number                                       : 0
+    VBIOS Version                                      : 9A.0B.34.00.00
+    MultiGPU Board                                     : No
+    Board ID                                           : 0xf0100
+    Board Part Number                                  : N/A
+    GPU Part Number                                    : 2E12-275-A1
+    FRU Part Number                                    : N/A
+    Platform Info
+        Chassis Serial Number                          : 
+        Slot Number                                    : 0
+        Tray Index                                     : 0
+        Host ID                                        : 1

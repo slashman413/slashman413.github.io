@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# run_llama_bench.sh <label> <gguf> <outlog> : llama-bench at depth 0 and 16384,
+# sampling per-process GPU memory (nvidia-smi) + host MemAvailable every 0.5 s for peaks.
+set -u
+label=$1; gguf=$2; log=$3
+B=$HOME/.cache/gb10-bench/llama.cpp/build/bin
+{ echo "# $label"; date -u; echo "\$ ls -l $gguf"; ls -l "$gguf"
+  echo "\$ llama-cli --version"; $B/llama-cli --version 2>&1 | tail -n 3
+  echo "\$ git -C llama.cpp log -1"; cat $HOME/.cache/gb10-bench/commit.txt
+  echo "\$ free -m (before)"; free -m; } > "$log"
+samp=$(mktemp)
+( while :; do
+    p=$(pgrep -n llama-bench); [ -n "$p" ] && nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | awk -v p=$p -F', ' '$1==p{print "gpu",$2}'
+    awk '/MemAvailable/{print "avail",int($2/1024)}' /proc/meminfo
+    sleep 0.5; done ) > "$samp" 2>/dev/null &
+sp=$!
+echo "\$ llama-bench -m $gguf -ngl 99 -fa 1 -p 2048 -n 128 -d 0,16384 -r 3 -o md" >> "$log"
+$B/llama-bench -m "$gguf" -ngl 99 -fa 1 -p 2048 -n 128 -d 0,16384 -r 3 -o md >> "$log" 2>&1
+echo "llama-bench exit=$?" >> "$log"
+kill $sp
+{ echo "\$ peak per-process GPU memory attributed by nvidia-smi (MiB), sampled every 0.5 s"
+  awk '$1=="gpu"{if($2>m)m=$2} END{print "peak_gpu_mib", m+0}' "$samp"
+  awk '$1=="avail"{if(min==""||$2<min)min=$2} END{print "min_host_MemAvailable_mib", min}' "$samp"
+  echo "samples: $(wc -l < "$samp")"; echo "\$ free -m (after)"; free -m; date -u; } >> "$log"
+rm -f "$samp"

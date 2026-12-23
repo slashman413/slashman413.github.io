@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Stream a chat completion from an OpenAI-compatible server and report
+prompt tokens, TTFT, prefill tok/s (prompt_tokens/TTFT), decode tok/s.
+Usage: bench_openai.py URL MODEL TARGET_PROMPT_WORDS RUNS [MAX_TOKENS]
+API key read from env SGLANG_API_KEY (optional)."""
+import json, os, sys, time, random, urllib.request
+url, model, words, runs = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+max_tokens = int(sys.argv[5]) if len(sys.argv) > 5 else 256
+key = os.environ.get("SGLANG_API_KEY", "")
+vocab = ("memory bandwidth unified pool kernel cache tensor weight decode prefill server "
+         "container systemd budget context window quantization expert router token batch").split()
+for r in range(runs):
+    rnd = random.Random(time.time_ns())
+    # unique nonce prefix defeats prefix/radix caching between runs
+    filler = " ".join(rnd.choice(vocab) for _ in range(words))
+    prompt = (f"[run-nonce {time.time_ns()}] Here is a long log of words: {filler}\n\n"
+              "Ignore the log above. Write a detailed 300-word explanation of why memory bandwidth "
+              "limits LLM decode speed on a unified-memory machine.")
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": max_tokens, "temperature": 0, "stream": True,
+            "stream_options": {"include_usage": True},
+            "chat_template_kwargs": {"enable_thinking": False}, "ignore_eos": True}
+    req = urllib.request.Request(url + "/v1/chat/completions", data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", **({"Authorization": f"Bearer {key}"} if key else {})})
+    t0 = time.perf_counter(); tfirst = None; usage = None; nchunks = 0
+    with urllib.request.urlopen(req, timeout=900) as resp:
+        for line in resp:
+            line = line.strip()
+            if not line.startswith(b"data:"): continue
+            data = line[5:].strip()
+            if data == b"[DONE]": break
+            j = json.loads(data)
+            if j.get("usage"): usage = j["usage"]
+            for c in j.get("choices", []):
+                d = c.get("delta", {})
+                if (d.get("content") or d.get("reasoning_content")):
+                    nchunks += 1
+                    if tfirst is None: tfirst = time.perf_counter()
+    t1 = time.perf_counter()
+    pt, ct = usage["prompt_tokens"], usage["completion_tokens"]
+    ttft = tfirst - t0
+    print(json.dumps({"run": r + 1, "prompt_tokens": pt, "completion_tokens": ct,
+        "ttft_s": round(ttft, 3), "prefill_tok_s": round(pt / ttft, 1),
+        "decode_s": round(t1 - tfirst, 3), "decode_tok_s": round((ct - 1) / (t1 - tfirst), 1),
+        "total_s": round(t1 - t0, 3)}), flush=True)

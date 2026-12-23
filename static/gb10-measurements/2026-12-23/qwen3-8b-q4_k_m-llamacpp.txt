@@ -1,0 +1,35 @@
+# Qwen3-8B Q4_K_M (llama.cpp CUDA)
+Wed Dec 23 11:58:36 AM UTC 2026
+$ ls -l /home/wayne/models/gguf-bench/qwen3-8b/Qwen3-8B-Q4_K_M.gguf
+-rw------- 1 wayne wayne 5027783488 Dec 23 19:52 /home/wayne/models/gguf-bench/qwen3-8b/Qwen3-8B-Q4_K_M.gguf
+$ llama-cli --version
+version: 1.2.0-dev (build 1, commit d7d2761)
+built with GNU 13.3.0 for Linux aarch64
+$ git -C llama.cpp log -1
+d7d27617a2f5446e45b6909e184168eed7f8b34e Wed Dec 23 12:15:07 2026 +0100
+$ free -m (before)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       99758       20719         871        6057       24788
+Swap:          16383        7877        8506
+$ llama-bench -m /home/wayne/models/gguf-bench/qwen3-8b/Qwen3-8B-Q4_K_M.gguf -ngl 99 -fa 1 -p 2048 -n 128 -d 0,16384 -r 3 -o md
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 124546 MiB):
+ggml_cuda_init: driver 13.0, runtime 13.0
+  Device 0: NVIDIA GB10, compute capability 12.1, VMM: yes, VRAM: 124546 MiB
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | CUDA       |  99 |   1 |          pp2048 |     1729.68 ± 326.19 |
+| qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | CUDA       |  99 |   1 |           tg128 |         36.93 ± 2.15 |
+| qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | CUDA       |  99 |   1 | pp2048 @ d16384 |      1607.16 ± 23.06 |
+| qwen3 8B Q4_K - Medium         |   4.68 GiB |     8.19 B | CUDA       |  99 |   1 |  tg128 @ d16384 |         26.07 ± 2.45 |
+
+build: d7d2761 (1)
+llama-bench exit=0
+$ peak per-process GPU memory attributed by nvidia-smi (MiB), sampled every 0.5 s
+peak_gpu_mib 7553
+min_host_MemAvailable_mib 14167
+samples: 183
+$ free -m (after)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       99515       21881         847        5114       25030
+Swap:          16383        8108        8275
+Wed Dec 23 11:59:28 AM UTC 2026
