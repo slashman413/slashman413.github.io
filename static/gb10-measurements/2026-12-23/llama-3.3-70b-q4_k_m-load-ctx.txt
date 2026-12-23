@@ -1,0 +1,36 @@
+# load test /home/wayne/models/gguf-bench/llama-3.3-70b/Llama-3.3-70B-Instruct-Q4_K_M.gguf ctx=8192
+Wed Dec 23 03:38:19 PM UTC 2026
+$ free -m (before)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       27578       56016         401       42471       96968
+Swap:          16383        7966        8417
+$ llama-server -m /home/wayne/models/gguf-bench/llama-3.3-70b/Llama-3.3-70B-Instruct-Q4_K_M.gguf -ngl 99 -fa on -c 8192 -np 1 --host 127.0.0.1 --port 18089
+LOAD: success, ready after 21.301799471 s
+completion timings: {"cache_n": 0, "prompt_n": 5, "prompt_ms": 229.533, "prompt_per_token_ms": 45.9066, "prompt_per_second": 21.783360126866288, "predicted_n": 64, "predicted_ms": 13703.133, "predicted_per_token_ms": 217.5100476190476, "predicted_per_second": 4.597488764065853}
+$ nvidia-smi per-process memory (MiB) for pid 3284552
+3284552, 42959 MiB
+host MemAvailable MiB: 51582
+0.20.920.370 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+$ free -m (after)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       28383       51032         402       47525       96162
+Swap:          16383        7966        8417
+
+# load test /home/wayne/models/gguf-bench/llama-3.3-70b/Llama-3.3-70B-Instruct-Q4_K_M.gguf ctx=32768
+Wed Dec 23 03:39:00 PM UTC 2026
+$ free -m (before)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       28367       51028         401       47544       96178
+Swap:          16383        7966        8417
+$ llama-server -m /home/wayne/models/gguf-bench/llama-3.3-70b/Llama-3.3-70B-Instruct-Q4_K_M.gguf -ngl 99 -fa on -c 32768 -np 1 --host 127.0.0.1 --port 18089
+LOAD: success, ready after 9.141382428 s
+completion timings: {"cache_n": 0, "prompt_n": 5, "prompt_ms": 237.079, "prompt_per_token_ms": 47.415800000000004, "prompt_per_second": 21.090016408032763, "predicted_n": 64, "predicted_ms": 13732.047, "predicted_per_token_ms": 217.969, "predicted_per_second": 4.587808358069267}
+$ nvidia-smi per-process memory (MiB) for pid 3285575
+3285575, 50663 MiB
+host MemAvailable MiB: 43720
+0.08.765.090 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+$ free -m (after)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       28386       58157         401       40396       96159
+Swap:          16383        7962        8421
+

@@ -1,0 +1,35 @@
+# gpt-oss-120b-mxfp4
+Wed Dec 23 03:27:36 PM UTC 2026
+$ ls -l /home/wayne/models/gguf-bench/gpt-oss-120b/gpt-oss-120b-MXFP4.gguf
+-rw-rw-r-- 1 wayne wayne 63387346208 Dec 23 22:34 /home/wayne/models/gguf-bench/gpt-oss-120b/gpt-oss-120b-MXFP4.gguf
+$ llama-cli --version
+version: 1.2.0-dev (build 1, commit d7d2761)
+built with GNU 13.3.0 for Linux aarch64
+$ git -C llama.cpp log -1
+d7d27617a2f5446e45b6909e184168eed7f8b34e Wed Dec 23 12:15:07 2026 +0100
+$ free -m (before)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       29441       72499         438       24161       95104
+Swap:          16383        8072        8311
+$ llama-bench -m /home/wayne/models/gguf-bench/gpt-oss-120b/gpt-oss-120b-MXFP4.gguf -ngl 99 -fa 1 -p 2048 -n 128 -d 0,16384 -r 3 -o md
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 124546 MiB):
+ggml_cuda_init: driver 13.0, runtime 13.0
+  Device 0: NVIDIA GB10, compute capability 12.1, VMM: yes, VRAM: 124546 MiB
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| gpt-oss 120B MXFP4 MoE         |  59.02 GiB |   116.83 B | CUDA       |  99 |   1 |          pp2048 |        591.34 ± 2.68 |
+| gpt-oss 120B MXFP4 MoE         |  59.02 GiB |   116.83 B | CUDA       |  99 |   1 |           tg128 |         29.15 ± 8.33 |
+| gpt-oss 120B MXFP4 MoE         |  59.02 GiB |   116.83 B | CUDA       |  99 |   1 | pp2048 @ d16384 |        506.21 ± 3.64 |
+| gpt-oss 120B MXFP4 MoE         |  59.02 GiB |   116.83 B | CUDA       |  99 |   1 |  tg128 @ d16384 |        35.69 ± 15.10 |
+
+build: d7d2761 (1)
+llama-bench exit=0
+$ peak per-process GPU memory attributed by nvidia-smi (MiB), sampled every 0.5 s
+peak_gpu_mib 61177
+min_host_MemAvailable_mib 29032
+samples: 523
+$ free -m (after)
+               total        used        free      shared  buff/cache   available
+Mem:          124546       29741       69097         400       28099       94804
+Swap:          16383        7970        8413
+Wed Dec 23 03:30:07 PM UTC 2026
