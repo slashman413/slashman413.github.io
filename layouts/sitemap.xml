@@ -22,5 +22,7 @@
 {{- /* static tool apps live in static/ and aren't Hugo pages — list them explicitly so they stay indexed (default language only) */}}
 {{- if eq $lang "en" }}{{- range slice "utm-builder" "cron-expression-generator" "youtube-thumbnail-downloader" "tools" "popular" "saas" "services" "prompt-library-sample" "workflow-builder-sample" "b2b-ai-implementation" }}
   <url><loc>{{ printf "https://slashmantools.us/%s/" . }}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-{{- end }}{{- end }}
+{{- end }}
+  <url><loc>https://slashmantools.us/twse-backtests/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+{{- end }}
 </urlset>
