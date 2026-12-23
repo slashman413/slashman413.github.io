@@ -37,7 +37,7 @@ Three things follow from that:
 - **There is no hardware partitioning.** No MIG-style isolation on a shared pool, so isolation has to come from cgroups, admission control and operator discipline.
 - **Swap is worse than an OOM kill.** Paging a live model out to NVMe turns every decode step into a disk read. Set `MemorySwapMax=0` on GPU slices and let the OOM killer be loud, fast and diagnosable.
 
-The unit of accounting becomes "how much of the pool may this workload touch", not "how much VRAM does it use".
+The unit of accounting becomes "how much of the pool may this workload touch", not "how much VRAM does it use". If the model server itself is not settled yet, start with the [DGX Spark local LLM server checklist](/blog/gb10-local-llm-server-checklist/): it sizes the model to the pool before you start splitting it between workloads.
 
 ## Write the budget down before you start anything
 
