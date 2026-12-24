@@ -107,6 +107,8 @@ Use this sizing matrix to match your model and quantization format (`FP16`, `FP8
 
 The headroom matters. On a 128 GB DGX Spark running a 72B Q4 model (~48GB weights + ~16GB KV cache), you still have roughly 64 GB left for the Linux OS, page cache, and a secondary fast 7B model.
 
+Those are planning estimates. For measured numbers, see [which LLMs fit a DGX Spark 128GB](/blog/dgx-spark-which-llms-fit-128gb/). On our own GB10, Llama 3.3 70B Q4_K_M peaked at 46,221 MiB and gpt-oss-120b MXFP4 at 61,177 MiB, and that page also records prefill and decode speed for every model from 4B to 120B.
+
 ---
 
 ## Runtime Comparison: vLLM vs Ollama vs llama.cpp
@@ -318,5 +320,6 @@ For the complete turnkey package — pre-configured dual-model `systemd` service
 - [Self-Hosted AI in 2026: The Complete Solopreneur Stack](/blog/self-hosted-ai-solopreneurs/) — TCO math, Open WebUI + n8n + backup routines
 - [Local LLMs in 2026: Workload Benchmarks & Hardware Matrix](/blog/local-llms-2026-running-own-hardware-bppdqp/) — Model selection across Qwen, Llama, and DeepSeek
 - [DGX Spark Deployment Kit](/blog/dgx-spark-kit/) — Deploy scripts & systemd configs
+- [Which LLMs Fit a DGX Spark 128GB?](/blog/dgx-spark-which-llms-fit-128gb/) — Measured fit table, 4B to 120B, peak memory and tok/s
 - [Cowork Pro](/blog/cowork-pro/) — Orchestrate AI agents that call your local model
 - [AI Dev Stack](/blog/ai-dev-stack/) — Complete AI tech stack
