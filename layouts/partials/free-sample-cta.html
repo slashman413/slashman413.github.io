@@ -16,6 +16,14 @@
   Per-page counter via .Store ensures unique IDs when multiple gates appear
   on the same page.
 
+  Blog pages (Section "blog", incl. the shortcode inside posts) render the
+  $12 One-Person Studio entry offer as the primary CTA instead
+  (utm_source=blog&utm_medium=cta&utm_campaign=blog-entry-offer); the free
+  workflow sample is kept only as a secondary text link. Clicks are recorded
+  by /js/mautic-outbound.js (loaded site-wide via mautic-tracking.html) as
+  /blog/outbound/one-person-studio. Non-blog forced uses (homepage "Start Free"
+  section) keep the email-gated free-sample block below.
+
   URLs (verified via Gumroad API, price=0):
     https://slashmaster6.gumroad.com/l/workflow-builder-sample
     https://slashmaster6.gumroad.com/l/prompt-library-sample
@@ -32,6 +40,30 @@
 {{- $page.Store.Add "freeSampleGateIdx" 1 -}}
 {{- $idx := $page.Store.Get "freeSampleGateIdx" -}}
 {{- $anchorId := cond (eq $idx 1) "free-sample-cta" (printf "free-sample-cta-%d" $idx) -}}
+{{- if eq $page.Section "blog" -}}
+{{- $lang := $page.Language.Lang -}}
+{{- $t := "New here? Start with The One-Person Studio — $12" -}}
+{{- $d := "A short playbook: the exact tech stack, two workflows you can copy, and how to price the work. Instant PDF download." -}}
+{{- $btn := "Get The One-Person Studio ($12) →" -}}
+{{- $alt := "Not ready to buy? Grab the free workflow sample" -}}
+{{- if eq $lang "zh-tw" -}}
+  {{- $t = "第一次來？從《一人工作室》開始 — 只要 $12" -}}
+  {{- $d = "一本精簡實戰手冊：完整技術棧、兩套可直接照抄的工作流程，以及如何為你的服務定價。購買後立即下載 PDF。" -}}
+  {{- $btn = "取得《一人工作室》($12) →" -}}
+  {{- $alt = "還不想買？先拿免費的工作流程範例" -}}
+{{- else if eq $lang "zh-cn" -}}
+  {{- $t = "第一次来？从《一人工作室》开始 — 只要 $12" -}}
+  {{- $d = "一本精简实战手册：完整技术栈、两套可直接照抄的工作流程，以及如何为你的服务定价。购买后立即下载 PDF。" -}}
+  {{- $btn = "获取《一人工作室》($12) →" -}}
+  {{- $alt = "还不想买？先拿免费的工作流程范例" -}}
+{{- end }}
+<div id="{{ $anchorId }}" class="blog-entry-offer" style="margin-top:28px;padding:20px 22px;background:rgba(244,114,182,.07);border:2px solid rgba(244,114,182,.45);border-radius:12px">
+  <p style="font-size:16px;font-weight:800;color:#f0f0f8;margin:0 0 6px">{{ $t }}</p>
+  <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">{{ $d }}</p>
+  <a href="https://slashmaster6.gumroad.com/l/one-person-studio?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=blog-entry-offer" target="_blank" rel="noopener" data-track="blog-entry-offer" style="display:inline-block;padding:11px 22px;background:#f472b6;color:#1a0a12;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">{{ $btn }}</a>
+  <p style="font-size:12.5px;color:var(--muted);margin:14px 0 0"><a href="https://slashmaster6.gumroad.com/l/workflow-builder-sample?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=blog-entry-offer&amp;utm_content=free_sample_secondary" target="_blank" rel="noopener" data-track="blog-free-sample-secondary" style="color:var(--muted);text-decoration:underline">{{ $alt }}</a></p>
+</div>
+{{- else }}
 <div id="{{ $anchorId }}" style="margin-top:28px;padding:20px 22px;background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.35);border-radius:12px">
   <p style="font-size:15px;font-weight:800;color:#f0f0f8;margin:0 0 6px">🎁 Want to try before you buy?</p>
   <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">Both samples are 100% free. Enter your email to unlock the download links and get our 3-day AI toolkit drip in your inbox.</p>
@@ -79,4 +111,5 @@
 
   <p style="font-size:12px;color:var(--muted);margin:14px 0 0">Or browse the full catalogue in the <a href="/products/" style="color:#4ade80;font-weight:600">Slashman Tools storefront</a>.</p>
 </div>
+{{- end }}
 {{ end }}

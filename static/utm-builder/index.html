@@ -86,6 +86,13 @@
   </table>
   <p><strong>Tip:</strong> keep values lowercase and consistent — GA4 treats <code>Reddit</code> and <code>reddit</code> as two different sources, which fragments your reports.</p>
 
+  <!-- Entry offer CTA: clicks recorded by /js/mautic-outbound.js as /blog/outbound/one-person-studio -->
+  <div class="card" id="entry-offer" style="border:2px solid rgba(244,114,182,.45);background:rgba(244,114,182,.07)">
+    <div style="font-size:16px;font-weight:800;color:#f0f0f8;margin:0 0 6px">Tagging links for a side business? Start with The One-Person Studio — $12</div>
+    <div style="font-size:13.5px;color:#9a9ac8;margin:0 0 14px">A short playbook: the exact tech stack, two workflows you can copy, and how to price the work. Instant PDF download.</div>
+    <a href="https://slashmaster6.gumroad.com/l/one-person-studio?utm_source=utm-builder&amp;utm_medium=cta&amp;utm_campaign=utm-builder-entry-offer" target="_blank" rel="noopener" data-track="utm-builder-entry-offer" style="display:inline-block;padding:11px 22px;background:#f472b6;color:#1a0a12;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">Get The One-Person Studio ($12) →</a>
+  </div>
+
   <div class="footer">
     <a href="https://slashmantools.us/tools/">← All free tools</a> ·
     <a href="https://slashmantools.us/">Home</a><br>
@@ -138,6 +145,7 @@ const pc=el("presets");
 PRESETS.forEach(([label,vals])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>{F.source.value=vals.source;F.medium.value=vals.medium;if(!F.campaign.value.trim())F.campaign.value=vals.campaign;build();if(typeof gtag==="function")gtag("event","select_content",{content_type:"utm_preset",item_id:vals.source});};pc.appendChild(b);});
 build();
 </script>
+<script src="/js/mautic-outbound.js" defer></script>
 <script src="https://slashmantools.us/shared/google-signup.js" defer></script>
 </body>
 </html>
