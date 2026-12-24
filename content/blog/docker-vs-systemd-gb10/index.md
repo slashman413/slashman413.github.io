@@ -113,6 +113,8 @@ A container gets the whole GPU. Without MIG partitions or separate devices, two 
 
 The levers that actually bound usage are vLLM flags: `--gpu-memory-utilization`, `--max-model-len`, `--max-num-seqs`, and running one model per box. The classic failure is two services each set to `0.6` utilization. That is 1.2 of a card you do not have; the second one dies during load or gets killed later. Exit code 137 in `journalctl -u vllm` or in `docker inspect` is the tell.
 
+To size that budget from measurements instead of guesses, our [DGX Spark 128GB fit table](/blog/dgx-spark-which-llms-fit-128gb/) lists the peak memory of each model we ran, at 8,192 and 32,768-token contexts, from Qwen3-4B to gpt-oss-120b.
+
 ## Logs and what happens on reboot
 
 journald gives you `journalctl -u vllm -f` and `journalctl -u vllm --since "1 hour ago"`, with one place to search every service on the box. The default rate limiter can silently drop lines from a chatty server:
@@ -163,6 +165,7 @@ There is a hybrid worth knowing: run the container from a systemd unit so PID 1 
 
 ## Related reading
 
+- [Which LLMs Fit a DGX Spark 128GB? Measured 4B–120B](/blog/dgx-spark-which-llms-fit-128gb/)
 - [The Ultimate Guide to AI Automation 2026](/blog/ultimate-ai-automation-guide-2026/)
 - [How I Built a 10-Product Digital Business](/blog/ai-agents-digital-business-case-study/)
 - [Building an AI Content Factory](/blog/build-ai-content-factory-technical-guide/)

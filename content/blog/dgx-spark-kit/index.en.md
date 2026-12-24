@@ -120,6 +120,7 @@ The DGX Spark is the right hardware; the stock software stack is just not honest
 
 ## Related Guides
 
+- [Which LLMs Fit a DGX Spark 128GB?](/blog/dgx-spark-which-llms-fit-128gb/) — measured peak memory and tok/s for seven model configurations, from Qwen3-4B to gpt-oss-120b.
 - [Cowork Pro](/blog/cowork-pro/) — orchestrate the agents that run on your Spark.
 - [Self-Hosted AI for Solopreneurs](/blog/self-hosted-ai-solopreneurs/) — the bigger picture of running your own models.
 - [Local LLM Deployment 2026](/blog/local-llm-deployment-guide-2026/) — pick the right runtime stack for your product.

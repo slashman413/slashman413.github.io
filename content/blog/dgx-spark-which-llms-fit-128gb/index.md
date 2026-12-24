@@ -1,14 +1,14 @@
 ---
-title: "Which LLMs Fit a DGX Spark (GB10, 128 GB)? A Measured Fit Table"
-seo_title: "Which LLMs Fit a DGX Spark 128GB? Measured GB10 Fit Table"
-description: "Which LLMs fit a DGX Spark's 128 GB? A fit table measured on one GB10: load result, peak memory and prefill/decode tok/s at two context lengths."
+title: "Which LLMs Fit a DGX Spark (GB10, 128 GB)? Measured From 4B to 120B"
+seo_title: "Which LLMs Fit a DGX Spark 128GB? Measured 4B–120B on GB10"
+description: "Which LLMs fit a DGX Spark's 128 GB? All 7 configs we loaded fit, from Qwen3-4B to gpt-oss-120b. Peak memory and tok/s, measured on one GB10."
 date: "2026-12-23T21:00:00+08:00"
-lastmod: "2026-12-24T01:50:00+08:00"
+lastmod: "2026-12-24T10:00:00+08:00"
 draft: false
 slug: "dgx-spark-which-llms-fit-128gb"
 author: "Wayne Chang"
 tags: ["gb10", "dgx-spark", "local-llm", "llama.cpp", "sglang", "quantization", "benchmark"]
-keywords: ["which llms fit dgx spark 128gb", "dgx spark model fit", "best local llm dgx spark 128gb", "dgx spark llama.cpp benchmark", "gb10 tokens per second"]
+keywords: ["which llms fit dgx spark 128gb", "dgx spark model fit", "best local llm dgx spark 128gb", "dgx spark llama.cpp benchmark", "gb10 tokens per second", "dgx spark 70b", "dgx spark gpt-oss-120b"]
 faq:
   - q: "Which LLMs fit on a DGX Spark with 128 GB of unified memory?"
     a: "Every model we loaded on our GB10 fit: Qwen3-4B Q4_K_M, Qwen3-8B Q4_K_M and Q8_0, gpt-oss-20b MXFP4 (llama.cpp) and Qwen3.8-27B NVFP4 (SGLang). Our 27B NVFP4 production model runs on SGLang with a 131,072-token context and 64,519 MiB attributed to it by nvidia-smi, and the smaller llama.cpp models loaded beside it while host MemAvailable stayed between 10,530 and 25,671 MiB. We have also measured Llama 3.3 70B Q4_K_M (dense) and gpt-oss-120b MXFP4 (MoE): both fit, measured on 2026-12-23 with llama.cpp d7d2761 (-ngl 99 -fa 1) after stopping the production model. Llama 3.3 70B peaked at 46,221 MiB with 286.33 tokens/s prefill (pp2048) and 4.55 tokens/s generation (tg128); gpt-oss-120b peaked at 61,177 MiB with 591.34 tokens/s prefill and 29.15 ± 8.33 tokens/s generation, a wide run-to-run spread."
@@ -18,6 +18,10 @@ faq:
     a: "Qwen3.8-27B NVFP4 on SGLang with DFlash speculative decoding decoded at a median 20.8 tokens/s with an ~850-token prompt and 21.5 tokens/s with a ~12,100-token prompt (3 runs each, 256 output tokens). Prefill medians were about 1,637 and 1,801 tokens/s."
   - q: "Does context length slow a DGX Spark down?"
     a: "Decode, yes. On llama.cpp, Qwen3-8B Q4_K_M generated 36.9 tokens/s with an empty context and 26.1 tokens/s after 16,384 tokens of context, about 29% slower. Its memory also rose from 5,902 MiB at an 8,192-token context to 9,382 MiB at 32,768."
+  - q: "Can a DGX Spark run a 70B model?"
+    a: "Yes, but slowly. Llama 3.3 70B at Q4_K_M (39.59 GiB file) loaded on our GB10 with llama.cpp d7d2761 and peaked at 46,221 MiB, or 50,663 MiB when serving a 32,768-token context. Prefill ran at 286.33 tokens/s, but generation was 4.55 tokens/s with an empty context and 4.12 tokens/s after 16,384 tokens, which is fine for batch work and slow for chat. We measured it on 2026-12-23 with our production model stopped."
+  - q: "Can a DGX Spark run gpt-oss-120b?"
+    a: "Yes. gpt-oss-120b MXFP4 (59.02 GiB file) loaded in 60.7 to 63.2 s and peaked at 61,177 MiB, or 61,339 MiB when serving a 32,768-token context. Prefill was 591.34 tokens/s. Generation was 29.15 ± 8.33 tokens/s over 3 repetitions, a spread too wide to call a settled number. Even with that spread, this mixture-of-experts model generated far faster than the dense Llama 3.3 70B on the same box: means of 29.15 against 4.55 tokens/s."
 ---
 
 **Short answer:** All seven configurations we loaded on our DGX Spark fit. Four llama.cpp models from 4B to 20B (Qwen3-4B Q4_K_M, Qwen3-8B Q4_K_M and Q8_0, gpt-oss-20b MXFP4) loaded and ran **beside** our resident Qwen3.8-27B NVFP4 production model, which itself serves a 131,072-token context on SGLang. Two larger models also fit with the production model paused: Llama 3.3 70B Q4_K_M (39.59 GiB file, peak 46,221 MiB on GPU) and gpt-oss-120b MXFP4 (59.02 GiB file, peak 61,177 MiB). The fastest small model was the mixture-of-experts gpt-oss-20b at 71.4 tokens/s; the 120b MoE prefilled at 591.34 tokens/s and generated at 29.15 ± 8.33 tokens/s (a noisy result, see below), while the dense 70B prefilled at 286.33 tokens/s but generated at only 4.55 tokens/s. Every number below comes from one DGX Spark on 2026-12-23. Raw logs are linked at the bottom of the page. Anything we did not measure still says **not tested**.
@@ -37,7 +41,7 @@ It is the measured companion to our [GB10 local LLM server checklist](/blog/gb10
 | llama.cpp | built from source, commit `d7d2761` (2026-12-23), CUDA backend, `CMAKE_CUDA_ARCHITECTURES=121` |
 | SGLang | container `qwen38-dflash2:v1.2.2` (SGLang dev build `g561c8f3`, torch 2.13.0+cu130) |
 
-## The fit table
+## DGX Spark 128GB fit table: 4B to 120B, measured
 
 "Peak memory" is the memory `nvidia-smi` attributed to the model process, sampled every 0.5 s during the run. On a unified-memory GB10 that comes from the same pool as host RAM.
 
