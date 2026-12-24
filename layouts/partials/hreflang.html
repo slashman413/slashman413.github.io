@@ -13,8 +13,8 @@
 {{- end -}}
 {{- if .IsTranslated -}}
   {{- range .AllTranslations -}}
-    {{- /* Omit untranslated copies (noindexed duplicates) from hreflang. */ -}}
-    {{- if not (partial "untranslated-duplicate.html" .) }}
+    {{- /* Omit untranslated copies (noindexed duplicates) and Search Console cleanup targets (noindex/redirect/drop) from hreflang. */ -}}
+    {{- if not (or (partial "untranslated-duplicate.html" .) (partial "seo-cleanup.html" .).drop) }}
     <link rel="alternate" hreflang="{{ .Language.LanguageCode | default .Language.Lang }}" href="{{ .Permalink }}">
     {{- end }}
   {{ end -}}
