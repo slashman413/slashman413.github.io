@@ -16,7 +16,7 @@
 {{-       if hasPrefix $page.RelPermalink (printf "/%s/" .) }}{{ $skip = true }}{{ end }}
 {{-     end }}
 {{-   end }}
-{{-   if or $skip (eq .Section "news") .Params.noindex (partial "untranslated-duplicate.html" .) (eq .Kind "taxonomy") (eq .Kind "term") (eq .Title "") }}{{ continue }}{{ end }}
+{{-   if or $skip (eq .Section "news") .Params.noindex (partial "untranslated-duplicate.html" .) (partial "seo-cleanup.html" .).drop (eq .Kind "taxonomy") (eq .Kind "term") (eq .Title "") }}{{ continue }}{{ end }}
   <url><loc>{{ .Permalink }}</loc>{{ if not .Lastmod.IsZero }}<lastmod>{{ .Lastmod.Format "2006-01-02" }}</lastmod>{{ end }}{{ with .Sitemap.ChangeFreq }}<changefreq>{{ . }}</changefreq>{{ end }}{{ if ge .Sitemap.Priority 0.0 }}<priority>{{ .Sitemap.Priority }}</priority>{{ end }}</url>
 {{- end }}
 {{- /* static tool apps live in static/ and aren't Hugo pages — list them explicitly so they stay indexed (default language only) */}}

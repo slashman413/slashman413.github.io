@@ -4,7 +4,7 @@
 <!-- Theme: applied before paint so every view (not just the nav bar) renders in the
      chosen theme with no flash. Same localStorage key the unified nav writes. -->
 <script>(function(){try{var t=localStorage.getItem('slashtools_theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
-{{ $noindex := or (eq .Section "news") .Params.noindex }}
+{{ $noindex := or (eq .Section "news") .Params.noindex (partial "seo-cleanup.html" .).noindex }}
 {{ partial "meta.html" . }}
 {{/* hreflang is emitted inside meta.html — do not duplicate it here */}}
 
