@@ -24,6 +24,10 @@
   /blog/outbound/one-person-studio. Non-blog forced uses (homepage "Start Free"
   section) keep the email-gated free-sample block below.
 
+  2026-12-24: the offer link uses the Gumroad discount URL
+  /l/one-person-studio/STUDIO50 (50% off, max_purchase_count=100, created via
+  the Gumroad API), so a sale from this CTA shows offer_code=STUDIO50.
+
   URLs (verified via Gumroad API, price=0):
     https://slashmaster6.gumroad.com/l/workflow-builder-sample
     https://slashmaster6.gumroad.com/l/prompt-library-sample
@@ -42,25 +46,25 @@
 {{- $anchorId := cond (eq $idx 1) "free-sample-cta" (printf "free-sample-cta-%d" $idx) -}}
 {{- if eq $page.Section "blog" -}}
 {{- $lang := $page.Language.Lang -}}
-{{- $t := "New here? Start with The One-Person Studio — $12" -}}
-{{- $d := "A short playbook: the exact tech stack, two workflows you can copy, and how to price the work. Instant PDF download." -}}
-{{- $btn := "Get The One-Person Studio ($12) →" -}}
+{{- $t := "New here? Launch offer: The One-Person Studio for $6 (50% off)" -}}
+{{- $d := "A short playbook: the exact tech stack, two workflows you can copy, and how to price the work. Instant PDF download. Code STUDIO50 is applied automatically for the first 100 buyers." -}}
+{{- $btn := "Get it for $6 (was $12) →" -}}
 {{- $alt := "Not ready to buy? Grab the free workflow sample" -}}
 {{- if eq $lang "zh-tw" -}}
-  {{- $t = "第一次來？從《一人工作室》開始 — 只要 $12" -}}
-  {{- $d = "一本精簡實戰手冊：完整技術棧、兩套可直接照抄的工作流程，以及如何為你的服務定價。購買後立即下載 PDF。" -}}
-  {{- $btn = "取得《一人工作室》($12) →" -}}
+  {{- $t = "第一次來？上市優惠：《一人工作室》半價 $6（原價 $12）" -}}
+  {{- $d = "一本精簡實戰手冊：完整技術棧、兩套可直接照抄的工作流程，以及如何為你的服務定價。購買後立即下載 PDF。前 100 位購買者自動套用折扣碼 STUDIO50。" -}}
+  {{- $btn = "半價 $6 取得（原價 $12）→" -}}
   {{- $alt = "還不想買？先拿免費的工作流程範例" -}}
 {{- else if eq $lang "zh-cn" -}}
-  {{- $t = "第一次来？从《一人工作室》开始 — 只要 $12" -}}
-  {{- $d = "一本精简实战手册：完整技术栈、两套可直接照抄的工作流程，以及如何为你的服务定价。购买后立即下载 PDF。" -}}
-  {{- $btn = "获取《一人工作室》($12) →" -}}
+  {{- $t = "第一次来？上市优惠：《一人工作室》半价 $6（原价 $12）" -}}
+  {{- $d = "一本精简实战手册：完整技术栈、两套可直接照抄的工作流程，以及如何为你的服务定价。购买后立即下载 PDF。前 100 位购买者自动套用折扣码 STUDIO50。" -}}
+  {{- $btn = "半价 $6 获取（原价 $12）→" -}}
   {{- $alt = "还不想买？先拿免费的工作流程范例" -}}
 {{- end }}
 <div id="{{ $anchorId }}" class="blog-entry-offer" style="margin-top:28px;padding:20px 22px;background:rgba(244,114,182,.07);border:2px solid rgba(244,114,182,.45);border-radius:12px">
   <p style="font-size:16px;font-weight:800;color:#f0f0f8;margin:0 0 6px">{{ $t }}</p>
   <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">{{ $d }}</p>
-  <a href="https://slashmaster6.gumroad.com/l/one-person-studio?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=blog-entry-offer" target="_blank" rel="noopener" data-track="blog-entry-offer" style="display:inline-block;padding:11px 22px;background:#f472b6;color:#1a0a12;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">{{ $btn }}</a>
+  <a href="https://slashmaster6.gumroad.com/l/one-person-studio/STUDIO50?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=blog-entry-offer&amp;utm_content=studio50" target="_blank" rel="noopener" data-track="blog-entry-offer" style="display:inline-block;padding:11px 22px;background:#f472b6;color:#1a0a12;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">{{ $btn }}</a>
   <p style="font-size:12.5px;color:var(--muted);margin:14px 0 0"><a href="https://slashmaster6.gumroad.com/l/workflow-builder-sample?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=blog-entry-offer&amp;utm_content=free_sample_secondary" target="_blank" rel="noopener" data-track="blog-free-sample-secondary" style="color:var(--muted);text-decoration:underline">{{ $alt }}</a></p>
 </div>
 {{- else }}

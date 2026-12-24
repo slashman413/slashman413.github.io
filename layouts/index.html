@@ -8,22 +8,22 @@
        /blog/outbound/one-person-studio; compare against Gumroad sales with
        utm_campaign=home-entry-offer. */ -}}
 {{ $heroLang := .Language.Lang }}
-{{ $heroT := "New here? Start with The One-Person Studio — $12" }}
-{{ $heroD := "A short playbook: the exact tech stack, two workflows you can copy, and how to price the work. Instant PDF download." }}
-{{ $heroBtn := "Get The One-Person Studio ($12) →" }}
+{{ $heroT := "New here? Launch offer: The One-Person Studio for $6 (50% off)" }}
+{{ $heroD := "A short playbook: the exact tech stack, two workflows you can copy, and how to price the work. Instant PDF download. Code STUDIO50 is applied automatically for the first 100 buyers." }}
+{{ $heroBtn := "Get it for $6 (was $12) →" }}
 {{ if eq $heroLang "zh-tw" }}
-  {{ $heroT = "第一次來？從《一人工作室》開始 — 只要 $12" }}
-  {{ $heroD = "一本精簡實戰手冊：完整技術棧、兩套可直接照抄的工作流程，以及如何為你的服務定價。購買後立即下載 PDF。" }}
-  {{ $heroBtn = "取得《一人工作室》($12) →" }}
+  {{ $heroT = "第一次來？上市優惠：《一人工作室》半價 $6（原價 $12）" }}
+  {{ $heroD = "一本精簡實戰手冊：完整技術棧、兩套可直接照抄的工作流程，以及如何為你的服務定價。購買後立即下載 PDF。前 100 位購買者自動套用折扣碼 STUDIO50。" }}
+  {{ $heroBtn = "半價 $6 取得（原價 $12）→" }}
 {{ else if eq $heroLang "zh-cn" }}
-  {{ $heroT = "第一次来？从《一人工作室》开始 — 只要 $12" }}
-  {{ $heroD = "一本精简实战手册：完整技术栈、两套可直接照抄的工作流程，以及如何为你的服务定价。购买后立即下载 PDF。" }}
-  {{ $heroBtn = "获取《一人工作室》($12) →" }}
+  {{ $heroT = "第一次来？上市优惠：《一人工作室》半价 $6（原价 $12）" }}
+  {{ $heroD = "一本精简实战手册：完整技术栈、两套可直接照抄的工作流程，以及如何为你的服务定价。购买后立即下载 PDF。前 100 位购买者自动套用折扣码 STUDIO50。" }}
+  {{ $heroBtn = "半价 $6 获取（原价 $12）→" }}
 {{ end }}
 <div class="home-entry-offer" style="margin:8px 0 28px;padding:20px 22px;background:rgba(244,114,182,.07);border:2px solid rgba(244,114,182,.45);border-radius:12px">
   <div style="font-size:17px;font-weight:800;color:#f0f0f8;margin:0 0 6px">{{ $heroT }}</div>
   <div style="font-size:13.5px;color:var(--muted);margin:0 0 14px">{{ $heroD }}</div>
-  <a href="https://slashmaster6.gumroad.com/l/one-person-studio?utm_source=slashmantools&amp;utm_medium=site&amp;utm_campaign=home-entry-offer&amp;utm_content=hero" target="_blank" rel="noopener" data-track="home-entry-offer-hero" style="display:inline-block;padding:11px 22px;background:#f472b6;color:#1a0a12;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">{{ $heroBtn }}</a>
+  <a href="https://slashmaster6.gumroad.com/l/one-person-studio/STUDIO50?utm_source=slashmantools&amp;utm_medium=site&amp;utm_campaign=home-entry-offer&amp;utm_content=hero-studio50" target="_blank" rel="noopener" data-track="home-entry-offer-hero" style="display:inline-block;padding:11px 22px;background:#f472b6;color:#1a0a12;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">{{ $heroBtn }}</a>
 </div>
 
 <h2>Latest articles</h2>
