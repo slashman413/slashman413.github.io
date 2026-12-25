@@ -1,0 +1,234 @@
+### date: 2026-12-25T11:32:11Z
+### image
+sha256:d67a0f152ac297159c7063a5b958beb7958b5c620b25e2a477ac63c98146da38 arm64 nvcr.io/nvidia/vllm@sha256:d67a0f152ac297159c7063a5b958beb7958b5c620b25e2a477ac63c98146da38
+### free -m before
+               total        used        free      shared  buff/cache   available
+Mem:          124546       57712       23479        2659       48006       66834
+Swap:          16383        2427       13956
+MemAvailable:   68438224 kB
+### docker run --rm -d --name vllm-bench --gpus all --shm-size=8g -p 127.0.0.1:8010:8000 -v ~/models:/models nvcr.io/nvidia/vllm:26.12-py3 vllm serve /models/Qwen3-4B --served-model-name qwen3-4b --gpu-memory-utilization 0.25 --max-model-len 32768 --host 0.0.0.0 --port 8000
+86978bc3c533d6d82d8ed064f8929aa6abee625b5c6af68a6a6c1cda505adac5
+### health ok=1 after 166.916595733 s (docker run -> /health 200)
+### vllm version
+vllm 0.35.0+5f81e324.dev torch 2.16.0a0+cba4a42aa4.nv26.12 cuda 13.5 cap (12, 1)
+### /v1/models
+{"object":"list","data":[{"id":"qwen3-4b","object":"model","created":1798198500,"owned_by":"vllm","root":"/models/Qwen3-4B","parent":null,"max_model_len":32768,"permission":[{"id":"modelperm-a79a2e7abee95fc9","object":"model_permission","created":1798198500,"allow_create_engine":false,"allow_sampling":true,"allow_logprobs":true,"allow_search_indices":false,"allow_view":true,"allow_fine_tuning":false,"organization":"*","group":null,"is_blocking":false}]}]}
+### nvidia-smi compute apps after load
+pid, process_name, used_gpu_memory [MiB]
+5689, /usr/bin/sunshine, 174 MiB
+2025925, python, 791 MiB
+3468131, <resident-llm-server>, 27266 MiB
+111382, VLLM::EngineCore, 31007 MiB
+### MemAvailable after load
+MemAvailable:   34107608 kB
+### single-stream bench: short prompt (~850 tok), 3 runs, 256 out tokens
+{"run": 1, "prompt_tokens": 743, "completion_tokens": 256, "ttft_s": 0.186, "prefill_tok_s": 3986.9, "decode_s": 12.111, "decode_tok_s": 21.1, "total_s": 12.297}
+{"run": 2, "prompt_tokens": 738, "completion_tokens": 256, "ttft_s": 0.133, "prefill_tok_s": 5553.8, "decode_s": 12.095, "decode_tok_s": 21.1, "total_s": 12.227}
+{"run": 3, "prompt_tokens": 724, "completion_tokens": 256, "ttft_s": 0.131, "prefill_tok_s": 5507.1, "decode_s": 12.556, "decode_tok_s": 20.3, "total_s": 12.687}
+### single-stream bench: long prompt (~12k tok), 3 runs, 256 out tokens
+{"run": 1, "prompt_tokens": 9518, "completion_tokens": 256, "ttft_s": 2.038, "prefill_tok_s": 4670.0, "decode_s": 13.787, "decode_tok_s": 18.5, "total_s": 15.825}
+{"run": 2, "prompt_tokens": 9472, "completion_tokens": 256, "ttft_s": 1.996, "prefill_tok_s": 4744.7, "decode_s": 14.479, "decode_tok_s": 17.6, "total_s": 16.475}
+{"run": 3, "prompt_tokens": 9475, "completion_tokens": 256, "ttft_s": 2.028, "prefill_tok_s": 4672.5, "decode_s": 13.841, "decode_tok_s": 18.4, "total_s": 15.868}
+### vllm bench serve: random 1024 in / 256 out, max-concurrency 1, num-prompts 8
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          48.52     
+Median TPOT (ms):                        48.21     
+P99 TPOT (ms):                           49.84     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           48.52     
+Median ITL (ms):                         47.49     
+P99 ITL (ms):                            60.29     
+==================================================
+nanobind: leaked 4 instances!
+ - leaked instance 0xf618d86db608 of type "triton._C.libtriton.ir.attribute"
+ - leaked instance 0xf618d86db5e8 of type "triton._C.libtriton.ir.attribute"
+ - leaked instance 0xf618d86db5c8 of type "triton._C.libtriton.ir.attribute"
+ - leaked instance 0xf618d86db5a8 of type "triton._C.libtriton.ir.attribute"
+nanobind: leaked 64 types!
+ - leaked type "triton._C.libtriton.ir.location"
+ - leaked type "TMEM_LOAD_REDUCE_MODIFIER"
+ - leaked type "triton._C.libtriton.ir.block"
+ - leaked type "triton._C.libtriton.gluon_ir.GluonOpBuilder"
+ - leaked type "triton._C.libtriton.ir.builder"
+ - leaked type "triton._C.libtriton.nvidia.cublas.CublasLt"
+ - leaked type "triton._C.libtriton.ir.integer_attr"
+ - leaked type "ATOMIC_OP"
+ - leaked type "PROPAGATE_NAN"
+ - leaked type "METRIC_TYPE"
+ - ... skipped remainder
+nanobind: leaked 518 functions!
+ - leaked function "compute_tmem_reg_layout"
+ - leaked function "get_insertion_block"
+ - leaked function "create_iabs"
+ - leaked function "set_insertion_point_to_end"
+ - leaked function "create_maxsi"
+ - leaked function "get_int128_ty"
+ - leaked function "create_urem"
+ - leaked function "matmul"
+ - leaked function "__eq__"
+ - leaked function "printOpOnDiagnostic"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+### vllm bench serve: random 1024 in / 256 out, max-concurrency 4, num-prompts 16
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          41.96     
+Median TPOT (ms):                        41.63     
+P99 TPOT (ms):                           44.37     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           41.96     
+Median ITL (ms):                         40.44     
+P99 ITL (ms):                            53.96     
+==================================================
+nanobind: leaked 4 instances!
+ - leaked instance 0xf3967e1cb5a8 of type "triton._C.libtriton.ir.attribute"
+ - leaked instance 0xf3967e1cb5c8 of type "triton._C.libtriton.ir.attribute"
+ - leaked instance 0xf3967e1cb5e8 of type "triton._C.libtriton.ir.attribute"
+ - leaked instance 0xf3967e1cb588 of type "triton._C.libtriton.ir.attribute"
+nanobind: leaked 64 types!
+ - leaked type "triton._C.libtriton.ir.location"
+ - leaked type "TMEM_LOAD_REDUCE_MODIFIER"
+ - leaked type "triton._C.libtriton.ir.block"
+ - leaked type "triton._C.libtriton.gluon_ir.GluonOpBuilder"
+ - leaked type "triton._C.libtriton.ir.builder"
+ - leaked type "triton._C.libtriton.nvidia.cublas.CublasLt"
+ - leaked type "triton._C.libtriton.ir.integer_attr"
+ - leaked type "ATOMIC_OP"
+ - leaked type "PROPAGATE_NAN"
+ - leaked type "METRIC_TYPE"
+ - ... skipped remainder
+nanobind: leaked 518 functions!
+ - leaked function "create_fcmpUNE"
+ - leaked function "create_while_op"
+ - leaked function "get_cache_invalidating_env_vars"
+ - leaked function "create_make_tensor_descriptor"
+ - leaked function "create_warp_specialize_partitions"
+ - leaked function "set_loc"
+ - leaked function "get_ptr_ty"
+ - leaked function "create_urem"
+ - leaked function "create_descriptor_scatter"
+ - leaked function "add_fn_attr"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+### NOTE: the first concurrency loop above lost its throughput summary to 'tail -40' (nanobind noise); stopped and re-run below with --save-result (JSON kept)
+### vllm bench serve (rerun): random 1024 in / 256 out, max-concurrency 1, num-prompts 8
+============ Serving Benchmark Result ============
+Successful requests:                     8         
+Failed requests:                         0         
+Maximum request concurrency:             1         
+Benchmark duration (s):                  99.16     
+Total input tokens:                      8192      
+Total generated tokens:                  2048      
+Request throughput (req/s):              0.08      
+Output token throughput (tok/s):         20.65     
+Peak output token throughput (tok/s):    22.00     
+Peak concurrent requests:                2.00      
+Total token throughput (tok/s):          103.27    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          54.36     
+Median TTFT (ms):                        54.79     
+P99 TTFT (ms):                           55.68     
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          48.39     
+Median TPOT (ms):                        47.92     
+P99 TPOT (ms):                           49.99     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           48.39     
+Median ITL (ms):                         47.53     
+P99 ITL (ms):                            58.47     
+==================================================
+### vllm bench serve (rerun): random 1024 in / 256 out, max-concurrency 4, num-prompts 16
+============ Serving Benchmark Result ============
+Successful requests:                     16        
+Failed requests:                         0         
+Maximum request concurrency:             4         
+Benchmark duration (s):                  42.78     
+Total input tokens:                      16384     
+Total generated tokens:                  4096      
+Request throughput (req/s):              0.37      
+Output token throughput (tok/s):         95.74     
+Peak output token throughput (tok/s):    100.00    
+Peak concurrent requests:                8.00      
+Total token throughput (tok/s):          478.69    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          123.34    
+Median TTFT (ms):                        131.93    
+P99 TTFT (ms):                           148.39    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          41.41     
+Median TPOT (ms):                        40.83     
+P99 TPOT (ms):                           43.37     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           41.41     
+Median ITL (ms):                         40.50     
+P99 ITL (ms):                            55.80     
+==================================================
+### vllm bench serve (rerun): random 1024 in / 256 out, max-concurrency 16, num-prompts 64
+============ Serving Benchmark Result ============
+Successful requests:                     64        
+Failed requests:                         0         
+Maximum request concurrency:             16        
+Benchmark duration (s):                  62.96     
+Total input tokens:                      65536     
+Total generated tokens:                  16384     
+Request throughput (req/s):              1.02      
+Output token throughput (tok/s):         260.22    
+Peak output token throughput (tok/s):    336.00    
+Peak concurrent requests:                26.00     
+Total token throughput (tok/s):          1301.09   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1089.39   
+Median TTFT (ms):                        982.93    
+P99 TTFT (ms):                           2615.60   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          57.26     
+Median TPOT (ms):                        58.57     
+P99 TPOT (ms):                           62.30     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           57.26     
+Median ITL (ms):                         50.22     
+P99 ITL (ms):                            321.89    
+==================================================
+### nvidia-smi compute apps after bench
+pid, process_name, used_gpu_memory [MiB]
+5689, /usr/bin/sunshine, 174 MiB
+2025925, python, 791 MiB
+3468131, <resident-llm-server>, 27266 MiB
+111382, VLLM::EngineCore, 31009 MiB
+### server log: memory / KV cache lines
+(APIServer pid=1) INFO 12-25 11:32:29 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=300) INFO 12-25 11:32:37 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 7.49 GiB. Available RAM: 53.81 GiB.
+(EngineCore pid=300) INFO 12-25 11:32:40 [default_loader.py:572] Loading weights took 2.91 seconds
+(EngineCore pid=300) INFO 12-25 11:32:40 [model_runner.py:461] Model loading took 7.56 GiB memory and 5.708837 seconds
+(EngineCore pid=300) INFO 12-25 11:32:40 [utils.py:466] Using LBNHC KV cache layout.
+(EngineCore pid=300) INFO 12-25 11:32:50 [monitor.py:62] [backbone] torch.compile took 9.40 s in total
+(EngineCore pid=300) INFO 12-25 11:33:30 [model_runner.py:1247] Graph capturing finished in 38 secs, took 0.87 GiB
+(EngineCore pid=300) INFO 12-25 11:33:31 [gpu_worker.py:882] Available KV cache memory: 21.27 GiB
+(EngineCore pid=300) INFO 12-25 11:33:31 [gpu_worker.py:896] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.2500 is equivalent to --gpu-memory-utilization=0.2421 without CUDA graph memory profiling. To ma
+(EngineCore pid=300) INFO 12-25 11:33:31 [kv_cache_utils.py:1218] GPU KV cache size: 154,880 tokens, Maximum concurrency for 32,768 tokens per request: 4.73x
+(EngineCore pid=300) INFO 12-25 11:34:54 [model_runner.py:1247] Graph capturing finished in 76 secs, took -5.44 GiB
+(EngineCore pid=300) INFO 12-25 11:34:54 [gpu_worker.py:1253] Free memory on device (62.4/121.63 GiB) on startup. Desired GPU memory utilization is (0.25, 30.41 GiB). Actual usage is 7.43 GiB for consumed memory (weights + non-torch), 1.71 GiB for peak activat
+(EngineCore pid=300) INFO 12-25 11:34:56 [core.py:445] init engine (profile, create kv cache, warmup model) took 135.95 s (compilation: 9.40 s)
+(APIServer pid=1) INFO 12-25 11:34:57 [launcher.py:189] Available routes are:
+(APIServer pid=1) INFO 12-25 11:35:08 [loggers.py:347] Engine 000: Avg prompt throughput: 62.1 tokens/s, Avg generation throughput: 13.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.6%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:35:18 [loggers.py:347] Engine 000: Avg prompt throughput: 73.8 tokens/s, Avg generation throughput: 20.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.6%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:35:28 [loggers.py:347] Engine 000: Avg prompt throughput: 72.4 tokens/s, Avg generation throughput: 20.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.5%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:35:38 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 19.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:35:48 [loggers.py:347] Engine 000: Avg prompt throughput: 951.7 tokens/s, Avg generation throughput: 15.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 6.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:35:58 [loggers.py:347] Engine 000: Avg prompt throughput: 947.1 tokens/s, Avg generation throughput: 14.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 6.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:36:08 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 17.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 6.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:36:18 [loggers.py:347] Engine 000: Avg prompt throughput: 947.5 tokens/s, Avg generation throughput: 14.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 6.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:36:28 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 14.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:36:38 [loggers.py:347] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 3.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:36:48 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 20.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:36:58 [loggers.py:347] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 20.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:37:08 [loggers.py:347] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 20.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:37:18 [loggers.py:347] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 19.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:37:28 [loggers.py:347] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 20.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-25 11:37:38 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 21.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.8%, Prefix cache hit rate: 0.0%
+### free -m after stop
+               total        used        free      shared  buff/cache   available
+Mem:          124546       55222       47367        2620       25695       69323
+Swap:          16383        4150       12233
+### done 2026-12-25T11:43:32Z

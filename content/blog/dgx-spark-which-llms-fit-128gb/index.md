@@ -3,7 +3,7 @@ title: "Which LLMs Fit a DGX Spark (GB10, 128 GB)? Measured From 4B to 120B"
 seo_title: "Which LLMs Fit a DGX Spark 128GB? Measured 4B–120B on GB10"
 description: "Which LLMs fit a DGX Spark's 128 GB? All 7 configs we loaded fit, from Qwen3-4B to gpt-oss-120b. Peak memory and tok/s, measured on one GB10."
 date: "2026-12-23T21:00:00+08:00"
-lastmod: "2026-12-24T10:00:00+08:00"
+lastmod: "2026-12-25T21:00:00+08:00"
 draft: false
 slug: "dgx-spark-which-llms-fit-128gb"
 author: "Wayne Chang"
@@ -97,7 +97,7 @@ One run failed and we kept it: the first `llama-bench` launch aborted in `ggml_c
 ## Not tested (yet), and why
 
 - **70B dense and ~120B MoE are now measured** — see the two new rows in the fit table above. The Q4 GGUF files are tens of GB each, and Hugging Face downloads on this box ran at about 10 MB/s, so they took real wall-clock time to fetch; we also had to stop the production model before loading them. Both loaded and ran cleanly once the production model was stopped.
-- **FP8 / NVFP4 checkpoints of the llama.cpp models on vLLM.** Not tested. vLLM was not installed on the box for this run.
+- **FP8 / NVFP4 checkpoints of the llama.cpp models on vLLM.** Not tested in this table, because vLLM was not installed on the box for this run. vLLM has since been measured on the same GB10: see [vLLM on DGX Spark (GB10): Docker command, memory and measured tok/s](/blog/vllm-dgx-spark-gb10/) for Qwen3-4B BF16 against the llama.cpp Q4_K_M row above.
 - **Ollama.** Not tested. It uses llama.cpp underneath; we benchmarked llama.cpp directly.
 
 If you need sizing math for those rows today, section 3 of the [GB10 checklist](/blog/gb10-local-llm-server-checklist/) has the weights-plus-KV-cache worksheet. Treat it as a plan, not a measurement.
@@ -138,6 +138,7 @@ Every number in the fit table comes from one of these files. We redacted the API
 ## Related reading
 
 - [GB10 local LLM server: a DGX Spark setup checklist](/blog/gb10-local-llm-server-checklist/): memory budget, serving stack, systemd, readiness probe
+- [vLLM on DGX Spark (GB10)](/blog/vllm-dgx-spark-gb10/): the pinned NGC container, `--gpu-memory-utilization` in GiB, single-stream and concurrent tok/s
 - [Docker vs systemd on a GB10: reboots, logs and GPU memory](/blog/docker-vs-systemd-gb10/)
 - [One GPU box, four workloads](/blog/one-gpu-box-multiple-workloads/): sharing the pool with other jobs
 - [Plan model load time so the server comes up predictably](/blog/plan-model-load-time/)
