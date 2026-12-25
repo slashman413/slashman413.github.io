@@ -1,0 +1,13 @@
+### date: 2026-12-25T11:31:02Z
+### image
+sha256:d67a0f152ac297159c7063a5b958beb7958b5c620b25e2a477ac63c98146da38 arm64 nvcr.io/nvidia/vllm@sha256:d67a0f152ac297159c7063a5b958beb7958b5c620b25e2a477ac63c98146da38
+### free -m before
+               total        used        free      shared  buff/cache   available
+Mem:          124546       79026        1495        2659       47801       45519
+Swap:          16383        2427       13956
+MemAvailable:   46612172 kB
+### docker run --rm -d --name vllm-bench --gpus all --ipc=host -p 127.0.0.1:8010:8000 -v ~/models:/models nvcr.io/nvidia/vllm:26.12-py3 vllm serve /models/Qwen3-4B --served-model-name qwen3-4b --gpu-memory-utilization 0.25 --max-model-len 32768 --host 0.0.0.0 --port 8000
+docker: Error response from daemon: authorization denied by host security policy: host namespace flag '--ipc=host' is prohibited for unprivileged user
+### health ok=0 after .085779684 s (docker run -> /health 200)
+### container logs (failure)
+Error response from daemon: No such container: vllm-bench

@@ -3,7 +3,7 @@ title: "GB10 Local LLM Server: A DGX Spark Setup Checklist"
 seo_title: "GB10 Local LLM Server: DGX Spark Setup Checklist (2026)"
 description: "GB10 local LLM server checklist for DGX Spark: size models for 128 GB unified memory, pick vLLM, SGLang or llama.cpp, run it under systemd, then benchmark it."
 date: "2026-09-14T08:00:00+08:00"
-lastmod: "2026-12-23T21:00:00+08:00"
+lastmod: "2026-12-25T21:00:00+08:00"
 draft: false
 slug: "gb10-local-llm-server-checklist"
 author: "Wayne Chang"
@@ -124,7 +124,7 @@ Every vendor playbook covers one stack. For an always-on server the choice comes
 
 | Stack | Checkpoints | Concurrency | Pick it when |
 |---|---|---|---|
-| **vLLM** | HF safetensors, FP8, NVFP4 | Continuous batching, many clients | You want the most common OpenAI-compatible server; NVIDIA ships a [DGX Spark vLLM playbook](https://build.nvidia.com/spark/vllm) |
+| **vLLM** | HF safetensors, FP8, NVFP4 | Continuous batching, many clients | You want the most common OpenAI-compatible server; NVIDIA ships a [DGX Spark vLLM playbook](https://build.nvidia.com/spark/vllm); our [measured vLLM on DGX Spark guide](/blog/vllm-dgx-spark-gb10/) has the exact `docker run` |
 | **SGLang** | HF safetensors, FP8, NVFP4 | Continuous batching, radix prefix cache | Agent workloads that reuse long prompts; speculative decoding. This is what we run |
 | **llama.cpp** (`llama-server`) | GGUF | Modest; slot-based | GGUF models, minimal dependencies, quick experiments ([NVIDIA playbook](https://build.nvidia.com/spark/llama-cpp)) |
 | **LM Studio / Ollama** | GGUF (+ MLX elsewhere) | Light | A desktop chat UI and one user |
@@ -308,6 +308,7 @@ If you want the systemd units, memory-planning worksheet, watchdog and a trouble
 ## Related reading
 
 - [Which LLMs fit a DGX Spark (128 GB)? A measured fit table](/blog/dgx-spark-which-llms-fit-128gb/)
+- [vLLM on DGX Spark (GB10): the Docker command, memory use and measured tok/s](/blog/vllm-dgx-spark-gb10/)
 - [Self-hosting AI models in 2026: the complete local LLM and DGX Spark guide](/blog/self-hosting-llm-dgx-spark-complete-guide/)
 - [Docker vs systemd on a GB10: reboots, logs and GPU memory](/blog/docker-vs-systemd-gb10/)
 - [Plan model load time so the server comes up predictably](/blog/plan-model-load-time/)

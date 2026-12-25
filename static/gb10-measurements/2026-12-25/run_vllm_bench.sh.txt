@@ -1,0 +1,57 @@
+#!/bin/bash
+# vLLM on DGX Spark (GB10) measurement run, 2026-12-25.
+# Usage: run_vllm_bench.sh MODEL_DIR_NAME SERVED_NAME GPU_UTIL MAX_LEN OUTDIR
+set -u
+M=$1; NAME=$2; UTIL=$3; MAXLEN=$4; OUT=$5
+IMG=nvcr.io/nvidia/vllm:26.12-py3
+HERE=$(cd "$(dirname "$0")" && pwd)
+mkdir -p "$OUT"; L="$OUT/$NAME-vllm.txt"
+log(){ echo "### $*" >> "$L"; }
+: > "$L"
+log "date: $(date -u +%FT%TZ)"
+log "image"; docker image inspect $IMG --format '{{.Id}} {{.Architecture}} {{index .RepoDigests 0}}' >> "$L" 2>&1
+log "free -m before"; free -m >> "$L"
+grep MemAvailable /proc/meminfo >> "$L"
+CMD="vllm serve /models/$M --served-model-name $NAME --gpu-memory-utilization $UTIL --max-model-len $MAXLEN --host 0.0.0.0 --port 8000"
+log "docker run --rm -d --name vllm-bench --gpus all --shm-size=8g -p 127.0.0.1:8010:8000 -v ~/models/vllm-bench:/models $IMG $CMD"
+docker rm -f vllm-bench >/dev/null 2>&1
+T0=$(date +%s.%N)
+docker run -d --name vllm-bench --gpus all --shm-size=8g -p 127.0.0.1:8010:8000 \
+  -v $HOME/models/vllm-bench:/models $IMG $CMD >> "$L" 2>&1
+# memory sampler (0.5 s): per-process GPU memory + host MemAvailable
+( while docker ps -q -f name=vllm-bench | grep -q .; do
+    echo "$(date +%s.%N) $(nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader | tr '\n' ';') $(grep MemAvailable /proc/meminfo | awk '{print $2}')kB"
+    sleep 0.5; done ) > "$OUT/$NAME-mem-samples.txt" 2>&1 &
+ok=0
+for i in $(seq 1 600); do
+  if curl -sf http://127.0.0.1:8010/health >/dev/null 2>&1; then ok=1; break; fi
+  docker ps -q -f name=vllm-bench | grep -q . || break
+  sleep 1
+done
+T1=$(date +%s.%N)
+log "health ok=$ok after $(echo "$T1 - $T0" | bc) s (docker run -> /health 200)"
+if [ $ok -ne 1 ]; then log "container logs (failure)"; docker logs vllm-bench >> "$L" 2>&1; docker rm -f vllm-bench; exit 1; fi
+log "vllm version"; docker exec vllm-bench python3 -c 'import vllm,torch;print("vllm",vllm.__version__,"torch",torch.__version__,"cuda",torch.version.cuda,"cap",torch.cuda.get_device_capability())' >> "$L" 2>&1
+log "/v1/models"; curl -s http://127.0.0.1:8010/v1/models >> "$L"; echo >> "$L"
+log "nvidia-smi compute apps after load"; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv >> "$L"
+log "MemAvailable after load"; grep MemAvailable /proc/meminfo >> "$L"
+log "single-stream bench: short prompt (~850 tok), 3 runs, 256 out tokens"
+python3 "$HERE/bench_openai.py" http://127.0.0.1:8010 $NAME 600 3 256 >> "$L" 2>&1
+log "single-stream bench: long prompt (~12k tok), 3 runs, 256 out tokens"
+python3 "$HERE/bench_openai.py" http://127.0.0.1:8010 $NAME 8600 3 256 >> "$L" 2>&1
+for C in 1 4 16; do
+  N=$((C*4)); [ $N -lt 8 ] && N=8
+  log "vllm bench serve: random 1024 in / 256 out, max-concurrency $C, num-prompts $N"
+  docker exec vllm-bench vllm bench serve --backend vllm --base-url http://127.0.0.1:8000 \
+    --model /models/$M --served-model-name $NAME --dataset-name random \
+    --random-input-len 1024 --random-output-len 256 --num-prompts $N --max-concurrency $C \
+    --ignore-eos --seed $C 2>&1 | grep -E -v '^\s*$|it/s\]' | tail -40 >> "$L"
+done
+log "nvidia-smi compute apps after bench"; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv >> "$L"
+log "server log: memory / KV cache lines"
+docker logs vllm-bench 2>&1 | grep -E -i 'model loading took|weights|KV cache|Maximum concurrency|cuda graph|init engine|memory profiling|available' | head -40 >> "$L"
+docker logs vllm-bench > "$OUT/$NAME-server-full.log" 2>&1
+docker rm -f vllm-bench >> "$L" 2>&1
+sleep 2
+log "free -m after stop"; free -m >> "$L"
+log "done $(date -u +%FT%TZ)"
