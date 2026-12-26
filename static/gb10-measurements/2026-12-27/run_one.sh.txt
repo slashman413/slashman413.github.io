@@ -1,0 +1,36 @@
+#!/bin/bash
+# Usage: run_one.sh vllm|llamacpp|ollama BF16|Q8_0|Q4_K_M    (one engine on the GPU at a time; production untouched)
+set -u; ENG=$1; Q=$2; S=$(cd "$(dirname "$0")" && pwd); O=$S/../raw; T=$ENG-$Q; L=$O/$T.log; G=$HOME/models/gguf-bench/qwen3-4b
+: > "$L"; log(){ echo "### $*" >> "$L"; }
+avail(){ awk '/MemAvailable/{printf "%d",$2/1048576}' /proc/meminfo; }
+case $Q in BF16) SZ=8;; Q8_0) SZ=5;; Q4_K_M) SZ=3;; esac
+[ $ENG = vllm ] && SZ=31   # vLLM reserves 0.25 x 121.63 GiB
+PROD=$(pgrep -f <production-llm-server> --serve' | head -1)
+log "date $(date -Is)  production pid=$PROD  MemAvailable=$(avail) GiB  need>=$((SZ+20))"
+[ "$(avail)" -ge $((SZ+20)) ] || { log "ABORT: not enough headroom"; exit 3; }
+stop(){ case $ENG in vllm) docker logs vllm-bench > "$O/$T.server.log" 2>&1; docker rm -f vllm-bench >/dev/null 2>&1;; *) kill $SP 2>/dev/null; wait $SP 2>/dev/null;; esac; }
+case $ENG in
+ vllm) PORT=8010; MODEL=qwen3-4b; SP=
+  CMD="docker run -d --name vllm-bench --gpus all --shm-size=8g -p 127.0.0.1:8010:8000 -v $HOME/models/vllm-bench:/models nvcr.io/nvidia/vllm:26.12-py3 vllm serve /models/Qwen3-4B --served-model-name qwen3-4b --gpu-memory-utilization 0.25 --max-model-len 32768 --host 0.0.0.0 --port 8000"
+  log "$CMD"; T0=$(date +%s.%N); $CMD >> "$L" 2>&1; H=health;;
+ llamacpp) PORT=8012; MODEL=qwen3-4b
+  CMD="$HOME/.cache/gb10-bench/llama.cpp/build/bin/llama-server -m $G/Qwen3-4B-$Q.gguf --alias qwen3-4b -ngl 99 -fa on -np 8 -c 32768 --jinja --cache-ram 0 --host 127.0.0.1 --port 8012"
+  log "$CMD"; T0=$(date +%s.%N); $CMD > "$O/$T.server.log" 2>&1 & SP=$!; H=health;;
+ ollama) PORT=11435; MODEL=qwen3-4b-bench:${Q,,}
+  export OLLAMA_HOST=127.0.0.1:11435 OLLAMA_MODELS=$HOME/models/ollama-bench OLLAMA_NUM_PARALLEL=8 OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KEEP_ALIVE=30m OLLAMA_MAX_LOADED_MODELS=1
+  log "$(env | grep ^OLLAMA_ | sort | tr '\n' ' ')/snap/ollama/current/bin/ollama serve"; mkdir -p $OLLAMA_MODELS
+  T0=$(date +%s.%N); /snap/ollama/current/bin/ollama serve > "$O/$T.server.log" 2>&1 & SP=$!; H=api/version;;
+esac
+trap stop EXIT
+( while sleep 1; do [ "$(avail)" -lt 9 ] && { echo "### WATCHDOG: MemAvailable<9GiB, stopping" >> "$L"; kill $$; }; [ -d /proc/$$ ] || exit; done ) &
+WD=$!
+for i in $(seq 1200); do curl -sf 127.0.0.1:$PORT/$H >/dev/null && break
+ if [ $ENG = vllm ]; then docker ps -q -f name=vllm-bench | grep -q . || { log "server died"; exit 1; }; else kill -0 $SP 2>/dev/null || { log "server died"; exit 1; }; fi; sleep .5; done
+if [ $ENG = ollama ]; then echo "FROM $G/Qwen3-4B-$Q.gguf" > /tmp/Modelfile.$Q; /snap/ollama/current/bin/ollama create $MODEL -f /tmp/Modelfile.$Q >/dev/null 2>&1; log "ollama show"; /snap/ollama/current/bin/ollama show $MODEL >> "$L" 2>&1; fi
+log "ready after $(echo "$(date +%s.%N)-$T0"|bc) s"
+python3 $S/bench_client.py http://127.0.0.1:$PORT $MODEL $S/prompts.json $O/$T.jsonl >> "$L" 2>&1; RC=$?
+log "client exit $RC"; log "nvidia-smi compute apps (engine still loaded)"; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv >> "$L"
+[ $ENG = ollama ] && { log "/api/ps"; curl -s 127.0.0.1:$PORT/api/ps >> "$L"; echo >> "$L"; }
+log "MemAvailable loaded: $(avail) GiB"; stop; kill $WD 2>/dev/null; trap - EXIT
+for i in $(seq 40); do nvidia-smi --query-compute-apps=process_name --format=csv,noheader | grep -qiE 'vllm|llama-server|ollama' || break; sleep .5; done
+log "production pid now $(pgrep -f <production-llm-server> --serve' | head -1); MemAvailable after unload $(avail) GiB; done $(date -Is)"; exit $RC

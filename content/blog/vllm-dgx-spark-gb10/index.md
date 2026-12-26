@@ -3,7 +3,7 @@ title: "vLLM on DGX Spark (GB10): Docker Command, Memory Use and Measured tok/s"
 seo_title: "vLLM on DGX Spark (GB10): Docker Command, Memory and tok/s"
 description: "vLLM on DGX Spark, measured: the NGC 26.12 container that ran on GB10 (sm_121), what --gpu-memory-utilization 0.25 means in GiB, tok/s at 1-16 users."
 date: "2026-12-25T21:00:00+08:00"
-lastmod: "2026-12-25T21:00:00+08:00"
+lastmod: "2026-12-27T03:00:00+08:00"
 draft: false
 slug: "vllm-dgx-spark-gb10"
 author: "Wayne Chang"
@@ -127,7 +127,7 @@ Our [fit table](/blog/dgx-spark-which-llms-fit-128gb/) measured Qwen3-4B on llam
 This is **not** an engine-against-engine race, because the checkpoints differ. Decode on a GB10 is bound by memory bandwidth. The BF16 model reads about 3.2× more bytes per token than the Q4 model, and it generated about 2.7× slower (57.8 / 21.1), which is roughly what the bytes predict. Here is how to pick:
 
 - **One person and one chat:** a 4-bit GGUF on llama.cpp gives you more tokens per second and uses much less memory.
-- **Several clients, agents or batch jobs:** vLLM's continuous batching wins. 260 output tok/s at 16 users is about 4.5× what llama.cpp's single-stream 57.8 tok/s would deliver if requests ran one after another.
+- **Several clients, agents or batch jobs:** vLLM batches them well, reaching 260 output tok/s at 16 users. llama.cpp and Ollama can also serve requests in parallel if you give them slots. *Updated 2026-12-27:* we have now measured that. With a 4-bit GGUF and 8 slots, both produced more total tokens per second at 8 requests than vLLM did with BF16; at equal BF16 precision, vLLM led. See [Ollama vs vLLM on DGX Spark](/blog/dgx-spark-ollama-vs-vllm/).
 - **To close the single-user gap on vLLM,** use a quantized checkpoint (FP8, NVFP4 or AWQ) instead of BF16. We have not measured those on vLLM yet, so this page does not quote a number for them.
 
 ## Startup time
@@ -187,6 +187,7 @@ Every number above comes from these files. We replaced our production server's b
 ## Related reading
 
 - [Which LLMs fit a DGX Spark (128 GB)? A measured fit table](/blog/dgx-spark-which-llms-fit-128gb/): seven models from 4B to 120B on llama.cpp and SGLang
+- [Ollama vs vLLM on DGX Spark (GB10)](/blog/dgx-spark-ollama-vs-vllm/): the same BF16 weights on vLLM, llama.cpp and Ollama at 1, 4 and 8 users
 - [GB10 local LLM server: a DGX Spark setup checklist](/blog/gb10-local-llm-server-checklist/): memory budget, serving stack, systemd and readiness probe
 - [Docker vs systemd on a GB10: reboots, logs and GPU memory](/blog/docker-vs-systemd-gb10/)
 - [DGX Spark dual-model vLLM deployment kit](/blog/dgx-spark-kit/): systemd units and memory planning for running two vLLM models on one Spark
