@@ -2,7 +2,7 @@
 title: "自架 AI 與本地 LLM 部署完整指南：在 NVIDIA DGX Spark (GB10) 從零到生產環境（含 DGX Spark 評價與實測數據）"
 description: "2026 台灣最完整的自架 AI 與本地 LLM 部署實戰指南：涵蓋 NVIDIA DGX Spark (GB10) 評價與實測數據、vLLM vs Ollama vs llama.cpp 比較、systemd 守護進程與 VRAM 記憶體配置。"
 date: 2026-08-03
-lastmod: 2026-11-03
+lastmod: 2026-12-28
 slug: self-hosting-llm-dgx-spark-complete-guide
 tags: [ai, llm, self-hosting, dgx, vllm, 自架ai, 本地llm部署]
 faq:
@@ -130,6 +130,36 @@ faq:
 | **最適用場景** | **企業/團隊共用 API、多 Agent 自動化管線** | **個人本機測試、快速切換模型實驗** | **異質硬體、CPU+GPU 混合推論** |
 
 我們的實戰配置模式：**生產環境主力模型使用 vLLM**（提供給 [AI Workflow Builder](/zh-tw/blog/ai-workflow-builder/) 與 [Cowork Pro](/zh-tw/blog/cowork-pro/) 的 Agent 呼叫），同時在另一埠號搭配 **Ollama** 進行新模型的快速驗證。
+
+---
+
+## Ollama 與 vLLM 實測比較（DGX Spark / GB10）
+
+我們在同一台 DGX Spark (GB10) 上，以 Qwen3-4B 實測 Ollama、llama.cpp 與 vLLM。下表數字皆為 5 次正式測量的中位數，單位為 tok/s：
+
+| 推論引擎 | 量化格式 | 單一請求生成速度 | 並行數 1 總吞吐量 | 並行數 4 總吞吐量 | 並行數 8 總吞吐量 |
+|---|---|---|---|---|---|
+| Ollama | Q4_K_M | 65.0 | 62.6 | 216.1 | 321.6 |
+| llama.cpp（llama-server） | Q4_K_M | 65.9 | 64.1 | 222.6 | 342.8 |
+| vLLM | AWQ 4-bit | 66.4 | 64.9 | 232.2 | 386.5 |
+| Ollama | Q8_0 | 48.2 | 47.0 | 156.6 | 251.4 |
+| llama.cpp（llama-server） | Q8_0 | 48.7 | 47.8 | 161.8 | 264.9 |
+| Ollama | BF16 | 28.2 | 27.8 | 91.5 | 156.8 |
+| llama.cpp（llama-server） | BF16 | 28.2 | 28.0 | 93.7 | 164.5 |
+| vLLM | BF16 | 21.4 | 21.3 | 97.8 | 181.4 |
+| Ollama（未設定 `OLLAMA_NUM_PARALLEL`） | Q4_K_M | 63.9 | 61.6 | 62.3 | 61.8 |
+
+**怎麼選：** 只有一人使用時選 Ollama 就夠了：4-bit 模型的單一請求速度與 vLLM 相近（65.0 對 66.4 tok/s），BF16 則是 Ollama 較快（28.2 對 21.4 tok/s）。多人或多個 Agent 同時呼叫時選 vLLM：並行數 8 的總吞吐量，4-bit 為 386.5 對 321.6 tok/s，BF16 為 181.4 對 156.8 tok/s，都是 vLLM 較高。若要用 Ollama 服務多個並行請求，請先設定 `OLLAMA_NUM_PARALLEL`：設為 8 時並行數 8 可達 321.6 tok/s，未設定時只有 61.8 tok/s。
+
+**測試條件：**
+
+- **模型：** Qwen3-4B。vLLM 的 4-bit 版本為 `Qwen/Qwen3-4B-AWQ`，Ollama 與 llama.cpp 的 4-bit 版本為 Q4_K_M GGUF。兩者是不同的 4-bit 格式，並非相同權重。vLLM 未測 8-bit 模型。
+- **長度：** 每個請求輸入 512 tokens、輸出 256 tokens。
+- **次數：** 每個並行數先暖機 3 次，再正式測量 5 次。並行數為 1、4、8。
+- **設定：** 除標示「未設定」的那一列外，Ollama 皆使用 `OLLAMA_NUM_PARALLEL=8`，llama.cpp 皆使用 `-np 8`。
+- **日期與限制：** 2026-12-27 測量。只測了一個小型模型，更大的模型或更長的 context 結果可能不同。
+
+首字延遲、記憶體用量、完整指令與原始紀錄，請見 [DGX Spark 上 Ollama 與 vLLM 的完整實測報告（英文）](/blog/dgx-spark-ollama-vs-vllm/)。
 
 ---
 
