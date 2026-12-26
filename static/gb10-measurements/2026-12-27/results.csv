@@ -1,5 +1,6 @@
 engine,quant,single_stream_decode_tok_s,single_min,single_max,ttft_ms_c1,agg_tok_s_c1,agg_tok_s_c4,agg_c4_min,agg_c4_max,agg_tok_s_c8,agg_c8_min,agg_c8_max,ttft_ms_c4,ttft_ms_c8,prompt_tokens,completion_tokens,warmup_runs,measured_runs,runs_overlapping_production_traffic
 vLLM,BF16,21.4,21.3,21.37,92,21.3,97.8,96.92,97.84,181.4,181.07,181.96,344,521,512,256,3,5,0
+vLLM,AWQ,66.4,66.1,66.5,98,64.9,232.2,218.49,232.74,386.5,379.25,387.37,351,509,512,256,3,5,0
 llama.cpp (llama-server),BF16,28.2,28.18,28.4,116,28.0,93.7,93.52,93.99,164.5,163.5,164.97,475,721,512,256,3,5,0
 Ollama,BF16,28.2,28.05,28.2,153,27.8,91.5,85.4,91.81,156.8,146.32,157.64,582,1131,512,256,3,5,0
 llama.cpp (llama-server),Q8_0,48.7,48.31,48.87,118,47.8,161.8,160.45,162.44,264.9,263.28,267.64,353,647,512,256,3,5,0

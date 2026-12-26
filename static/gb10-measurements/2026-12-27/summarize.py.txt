@@ -5,7 +5,7 @@ import csv, json, sys, os, statistics as st
 raw = sys.argv[1]; live = [float(x) for x in open(sys.argv[2])] if len(sys.argv) > 2 else []
 V = {"vllm": "vLLM", "llamacpp": "llama.cpp (llama-server)", "ollama": "Ollama", "ollama-default": "Ollama (OLLAMA_NUM_PARALLEL unset)"}
 rows = []
-for e, q in [("vllm","BF16"),("llamacpp","BF16"),("ollama","BF16"),("llamacpp","Q8_0"),("ollama","Q8_0"),("llamacpp","Q4_K_M"),("ollama","Q4_K_M"),("ollama-default","Q4_K_M")]:
+for e, q in [("vllm","BF16"),("vllm","AWQ"),("llamacpp","BF16"),("ollama","BF16"),("llamacpp","Q8_0"),("ollama","Q8_0"),("llamacpp","Q4_K_M"),("ollama","Q4_K_M"),("ollama-default","Q4_K_M")]:
     p = f"{raw}/{e}-{q}.jsonl"
     if not os.path.exists(p): continue
     D = [json.loads(l) for l in open(p)]; M = [d for d in D if not d["warmup"]]

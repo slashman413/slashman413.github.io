@@ -3,7 +3,7 @@ title: "Self-Hosting AI Models in 2026: Complete Local LLM & NVIDIA DGX Spark Pr
 seo_title: "Self-Hosting AI Models (2026): Hardware, VRAM & DGX Spark Guide"
 description: "The definitive 2026 guide to self-hosting AI models: compare 24GB RTX GPUs, Mac Studio, and 128GB NVIDIA DGX Spark (GB10), VRAM quantization sizing, vLLM vs Ollama benchmarks, and systemd checklists."
 date: 2026-08-03
-lastmod: 2026-11-03
+lastmod: 2026-12-27
 slug: self-hosting-llm-dgx-spark-complete-guide
 tags: [ai, llm, self-hosting, dgx, vllm, local-llm]
 faq:
@@ -120,6 +120,8 @@ Choosing the right inference server is just as important as hardware selection. 
 | **vLLM** | Continuous batching, PagedAttention, OpenAI API | **Highest (3–5x Ollama under load)** | Pre-allocated pool (`--gpu-memory-utilization`) | FP8, AWQ, GPTQ, NVFP4, GGUF | **Production backbone** for multi-agent pipelines & shared APIs |
 | **Ollama** | Zero-config CLI, auto model registry, fast swaps | Low (queues requests sequentially by default) | Dynamic load/unload (`OLLAMA_KEEP_ALIVE`) | GGUF (`Q4_K_M`, `Q8_0`) | **Interactive prototyping** and local developer testing |
 | **llama.cpp** | Pure C/C++, universal hardware support, low overhead | Medium (fixed parallel slots `-np`) | Explicit layer offload (`-ngl`) | GGUF native | **Edge boxes**, Apple Silicon, or CPU+GPU split serving |
+
+On our own GB10 the size of that throughput gap came down to one Ollama setting. See [Ollama vs vLLM on DGX Spark (measured)](/blog/dgx-spark-ollama-vs-vllm/): with 4-bit Qwen3-4B and 8 simultaneous requests, vLLM produced 386.5 tok/s in total, Ollama 321.6 with `OLLAMA_NUM_PARALLEL=8`, and Ollama 61.8 with the variable unset.
 
 ---
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Usage: run_one.sh vllm|llamacpp|ollama BF16|Q8_0|Q4_K_M    (one engine on the GPU at a time; production untouched)
+# Usage: run_one.sh vllm|llamacpp|ollama BF16|Q8_0|Q4_K_M  (vllm also: AWQ, needs /models/Qwen3-4B-AWQ)    (one engine on the GPU at a time; production untouched)
 set -u; ENG=$1; Q=$2; S=$(cd "$(dirname "$0")" && pwd); O=$S/../raw; T=$ENG-$Q; L=$O/$T.log; G=$HOME/models/gguf-bench/qwen3-4b
 : > "$L"; log(){ echo "### $*" >> "$L"; }
 avail(){ awk '/MemAvailable/{printf "%d",$2/1048576}' /proc/meminfo; }
@@ -10,8 +10,8 @@ log "date $(date -Is)  production pid=$PROD  MemAvailable=$(avail) GiB  need>=$(
 [ "$(avail)" -ge $((SZ+20)) ] || { log "ABORT: not enough headroom"; exit 3; }
 stop(){ case $ENG in vllm) docker logs vllm-bench > "$O/$T.server.log" 2>&1; docker rm -f vllm-bench >/dev/null 2>&1;; *) kill $SP 2>/dev/null; wait $SP 2>/dev/null;; esac; }
 case $ENG in
- vllm) PORT=8010; MODEL=qwen3-4b; SP=
-  CMD="docker run -d --name vllm-bench --gpus all --shm-size=8g -p 127.0.0.1:8010:8000 -v $HOME/models/vllm-bench:/models nvcr.io/nvidia/vllm:26.12-py3 vllm serve /models/Qwen3-4B --served-model-name qwen3-4b --gpu-memory-utilization 0.25 --max-model-len 32768 --host 0.0.0.0 --port 8000"
+ vllm) PORT=8010; MODEL=qwen3-4b; SP=; VM=Qwen3-4B; [ $Q = AWQ ] && VM=Qwen3-4B-AWQ
+  CMD="docker run -d --name vllm-bench --gpus all --shm-size=8g -p 127.0.0.1:8010:8000 -v $HOME/models/vllm-bench:/models nvcr.io/nvidia/vllm:26.12-py3 vllm serve /models/$VM --served-model-name qwen3-4b --gpu-memory-utilization 0.25 --max-model-len 32768 --host 0.0.0.0 --port 8000"
   log "$CMD"; T0=$(date +%s.%N); $CMD >> "$L" 2>&1; H=health;;
  llamacpp) PORT=8012; MODEL=qwen3-4b
   CMD="$HOME/.cache/gb10-bench/llama.cpp/build/bin/llama-server -m $G/Qwen3-4B-$Q.gguf --alias qwen3-4b -ngl 99 -fa on -np 8 -c 32768 --jinja --cache-ram 0 --host 127.0.0.1 --port 8012"
