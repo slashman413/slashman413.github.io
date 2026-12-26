@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Fixed prompt set: 104 unique prompts, each exactly 512 tokens after the Qwen3 chat template (thinking off)."""
+import json, random, sys
+from tokenizers import Tokenizer
+tok = Tokenizer.from_file(sys.argv[1]); TARGET = 512
+V = ("memory bandwidth unified pool kernel cache tensor weight decode prefill server container "
+     "systemd budget context window quantization expert router token batch").split()
+ASK = ("\n\nIgnore the log above. Write a detailed 900-word technical essay, in full paragraphs, on why memory "
+       "bandwidth limits LLM decode speed on a unified-memory machine.")
+n = lambda p: len(tok.encode(f"<|im_start|>user\n{p}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n").ids)
+out = []
+for i in range(104):
+    r = random.Random(20261226 + i); head = f"{r.randrange(10**9):09d} log:"; w = []
+    mk = lambda: head + "".join(" " + x for x in w) + ASK
+    while n(mk()) < TARGET: w.append(r.choice(V))
+    while n(mk()) > TARGET:
+        w.pop()
+    while n(mk()) < TARGET: w.append("a")
+    assert n(mk()) == TARGET, i
+    out.append(mk())
+json.dump(out, open(sys.argv[2], "w")); print(len(out), "prompts,", TARGET, "tokens each")

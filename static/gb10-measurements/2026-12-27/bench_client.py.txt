@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""One asyncio client for every engine: streaming /v1/chat/completions, temperature 0, 256 output tokens.
+Per concurrency level (1, 4, 8): 3 warmup runs, then 5 measured. One run = a burst of c simultaneous requests.
+Usage: bench_client.py URL MODEL PROMPTS.json OUT.jsonl"""
+import asyncio, json, sys, time, statistics as st
+import httpx
+url, model, pf, outp = sys.argv[1:5]
+P = iter(json.load(open(pf))); N = 256
+async def one(c, prompt):
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": N, "temperature": 0,
+            "stream": True, "stream_options": {"include_usage": True},
+            "chat_template_kwargs": {"enable_thinking": False}, "reasoning_effort": "none"}
+    t0 = time.perf_counter(); tf = tl = None; u = None
+    async with c.stream("POST", url + "/v1/chat/completions", json=body) as r:
+        if r.status_code != 200: raise SystemExit(f"HTTP {r.status_code} {(await r.aread())[:400]}")
+        async for line in r.aiter_lines():
+            if not line.startswith("data:") or line[5:].strip() == "[DONE]": continue
+            j = json.loads(line[5:]); u = j.get("usage") or u
+            for ch in j.get("choices", []):
+                d = ch.get("delta", {})
+                if d.get("content") or d.get("reasoning") or d.get("reasoning_content"):
+                    tl = time.perf_counter(); tf = tf or tl
+    return dict(pt=u["prompt_tokens"], ct=u["completion_tokens"], ttft_ms=(tf - t0) * 1e3,
+                decode_tok_s=(u["completion_tokens"] - 1) / (tl - tf), end=tl, start=t0)
+async def main():
+    f = open(outp, "w")
+    async with httpx.AsyncClient(timeout=600, limits=httpx.Limits(max_connections=16)) as c:
+        for conc in (1, 4, 8):
+            for k in range(8):
+                ps = [next(P) for _ in range(conc)]; e0 = time.time()
+                rs = await asyncio.gather(*(one(c, p) for p in ps))
+                wall = max(r["end"] for r in rs) - min(r["start"] for r in rs)
+                row = dict(concurrency=conc, run=k - 2, warmup=k < 3, epoch_start=round(e0, 2), epoch_end=round(time.time(), 2),
+                    wall_s=round(wall, 3), agg_tok_s=round(sum(r["ct"] for r in rs) / wall, 2),
+                    ttft_ms=[round(r["ttft_ms"], 1) for r in rs], decode_tok_s=[round(r["decode_tok_s"], 2) for r in rs],
+                    prompt_tokens=[r["pt"] for r in rs], completion_tokens=[r["ct"] for r in rs])
+                f.write(json.dumps(row) + "\n"); f.flush(); print(json.dumps(row), flush=True)
+asyncio.run(main())

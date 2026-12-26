@@ -1,0 +1,52 @@
+### date 2026-12-27T02:20:48+08:00  production pid=443435  MemAvailable=53 GiB  need>=28
+### OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_FLASH_ATTENTION=1 OLLAMA_HOST=127.0.0.1:11435 OLLAMA_KEEP_ALIVE=30m OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_MODELS=~/models/ollama-bench OLLAMA_NUM_PARALLEL=8 /snap/ollama/current/bin/ollama serve
+### ollama show
+  Model
+    architecture        qwen3                 
+    parameters          4.0B                  
+    context length      40960                 
+    embedding length    2560                  
+    quantization        BF16                  
+    template source     gguf_chat_template    
+
+  Capabilities
+    tools         
+    thinking      
+    completion    
+
+### ready after 13.693836528 s
+{"concurrency": 1, "run": -2, "warmup": true, "epoch_start": 1798309262.43, "epoch_end": 1798309292.9, "wall_s": 30.462, "agg_tok_s": 8.4, "ttft_ms": [21385.8], "decode_tok_s": [28.1], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 1, "run": -1, "warmup": true, "epoch_start": 1798309292.9, "epoch_end": 1798309302.11, "wall_s": 9.21, "agg_tok_s": 27.8, "ttft_ms": [134.6], "decode_tok_s": [28.1], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 1, "run": 0, "warmup": true, "epoch_start": 1798309302.11, "epoch_end": 1798309311.33, "wall_s": 9.221, "agg_tok_s": 27.76, "ttft_ms": [162.9], "decode_tok_s": [28.15], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 1, "run": 1, "warmup": false, "epoch_start": 1798309311.33, "epoch_end": 1798309320.58, "wall_s": 9.248, "agg_tok_s": 27.68, "ttft_ms": [158.3], "decode_tok_s": [28.05], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 1, "run": 2, "warmup": false, "epoch_start": 1798309320.58, "epoch_end": 1798309329.78, "wall_s": 9.199, "agg_tok_s": 27.83, "ttft_ms": [153.4], "decode_tok_s": [28.19], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 1, "run": 3, "warmup": false, "epoch_start": 1798309329.78, "epoch_end": 1798309338.98, "wall_s": 9.208, "agg_tok_s": 27.8, "ttft_ms": [153.2], "decode_tok_s": [28.16], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 1, "run": 4, "warmup": false, "epoch_start": 1798309338.98, "epoch_end": 1798309348.18, "wall_s": 9.194, "agg_tok_s": 27.85, "ttft_ms": [152.5], "decode_tok_s": [28.2], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 1, "run": 5, "warmup": false, "epoch_start": 1798309348.18, "epoch_end": 1798309357.4, "wall_s": 9.225, "agg_tok_s": 27.75, "ttft_ms": [155.6], "decode_tok_s": [28.12], "prompt_tokens": [512], "completion_tokens": [256]}
+{"concurrency": 4, "run": -2, "warmup": true, "epoch_start": 1798309357.4, "epoch_end": 1798309370.12, "wall_s": 12.72, "agg_tok_s": 80.5, "ttft_ms": [330.6, 330.6, 2250.0, 2249.4], "decode_tok_s": [20.65, 20.65, 24.36, 24.36], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 4, "run": -1, "warmup": true, "epoch_start": 1798309370.12, "epoch_end": 1798309381.29, "wall_s": 11.167, "agg_tok_s": 91.7, "ttft_ms": [422.5, 722.2, 721.5, 422.5], "decode_tok_s": [23.82, 24.41, 24.41, 23.82], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 4, "run": 0, "warmup": true, "epoch_start": 1798309381.29, "epoch_end": 1798309392.47, "wall_s": 11.183, "agg_tok_s": 91.57, "ttft_ms": [418.8, 419.0, 717.6, 717.7], "decode_tok_s": [23.78, 23.78, 24.37, 24.37], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 4, "run": 1, "warmup": false, "epoch_start": 1798309392.47, "epoch_end": 1798309404.47, "wall_s": 11.991, "agg_tok_s": 85.4, "ttft_ms": [402.8, 402.8, 1552.0, 1551.1], "decode_tok_s": [22.08, 22.08, 24.43, 24.43], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 4, "run": 2, "warmup": false, "epoch_start": 1798309404.47, "epoch_end": 1798309415.65, "wall_s": 11.187, "agg_tok_s": 91.53, "ttft_ms": [714.9, 714.4, 417.1, 416.8], "decode_tok_s": [24.35, 24.35, 23.77, 23.77], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 4, "run": 3, "warmup": false, "epoch_start": 1798309415.65, "epoch_end": 1798309426.81, "wall_s": 11.154, "agg_tok_s": 91.81, "ttft_ms": [706.9, 706.9, 411.6, 411.4], "decode_tok_s": [24.41, 24.41, 23.84, 23.84], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 4, "run": 4, "warmup": false, "epoch_start": 1798309426.81, "epoch_end": 1798309438.01, "wall_s": 11.208, "agg_tok_s": 91.37, "ttft_ms": [456.3, 755.1, 456.2, 755.3], "decode_tok_s": [23.81, 24.4, 23.81, 24.4], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 4, "run": 5, "warmup": false, "epoch_start": 1798309438.01, "epoch_end": 1798309449.18, "wall_s": 11.162, "agg_tok_s": 91.74, "ttft_ms": [416.2, 718.1, 717.0, 415.3], "decode_tok_s": [23.82, 24.42, 24.42, 23.82], "prompt_tokens": [512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256]}
+{"concurrency": 8, "run": -2, "warmup": true, "epoch_start": 1798309449.18, "epoch_end": 1798309465.76, "wall_s": 16.58, "agg_tok_s": 123.52, "ttft_ms": [408.5, 408.0, 2887.9, 2887.4, 1552.2, 5146.7, 5146.9, 1551.3], "decode_tok_s": [15.89, 15.89, 18.68, 18.68, 17.06, 22.31, 22.31, 17.06], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+{"concurrency": 8, "run": -1, "warmup": true, "epoch_start": 1798309465.76, "epoch_end": 1798309479.81, "wall_s": 14.053, "agg_tok_s": 145.74, "ttft_ms": [640.0, 640.0, 2647.2, 976.1, 2344.5, 2344.5, 975.7, 2646.5], "decode_tok_s": [19.2, 19.2, 22.36, 19.63, 21.86, 21.86, 19.63, 22.36], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+{"concurrency": 8, "run": 0, "warmup": true, "epoch_start": 1798309479.81, "epoch_end": 1798309495.05, "wall_s": 15.243, "agg_tok_s": 134.36, "ttft_ms": [592.8, 592.1, 3821.3, 2327.2, 933.8, 2326.5, 3819.9, 933.6], "decode_tok_s": [17.56, 17.56, 22.33, 19.81, 17.93, 19.81, 22.33, 17.93], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+{"concurrency": 8, "run": 1, "warmup": false, "epoch_start": 1798309495.05, "epoch_end": 1798309508.06, "wall_s": 13.003, "agg_tok_s": 157.5, "ttft_ms": [583.1, 922.9, 1560.8, 1560.2, 581.9, 1259.7, 1259.3, 921.6], "decode_tok_s": [20.74, 21.25, 22.29, 22.29, 20.74, 21.79, 21.79, 21.25], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+{"concurrency": 8, "run": 2, "warmup": false, "epoch_start": 1798309508.06, "epoch_end": 1798309522.05, "wall_s": 13.997, "agg_tok_s": 146.32, "ttft_ms": [569.6, 2557.7, 905.0, 904.3, 569.0, 2556.7, 2253.5, 2253.6], "decode_tok_s": [19.17, 22.29, 19.6, 19.6, 19.17, 22.29, 21.79, 21.79], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+{"concurrency": 8, "run": 3, "warmup": false, "epoch_start": 1798309522.05, "epoch_end": 1798309535.05, "wall_s": 12.992, "agg_tok_s": 157.64, "ttft_ms": [580.8, 581.3, 917.7, 1557.2, 916.9, 1556.7, 1254.3, 1253.4], "decode_tok_s": [20.76, 20.76, 21.27, 22.3, 21.27, 22.3, 21.8, 21.8], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+{"concurrency": 8, "run": 4, "warmup": false, "epoch_start": 1798309535.05, "epoch_end": 1798309548.13, "wall_s": 13.083, "agg_tok_s": 156.54, "ttft_ms": [668.3, 668.4, 1651.7, 1651.9, 1009.1, 1349.3, 1349.4, 1009.2], "decode_tok_s": [20.75, 20.75, 22.31, 22.31, 21.27, 21.81, 21.81, 21.27], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+{"concurrency": 8, "run": 5, "warmup": false, "epoch_start": 1798309548.13, "epoch_end": 1798309561.19, "wall_s": 13.063, "agg_tok_s": 156.78, "ttft_ms": [664.0, 999.3, 1338.2, 999.3, 664.1, 1638.9, 1639.1, 1338.0], "decode_tok_s": [20.78, 21.28, 21.82, 21.29, 20.78, 22.32, 22.32, 21.82], "prompt_tokens": [512, 512, 512, 512, 512, 512, 512, 512], "completion_tokens": [256, 256, 256, 256, 256, 256, 256, 256]}
+### client exit 0
+### nvidia-smi compute apps (engine still loaded)
+pid, process_name, used_gpu_memory [MiB]
+5689, /usr/bin/sunshine, 174 MiB
+443435, <production-llm-server> 23302 MiB
+443574, python, 17079 MiB
+3437397, /snap/ollama/149/lib/ollama/llama-server, 12676 MiB
+### /api/ps
+{"models":[{"name":"qwen3-4b-bench:bf16","model":"qwen3-4b-bench:bf16","size":13026082160,"digest":"a2c721bd11cc56f12529e63b420a04dec2b904fdde77c6921e324bfc0c4b5f37","details":{"parent_model":"","format":"gguf","family":"qwen3","families":["qwen3"],"parameter_size":"4.0B","quantization_level":"BF16"},"expires_at":"2026-12-27T02:56:01.191798276+08:00","size_vram":13026082160,"context_length":4096,"runner":"llamacpp"}]}
+### MemAvailable loaded: 31 GiB
+### production pid now 443435; MemAvailable after unload 53 GiB; done 2026-12-27T02:26:02+08:00

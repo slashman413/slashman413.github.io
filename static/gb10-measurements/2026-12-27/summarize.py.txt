@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""raw/*.jsonl -> results.csv. Medians over the 5 measured runs. Flags runs that overlap production-server activity
+(epochs of 'live' lines read from a file given as argv[2], optional)."""
+import csv, json, sys, os, statistics as st
+raw = sys.argv[1]; live = [float(x) for x in open(sys.argv[2])] if len(sys.argv) > 2 else []
+V = {"vllm": "vLLM", "llamacpp": "llama.cpp (llama-server)", "ollama": "Ollama", "ollama-default": "Ollama (OLLAMA_NUM_PARALLEL unset)"}
+rows = []
+for e, q in [("vllm","BF16"),("llamacpp","BF16"),("ollama","BF16"),("llamacpp","Q8_0"),("ollama","Q8_0"),("llamacpp","Q4_K_M"),("ollama","Q4_K_M"),("ollama-default","Q4_K_M")]:
+    p = f"{raw}/{e}-{q}.jsonl"
+    if not os.path.exists(p): continue
+    D = [json.loads(l) for l in open(p)]; M = [d for d in D if not d["warmup"]]
+    g = lambda c: [d for d in M if d["concurrency"] == c]
+    if any(len(g(c)) != 5 for c in (1, 4, 8)): print("INCOMPLETE", e, q); continue
+    m = lambda c, k: st.median(x for d in g(c) for x in d[k])
+    agg = lambda c: [d["agg_tok_s"] for d in g(c)]
+    r = dict(engine=V[e], quant=q, single_stream_decode_tok_s=round(m(1,"decode_tok_s"),1), single_min=min(x for d in g(1) for x in d["decode_tok_s"]), single_max=max(x for d in g(1) for x in d["decode_tok_s"]),
+        ttft_ms_c1=round(m(1,"ttft_ms")), agg_tok_s_c1=round(st.median(agg(1)),1), agg_tok_s_c4=round(st.median(agg(4)),1), agg_c4_min=min(agg(4)), agg_c4_max=max(agg(4)),
+        agg_tok_s_c8=round(st.median(agg(8)),1), agg_c8_min=min(agg(8)), agg_c8_max=max(agg(8)), ttft_ms_c4=round(m(4,"ttft_ms")), ttft_ms_c8=round(m(8,"ttft_ms")),
+        prompt_tokens="/".join(map(str, sorted({x for d in M for x in d["prompt_tokens"]}))), completion_tokens="/".join(map(str, sorted({x for d in M for x in d["completion_tokens"]}))),
+        warmup_runs=3, measured_runs=5, runs_overlapping_production_traffic=sum(any(d["epoch_start"]-2 <= t <= d["epoch_end"]+2 for t in live) for d in M))
+    rows.append(r)
+w = csv.DictWriter(open(f"{raw}/../results.csv", "w"), rows[0].keys()); w.writeheader(); w.writerows(rows)
+for r in rows: print({k: v for k, v in r.items() if k not in ("warmup_runs", "measured_runs")})
