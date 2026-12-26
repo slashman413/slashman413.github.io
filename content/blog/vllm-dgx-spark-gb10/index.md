@@ -3,7 +3,7 @@ title: "vLLM on DGX Spark (GB10): Docker Command, Memory Use and Measured tok/s"
 seo_title: "vLLM on DGX Spark (GB10): Docker Command, Memory and tok/s"
 description: "vLLM on DGX Spark, measured: the NGC 26.12 container that ran on GB10 (sm_121), what --gpu-memory-utilization 0.25 means in GiB, tok/s at 1-16 users."
 date: "2026-12-25T21:00:00+08:00"
-lastmod: "2026-12-27T03:00:00+08:00"
+lastmod: "2026-12-27T03:01:00+08:00"
 draft: false
 slug: "vllm-dgx-spark-gb10"
 author: "Wayne Chang"
@@ -127,8 +127,8 @@ Our [fit table](/blog/dgx-spark-which-llms-fit-128gb/) measured Qwen3-4B on llam
 This is **not** an engine-against-engine race, because the checkpoints differ. Decode on a GB10 is bound by memory bandwidth. The BF16 model reads about 3.2× more bytes per token than the Q4 model, and it generated about 2.7× slower (57.8 / 21.1), which is roughly what the bytes predict. Here is how to pick:
 
 - **One person and one chat:** a 4-bit GGUF on llama.cpp gives you more tokens per second and uses much less memory.
-- **Several clients, agents or batch jobs:** vLLM batches them well, reaching 260 output tok/s at 16 users. llama.cpp and Ollama can also serve requests in parallel if you give them slots. *Updated 2026-12-27:* we have now measured that. With a 4-bit GGUF and 8 slots, both produced more total tokens per second at 8 requests than vLLM did with BF16; at equal BF16 precision, vLLM led. See [Ollama vs vLLM on DGX Spark](/blog/dgx-spark-ollama-vs-vllm/).
-- **To close the single-user gap on vLLM,** use a quantized checkpoint (FP8, NVFP4 or AWQ) instead of BF16. We have not measured those on vLLM yet, so this page does not quote a number for them.
+- **Several clients, agents or batch jobs:** vLLM batches them well, reaching 260 output tok/s at 16 users. llama.cpp and Ollama can also serve requests in parallel if you give them slots. *Updated 2026-12-27:* we have now measured that. With a 4-bit GGUF and 8 slots, both produced more total tokens per second at 8 requests than vLLM did with BF16; at equal BF16 precision, and with a 4-bit AWQ checkpoint, vLLM led. See [Ollama vs vLLM on DGX Spark](/blog/dgx-spark-ollama-vs-vllm/).
+- **To close the single-user gap on vLLM,** use a quantized checkpoint (FP8, NVFP4 or AWQ) instead of BF16. We have since measured AWQ: 66.4 tok/s for one user, against 21.4 with BF16 in the same test. The [4-bit vLLM row](/blog/dgx-spark-ollama-vs-vllm/) has the details.
 
 ## Startup time
 
@@ -144,7 +144,7 @@ On a GB10, loading the weights is the fast part. Compilation and graph capture t
 
 ## Not tested (yet)
 
-- **FP8, NVFP4 or AWQ checkpoints on vLLM.** Not measured yet. The single-user numbers above are BF16 only.
+- **FP8 or NVFP4 checkpoints on vLLM.** Not measured yet. The numbers on this page are BF16 only; AWQ is measured in [Ollama vs vLLM on DGX Spark](/blog/dgx-spark-ollama-vs-vllm/).
 - **gpt-oss-20b, 70B and 120B models on vLLM.** Not measured. For their llama.cpp memory and speed, see the [fit table](/blog/dgx-spark-which-llms-fit-128gb/).
 - **An idle box.** Our production LLM server (27,266 MiB) stayed resident throughout, so speeds may read a little lower than on a cleared Spark.
 - **Warm restart with a persisted compile cache.** Not measured.

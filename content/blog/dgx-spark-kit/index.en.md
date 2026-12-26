@@ -72,6 +72,8 @@ A single model on a Spark is fine — but the whole point of 128 GB of unified m
 
 The catch is that *naive* dual-model setups are exactly what triggers the failure modes listed above. The kit's memory-planning formulas tell you how to budget unified memory so both models load and serve without OOM or watchdog reboots.
 
+Not sure vLLM is the right engine for your load? See [Ollama vs vLLM on DGX Spark (measured)](/blog/dgx-spark-ollama-vs-vllm/): one small model at 1, 4 and 8 simultaneous requests, at BF16 and 4-bit.
+
 ## What We Tested
 
 We applied the kit to a fresh DGX OS 7.5 install (aarch64, driver 580.x, CUDA 13.0):

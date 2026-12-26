@@ -1,0 +1,4 @@
+#!/bin/bash
+# Sidecar: 1 Hz samples of vLLM's nvidia-smi memory and host MemAvailable. Usage: watch_mem.sh OUT.csv (stop with kill)
+echo "epoch,vllm_mib,mem_available_mib" > "$1"
+while sleep 1; do echo "$(date +%s),$(nvidia-smi --query-compute-apps=process_name,used_memory --format=csv,noheader,nounits | awk -F', ' '/VLLM/{s+=$2}END{print s+0}'),$(awk '/MemAvailable/{printf "%d",$2/1024}' /proc/meminfo)" >> "$1"; done
