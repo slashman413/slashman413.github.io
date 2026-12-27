@@ -1,0 +1,6 @@
+{{- /* Returns the bppdqp offer (data/bppdqp_offer.yaml) while it is running, else false. */ -}}
+{{- $offer := false -}}
+{{- with site.Data.bppdqp_offer -}}
+  {{- if now.Before (time .ends) -}}{{- $offer = . -}}{{- end -}}
+{{- end -}}
+{{- return $offer -}}

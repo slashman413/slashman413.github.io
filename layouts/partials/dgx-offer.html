@@ -1,0 +1,39 @@
+{{- /*
+  dgx-offer.html — lead CTA for the time-boxed DGX Spark kit offer.
+  Call with (dict "page" . "offer" $offer). Clicks are recorded by
+  /js/mautic-outbound.js as /blog/outbound/bppdqp, titled
+  outbound:gumroad:bppdqp:newyear40:newyear40-top.
+*/ -}}
+{{- $o := .offer -}}
+{{- $lang := .page.Language.Lang -}}
+{{- $t := printf "DGX Spark dual-model kit: 40%% off, $%s (was $%s)" $o.price $o.was -}}
+{{- $d := "Run two LLMs on one GB10 without OOM: working configs, a memory worksheet and 9 incident playbooks from a box that serves 24/7. Ends January 3, 23:59 UTC. 30-day refund." -}}
+{{- $btn := printf "Get the kit for $%s →" $o.price -}}
+{{- $n := printf "Code %s is applied by the link." $o.code -}}
+{{- if eq $lang "zh-tw" -}}
+  {{- $t = printf "DGX Spark 雙模型部署包：六折 $%s（原價 $%s）" $o.price $o.was -}}
+  {{- $d = "在一台 GB10 上同時跑兩個 LLM 而不會 OOM：可直接使用的設定檔、記憶體規劃表，以及 9 份實際事故排除手冊。優惠至 1 月 3 日 23:59 UTC（台灣時間 1 月 4 日 07:59）。30 天內可退款。" -}}
+  {{- $btn = printf "以 $%s 取得部署包 →" $o.price -}}
+  {{- $n = printf "連結已自動套用折扣碼 %s。" $o.code -}}
+{{- else if eq $lang "zh-cn" -}}
+  {{- $t = printf "DGX Spark 双模型部署包：六折 $%s（原价 $%s）" $o.price $o.was -}}
+  {{- $d = "在一台 GB10 上同时运行两个 LLM 而不会 OOM：可直接使用的配置文件、内存规划表，以及 9 份真实事故排查手册。优惠至 1 月 3 日 23:59 UTC（北京时间 1 月 4 日 07:59）。30 天内可退款。" -}}
+  {{- $btn = printf "以 $%s 获取部署包 →" $o.price -}}
+  {{- $n = printf "链接已自动套用折扣码 %s。" $o.code -}}
+{{- else if eq $lang "ja" -}}
+  {{- $t = printf "DGX Spark デュアルモデル導入キット：40%%オフ $%s（通常 $%s）" $o.price $o.was -}}
+  {{- $d = "1台の GB10 で2つの LLM を OOM なしで同時稼働。動作確認済みの設定ファイル、メモリ計画シート、9件の障害対応プレイブック入り。1月3日 23:59 UTC（日本時間 1月4日 08:59）まで。30日間返金可。" -}}
+  {{- $btn = printf "$%s でキットを入手 →" $o.price -}}
+  {{- $n = printf "リンクから割引コード %s が自動適用されます。" $o.code -}}
+{{- else if eq $lang "es" -}}
+  {{- $t = printf "Kit de dos modelos para DGX Spark: 40 %% de descuento, $%s (antes $%s)" $o.price $o.was -}}
+  {{- $d = "Ejecuta dos LLM en un solo GB10 sin errores de memoria: configuraciones probadas, hoja de planificación de memoria y 9 guías de incidentes reales. Termina el 3 de enero a las 23:59 UTC. Reembolso durante 30 días." -}}
+  {{- $btn = printf "Consigue el kit por $%s →" $o.price -}}
+  {{- $n = printf "El enlace aplica el código %s." $o.code -}}
+{{- end }}
+<div id="dgx-offer" class="dgx-offer" style="margin:18px 0 26px;padding:18px 20px;background:rgba(74,222,128,.07);border:2px solid rgba(74,222,128,.45);border-radius:12px">
+  <p style="font-size:16px;font-weight:800;color:#f0f0f8;margin:0 0 6px">{{ $t }}</p>
+  <p style="font-size:13.5px;color:var(--muted);margin:0 0 14px">{{ $d }}</p>
+  <a href="https://slashmaster6.gumroad.com/l/bppdqp/{{ $o.code }}?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=newyear40&amp;utm_content=top" target="_blank" rel="noopener" data-track="newyear40-top" style="display:inline-block;padding:11px 22px;background:#4ade80;color:#06140b;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">{{ $btn }}</a>
+  <span style="font-size:12.5px;color:var(--muted);margin-left:10px">{{ $n }}</span>
+</div>
