@@ -2,7 +2,16 @@
 <article>
   <h1>{{ .Title }}</h1>
   <div class="dateline">{{ if .Lastmod.After .Date }}Updated {{ .Lastmod.Format "January 2, 2006" }} · Published {{ .Date.Format "January 2, 2006" }}{{ else }}Published {{ .Date.Format "January 2, 2006" }}{{ end }}{{ if gt .ReadingTime 0 }} · ~{{ .ReadingTime }} min read{{ end }}</div>
-  {{ .Content }}
+  {{- /* Time-boxed DGX Spark kit offer: leads every post that sells the kit or is about the GB10,
+         and points the post's own kit links at the discounted checkout. */ -}}
+  {{ $content := .Content }}
+  {{ $offer := partial "dgx-offer-active.html" . }}
+  {{ $showOffer := and $offer (eq .Section "blog") (or (in $content "/l/bppdqp") (intersect (.Params.tags | default slice) (slice "dgx-spark" "gb10"))) }}
+  {{ if $showOffer }}
+    {{ partial "dgx-offer.html" (dict "page" . "offer" $offer) }}
+    {{ $content = replaceRE `(gumroad\.com/l/bppdqp)(["?])` (printf "${1}/%s${2}" $offer.code) $content | safeHTML }}
+  {{ end }}
+  {{ $content }}
   {{ if .Params.b2b_cta }}{{ partial "b2b-offer-cta.html" . }}{{ end }}
   {{ partial "free-sample-cta.html" . }}
   {{ if not (or (in .Content "About the author") (in .Content "關於作者")) }}

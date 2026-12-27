@@ -1,0 +1,8 @@
+# Time-boxed offer on the DGX Spark kit (Gumroad product bppdqp).
+# The same window is set on the Gumroad code itself (valid_at / expires_at).
+# Templates drop the offer on the first build after `ends`; dgx-offer.html also
+# drops it in the browser, so a page built before the deadline never shows a dead code.
+code: NEWYEAR40
+price: "47"
+was: "79"
+ends: "2027-01-03T23:59:00Z"
