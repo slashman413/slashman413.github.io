@@ -3,7 +3,7 @@ title: "Self-Hosting AI Models in 2026: Complete Local LLM & NVIDIA DGX Spark Pr
 seo_title: "Self-Hosting AI Models (2026): Hardware, VRAM & DGX Spark Guide"
 description: "The definitive 2026 guide to self-hosting AI models: compare 24GB RTX GPUs, Mac Studio, and 128GB NVIDIA DGX Spark (GB10), VRAM quantization sizing, vLLM vs Ollama benchmarks, and systemd checklists."
 date: 2026-08-03
-lastmod: 2026-12-27
+lastmod: 2026-12-28
 slug: self-hosting-llm-dgx-spark-complete-guide
 tags: [ai, llm, self-hosting, dgx, vllm, local-llm]
 faq:
@@ -121,7 +121,7 @@ Choosing the right inference server is just as important as hardware selection. 
 | **Ollama** | Zero-config CLI, auto model registry, fast swaps | Low (queues requests sequentially by default) | Dynamic load/unload (`OLLAMA_KEEP_ALIVE`) | GGUF (`Q4_K_M`, `Q8_0`) | **Interactive prototyping** and local developer testing |
 | **llama.cpp** | Pure C/C++, universal hardware support, low overhead | Medium (fixed parallel slots `-np`) | Explicit layer offload (`-ngl`) | GGUF native | **Edge boxes**, Apple Silicon, or CPU+GPU split serving |
 
-On our own GB10 the size of that throughput gap came down to one Ollama setting. See [Ollama vs vLLM on DGX Spark (measured)](/blog/dgx-spark-ollama-vs-vllm/): with 4-bit Qwen3-4B and 8 simultaneous requests, vLLM produced 386.5 tok/s in total, Ollama 321.6 with `OLLAMA_NUM_PARALLEL=8`, and Ollama 61.8 with the variable unset.
+On our own GB10 the size of that throughput gap came down to one Ollama setting. See [Ollama vs vLLM on DGX Spark (measured)](/blog/dgx-spark-ollama-vs-vllm/): with 4-bit Qwen3-4B and 8 simultaneous requests, vLLM produced 386.5 tok/s in total, Ollama 321.6 with `OLLAMA_NUM_PARALLEL=8`, and Ollama 61.8 with the variable unset. For the dedicated Ollama-only walkthrough — including the exact `systemd` override, GGUF import commands, and memory cost per parallel slot — read our [Ollama OLLAMA_NUM_PARALLEL guide on GB10](/blog/ollama-gb10-num-parallel/).
 
 ---
 
@@ -163,7 +163,7 @@ docker run -d \
 
 ### 3. Create a Foreground Systemd Service (Recommended for Production)
 
-The detached Docker command works for quick tests, but in production you want `systemd` to own a foreground container (`docker run --rm`) so `journald` captures logs and `Restart=on-failure` recovers cleanly:
+The detached Docker command works for quick tests, but in production you want `systemd` to own a foreground container (`docker run --rm`) so `journald` captures logs and `Restart=on-failure` recovers cleanly — see our [Docker vs systemd on a GB10 comparison](/blog/docker-vs-systemd-gb10/) for the full breakdown of reboot recovery, container updates, log capture, and unified-memory limits:
 
 ```ini
 # /etc/systemd/system/vllm.service
@@ -310,7 +310,7 @@ echo "$RESP" | grep -q "$MARKER"
 ## Security, Monitoring, and Conclusion
 
 1. **Bind to `127.0.0.1` or Tailscale by default** and place an authenticating reverse proxy (Caddy or Nginx) in front of `/v1/` before exposing anything on a LAN.
-2. **Monitor `nvidia-smi` memory and temperature trends** alongside p95 latency so thermal throttling or creeping KV-cache pressure is caught early.
+2. **Monitor `nvidia-smi` memory and temperature trends** alongside p95 latency so thermal throttling or creeping KV-cache pressure is caught early; our [home DGX LLM server monitoring design notes](/blog/watching-a-home-dgx-llm-server/) detail the four signals to log over a one-week baseline and how to tier page vs. ticket alerts without false alarms.
 3. **Version your unit files and back up quantized weights** to local NAS or S3 storage.
 
 For the complete turnkey package — pre-configured dual-model `systemd` services, memory calculator, watchdog scripts, and troubleshooting playbook — get our **[DGX Spark Deployment Kit ($79)](/blog/dgx-spark-kit/)**.

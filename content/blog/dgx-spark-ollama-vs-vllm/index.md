@@ -3,7 +3,7 @@ title: "Ollama vs vLLM on DGX Spark (GB10): Measured at 1, 4 and 8 Users"
 seo_title: "Ollama vs vLLM on DGX Spark (GB10): Measured tok/s"
 description: "Ollama vs vLLM on DGX Spark, measured on one GB10 with Qwen3-4B: tok/s, time to first token, and throughput at 4 and 8 users, with llama.cpp and raw logs."
 date: "2026-12-27T03:00:00+08:00"
-lastmod: "2026-12-27T03:01:00+08:00"
+lastmod: "2026-12-28T00:20:00+08:00"
 draft: false
 slug: "dgx-spark-ollama-vs-vllm"
 author: "Wayne Chang"
@@ -62,7 +62,7 @@ Some published DGX Spark tests show Ollama's total throughput staying nearly fla
 | `OLLAMA_NUM_PARALLEL=8` | 65.0 | 171 | 216.1 | 321.6 | 1026 ms |
 | Variable unset | 63.9 | 164 | 62.3 | 61.8 | 14628 ms |
 
-Without the setting, requests wait in line and are answered one at a time. With it, Ollama reserves a separate context for every slot, so memory use grows with the number of slots. We used 8 slots of 4,096 tokens.
+Without the setting, requests wait in line and are answered one at a time. With it, Ollama reserves a separate context for every slot, so memory use grows with the number of slots. We used 8 slots of 4,096 tokens; see our [Ollama OLLAMA_NUM_PARALLEL tuning guide on GB10](/blog/ollama-gb10-num-parallel/) for the full before/after memory snapshots, GGUF import commands, and per-run ranges across Q4_K_M, Q8_0, and BF16.
 
 If you run Ollama as a service, set it there:
 
@@ -73,7 +73,7 @@ Environment="OLLAMA_NUM_PARALLEL=8"
 Environment="OLLAMA_CONTEXT_LENGTH=4096"
 ```
 
-We passed the same variables on the command line, not through systemd.
+We passed the same variables on the command line, not through systemd. Once you move vLLM or Ollama from ad-hoc benchmarks into a 24/7 service, compare [running vLLM in Docker versus a systemd unit on a GB10](/blog/docker-vs-systemd-gb10/) for reboot recovery, journald log capture, and unified-memory bounds.
 
 ## When to use which
 
@@ -88,7 +88,7 @@ We passed the same variables on the command line, not through systemd.
 
 vLLM's memory figure is a setting, not a need: we asked for 25% of the pool, and it filled the space beyond the weights with KV cache. The AWQ weights themselves took 2.5 GiB, against 7.56 GiB for BF16. The [vLLM on DGX Spark guide](/blog/vllm-dgx-spark-gb10/) explains how to size it.
 
-Startup differs too. vLLM took 134 seconds from `docker run` to ready with BF16 and 132 with AWQ, and `llama-server` took 3.6 seconds with the Q4_K_M file. Ollama loads the model on the first request, and that request waited between 4 and 51 seconds for its first token across our four Ollama runs. Treat these as rough: we did not repeat startup under controlled conditions.
+Startup differs too. vLLM took 134 seconds from `docker run` to ready with BF16 and 132 with AWQ, and `llama-server` took 3.6 seconds with the Q4_K_M file. Ollama loads the model on the first request, and that request waited between 4 and 51 seconds for its first token across our four Ollama runs. Treat these as rough: we did not repeat startup under controlled conditions. For day-to-day uptime tracking, load-time drift, and memory-pressure alerts on a 24/7 box, see our [one-week home DGX LLM server monitoring design](/blog/watching-a-home-dgx-llm-server/).
 
 ## How we measured
 

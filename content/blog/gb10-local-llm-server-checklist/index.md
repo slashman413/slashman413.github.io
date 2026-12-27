@@ -3,7 +3,7 @@ title: "GB10 Local LLM Server: A DGX Spark Setup Checklist"
 seo_title: "GB10 Local LLM Server: DGX Spark Setup Checklist (2026)"
 description: "GB10 local LLM server checklist for DGX Spark: size models for 128 GB unified memory, pick vLLM, SGLang or llama.cpp, run it under systemd, then benchmark it."
 date: "2026-09-14T08:00:00+08:00"
-lastmod: "2026-12-27T03:00:00+08:00"
+lastmod: "2026-12-28T00:20:00+08:00"
 draft: false
 slug: "gb10-local-llm-server-checklist"
 author: "Wayne Chang"
@@ -130,6 +130,8 @@ Every vendor playbook covers one stack. For an always-on server the choice comes
 | **LM Studio / Ollama** | GGUF (+ MLX elsewhere) | Light | A desktop chat UI and one user; see [Ollama vs vLLM on DGX Spark, measured at 1, 4 and 8 users](/blog/dgx-spark-ollama-vs-vllm/) |
 | **TensorRT-LLM / NIM** | Engine builds, NIM containers | High | Maximum throughput on a fixed model you will not swap weekly |
 
+If you do run Ollama for more than one concurrent client or agent on GB10, leave room in your memory budget for parallel slots and read our [Ollama OLLAMA_NUM_PARALLEL tuning guide on GB10](/blog/ollama-gb10-num-parallel/) so 8 simultaneous requests do not queue behind a single slot.
+
 Whatever you pick, expose one OpenAI-compatible endpoint and give it a stable `--served-model-name`. Clients then never care which engine is behind it, and you can [swap models without downtime](/blog/single-gpu-model-swap-without-downtime/) later.
 
 ## 5. Run it as docker-in-systemd
@@ -217,7 +219,7 @@ OnUnitActiveSec=30s
 WantedBy=timers.target
 ```
 
-Have a failed probe write to the journal and restart the unit after N consecutive failures. What you must avoid is a probe that passes because the socket is open while the engine is still loading, or one that restarts a server that is just slow to load.
+Have a failed probe write to the journal and restart the unit after N consecutive failures. What you must avoid is a probe that passes because the socket is open while the engine is still loading, or one that restarts a server that is just slow to load. To track model-swap drift, unified-memory pressure, and watchdog restarts over time without alert fatigue, follow our [one-week home DGX LLM server monitoring design](/blog/watching-a-home-dgx-llm-server/).
 
 ## 7. Benchmark it with a reproducible command
 
