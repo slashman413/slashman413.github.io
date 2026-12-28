@@ -1,7 +1,7 @@
 ---
 title: "GB10 Local LLM Server: A DGX Spark Setup Checklist"
-seo_title: "GB10 Local LLM Server: DGX Spark Setup Checklist (2026)"
-description: "GB10 local LLM server checklist for DGX Spark: size models for 128 GB unified memory, pick vLLM, SGLang or llama.cpp, run it under systemd, then benchmark it."
+seo_title: "GB10 Local LLM Server: 9-Step DGX Spark Setup Checklist"
+description: "Set up a GB10 local LLM server that stays up: memory budget, model size, vLLM or SGLang, systemd, health checks. Tested on our DGX Spark, with real tok/s."
 date: "2026-09-14T08:00:00+08:00"
 lastmod: "2026-12-28T00:20:00+08:00"
 draft: false
