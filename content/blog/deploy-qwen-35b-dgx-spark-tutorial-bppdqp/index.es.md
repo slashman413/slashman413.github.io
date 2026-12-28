@@ -1,206 +1,29 @@
 ---
-title: "Desplegar Qwen 35B en DGX Spark: tutorial completo paso a paso (2026)"
-description: "Una guía completa sobre DGX Spark Kit y cómo resuelve problemas reales de negocio. Recorrido completo con ejemplos de código, datos reales y consejos prácticos para 2026."
-date: 2026-08-05
-slug: deploy-qwen-35b-dgx-spark-tutorial-bppdqp
-tags: ["ai", "automation", "business"]
+title: "Qwen4-35B-A3B en un DGX Spark (GB10): resumen de SGLang frente a Basalt"
+seo_title: "Qwen4-35B-A3B en DGX Spark: SGLang vs Basalt, medido"
+description: "Resumen de mediciones de Qwen4-35B-A3B en un DGX Spark (GB10): velocidad y tiempo hasta el primer token con SGLang y Basalt. Guía completa en inglés."
+date: "2026-08-05T08:00:00+08:00"
+lastmod: "2026-12-28T12:49:00+08:00"
+draft: false
+slug: "deploy-qwen-35b-dgx-spark-tutorial-bppdqp"
 author: "Wayne Chang"
+tags: ["gb10", "dgx-spark", "local-llm", "qwen", "basalt", "sglang", "benchmark"]
 ---
 
+Esta página es un resumen. La instalación, la configuración, la unidad de systemd y los 18 casos están en la [guía completa en inglés](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/).
 
-# Desplegar Qwen 35B en DGX Spark: tutorial completo paso a paso (2026)
+El 2026-12-25 medimos Qwen4-35B-A3B con SGLang y con Basalt en un solo DGX Spark (GB10, 128 GB de memoria unificada), con el mismo script. Ambos motores usaban un contexto de 262.144 tokens y un máximo de 5 solicitudes simultáneas.
 
-## Introducción
+Estos son algunos de los casos sin razonamiento (thinking) en los que SGLang no tenía otro tráfico. Cada valor es la mediana de 3 repeticiones:
 
-En 2026, la automatización con IA ya no es una palabra de moda: es la columna vertebral de todo negocio digital exitoso. Ya seas un emprendedor individual, un equipo pequeño o una startup en crecimiento, entender cómo aprovechar las herramientas y frameworks de IA puede marcar la diferencia entre luchar con procesos manuales y escalar con eficiencia.
+| Prueba | SGLang | Basalt |
+|---|---:|---:|
+| Chino tradicional, 1 solicitud, velocidad por solicitud (tok/s) | 32.5 | 65.3 |
+| Chino tradicional, 5 simultáneas, rendimiento total (tok/s) | 100.6 | 177.6 |
+| Prosa en inglés, 5 simultáneas, rendimiento total (tok/s) | 117.1 | 202.5 |
+| Prosa en inglés, 4 simultáneas, tiempo hasta el primer token (s) | 0.21 | 0.55 |
 
-Este artículo analiza [**DGX Spark Kit**](https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=deploy-qwen-35b-dgx-spark-tutorial-bppdqp) en profundidad: no solo qué hace, sino cómo encaja en un pipeline de negocio completo impulsado por IA que realmente funciona en producción.
+- Basalt generó texto más rápido en los 18 casos. SGLang tardó menos en devolver el primer token en 14 de ellos.
+- Los dos motores no se probaron con la misma carga, y usaban archivos de modelo y formatos de caché KV distintos. Antes de citar una proporción, lee las [limitaciones en la guía en inglés](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/#caveats).
 
-Hemos construido, probado y refinado estos flujos durante muchos meses de uso real en producción. Cada ejemplo, cada cifra y cada recomendación proviene de la experiencia real, no de teoría ni de textos de marketing.
-
-## El concepto central
-
-
-
-Entender DGX Spark Kit requiere captar un principio fundamental: la automatización con IA no consiste en reemplazar a las personas, sino en amplificar las capacidades humanas.
-
-
-
-Esto es lo que hace diferente a DGX Spark Kit frente a otras soluciones del mercado:
-
-
-
-### Diferenciadores clave
-
-
-
-1. **Diseño pensado para producción** - Creado para cargas de trabajo reales, no para demostraciones
-
-2. **Orquestación de agentes** - Múltiples agentes trabajando juntos sin fricciones
-
-3. **Arquitectura flexible** - Funciona con cualquier modelo de IA
-
-4. **Monitoreo integrado** - Sigue el rendimiento y los costos en tiempo real
-
-5. **Soporte de la comunidad** - Comunidad activa con soluciones documentadas
-
-
-
-### Análisis técnico en profundidad
-
-
-
-DGX Spark Kit usa una arquitectura modular en la que cada componente puede configurarse y escalarse de forma independiente:
-
-
-
-```yaml
-
-# Ejemplo de configuración
-
-config:
-
-  agents:
-
-    - name: primary
-
-      model: claude-opus
-
-      role: "orchestration"
-
-    - name: secondary
-
-      model: qwen-35b
-
-      role: "execution"
-
-  monitoring:
-
-    metrics: ["response_time", "cost", "quality"]
-
-    alerts: ["error_rate", "budget_overrun"]
-
-  scaling:
-
-    auto_scale: true
-
-    min_instances: 1
-
-    max_instances: 5
-
-```
-
-
-
-Esta configuración muestra cómo DGX Spark Kit maneja tanto la orquestación como la ejecución manteniendo visibilidad total del rendimiento.
-
-
-
-## Guía de implementación
-
-
-
-Configurar DGX Spark Kit en producción implica varios pasos clave:
-
-
-
-### Paso 1: Configuración inicial
-
-```bash
-
-# Instalar dependencias
-
-docker compose up -d
-
-
-
-# Configurar los agentes
-
-cp config.example.yaml config.yaml
-
-# Edita config.yaml con tus ajustes
-
-
-
-# Ejecutar la prueba inicial
-
-python3 scripts/test_pipeline.py
-
-```
-
-
-
-### Paso 2: Configuración
-
-1. Define los roles y capacidades de tus agentes
-
-2. Configura el monitoreo y las alertas
-
-3. Configura los parámetros de escalado
-
-4. Prueba con un solo flujo de trabajo
-
-
-
-### Paso 3: Despliegue en producción
-
-1. Ejecuta las pruebas completas del pipeline
-
-2. Despliega en el entorno de producción
-
-3. Monitorea el rendimiento durante 48 horas
-
-4. Optimiza según las métricas observadas
-
-
-
-### Paso 4: Escalado
-
-1. Añade más agentes según sea necesario
-
-2. Implementa procesamiento en paralelo
-
-3. Configura reglas de escalado automático
-
-4. Configura el manejo de errores y los reintentos
-
-
-
-## Resultados reales
-
-
-
-Según nuestra experiencia, los equipos que usan DGX Spark Kit ven:
-
-
-
-- **Mejora de 3-10x** en la velocidad de finalización de tareas
-
-- **Reducción del 60-80%** en los costos operativos
-
-- **Mayor consistencia** en todos los flujos de trabajo
-
-- **Mejor uso de los recursos** mediante enrutamiento inteligente
-
-
-
-Estas cifras provienen de despliegues reales en producción, no de proyecciones de marketing.
-## Conclusión
-
-La idea clave de este artículo es simple: la automatización con IA funciona cuando tienes el framework adecuado y la disciplina para ejecutar. [**DGX Spark Kit**](https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=deploy-qwen-35b-dgx-spark-tutorial-bppdqp) proporciona ese framework.
-
-### Qué hacer a continuación
-
-1. **[Consigue DGX Spark Kit**](https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=deploy-qwen-35b-dgx-spark-tutorial-bppdqp) - $79 pago único (o $49 con el código GB10EARLY)
-2. **[Explora nuestras guías relacionadas](/es/blog/ultimate-ai-automation-guide-2026/) - Frameworks y tutoriales completos
-3. **[Únete a nuestra comunidad](https://github.com/slashman413) - Recibe soporte y comparte tu experiencia
-
----
-
-## Artículos relacionados
-
-- [La guía definitiva de automatización con IA 2026](/es/blog/ultimate-ai-automation-guide-2026/)
-- [Cómo construí un negocio digital de 10 productos](/es/blog/ai-agents-digital-business-case-study/)
-- [Ship With AI: guía de configuración en 4 horas](/es/blog/ship-with-ai-complete-setup-guide-2026/)
-- [10 ejemplos reales de Cowork Pro](/es/blog/10-cowork-pro-real-examples-2026/)
-- [Construir una fábrica de contenido con IA](/es/blog/build-ai-content-factory-technical-guide/)
+Los datos originales y el script están en la [receta en GitHub (commit 777cc47)](https://github.com/slashman413/dgx-spark-field-notes/tree/777cc474d9b014c3b9384743a46ac28f34324392/qwen4-35b-a3b).

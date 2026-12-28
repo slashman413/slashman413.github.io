@@ -94,6 +94,8 @@ faq:
 
 **解讀與限制：** 生成速度的 IQR 較寬，主要來自推測解碼的接受率隨內容而變（程式碼與制式文字較快）。每個提示詞僅測一次，且伺服器同時為其他內部服務常駐，數字可能略受干擾；提示詞很短，TTFT 不代表長 context 的預填（prefill）延遲。功耗未以插座電表量測，故不列入。舊版本頁面列出的 72B / 70B / 32B / 14B 模型速度並未在此硬體上重新實測，已移除。原始資料與測試腳本：每筆請求的 CSV 與 Python 腳本保存於本站內部任務紀錄。
 
+想看較新的 MoE 模型在同一台機器上的表現，請參考 [DGX Spark 部署 Qwen4-35B-A3B：SGLang 與 Basalt 實測比較](/zh-tw/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/)，內含安裝步驟、設定檔、systemd 服務與 18 組實測數據。
+
 ### 3. DGX Spark 綜合優缺點評價（買前必看）
 
 - **優點（為什麼值得買）：**
@@ -336,6 +338,7 @@ docker run -d --name vllm-7b --gpus all --ipc=host -p 127.0.0.1:8001:8000 vllm/v
 **延伸閱讀與相關工具：**
 - [如何設計多 Agent AI 工作流：從提示詞到驗證過的 DAG（實戰指南）](/zh-tw/blog/designing-multi-agent-ai-workflows-guide/) — 將多 Agent 工作流連接至您的自架 AI 伺服器
 - [2026 本地 LLM 部署實戰：在 DGX Spark 運行開源 AI 模型](/zh-tw/blog/local-llm-deployment-dgx-spark-guide-2026/) — 快速入門與架構解析
+- [在 DGX Spark 部署 Qwen4-35B-A3B](/zh-tw/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/) — Basalt 設定步驟與 SGLang 實測比較
 - [DGX Spark 部署套件完整評測](/zh-tw/blog/dgx-spark-kit/) — 雙模型生產環境設定檔與自動化腳本
 - [AI Workflow Builder 教學與評測](/zh-tw/blog/ai-workflow-builder/) — 一句提示詞生成驗證過的多 Agent 工作流
 - [Cowork Pro](/zh-tw/blog/cowork-pro/) — 協調多智能體呼叫您的本地模型

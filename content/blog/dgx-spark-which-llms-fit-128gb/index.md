@@ -3,7 +3,7 @@ title: "Which LLMs Fit a DGX Spark (GB10, 128 GB)? Measured From 4B to 120B"
 seo_title: "Which LLMs Fit a DGX Spark 128GB? Measured 4B–120B on GB10"
 description: "Which LLMs fit a DGX Spark's 128 GB? All 7 configs we loaded fit, from Qwen3-4B to gpt-oss-120b. Peak memory and tok/s, measured on one GB10."
 date: "2026-12-23T21:00:00+08:00"
-lastmod: "2026-12-27T03:00:00+08:00"
+lastmod: "2026-12-28T12:50:00+08:00"
 draft: false
 slug: "dgx-spark-which-llms-fit-128gb"
 author: "Wayne Chang"
@@ -137,6 +137,7 @@ Every number in the fit table comes from one of these files. We redacted the API
 
 ## Related reading
 
+- [Deploy Qwen4-35B-A3B on a DGX Spark](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/): Basalt install, config and systemd unit, with 18 measured cases against SGLang
 - [GB10 local LLM server: a DGX Spark setup checklist](/blog/gb10-local-llm-server-checklist/): memory budget, serving stack, systemd, readiness probe
 - [vLLM on DGX Spark (GB10)](/blog/vllm-dgx-spark-gb10/): the pinned NGC container, `--gpu-memory-utilization` in GiB, single-stream and concurrent tok/s
 - [Ollama vs vLLM on DGX Spark (GB10)](/blog/dgx-spark-ollama-vs-vllm/): one model, three serving stacks, 1, 4 and 8 concurrent requests

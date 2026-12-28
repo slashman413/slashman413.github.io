@@ -297,6 +297,8 @@ echo "$RESP" | grep -q "$MARKER"
 
 **Caveats:** the wide decode IQR comes mostly from speculative-decoding acceptance varying with content (code and boilerplate decode faster). Each prompt was run once, on a server that also serves other internal workloads, so expect some noise. The prompts are short, so TTFT here does not represent long-context prefill. We did not measure wall-socket power, so no power figure is claimed. Figures for 72B / 70B / 32B / 14B models shown in earlier versions of this page were not re-measured on this hardware and have been removed.
 
+For a newer mixture-of-experts model on the same box, see [Qwen4-35B-A3B on DGX Spark: SGLang vs Basalt](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/). It has the install steps, the config, a systemd unit and 18 measured cases.
+
 ### Monthly TCO Comparison (100M Input + 10M Output Tokens/Month)
 
 | Provider | 1M Input Tokens | 1M Output Tokens | Monthly Bill | Break-Even vs Self-Hosted |
@@ -323,5 +325,6 @@ For the complete turnkey package — pre-configured dual-model `systemd` service
 - [Local LLMs in 2026: Workload Benchmarks & Hardware Matrix](/blog/local-llms-2026-running-own-hardware-bppdqp/) — Model selection across Qwen, Llama, and DeepSeek
 - [DGX Spark Deployment Kit](/blog/dgx-spark-kit/) — Deploy scripts & systemd configs
 - [Which LLMs Fit a DGX Spark 128GB?](/blog/dgx-spark-which-llms-fit-128gb/) — Measured fit table, 4B to 120B, peak memory and tok/s
+- [Deploy Qwen4-35B-A3B on a DGX Spark](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/) — Basalt setup and an 18-case SGLang comparison
 - [Cowork Pro](/blog/cowork-pro/) — Orchestrate AI agents that call your local model
 - [AI Dev Stack](/blog/ai-dev-stack/) — Complete AI tech stack
