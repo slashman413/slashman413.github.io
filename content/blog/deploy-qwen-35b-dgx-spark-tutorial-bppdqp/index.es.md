@@ -10,7 +10,7 @@ author: "Wayne Chang"
 tags: ["gb10", "dgx-spark", "local-llm", "qwen", "basalt", "sglang", "benchmark"]
 ---
 
-Esta página es un resumen. La instalación, la configuración, la unidad de systemd y los 18 casos están en la [guía completa en inglés](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/).
+Esta página es un resumen. La instalación, la configuración, la unidad de systemd y los 18 casos están en la [guía completa en inglés](https://slashmantools.us/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/).
 
 El 2026-12-25 medimos Qwen4-35B-A3B con SGLang y con Basalt en un solo DGX Spark (GB10, 128 GB de memoria unificada), con el mismo script. Ambos motores usaban un contexto de 262.144 tokens y un máximo de 5 solicitudes simultáneas.
 
@@ -24,6 +24,6 @@ Estos son algunos de los casos sin razonamiento (thinking) en los que SGLang no 
 | Prosa en inglés, 4 simultáneas, tiempo hasta el primer token (s) | 0.21 | 0.55 |
 
 - Basalt generó texto más rápido en los 18 casos. SGLang tardó menos en devolver el primer token en 14 de ellos.
-- Los dos motores no se probaron con la misma carga, y usaban archivos de modelo y formatos de caché KV distintos. Antes de citar una proporción, lee las [limitaciones en la guía en inglés](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/#caveats).
+- Los dos motores no se probaron con la misma carga, y usaban archivos de modelo y formatos de caché KV distintos. Antes de citar una proporción, lee las [limitaciones en la guía en inglés](https://slashmantools.us/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/#caveats).
 
 Los datos originales y el script están en la [receta en GitHub (commit 777cc47)](https://github.com/slashman413/dgx-spark-field-notes/tree/777cc474d9b014c3b9384743a46ac28f34324392/qwen4-35b-a3b).

@@ -5,6 +5,7 @@ description: "Resumen del coste de un DGX Spark frente a las API en la nube, con
 date: "2026-08-06T08:00:00+08:00"
 lastmod: "2026-12-28T13:19:15+08:00"
 draft: false
+hide_dgx_offer: true
 slug: "dgx-spark-vs-cloud-llm-services-analysis-bppdqp"
 author: "Wayne Chang"
 tags: ["gb10", "dgx-spark", "local-llm", "cloud-api", "cost", "qwen", "basalt", "benchmark"]

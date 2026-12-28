@@ -1,6 +1,6 @@
 ---
 title: "ETF 自动化投资完整指南 — 打造你自己的仪表盘"
-description: "打造自动化 ETF 投资仪表盘的完整指南。涵盖投资组合跟踪、回测，以及以真实数据进行 AI 辅助决策。"
+description: "打造自动化 ETF 投资仪表盘的完整指南。涵盖投资组合跟踪、回测，以及 AI 辅助决策。"
 date: 2026-08-03
 slug: complete-etf-automated-investment-guide
 tags: [investment, etf, automation, dashboard, backtesting]
@@ -289,19 +289,6 @@ class RiskMonitor:
         drawdown = (cumulative - running_max) / running_max
         return drawdown.min()
 ```
-
-## 真实成效
-
-### 回测结果（2020-2026）
-
-| 策略 | 年化回报 | 最大回撤 | 夏普比率 |
-|------|----------|----------|----------|
-| 买进并持有 SPY | 12.3% | -33.8% | 0.52 |
-| 60/40 投资组合 | 9.8% | -23.1% | 0.65 |
-| 优化 ETF（自动） | 11.2% | -19.4% | 0.72 |
-| AI 强化（我们的仪表盘） | 12.1% | -17.2% | 0.78 |
-
-**关键洞见：** AI 强化策略在原始回报上并没有大幅胜出，但它显著降低了风险（更低的最大回撤、更高的夏普比率）。这才是自动化的真正价值。
 
 ## 要避免的常见错误
 

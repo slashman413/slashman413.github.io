@@ -1,6 +1,6 @@
 ---
 title: "Cómo automaticé todo mi pipeline de contenido con Ship With AI (recorrido completo)"
-description: "Una guía completa sobre Ship With AI y cómo resuelve problemas reales de negocio. Recorrido completo con ejemplos de código, datos reales y consejos prácticos para 2026."
+description: "Una guía completa sobre Ship With AI y cómo resuelve problemas reales de negocio. Recorrido completo con ejemplos de código y consejos prácticos para 2026."
 date: 2026-08-03
 slug: automated-content-pipeline-mgtpcn
 tags: ["ai", "automation", "business"]
@@ -16,8 +16,6 @@ author: "Wayne Chang"
 En 2026, la automatización con IA ya no es una palabra de moda: es la columna vertebral de todo negocio digital exitoso. Ya seas un emprendedor individual, un equipo pequeño o una startup en crecimiento, entender cómo aprovechar las herramientas y frameworks de IA puede marcar la diferencia entre luchar con procesos manuales y escalar con eficiencia.
 
 Este artículo analiza [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=automated-content-pipeline-mgtpcn) en profundidad: no solo qué hace, sino cómo encaja en un pipeline de negocio completo impulsado por IA que realmente funciona en producción.
-
-Hemos construido, probado y refinado estos flujos durante muchos meses de uso real en producción. Cada ejemplo, cada cifra y cada recomendación proviene de la experiencia real, no de teoría ni de textos de marketing.
 
 ## Por qué importa la automatización de contenido
 
@@ -95,10 +93,6 @@ pipeline:
 
 
 
-Cada paso tarda unos 5-10 minutos. Una persona tardaría 4-8 horas para la misma calidad.
-
-
-
 ## La configuración
 
 
@@ -126,32 +120,6 @@ Configurar este pipeline con Ship With AI lleva unas 4 horas:
 - Conocimientos básicos de Python
 
 - Acceso a un modelo de IA (se recomienda Qwen 35B)
-
-
-
-## Resultados reales
-
-
-
-Tras 3 meses de uso en producción:
-
-
-
-| Métrica | Antes | Después | Mejora |
-
-|---------|-------|---------|--------|
-
-| Artículos/mes | 5 | 50+ | 900% |
-
-| Costo/artículo | $150 | $8 | reducción del 95% |
-
-| Tiempo por artículo | 8 horas | 2 horas | reducción del 75% |
-
-| Puntuación de calidad | 3.2/5 | 4.3/5 | 34% mejor |
-
-
-
-Estas son cifras reales de nuestro pipeline en producción.
 
 
 

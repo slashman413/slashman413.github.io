@@ -5,6 +5,7 @@ description: "以一台 GB10 實測的生成速度與 GPU 功耗，比較 DGX Sp
 date: "2026-08-06T08:00:00+08:00"
 lastmod: "2026-12-28T13:19:15+08:00"
 draft: false
+hide_dgx_offer: true
 slug: "dgx-spark-vs-cloud-llm-services-analysis-bppdqp"
 author: "Wayne Chang"
 tags: ["gb10", "dgx-spark", "local-llm", "cloud-api", "cost", "qwen", "basalt", "benchmark"]
@@ -40,7 +41,7 @@ faq:
 
 API 價格以每百萬 tokens 計，採標準費率，不含批次或提示詞快取折扣，也未計入稅金與運費。
 
-**關於硬體價格：** NVIDIA 的商店會阻擋自動讀取，因此我們是透過搜尋索引讀取它的商品頁，當時該商品標示為缺貨。[The Register](https://www.theregister.com/a/5300622) 在 10 月報導的價格同樣是 $6,950。索引中另有一個 [NVIDIA 商店分類頁](https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/)顯示單台 $6,499.99。請先查詢即時價格，再代入下方公式。
+**關於硬體價格：** NVIDIA 的商店會阻擋自動讀取，因此 $6,950 這個價格來自搜尋工具對商品頁的摘要，不是直接從頁面讀取。摘要顯示這是單台價格，並標示為缺貨。[The Register](https://www.theregister.com/a/5300622) 在 10 月報導的價格同樣是 $6,950。同一份摘要也指出，[NVIDIA 商店分類頁](https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/)列出單台 $6,499.99、兩台組合 $6,950。我們無法確認哪個才正確。請先查詢即時價格，再代入下方公式。
 
 ## 實測結果：速度與 GPU 功耗
 
@@ -79,7 +80,7 @@ API 價格以每百萬 tokens 計，採標準費率，不含批次或提示詞�
 
 - **a（第 1–7 列）：** 原始測試中，SGLang 在這幾列同時處理無關的流量。這裡列出的 Basalt 速度不受影響，但部署紀錄中 Basalt 對 SGLang 的倍數在這幾列並不乾淨。
 - **b（第 16–18 列）：** 原始測試中，Basalt 把 thinking 限制在 240 tokens，因此可能無法代表更長的推理。
-- **所有列：** 原始測試時，機器上另有 39 GiB 的模擬記憶體負載。功耗測試時沒有，總吞吐量因此高出 3% 至 27%。成本計算採用較慢的原始速度。
+- **所有列：** 原始測試時，機器上另有 39 GiB 的模擬記憶體負載。功耗測試時沒有，總吞吐量因此高出 3% 至 27%。回本時間與生成時間凡是用到速度的地方，都採用 12 月 25 日較慢的速度；每 token 焦耳與每百萬輸出電費，則採用 12 月 28 日功耗測試的數據。
 
 ### GPU 功耗不等於插座端功耗
 
