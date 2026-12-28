@@ -151,4 +151,4 @@ Once `OLLAMA_NUM_PARALLEL=8` is set, Ollama tracks standalone `llama-server` clo
 
 ---
 
-**Running local LLMs 24/7 on a GB10?** If you want our unified-memory budgeting worksheets, serialized `systemd` unit templates, watchdog configuration, and 9 production incident playbooks for keeping two local models online on one GB10 without OOM or watchdog reboots, they are packaged in the [DGX Spark (GB10) Dual-Model LLM Deployment Kit on Gumroad](https://slashmaster6.gumroad.com/l/bppdqp?utm_source=nvidia_forum&utm_medium=reply&utm_campaign=gb10_ollama_page).
+**Running local LLMs 24/7 on a GB10?** If you want our unified-memory budgeting worksheets, serialized `systemd` unit templates, watchdog configuration, and 9 production incident playbooks for keeping two local models online on one GB10 without OOM or watchdog reboots, they are packaged in the [DGX Spark (GB10) Dual-Model LLM Deployment Kit on Gumroad](https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=cta&utm_campaign=gb10_ollama_page).
