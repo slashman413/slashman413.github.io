@@ -1,107 +1,175 @@
 ---
-title: "在 DGX Spark 上自架 AI 模型完整指南——从零基础到生产环境"
-description: "在 NVIDIA DGX Spark 上运行生产级 LLM 的全面指南。涵盖 vLLM 部署、systemd 配置、内存管理和真实基准测试。"
+title: "DGX Spark（GB10）本地部署大模型指南：自托管 LLM 的评测与实测数据"
+seo_title: "DGX Spark 本地部署大模型指南：GB10 自托管 LLM 实测"
+description: "DGX Spark 值得买来本地部署大模型吗？用自家 GB10 的实测数据说明：128 GB 能跑哪些模型、Ollama 与 vLLM 怎么选、部署步骤，以及和云端 API 相比多久回本。"
 date: 2026-08-03
+lastmod: 2026-12-28
 slug: self-hosting-llm-dgx-spark-complete-guide
 tags: [ai, llm, self-hosting, dgx, vllm]
+keywords: ["DGX Spark 本地部署大模型", "DGX Spark 评测", "本地 LLM 部署", "自托管 LLM", "GB10 vLLM"]
+faq:
+  - q: "NVIDIA DGX Spark 可以跑本地 LLM 吗？"
+    a: "可以。我们在一台 GB10 上测试的七种配置全部成功加载，从 Qwen3-4B 到 gpt-oss-120b。gpt-oss-120b（MXFP4）的内存峰值为 61,177 MiB，Llama 3.3 70B（Q4_K_M）为 46,221 MiB。标称 128 GB 的内存，操作系统实际看到的是 121 GiB。"
+  - q: "DGX Spark 适合跑哪个 LLM？"
+    a: "重视速度就选混合专家（MoE）模型。在我们的 GB10 上，以 Basalt 运行 Qwen4-35B-A3B，单一请求生成英文文章的速度为 81.1 tok/s。稠密的 Llama 3.3 70B 也放得下，但生成速度只有 4.55 tok/s，用来聊天太慢。我们测的是速度与内存，没有测回答质量。"
+  - q: "DGX Spark 上该选 Ollama 还是 vLLM？"
+    a: "只有一个人使用时，Ollama 就够了：4-bit 的 Qwen3-4B 生成速度为 65.0 tok/s，vLLM 为 66.4。同时有 8 个请求时 vLLM 较快，总吞吐量为 386.5 对 321.6 tok/s。若要用 Ollama 服务多个用户，请设置 OLLAMA_NUM_PARALLEL；未设置时，总吞吐量停在 61.8 tok/s。"
+  - q: "用 DGX Spark 自托管 LLM 会比云端 API 便宜吗？"
+    a: "如果云端有同一个模型，就不会。我们在 2026-12-28 查价时，Qwen4-35B-A3B 在 Alibaba Cloud 和 DeepInfra 上每百万输出 tokens 为 0.36 美元，而主机价格以 6,950 美元计算。只有用它取代大量使用、且单价高出许多的模型时，才可能在几个月内回本。"
 ---
 
-## 为什么在 2026 年自架 AI 很重要
+**先说结论：** 可以，一台 DGX Spark（GB10）就能全天候提供实用的本地 LLM 服务。建议从 4-bit 的混合专家（MoE）模型开始。只有自己用就选 Ollama；如果有多人或多个 Agent 同时调用，就选 vLLM。服务器交给 systemd 管理，并且只绑定 `127.0.0.1`。
 
-每个月，AI 模型越来越好，但成本也越来越高。这种成本轨迹对于在生产环境中规模化运行 AI 的任何人都不可持续。自架提供了三个云 API 无法匹敌的优势：
+我们在自家 GB10 上的实测结果：
 
-1. **成本可预测**——你支付的是电费，而不是按 token 计费
-2. **数据隐私**——你的数据永远不会离开你自己的基础设施
-3. **无速率限制**——你的模型服务于你的需求，而非共享池
+- **放得下什么：** 我们加载的模型全部放得下，最大的是 gpt-oss-120b，内存峰值 61,177 MiB（[模型适配实测表，英文](/blog/dgx-spark-which-llms-fit-128gb/)）。
+- **速度多快：** 以 Basalt 运行 Qwen4-35B-A3B，单一请求生成英文文章为 81.1 tok/s，五个请求同时进行时总吞吐量为 202.5 tok/s（[18 组实测](/zh-cn/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/)）。
+- **成本多少：** 如果云端有同一个模型，在我们计算的每种用量下都是云端更便宜（[成本对比](/zh-cn/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/)）。
 
-DGX Spark（NVIDIA GB10）是绝佳的入门选择。约 $1000 的价格，提供了足够的显存和算力来运行生产级模型，同时仍在预算之内。
+> **最后更新：2026-12-28。** 我们把本页的估计值换成自家 GB10 的实测结果，每一节都附上测试方法与原始记录的来源页。RTX 与 Mac 的速度、内存规划表、双模型 vLLM 命令，以及旧的回本说法都已移除，因为我们没有公开的实测数据可以佐证。11 月的一次速度测试也一并移除，因为当时没有公开原始记录。
 
-## 硬件需求
+## 128 GB 内存能跑哪些 LLM？
 
-### DGX Spark 提供什么
+DGX Spark 标称 128 GB，但我们的操作系统看到的是 **121 GiB**，而且由 CPU 与 GPU 共享。模型、context、操作系统和其他程序，全都从这一个内存池分配。
 
-| 规格 | 数值 |
-|---------------|-------|
-| GPU | NVIDIA GB10（统一内存） |
-| 统一内存 | 128 GB（GPU + CPU 共享） |
-| 存储 | NVMe SSD（用户自备） |
-| 外形 | 紧凑型桌面 |
-| 功耗 | 负载下约 150W |
+<div style="overflow-x:auto"><div style="min-width:560px">
 
-128 GB 统一内存是杀手锏。你可以运行在消费级显卡（24GB 显存）甚至数据中心显卡（80GB HBM）上根本装不下的模型。
+| 模型 | 格式 | 引擎 | 内存峰值（MiB） | 预填充 prefill（tok/s） | 生成（tok/s） |
+|---|---|---|---:|---:|---:|
+| Qwen3-4B | Q4_K_M | llama.cpp | 5,476 | 3,885 | 57.8 |
+| Qwen3-8B | Q4_K_M | llama.cpp | 7,553 | 1,730 | 36.9 |
+| gpt-oss-20b（MoE） | MXFP4 | llama.cpp | 12,050 | 3,499 | 71.4 |
+| Qwen3.8-27B | NVFP4 | SGLang | 64,519 | 1,637 | 20.8 |
+| Llama 3.3 70B | Q4_K_M | llama.cpp | 46,221 | 286.33 | **4.55** |
+| gpt-oss-120b（MoE） | MXFP4 | llama.cpp | 61,177 | 591.34 | 29.15 ± 8.33 |
 
-### 哪些模型能装下？
+</div></div>
 
-| 模型 | 参数量 | 量化方式 | 所需内存 |
-|-------|-----------|--------------|-----------------|
-| Qwen 2.5 72B | 72B | Q4_K_M | ~48GB |
-| Llama 3.1 70B | 70B | Q4_K_M | ~46GB |
-| Mixtral 8x22B | 56B | Q4_K_M | ~38GB |
-| Qwen 2.5 32B | 32B | FP16 | ~64GB |
-| Phi-4 | 14B | FP16 | ~28GB |
+*2026-12-23 测量，context 很短或为空。来源：[DGX Spark 128 GB 模型适配实测（英文）](/blog/dgx-spark-which-llms-fit-128gb/)，内含长 context 结果与原始记录。70B 与 120B 两行是在停用生产环境模型后测量的。*
 
-余量很关键。128 GB 内存，72B 模型约 48GB，你还有约 80GB 可用于系统开销、多模型和并发处理。
+挑选模型时可以这样看：
 
-## vLLM 分步部署
+- **优先选混合专家（MoE）模型。** 这类模型生成每个 token 时只读取部分权重。gpt-oss-120b 用的内存比稠密的 Llama 3.3 70B 多，生成却快得多。不过它每次测试的速度差异很大，29.15 只能当成粗略参考。
+- **稠密的 70B 模型放得下，但很慢。** 4.55 tok/s 适合夜间批量工作，用来聊天会很痛苦。
+- **内存峰值不等于实际需求。** 27B 那一行的 64,519 MiB，大部分是 SGLang 预先保留的 KV cache，权重只占 18.79 GB。
+- **要给 context 预留空间。** Qwen3-8B 的 context 从 8,192 增加到 32,768 tokens，内存多用了 3,480 MiB。
 
-### 1. 安装 Docker 和 NVIDIA Container Toolkit
+表中没有的模型，可以用 [GB10 本地 LLM 服务器检查清单（英文）](/blog/gb10-local-llm-server-checklist/)的步骤估算内存。
+
+## 该选 Ollama 还是 vLLM？
+
+我们在同一台机器上，用三种引擎运行同一个小模型 Qwen3-4B：
+
+<div style="overflow-x:auto"><div style="min-width:560px">
+
+| 引擎 | 格式 | 1 人，生成速度（tok/s） | 4 个请求，总吞吐量（tok/s） | 8 个请求，总吞吐量（tok/s） |
+|---|---|---:|---:|---:|
+| vLLM | AWQ 4-bit | 66.4 | 232.2 | **386.5** |
+| llama.cpp | Q4_K_M | 65.9 | 222.6 | 342.8 |
+| Ollama，`OLLAMA_NUM_PARALLEL=8` | Q4_K_M | 65.0 | 216.1 | 321.6 |
+| Ollama，未设置该变量 | Q4_K_M | 63.9 | 62.3 | **61.8** |
+| vLLM | BF16 | 21.4 | 97.8 | 181.4 |
+| Ollama，`OLLAMA_NUM_PARALLEL=8` | BF16 | 28.2 | 91.5 | 156.8 |
+
+</div></div>
+
+*2026-12-27 测量，五次运行的中位数，每个请求输入 512 tokens、输出 256 tokens。AWQ 与 Q4_K_M 是不同的 4-bit 格式。来源：[DGX Spark 上 Ollama 与 vLLM 实测对比（英文）](/blog/dgx-spark-ollama-vs-vllm/)。*
+
+- **只有一个人使用：** 选 Ollama。4-bit 模型在三种引擎上的速度差距约在 2% 以内，而 Ollama 最省事。
+- **多人或多个 Agent：** 选 vLLM，搭配 4-bit 模型。
+- **用 Ollama 服务多个用户：** 一定要设置 `OLLAMA_NUM_PARALLEL`。未设置时请求会排队，总吞吐量不会增加。确切设置与内存代价请见 [Ollama 并行设置指南（英文）](/blog/ollama-gb10-num-parallel/)。
+
+以上只测了一个 40 亿参数的模型，更大的模型排名可能不同。
+
+## 单台机器的首选：Qwen4-35B-A3B
+
+这是我们自己的 Spark 正在运行的模型，使用的引擎叫 Basalt。它有 350 亿个参数，但属于混合专家模型，所以速度仍然很快：
+
+| 提示词 | 1 个请求，生成速度（tok/s） | 5 个请求，总吞吐量（tok/s） | GPU 平均功耗，1 个／5 个请求 |
+|---|---:|---:|---:|
+| 代码 | 167.8 | 305.8 | 30.5 W／35.6 W |
+| 英文文章 | 81.1 | 202.5 | 31.7 W／33.6 W |
+| 繁体中文 | 65.3 | 177.6 | 32.7 W／34.0 W |
+
+*Basalt v0.11.0，关闭 thinking。速度于 2026-12-25 测量（[Qwen4-35B-A3B 实测摘要](/zh-cn/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/)），功耗于 2026-12-28 另行测量（[成本对比](/zh-cn/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/)）。这只是 GPU 功耗。我们没有功率计，整机耗电会更高。*
+
+Basalt 与 SGLang 都设置为 262,144 tokens 的 context，最多同时处理五个请求。18 组测试的生成速度都是 Basalt 较快，但两者并非在相同负载下测试，引用倍数之前，请先看[测试限制（英文）](https://slashmantools.us/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/#caveats)。完整的 Basalt 安装步骤、配置文件与 systemd 服务，请看[英文完整指南](https://slashmantools.us/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/)。
+
+如果想用文档资源较多的引擎，请照下面的 vLLM 步骤进行。
+
+## 在 DGX Spark 上部署 vLLM：分步教程
+
+### 1. 检查机器
 
 ```bash
-# 安装 Docker
-curl -fsSL https://get.docker.com | sh
-sudo usermod -aG docker $USER
-
-# 安装 NVIDIA Container Toolkit
-distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
-curl -s -L https://nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.list | sed 's/deb https:///deb [signed-by=\\/usr\\/share\\/keyrings\\/nvidia-container-toolkit-keyring.gpg] https:\\/\\//g' | sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
-sudo apt-get update
-sudo apt-get install -y nvidia-container-toolkit
-sudo nvidia-ctk runtime configure --runtime=docker
-sudo systemctl restart docker
+uname -m      # 应为 aarch64，需要 arm64 镜像
+free -g       # 记下实际总量，我们的机器显示 121
+docker run --rm --gpus all nvidia/cuda:13.0.0-base-ubuntu24.04 nvidia-smi
 ```
 
-### 2. 使用 Docker 部署 vLLM
+如果最后一条命令没有显示 GPU，请先修好 NVIDIA Container Toolkit 再继续。
+
+### 2. 下载 4-bit 模型
 
 ```bash
-docker run -d \
-  --name vllm-server \
-  --gpus all \
-  -p 8000:8000 \
-  -v /data/models:/models \
-  vllm/vllm-openai:latest \
-  --model Qwen/Qwen2.5-72B-Instruct \
-  --max-model-len 32768 \
-  --gpu-memory-utilization 0.90 \
-  --tensor-parallel-size 1
+hf download Qwen/Qwen3-4B-AWQ \
+  --revision 74d4bd2bd4bff9cafc9345221320bffb08b406a3 \
+  --local-dir ~/models/Qwen3-4B-AWQ
 ```
 
-### 3. 创建 systemd 服务（推荐）
+先从这个小模型开始。它就是我们测试用的版本，你可以先和上表对比速度，再换成更大的模型。
 
-Docker 命令适合测试，但生产环境请使用 systemd 服务：
+### 3. 启动服务器
+
+```bash
+docker run -d --name vllm --gpus all --shm-size=8g \
+  -p 127.0.0.1:8010:8000 -v ~/models:/models \
+  nvcr.io/nvidia/vllm:26.12-py3 \
+  vllm serve /models/Qwen3-4B-AWQ --served-model-name local \
+    --gpu-memory-utilization 0.25 --max-model-len 32768 \
+    --host 0.0.0.0 --port 8000
+```
+
+容器与参数都和我们的测试相同，只把模型名称改得简单一点。
+
+**不要直接照抄独立显卡教程里的 `--gpu-memory-utilization 0.9`。** 在 DGX Spark 上，这个比例是以整个共享内存池计算的。在我们的 [GB10 vLLM 测试（英文）](/blog/vllm-dgx-spark-gb10/)中，vLLM 看到 121.63 GiB，设为 0.25 就要求了 30.41 GiB。请先确认还剩多少内存，再为更大的模型调高比例。
+
+### 4. 确认能正常响应
+
+```bash
+until curl -sf http://127.0.0.1:8010/health; do sleep 2; done
+
+curl -s http://127.0.0.1:8010/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"Reply with the word ready."}],"max_tokens":32}'
+```
+
+第一次启动请耐心等候。以这个模型来说，从 `docker run` 到就绪，vLLM 花了 132 秒。
+
+### 5. 用 systemd 保持运行
+
+后台运行的容器适合测试。如果服务器必须在崩溃或重启后自动恢复，就交给 systemd 管理。先用 `docker rm -f vllm` 移除测试容器，把 `VLLM_API_KEY=<你的密钥>` 写入 `/etc/vllm/api-key.env`，再将以下内容保存为 `/etc/systemd/system/vllm.service`：
 
 ```ini
-# /etc/systemd/system/vllm.service
 [Unit]
-Description=VLLM AI 推理服务器
-After=network.target docker.service
-Wants=docker.service
+Description=vLLM server (GB10)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
 
 [Service]
-Type=simple
-User=wayne
-ExecStart=/usr/bin/docker run -d \
-  --name vllm-server \
-  --gpus all \
-  -p 8000:8000 \
-  -v /data/models:/models \
-  vllm/vllm-openai:latest \
-  --model /models/Qwen2.5-72B-Instruct \
-  --max-model-len 32768 \
-  --gpu-memory-utilization 0.90 \
-  --tensor-parallel-size 1
-Restart=always
-RestartSec=30
+EnvironmentFile=/etc/vllm/api-key.env
+ExecStartPre=-/usr/bin/docker rm -f vllm
+ExecStart=/usr/bin/docker run --rm --name vllm \
+  --gpus all --shm-size=8g \
+  -p 127.0.0.1:8010:8000 -v /home/YOUR_USER/models:/models \
+  nvcr.io/nvidia/vllm:26.12-py3 \
+  vllm serve /models/Qwen3-4B-AWQ --served-model-name local \
+    --gpu-memory-utilization 0.25 --max-model-len 32768 \
+    --api-key ${VLLM_API_KEY} --host 0.0.0.0 --port 8000
+ExecStop=/usr/bin/docker stop -t 30 vllm
+Restart=on-failure
+RestartSec=15
 
 [Install]
 WantedBy=multi-user.target
@@ -109,208 +177,60 @@ WantedBy=multi-user.target
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable vllm
-sudo systemctl start vllm
-sudo systemctl status vllm
+sudo systemctl enable --now vllm
+journalctl -u vllm -f
 ```
 
-### 4. 验证运行状态
+之后的请求都要加上 `Authorization: Bearer <你的密钥>` 请求头。我们测过的是容器，不是这个 systemd 服务，正式依赖它之前，请自行测试崩溃与重启的情况。两种做法的取舍请见 [GB10 上 Docker 与 systemd 的比较（英文）](/blog/docker-vs-systemd-gb10/)。
 
-```bash
-# 查看日志
-sudo journalctl -u vllm -f
+> **不想自己动手？** 我们的 [DGX Spark 部署套件（$79）](/zh-cn/blog/dgx-spark-kit/)提供 systemd 配置、内存规划表与故障排除手册，用来在一台 Spark 上运行两个 vLLM 模型。按本指南操作并不需要购买。
 
-# 测试 API 端点
-curl http://localhost:8000/v1/models
+## 正式使用前的检查
 
-# 测试对话完成
-curl http://localhost:8000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "Qwen/Qwen2.5-72B-Instruct",
-    "messages": [{"role": "user", "content": "法国的首都是哪里？"}],
-    "max_tokens": 50
-  }'
-```
+1. **测试真正的回答，不要只测端口。** 引擎卡住时，服务器仍可能接受连接。请定时发送一个短提示词，没有收到文本就发出告警。
+2. **每个客户端都要设置超时与备用方案**，重启时才不会卡住工作。
+3. **不要对外公开。** 保持绑定 `127.0.0.1`，或在前面加上 VPN 或需要验证的代理服务器。
+4. **固定镜像标签。** 测试过后，再主动换到新版本。
 
-## 内存管理调优
+[GB10 服务器检查清单（英文）](/blog/gb10-local-llm-server-checklist/)涵盖以上各项，并附上健康检查定时器、客户端备用方案代码与基准测试脚本。上线后该记录哪些数据，请见[家用 DGX 服务器监控设计（英文）](/blog/watching-a-home-dgx-llm-server/)。
 
-在 DGX Spark 上运行模型的关键是管理 128 GB 共享内存池。以下是关键参数：
+## 和云端 API 相比，成本如何？
 
-### gpu-memory-utilization
+我们以 6,950 美元的 DGX Spark，对照 2026 年 12 月的 API 价格。查价时 NVIDIA 的商品页信息互相矛盾，购买前请确认最新价格。下表为**重度使用**：每月 3 亿输入、1 亿输出 tokens。
 
-控制用于模型权重的可用显存百分比。
+| 取代对象 | 每月 API 费用 | 回本时间 |
+|---|---:|---:|
+| 云端的同一个 Qwen4-35B-A3B | $54 | 128.7 至 319.0 个月 |
+| Claude Sonnet 5.6 或 GPT-6.2 Sol | $1,600 | 4.3 至 4.4 个月 |
+| Claude Opus 5.6 | $3,200 | 2.2 个月 |
 
-| 数值 | 模型大小（Q4_K_M） | 安全余量 |
-|-------|---------------------|---------------|
-| 0.85 | ~44GB | 舒适 |
-| 0.90 | ~48GB | 推荐 |
-| 0.95 | ~50GB | 有风险（可能 OOM） |
+*较短的时间假设电费为零，较长的时间假设整机以 240 W 全天候运行。来源：[DGX Spark 与云端 API 成本对比摘要](/zh-cn/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/)。价格来源、计算公式，以及轻度与中度使用的结果，请看[英文完整版](https://slashmantools.us/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/)。*
 
-**建议：** 从 0.85 开始。如果运行稳定一周后，提升到 0.90。除非有特定原因，否则绝不要超过 0.95。
+**最后两行比较的模型质量并不相等。** 只有本地的 35B 模型足以胜任你的工作时，这个回本时间才成立，而这一点我们没有测试。建议先用云端版本试跑自己的工作，花费很低。
 
-### max-model-len
+简单的判断方式：这台机器每月要取代约 **322 美元的 API 费用**，才能在 24 个月内回本。
 
-控制最大上下文窗口。越大越有用但消耗更多内存。
+## DGX Spark 评价：值得买来自托管 LLM 吗？
 
-```bash
-# 72B 模型在 Q4_K_M 下：
---max-model-len 32768  # 权重约 48GB，KV 缓存约 20GB
+**适合：**
 
-# 如果需要更长上下文：
---max-model-len 131072  # 权重约 48GB，KV 缓存约 60GB（接近极限）
-```
+- 提示词与数据必须留在自己的硬件上
+- 有多个 Agent 或多人共享一台服务器
+- 想在一台小型主机上运行大型 MoE 模型，并使用 NVIDIA 自家的软件生态
 
-### 启用交换
+**不适合：**
 
-vLLM 支持将 KV 缓存交换到 CPU 内存：
+- 只想省钱，而且能在云端使用同一个开源模型
+- 需要用稠密的 70B 模型快速聊天
+- 需要顶级云端模型的回答质量（我们没有做过这项比较）
 
-```bash
---swap-space 16  # 16GB CPU 内存作为交换空间
-```
+**我们没有公开实测数据的项目：** 回答质量、vLLM 上的 FP8 或 NVFP4 模型、两个 vLLM 模型并行，以及插座端的整机功耗。
 
-这可以防止 OOM 错误，但交换发生时可能降低生成速度。
+## 下一步
 
-## 运行多个模型
-
-凭借 128 GB 内存，你可以同时运行两个模型：
-
-```bash
-# 主模型（72B）
-docker run -d --name vllm-72b --gpus all -p 8000:8000 vllm/vllm-openai:latest \
-  --model Qwen2.5-72B-Instruct --max-model-len 32768 --gpu-memory-utilization 0.45
-
-# 次模型（7B）
-docker run -d --name vllm-7b --gpus all -p 8001:8000 vllm/vllm-openai:latest \
-  --model Qwen2.5-7B-Instruct --max-model-len 8192 --gpu-memory-utilization 0.10
-```
-
-使用负载均衡器（nginx 或 Traefik）根据任务复杂度将请求路由到相应的模型。
-
-## 基准测试结果
-
-### 推理速度
-
-| 模型 | 每秒 Token 数 | 平均延迟 | GPU 利用率 |
-|-------|--------------|-------------|----------|
-| Qwen2.5-72B Q4_K_M | 12-15 tok/s | 80ms/tok | 95% |
-| Llama 3.1-70B Q4_K_M | 10-13 tok/s | 90ms/tok | 97% |
-| Qwen2.5-32B FP16 | 20-25 tok/s | 45ms/tok | 80% |
-| Phi-4 FP16 | 35-45 tok/s | 25ms/tok | 60% |
-
-### 成本对比
-
-| 提供商 | 100 万输入 token | 100 万输出 token | 月成本（1 亿输入，1000 万输出） |
-|----------|-----------------|------------------|----------------------------------|
-| OpenAI GPT-4o | $2.50 | $10.00 | ~$350 |
-| Anthropic Claude | $3.00 | $15.00 | ~$450 |
-| 自架（DGX Spark） | $0 | $0 | ~$30（电费） |
-
-DGX Spark 的回报周期约为中等 API 使用量的 2-3 个月。
-
-## 在 Spark 上选择你的运行时
-
-Spark 的统一内存意味着两种运行方式都能很好工作，而正确的选择取决于谁在消费模型：
-
-- **vLLM（本指南的默认选择）**——当多个服务、代理或同事共享模型时，这是正确的选择。持续批处理在高并发下保持高吞吐量，OpenAI 兼容 API 意味着任何现有客户端无需修改即可连接。
-- **Ollama**——适合交互式、单用户实验的正确选择。一条命令拉取 GGUF 模型并服务它；缺点是批量控制较弱，且在并发请求下容易阻塞。
-- **llama.cpp server**——GGUF 模型在非典型硬件上的稳固中间方案，或当你想要参考实现时。
-
-我们实际运行的务实模式：vLLM 用于生产模型（代理和应用程序调用的那个），旁边搭配 Ollama 用于在将新模型提升为生产槽位之前进行原型测试。两者在 Spark 的内存池中无冲突地共存，因为统一架构允许你为每个进程分区显存。
-
-## 安全与访问控制
-
-网络上的模型服务器就是一个端点——像对待端点一样对待它：
-
-1. **默认绑定到 localhost 或私有接口**。仅在用例需要时才暴露到局域网，在未经认证的情况下绝不要暴露到公网。
-2. **如果 OpenAI 兼容 API 可被 localhost 之外的地址访问，在其前面加一个认证代理**。带 token 检查的反向代理只需一个配置文件就能关闭最大的暴露面。
-3. **为服务设置资源限制**（内存、重启策略），防止失控的生成操作拖垮主机。
-4. **记录请求**——请求载荷和响应代码——以便你能审计模型被要求做什么。当服务器被共享时这点尤其重要。
-
-此处的安全性主要是"不要暴露它"加上"知道它做了什么"。两者在部署时实施都很便宜，而在事故发生后补救则代价高昂。
-
-## 生产环境注意事项
-
-### 监控
-
-```bash
-# GPU 使用情况
-nvidia-smi
-
-# GPU 内存
-nvidia-smi --query-gpu=memory.used,memory.total --format=csv
-
-# 进程列表
-htop | grep vllm
-```
-
-### 备份与恢复
-
-1. **模型权重：** 备份到外部存储或 S3
-2. **systemd 配置：** Git 版本控制（已在我们的 DGX Spark 套件中完成）
-3. **Docker 镜像：** 重新构建时拉取或保存为 tarball
-
-### 安全
-
-```bash
-# 将 vLLM 限制为仅 localhost
---host 127.0.0.1
-
-# 或使用 nginx 作为带认证的 Reverse Proxy
-# /etc/nginx/sites-available/vllm
-server {
-    listen 443 ssl;
-    server_name your-domain.com;
-
-    location /v1/ {
-        proxy_pass http://localhost:8000;
-        auth_request /auth;
-    }
-
-    location /auth {
-        internal;
-        proxy_pass http://auth-server/check;
-    }
-}
-```
-
-## 常见问题与解决方案
-
-### 问题：OOM（内存溢出）
-
-**原因：** 模型过大，或上下文窗口太长。
-**解决方案：** 减小 `--max-model-len` 或使用更激进的量化（Q4 而非 Q8）。
-
-### 问题：推理速度慢
-
-**原因：** 热节流或交换。
-**解决方案：** 确保充分散热。检查 `nvidia-smi` 中的温度。如果正在交换，降低 `--gpu-memory-utilization`。
-
-### 问题：模型无法加载
-
-**原因：** 模型路径或格式不正确。
-**解决方案：** 验证模型文件存在于挂载的卷中。使用正确的模型标识符（例如 `Qwen/Qwen2.5-72B-Instruct` 而非 `qwen-72b`）。
-
-## 结论
-
-2026 年，在 DGX Spark 上自架已经足够成熟，可以用于生产环境。128 GB 统一内存、vLLM 的优化和单次 $1000 投资相结合，使其成为规模化运行 AI 最具成本效益的方式之一。
-
-关键要点：
-
-1. 从 Q4_K_M 量化开始以获得最佳平衡
-2. 将 gpu-memory-utilization 设为 0.85-0.90
-3. 使用 systemd 保障可靠运行
-4. 密切监控内存使用情况
-5. 考虑同时运行两个模型以应对不同的任务复杂度
-
-如需完整的设置指南（含部署脚本和 systemd 配置），请查看我们的 [DGX Spark 套件](/blog/dgx-spark-kit/)。
-
----
-
-**相关文章：**
-
-- [Cowork Pro](/blog/cowork-pro/) —— 编排调用你本地模型的 AI 代理
-- [在 DGX Spark 上自架 LLM](/blog/self-hosting-llm-dgx-spark-complete-guide/) —— 完整基础设施指南
-- [DGX Spark 部署套件](/blog/dgx-spark-kit/) —— 部署脚本和 systemd 配置
-- [AI 开发技术栈](/blog/ai-dev-stack/) —— 完整的 AI 技术栈
-- [开发者工具主题中心](/categories/developer-tools/) —— 所有开发者工具指南
+- [DGX Spark 128 GB 能跑哪些 LLM？（英文）](/blog/dgx-spark-which-llms-fit-128gb/)：按内存与速度挑选模型
+- [Ollama 与 vLLM 实测对比（英文）](/blog/dgx-spark-ollama-vs-vllm/)：挑选引擎
+- [在 DGX Spark 部署 Qwen4-35B-A3B](/zh-cn/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/)：我们自己使用的配置
+- [GB10 本地 LLM 服务器检查清单（英文）](/blog/gb10-local-llm-server-checklist/)：让服务更可靠
+- [DGX Spark 与云端 API 成本对比](/zh-cn/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/)：先算清楚成本
+- [DGX Spark 部署套件](/zh-cn/blog/dgx-spark-kit/)：运行两个 vLLM 模型的付费配置文件
