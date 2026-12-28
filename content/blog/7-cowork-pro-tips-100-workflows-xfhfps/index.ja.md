@@ -136,20 +136,6 @@ python3 scripts/test_pipeline.py
 
 4. エラー処理とリトライを設定する
 
-## 実際の成果
-
-私たちの経験では、Cowork Proを使用するチームは次の成果を得ています：
-
-- タスク完了速度が**3-10倍改善**
-
-- 運用コストが**60-80%削減**
-
-- すべてのワークフローにわたる**一貫性の向上**
-
-- インテリジェントなルーティングによる**より良いリソース活用**
-
-これらの数字は、マーケティングの予測ではなく、実際の本番デプロイから来ています。
-
 ## まとめ
 
 この記事の重要な洞察はシンプルです。AI自動化は、適切なフレームワークと実行する規律があるときに機能します。[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=7-cowork-pro-tips-100-workflows-xfhfps)はそのフレームワークを提供します。

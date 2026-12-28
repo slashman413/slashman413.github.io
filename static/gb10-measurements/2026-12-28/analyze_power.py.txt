@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Join the nvidia-smi log with the benchmark's start/end times. Usage: analyze_power.py power.csv bench-events.json recipe.json
+GPU W = mean of power.draw.instant samples inside a case's three repetitions (each repetition includes its short prompt-processing phase).
+J per output token = GPU W x wall seconds / output tokens, for the same three repetitions."""
+import csv, json, sys, datetime as dt, statistics as st
+P = []
+for r in csv.reader(l for l in open(sys.argv[1]) if l[:2] == "20"):
+    P.append((dt.datetime.strptime(r[0], "%Y/%m/%d %H:%M:%S.%f"), float(r[1].split()[0]), float(r[2].split()[0])))
+ev = json.load(open(sys.argv[2])); rec = json.load(open(sys.argv[3]))["results"]
+T = lambda s: dt.datetime.fromisoformat(s).replace(tzinfo=None)
+win = lambda e: [p[2] for p in P if T(e["start"]) <= p[0] <= T(e["end"])]
+out = {}
+for k in ("idle_before", "idle_after"):
+    w = win(next(e for e in ev if e["case"] == k)); out[k] = {"gpu_w": round(st.mean(w), 1), "samples": len(w)}
+print("case,prompt,thinking,conc,recipe_per_req_tok_s,recipe_agg_tok_s,today_agg_tok_s,gpu_w_mean,gpu_w_max,samples,j_per_output_token")
+rows = []
+for n in range(1, 19):
+    E = [e for e in ev if e["case"] == n]; r = rec[n-1]; assert (r["kind"], r["thinking"], r["conc"]) == (E[0]["kind"], E[0]["thinking"], E[0]["conc"])
+    w = [x for e in E for x in win(e)]; wall = sum((T(e["end"])-T(e["start"])).total_seconds() for e in E); tok = sum(e["conc"]*512 for e in E)
+    row = dict(case=n, kind=r["kind"], thinking="on" if r["thinking"] else "off", conc=r["conc"], per=round(r["per_req_tps_median"], 1), agg=round(r["agg_tps_median"], 1), today=round(st.median(e["agg_tps"] for e in E), 1), w=round(st.mean(w), 1), wmax=round(max(w), 1), n=len(w), j=round(st.mean(w)*wall/tok, 3), ok=all(e["n_ok"] == e["conc"] for e in E))
+    rows.append(row); print(",".join(str(v) for k, v in row.items() if k != "ok"))
+allw = [x for e in ev if isinstance(e["case"], int) for x in win(e)]
+out["generating"] = {"gpu_w": round(st.mean(allw), 1), "max": max(allw), "samples": len(allw)}; print("#", json.dumps(out), "all ok:", all(r["ok"] for r in rows))
+json.dump({"summary": out, "rows": rows}, open("power/analysis.json", "w"), indent=1)

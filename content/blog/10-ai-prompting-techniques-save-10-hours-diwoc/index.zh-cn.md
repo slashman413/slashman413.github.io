@@ -166,25 +166,6 @@ python3 scripts/test_pipeline.py
 
 
 
-## 真实成效
-
-
-
-依我们的经验，使用 AI Prompt Library 的团队会看到：
-
-
-
-- **任务完成速度提升 3-10x**
-
-- **营运成本降低 60-80%**
-
-- **所有工作流的一致性提升**
-
-- **通过智慧路由，更好地利用资源**
-
-
-
-这些数字来自实际的生产环境部署，不是营销预测。
 ## 结论
 
 这篇文章的核心洞察很简单：只要有对的框架，加上确实执行的纪律，AI 自动化就能发挥作用。[**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=10-ai-prompting-techniques-save-10-hours-diwoc) 提供的正是这个框架。

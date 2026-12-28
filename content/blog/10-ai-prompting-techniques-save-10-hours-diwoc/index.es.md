@@ -166,26 +166,6 @@ python3 scripts/test_pipeline.py
 
 
 
-## Resultados reales
-
-
-
-Según nuestra experiencia, los equipos que usan AI Prompt Library obtienen:
-
-
-
-- **Una mejora de 3 a 10 veces** en la velocidad de finalización de tareas
-
-- **Una reducción del 60-80 %** en los costos operativos
-
-- **Mayor consistencia** en todos los flujos de trabajo
-
-- **Mejor uso de los recursos** mediante enrutamiento inteligente
-
-
-
-Estos números provienen de despliegues reales en producción, no de proyecciones de marketing.
-
 ## Conclusión
 
 La idea clave de este artículo es simple: la automatización con IA funciona cuando tienes el framework adecuado y la disciplina para ejecutar. [**AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=10-ai-prompting-techniques-save-10-hours-diwoc) proporciona ese framework.

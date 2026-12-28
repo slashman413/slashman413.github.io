@@ -3,7 +3,7 @@ title: "Which LLMs Fit a DGX Spark (GB10, 128 GB)? Measured From 4B to 120B"
 seo_title: "Which LLMs Fit a DGX Spark 128GB? Measured 4B–120B on GB10"
 description: "Which LLMs fit a DGX Spark's 128 GB? All 7 configs we loaded fit, from Qwen3-4B to gpt-oss-120b. Peak memory and tok/s, measured on one GB10."
 date: "2026-12-23T21:00:00+08:00"
-lastmod: "2026-12-28T12:50:00+08:00"
+lastmod: "2026-12-28T13:18:18+08:00"
 draft: false
 slug: "dgx-spark-which-llms-fit-128gb"
 author: "Wayne Chang"
@@ -28,7 +28,7 @@ faq:
 
 Most "what fits on a DGX Spark" pages multiply parameters by bits and stop there. That gives you a weight size. It does not tell you whether the model loads beside everything else on the box, how much memory it really takes at your context length, or how fast it runs once the context fills up. This page records those four things per model: load result, peak memory, prompt-processing speed and generation speed, each at two context depths.
 
-It is the measured companion to our [GB10 local LLM server checklist](/blog/gb10-local-llm-server-checklist/). The checklist explains how to budget memory and run a server. This page shows what actually fit on our box.
+It is the measured companion to our [GB10 local LLM server checklist](/blog/gb10-local-llm-server-checklist/). The checklist explains how to budget memory and run a server. This page shows what actually fit on our box. If you are still deciding whether to buy one, our [DGX Spark vs cloud API cost comparison](/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) works out when the hardware pays for itself.
 
 ## Hardware and software tested
 

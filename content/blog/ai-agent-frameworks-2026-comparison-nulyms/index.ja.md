@@ -109,20 +109,6 @@ python3 scripts/test_pipeline.py
 
 4. エラー処理とリトライを設定する
 
-## 実際の結果
-
-私たちの経験では、AI Developer Stackを使うチームは次の成果を見ています：
-
-- タスク完了速度の**3-10倍の改善**
-
-- 運用コストの**60-80%削減**
-
-- すべてのワークフローにわたる**一貫性の向上**
-
-- インテリジェントな振り分けによる**リソース利用の改善**
-
-これらの数字はマーケティングの予測ではなく、実際の本番デプロイメントに基づいています。
-
 ## 結論
 
 この記事の重要な洞察はシンプルです。AI自動化は、適切なフレームワークと実行する規律があるときに機能します。[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms)がそのフレームワークを提供します。

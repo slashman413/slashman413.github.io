@@ -136,20 +136,6 @@ python3 scripts/test_pipeline.py
 
 4. 配置錯誤處理與重試機制
 
-## 真實成效
-
-根據我們的經驗，使用 Cowork Pro 的團隊可獲得：
-
-- **任務完成速度提升 3–10 倍**
-
-- **營運成本降低 60–80%**
-
-- **所有工作流的一致性提升**
-
-- **透過智慧路由實現更好的資源利用率**
-
-這些數據來自實際生產環境部署，而非行銷預估。
-
 ## 結論
 
 本文的核心洞察很簡單：當你擁有正確的框架並具備執行紀律時，AI 自動化就能發揮效益。[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=scale-200-articles-month-cowork-pro-xfhfps) 提供的正是這樣的框架。

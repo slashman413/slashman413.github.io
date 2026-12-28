@@ -1,0 +1,10 @@
+#!/bin/bash
+# Raw log command is written into the log header.
+CMD='nvidia-smi --query-gpu=timestamp,power.draw.average,power.draw.instant,utilization.gpu,temperature.gpu,clocks.current.sm --format=csv -lms 500'
+L=power/2026-12-28-gb10-basalt-nvidia-smi-power.csv
+{ echo "# command: $CMD"; echo "# started: $(date -Is)  host: NVIDIA DGX Spark (GB10), driver $(nvidia-smi --query-gpu=driver_version --format=csv,noheader)"; echo "# GPU power only (nvidia-smi). Not wall power: CPU, memory, SSD, network, fans and power-supply loss are not included."; } > $L
+$CMD >> $L & P=$!
+export API_KEY=$(cat <PATH_TO_API_KEY_FILE>); S=$(date '+%F %T')
+python3 -I scripts/power_run.py > power/bench-events.log 2>&1; echo "exit $?" >> power/bench-events.log
+kill $P; echo "# stopped: $(date -Is)" >> $L
+journalctl --user -u basalt-qwen4 --since "$S" --no-pager -o short-iso | grep -E ' done |error|fail' | cut -c1-220 > power/basalt-journal-window.log

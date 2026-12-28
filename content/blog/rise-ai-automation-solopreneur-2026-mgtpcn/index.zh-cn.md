@@ -135,20 +135,6 @@ python3 scripts/test_pipeline.py
 
 4. 设置错误处理与重试
 
-## 真实成效
-
-依我们的经验，使用 Ship With AI 的团队会看到：
-
-- 任务完成速度**提升 3-10 倍**
-
-- 运营成本**降低 60-80%**
-
-- 所有工作流程的**一致性提升**
-
-- 通过智能路由**更有效地运用资源**
-
-这些数字来自实际的生产环境部署，不是营销推估。
-
 ## 结论
 
 本文的关键洞见很简单：当你有正确的框架与确实运行的纪律时，AI 自动化就会奏效。[**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=rise-ai-automation-solopreneur-2026-mgtpcn) 提供的正是这个框架。
