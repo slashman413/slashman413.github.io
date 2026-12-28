@@ -166,26 +166,6 @@ python3 scripts/test_pipeline.py
 
 
 
-## Resultados reales
-
-
-
-Según nuestra experiencia, los equipos que usan Ship With AI obtienen:
-
-
-
-- **Una mejora de 3 a 10 veces** en la velocidad de finalización de tareas
-
-- **Una reducción del 60-80 %** en los costos operativos
-
-- **Mayor consistencia** en todos los flujos de trabajo
-
-- **Mejor uso de los recursos** mediante enrutamiento inteligente
-
-
-
-Estos números provienen de despliegues reales en producción, no de proyecciones de marketing.
-
 ## Conclusión
 
 La idea clave de este artículo es simple: la automatización con IA funciona cuando tienes el framework adecuado y la disciplina para ejecutar. [**Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=5-ai-automation-tips-transformed-content-mgtpcn) proporciona ese framework.

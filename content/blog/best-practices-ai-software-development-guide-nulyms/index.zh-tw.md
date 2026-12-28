@@ -135,20 +135,6 @@ python3 scripts/test_pipeline.py
 
 4. 設定錯誤處理與重試
 
-## 真實成效
-
-依我們的經驗，使用 AI Developer Stack 的團隊會看到：
-
-- 任務完成速度**提升 3-10 倍**
-
-- 營運成本**降低 60-80%**
-
-- 所有工作流程的**一致性提升**
-
-- 透過智慧路由**更有效地運用資源**
-
-這些數字來自實際的正式環境部署，不是行銷推估。
-
 ## 結論
 
 本文的關鍵洞見很簡單：當你有正確的框架與確實執行的紀律時，AI 自動化就會奏效。[**AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=best-practices-ai-software-development-guide-nulyms) 提供的正是這個框架。

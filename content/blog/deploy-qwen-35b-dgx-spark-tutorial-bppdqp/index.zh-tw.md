@@ -3,7 +3,7 @@ title: "在 DGX Spark（GB10）部署 Qwen4-35B-A3B：SGLang 與 Basalt 實測�
 seo_title: "DGX Spark 部署 Qwen4-35B-A3B：SGLang vs Basalt 實測"
 description: "在一台 DGX Spark（GB10）上執行 Qwen4-35B-A3B：Basalt 安裝步驟、設定檔、systemd 服務，以及 SGLang 與 Basalt 共 18 組實測的生成速度與首字延遲。"
 date: "2026-08-05T08:00:00+08:00"
-lastmod: "2026-12-28T12:49:00+08:00"
+lastmod: "2026-12-28T13:18:18+08:00"
 draft: false
 slug: "deploy-qwen-35b-dgx-spark-tutorial-bppdqp"
 author: "Wayne Chang"
@@ -212,6 +212,8 @@ curl -sS http://127.0.0.1:8001/v1/chat/completions \
 
 - **選 Basalt：** 最在意生成速度，使用者只有自己或少數幾個 Agent。它在每一列都領先，包括沒有流量干擾的那幾列。
 - **選 SGLang：** 需要 `RadixArk` 的模型檔搭配 `BF16` KV cache、需要容器，或需要 SGLang 獨有的功能。請先用自己的提示詞實測。
+
+雲端版的 Qwen4-35B-A3B 很便宜，自己架設不一定省錢。回本時間請見 [DGX Spark 與雲端 API 成本比較](/zh-tw/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/)。
 
 ## 延伸閱讀
 

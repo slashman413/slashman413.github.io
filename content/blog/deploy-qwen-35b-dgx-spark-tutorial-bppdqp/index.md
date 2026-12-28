@@ -3,7 +3,7 @@ title: "Deploy Qwen4-35B-A3B on a DGX Spark (GB10): SGLang vs Basalt, Measured"
 seo_title: "Qwen4-35B-A3B on DGX Spark: SGLang vs Basalt, Measured"
 description: "Run Qwen4-35B-A3B on one DGX Spark (GB10): Basalt install, config and systemd unit, plus 18 measured SGLang vs Basalt cases with tok/s and TTFT."
 date: "2026-08-05T08:00:00+08:00"
-lastmod: "2026-12-28T12:49:00+08:00"
+lastmod: "2026-12-28T13:18:18+08:00"
 draft: false
 slug: "deploy-qwen-35b-dgx-spark-tutorial-bppdqp"
 author: "Wayne Chang"
@@ -212,6 +212,8 @@ The pinned recipe explains SGLang's lower speed more confidently than the logs s
 
 - **Pick Basalt** if decode speed matters most, for one user or a few agents. It led in every row, including the rows without overlapping traffic.
 - **Pick SGLang** if you need the `RadixArk` checkpoint with a `BF16` KV cache, a container, or SGLang-only features. Measure it on your own prompts first.
+
+Hosted Qwen4-35B-A3B is cheap, so running it yourself may not save money. Our [DGX Spark vs cloud API cost comparison](/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) has the break-even figures.
 
 ## Related reading
 

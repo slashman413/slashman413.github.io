@@ -1,0 +1,28 @@
+Price sources for the DGX Spark vs cloud API cost page. All read on 2026-12-28 (Asia/Taipei).
+API prices: US dollars per 1M tokens, standard rate, no batch or cache discount.
+
+Read directly from the vendor's page
+- Qwen4-35B-A3B, Alibaba Cloud Model Studio, International: $0.06 in, $0.36 out
+  https://www.alibabacloud.com/help/en/model-studio/model-pricing
+- Qwen4-35B-A3B, DeepInfra: $0.06 in, $0.36 out, $0.003 cached
+  https://deepinfra.com/Qwen/Qwen4-35B-A3B
+- Claude Haiku 5.5 (prompts up to 100,000 tokens): $0.10 in, $0.50 out
+  Claude Sonnet 5.6: $2 in, $10 out
+  Claude Opus 5.6: $4 in, $20 out
+  https://platform.claude.com/docs/en/about-claude/pricing
+- GPT-6 Luna (up to 272,000 input tokens): $0.10 in, $0.50 out
+  GPT-6.2 Sol (up to 272,000 input tokens): $2 in, $10 out
+  https://developers.openai.com/api/docs/pricing
+- OpenRouter, lowest listed provider for Qwen4-35B-A3B: $0.02 in, $0.15 out
+  https://openrouter.ai/qwen/qwen4-35b-a3b
+- DGX Spark power adapter: 240 W (GB10 chip rated at 140 W)
+  https://docs.nvidia.com/dgx/dgx-spark/hardware.html
+- US average residential electricity, October 2026: 18.64 cents per kWh
+  https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a
+
+NOT read directly: hardware price
+- NVIDIA DGX Spark, 128 GB / 4 TB: $6,950, marked out of stock
+  https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/
+  The store refused automated page loads, so this comes from a search index's copy of the listing.
+  Same price reported by The Register on 2026-10-02: https://www.theregister.com/a/5300622
+  An NVIDIA store category page in the same index showed $6,499.99 for one unit. Not resolved.

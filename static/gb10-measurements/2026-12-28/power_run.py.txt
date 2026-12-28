@@ -1,0 +1,17 @@
+"""Run the recipe's own 18-case benchmark (bench_qwen4.run) and record start/end of every repetition, so the
+nvidia-smi log can be cut to the exact generating windows. 60 s idle before and after."""
+import importlib.util, json, os, sys, time, datetime as dt, statistics as st
+s = importlib.util.spec_from_file_location("b", "work/dgx-spark-field-notes/qwen4-35b-a3b/bench_qwen4.py"); b = importlib.util.module_from_spec(s); s.loader.exec_module(b)
+ts = lambda: dt.datetime.now().astimezone().isoformat(timespec="milliseconds")
+ev = []
+def mark(**k): ev.append(k); print(json.dumps(k), flush=True)
+a = ts(); time.sleep(60); mark(case="idle_before", start=a, end=ts())
+b.run("code", False, 1); n = 0
+for th in (False, True):
+    for kind in b.PROMPTS:
+        for c in ([1,2,3,4,5] if not th else [1]):
+            n += 1
+            for rep in range(3):
+                a = ts(); r = b.run(kind, th, c); mark(case=n, kind=kind, thinking=th, conc=c, rep=rep+1, start=a, end=ts(), **r)
+a = ts(); time.sleep(60); mark(case="idle_after", start=a, end=ts())
+json.dump(ev, open("power/bench-events.json", "w"), indent=1)

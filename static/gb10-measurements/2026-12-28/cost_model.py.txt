@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""DGX Spark vs cloud API break-even. All inputs are listed in price-sources.txt.
+break-even months = hardware price / (monthly API bill - monthly electricity cost)"""
+HW = 6950.00            # NVIDIA DGX Spark, 128 GB / 4 TB, US list price
+KWH = 0.1864            # US average residential price, October 2026 (EIA)
+PSU_W = 240             # rating of the supplied power adapter: an upper limit, not a measurement
+MONTH_H = 720           # 30 days
+AGG = 202.5             # Basalt, prose, 5 concurrent requests, tok/s (recipe row 10)
+elec = PSU_W/1000*MONTH_H*KWH
+API = {"Qwen4-35B-A3B on Alibaba or DeepInfra": (0.06, 0.36), "Claude Haiku 5.5 or GPT-6 Luna": (0.10, 0.50),
+       "Claude Sonnet 5.6 or GPT-6.2 Sol": (2.00, 10.00), "Claude Opus 5.6": (4.00, 20.00)}
+USE = {"light": (3, 1), "medium": (30, 10), "heavy": (300, 100)}   # million tokens in, out per month
+f = lambda bill, e: f"{HW/(bill-e):.1f}" if bill > e else "never"
+print(f"# electricity ceiling: {PSU_W} W x {MONTH_H} h = {PSU_W*MONTH_H/1000:.1f} kWh = ${elec:.2f} per month")
+print("api,use,m_tokens_in,m_tokens_out,api_bill_usd_month,breakeven_months_free_electricity,breakeven_months_240w_nonstop")
+for a, (pi, po) in API.items():
+    for u, (i, o) in USE.items():
+        b = i*pi+o*po; print(f"{a},{u},{i},{o},{b:.2f},{f(b,0)},{f(b,elec)}")
+full = AGG*3600*MONTH_H/1e6; b = full*0.36
+print(f"# generation time: " + ", ".join(f"{u} {o*1e6/AGG/3600:.1f} h" for u, (i, o) in USE.items()) + f" at {AGG} tok/s")
+print(f"# flat out: {full:.1f}M output tokens a month, ${b:.2f} at $0.36; break-even {f(b,0)} (free electricity) / {f(b,elec)} (240 W nonstop) months")
+print(f"# hardware only, flat out for 36 months: ${HW/36/full:.3f} per 1M output tokens")
+print("# monthly API bill needed to pay back: " + ", ".join(f"{m} months ${HW/m+elec:.2f}" for m in (12, 24, 36)))
+print(f"# electricity per 1M output tokens at the 240 W ceiling and {AGG} tok/s: ${PSU_W/AGG/3.6*KWH:.3f}")

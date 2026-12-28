@@ -3,7 +3,7 @@ title: "Ollama vs vLLM on DGX Spark (GB10): Measured at 1, 4 and 8 Users"
 seo_title: "Ollama vs vLLM on DGX Spark (GB10): Measured tok/s"
 description: "Ollama vs vLLM on DGX Spark, measured on one GB10 with Qwen3-4B: tok/s, time to first token, and throughput at 4 and 8 users, with llama.cpp and raw logs."
 date: "2026-12-27T03:00:00+08:00"
-lastmod: "2026-12-28T00:20:00+08:00"
+lastmod: "2026-12-28T13:18:18+08:00"
 draft: false
 slug: "dgx-spark-ollama-vs-vllm"
 author: "Wayne Chang"
@@ -138,7 +138,7 @@ OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_FLASH_ATTENTION=1 ollama serve
 ## Caveats
 
 - **vLLM's single-user BF16 result looks low.** Each vLLM request decoded at about 25 tok/s when four ran together, faster than the 21.4 tok/s it managed alone. Our [earlier vLLM test](/blog/vllm-dgx-spark-gb10/) showed the same pattern, and we have not found the cause. The AWQ run did not show it: 66.4 tok/s alone, about 63 with four.
-- **One small model.** Qwen3-4B is 4 billion parameters. Larger and mixture-of-experts models may rank differently.
+- **One small model.** Qwen3-4B is 4 billion parameters. Larger and mixture-of-experts models may rank differently. For a 35-billion-parameter mixture-of-experts model on the same box, see our [Qwen4-35B-A3B setup guide with SGLang and Basalt measurements](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/).
 - **One 4-bit format per engine.** vLLM ran AWQ; Ollama and llama.cpp ran Q4_K_M. FP8 and NVFP4 on vLLM were not measured.
 - **Eight requests at most.** That earlier vLLM test reached 260.22 tok/s at 16 requests, with 1,024-token prompts and a different client. We did not run Ollama or llama.cpp at 16.
 - **Short prompts.** 512 tokens in and 256 out. Long contexts were not measured here.
