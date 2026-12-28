@@ -22,7 +22,7 @@ faq:
   - q: 'Is the course in Traditional Chinese?'
     a: 'Yes — the entire course is taught in Traditional Chinese (繁體中文), which is rare for quality AI education and ideal for Taiwanese and Hong Kong learners.'
   - q: 'What do I get for $69?'
-    a: '17 recorded lessons across 4 units, practice projects, lifetime access, and updates as AI tools evolve.'
+    a: '17 written lessons in Traditional Chinese across 4 units, delivered as Markdown files, with practice exercises in every lesson. One payment; no video.'
 sitemap:
   priority: 0.9
   changefreq: monthly

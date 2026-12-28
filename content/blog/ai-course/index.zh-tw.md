@@ -19,7 +19,7 @@ faq:
   - q: '課程是繁體中文嗎？'
     a: '是的，全課程以繁體中文授課——這在優質 AI 教育內容中很少見，特別適合台灣與香港學習者。'
   - q: '$69 包含什麼？'
-    a: '4 單元 17 堂錄影課程、練習專案、終身觀看權限，以及 AI 工具演進後的內容更新。'
+    a: '4 單元 17 堂文字課程（Markdown 檔案），每堂都有實戰練習。一次付費，下載後可自行保存；不含影片。'
 product_price: '69'
 sitemap:
   priority: 0.8
@@ -35,7 +35,7 @@ sitemap:
 <li>從零開始的 AI 基礎教學</li>
 <li>實作導向，邊學邊做</li>
 <li>涵蓋 ChatGPT、Claude、Gemini 等主流 AI</li>
-<li>附帶練習專案和解答</li>
+<li>每堂附實戰練習</li>
 <li>終身課程存取權限</li>
     </ul>
     <a href="https://slashmaster6.gumroad.com/l/vzalgb?utm_source=slashmantools&utm_medium=product-page&utm_campaign=ai-course" target="_blank" rel="noopener" class="cta-button">

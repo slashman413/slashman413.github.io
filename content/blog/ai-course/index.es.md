@@ -21,7 +21,7 @@ faq:
   - q: '¿El curso está en chino tradicional?'
     a: 'Sí: todo el curso se imparte en chino tradicional (繁體中文), algo poco común en la educación de IA de calidad e ideal para estudiantes de Taiwán y Hong Kong.'
   - q: '¿Qué obtengo por $69?'
-    a: '17 lecciones grabadas en 4 unidades, proyectos prácticos, acceso de por vida y actualizaciones a medida que evolucionan las herramientas de IA.'
+    a: '17 lecciones escritas en chino tradicional, en 4 unidades, entregadas como archivos Markdown y con ejercicios prácticos en cada lección. Pago único; no incluye video.'
 sitemap:
   priority: 0.9
   changefreq: monthly
