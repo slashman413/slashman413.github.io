@@ -267,6 +267,7 @@ The best time to move is when you notice yourself writing the third Code node, n
 
 ## Related reading
 
+- [AI workflow builder comparison](/blog/ai-workflow-builder/): 10 tools by price, self-hosting and approval steps
 - [Zapier vs n8n (2026): Cost at Scale, Latency Benchmarks & AI Workflow Builder Comparison](/blog/zapier-vs-n8n-vs-ai-workflow-builder/): reproducible 1k/10k/100k monthly task math and webhook benchmarks
 - [8 Free AI Workflow Templates (2026)](/blog/free-ai-workflow-templates/): copy-pasteable JSON & multi-agent DAG templates
 - [Interactive AI Workflow Builder Sample](/workflow-builder-sample/): inspect a validated multi-agent DAG in your browser

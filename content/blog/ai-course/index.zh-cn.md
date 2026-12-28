@@ -28,8 +28,6 @@ sitemap:
   changefreq: monthly
 ---
 
-# Traditional-Chinese AI Course Review 2026: 4 Units, 17 Lessons from Zero to Applied AI
-
 
 Most AI content in Chinese is either a 5-minute hype video or a machine-translated English course that never quite lands. The **Traditional-Chinese AI Course** was built to fill that gap: a structured, practice-first curriculum in traditional Chinese that takes a complete beginner to building real AI workflows. Here is our hands-on review of the **$69** course.
 
