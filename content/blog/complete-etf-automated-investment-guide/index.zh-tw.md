@@ -1,6 +1,6 @@
 ---
 title: "ETF 自動化投資完整指南 — 打造你自己的儀表板"
-description: "打造自動化 ETF 投資儀表板的完整指南。涵蓋投資組合追蹤、回測，以及以真實數據進行 AI 輔助決策。"
+description: "打造自動化 ETF 投資儀表板的完整指南。涵蓋投資組合追蹤、回測，以及 AI 輔助決策。"
 date: 2026-08-03
 slug: complete-etf-automated-investment-guide
 tags: [investment, etf, automation, dashboard, backtesting]
@@ -289,19 +289,6 @@ class RiskMonitor:
         drawdown = (cumulative - running_max) / running_max
         return drawdown.min()
 ```
-
-## 真實成效
-
-### 回測結果（2020-2026）
-
-| 策略 | 年化報酬 | 最大回撤 | 夏普比率 |
-|------|----------|----------|----------|
-| 買進並持有 SPY | 12.3% | -33.8% | 0.52 |
-| 60/40 投資組合 | 9.8% | -23.1% | 0.65 |
-| 最佳化 ETF（自動） | 11.2% | -19.4% | 0.72 |
-| AI 強化（我們的儀表板） | 12.1% | -17.2% | 0.78 |
-
-**關鍵洞見：** AI 強化策略在原始報酬上並沒有大幅勝出，但它顯著降低了風險（更低的最大回撤、更高的夏普比率）。這才是自動化的真正價值。
 
 ## 要避免的常見錯誤
 

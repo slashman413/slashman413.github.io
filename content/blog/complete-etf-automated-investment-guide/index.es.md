@@ -1,6 +1,6 @@
 ---
 title: "La guía completa de inversión automatizada en ETF — Construye tu propio panel"
-description: "Una guía completa para construir un panel automatizado de inversión en ETF. Cubre seguimiento de cartera, backtesting y toma de decisiones asistida por IA con datos reales."
+description: "Una guía completa para construir un panel automatizado de inversión en ETF. Cubre seguimiento de cartera, backtesting y toma de decisiones asistida por IA."
 date: 2026-08-03
 slug: complete-etf-automated-investment-guide
 tags: [investment, etf, automation, dashboard, backtesting]
@@ -289,19 +289,6 @@ class RiskMonitor:
         drawdown = (cumulative - running_max) / running_max
         return drawdown.min()
 ```
-
-## Resultados reales
-
-### Resultados del backtesting (2020-2026)
-
-| Estrategia | Rentabilidad anual | Máxima caída | Ratio de Sharpe |
-|------------|--------------------|--------------|-----------------|
-| Comprar y mantener SPY | 12.3% | -33.8% | 0.52 |
-| Cartera 60/40 | 9.8% | -23.1% | 0.65 |
-| ETF optimizado (auto) | 11.2% | -19.4% | 0.72 |
-| Mejorada con IA (nuestro panel) | 12.1% | -17.2% | 0.78 |
-
-**Idea clave:** La estrategia mejorada con IA no superó drásticamente en rentabilidad bruta, pero redujo significativamente el riesgo (menor máxima caída, mayor ratio de Sharpe). Este es el verdadero valor de la automatización.
 
 ## Errores comunes a evitar
 

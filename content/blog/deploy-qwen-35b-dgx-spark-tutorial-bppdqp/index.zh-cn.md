@@ -10,7 +10,7 @@ author: "Wayne Chang"
 tags: ["gb10", "dgx-spark", "local-llm", "qwen", "basalt", "sglang", "benchmark"]
 ---
 
-本页是摘要。安装步骤、配置文件、systemd 服务和全部 18 组数据，请看[英文完整指南](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/)。
+本页是摘要。安装步骤、配置文件、systemd 服务和全部 18 组数据，请看[英文完整指南](https://slashmantools.us/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/)。
 
 我们于 2026-12-25 在一台 DGX Spark（GB10，128 GB 统一内存）上，用同一个测试脚本测量了 Qwen4-35B-A3B 在 SGLang 和 Basalt 上的表现。两个引擎的上下文都设为 262,144 tokens，最多同时处理 5 个请求。
 
@@ -24,6 +24,6 @@ tags: ["gb10", "dgx-spark", "local-llm", "qwen", "basalt", "sglang", "benchmark"
 | 英文散文，4 个并发，首字延迟（秒） | 0.21 | 0.55 |
 
 - 18 组测试的生成速度都是 Basalt 更快，但首字延迟有 14 组是 SGLang 更低。
-- 两个引擎并不是在相同负载下测试的，模型文件和 KV cache 格式也不同。引用倍数之前，请先看英文指南中的[测试限制](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/#caveats)。
+- 两个引擎并不是在相同负载下测试的，模型文件和 KV cache 格式也不同。引用倍数之前，请先看英文指南中的[测试限制](https://slashmantools.us/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/#caveats)。
 
 原始数据和测试脚本在 [GitHub 上的部署记录（commit 777cc47）](https://github.com/slashman413/dgx-spark-field-notes/tree/777cc474d9b014c3b9384743a46ac28f34324392/qwen4-35b-a3b)。

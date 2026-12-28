@@ -5,6 +5,7 @@ description: "DGX Spark vs cloud API cost, using throughput and GPU power measur
 date: "2026-08-06T08:00:00+08:00"
 lastmod: "2026-12-28T13:19:15+08:00"
 draft: false
+hide_dgx_offer: true
 slug: "dgx-spark-vs-cloud-llm-services-analysis-bppdqp"
 author: "Wayne Chang"
 tags: ["gb10", "dgx-spark", "local-llm", "cloud-api", "cost", "qwen", "basalt", "benchmark"]
@@ -40,7 +41,7 @@ The speeds and GPU power below were measured on our own DGX Spark (GB10). All pr
 
 API prices are US dollars per million tokens, at standard rates without batch or prompt-cache discounts. Tax and shipping are left out.
 
-**Note on the hardware price:** NVIDIA's store blocks automated page loads, so we read its listing through a search index. That listing was marked out of stock. [The Register](https://www.theregister.com/a/5300622) reported the same $6,950 price in October. The index also held an [NVIDIA store category page](https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/) showing $6,499.99 for one unit. Check the live price, then put it in the formula below.
+**Note on the hardware price:** NVIDIA's store blocks automated page loads, so the $6,950 price comes from a search tool's summary of its listing, not from the page itself. The summary said that listing was for one unit and marked out of stock. [The Register](https://www.theregister.com/a/5300622) reported the same $6,950 price in October. The same summary said that an [NVIDIA store category page](https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/) listed one unit at $6,499.99 and a two-unit bundle at $6,950. We could not settle the conflict. Check the live price, then put it in the formula below.
 
 ## What we measured: speed and GPU power
 
@@ -79,7 +80,7 @@ The two speed columns are the Basalt results from our [18-case Qwen4-35B-A3B ben
 
 - **a (rows 1–7):** in the original benchmark, SGLang was handling unrelated traffic during these rows. The Basalt speeds shown here are not affected, but the Basalt-to-SGLang speedups in the recipe are not clean for these rows.
 - **b (rows 16–18):** Basalt capped thinking at 240 tokens in the original run, so these rows may not match longer reasoning.
-- **All rows:** the original run shared the box with a synthetic 39 GiB memory load. The power run did not, and it was 3% to 27% faster in total throughput. We use the slower, original speeds for the cost figures.
+- **All rows:** the original run shared the box with a synthetic 39 GiB memory load. The power run did not, and it was 3% to 27% faster in total throughput. Where break-even and generation time depend on speed, they use the slower 25 December speeds. J per token and electricity per 1M output use the 28 December power run.
 
 ### GPU power is not wall power
 

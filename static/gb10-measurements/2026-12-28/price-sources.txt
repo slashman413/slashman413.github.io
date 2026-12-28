@@ -23,6 +23,8 @@ Read directly from the vendor's page
 NOT read directly: hardware price
 - NVIDIA DGX Spark, 128 GB / 4 TB: $6,950, marked out of stock
   https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/
-  The store refused automated page loads, so this comes from a search index's copy of the listing.
+  The store refused automated page loads, so this comes from a search tool's summary of the listing,
+  not from the page itself.
   Same price reported by The Register on 2026-10-02: https://www.theregister.com/a/5300622
-  An NVIDIA store category page in the same index showed $6,499.99 for one unit. Not resolved.
+  The same summary said an NVIDIA store category page listed $6,499.99 for one unit and $6,950 for a
+  two-unit bundle. Not resolved.

@@ -1,6 +1,6 @@
 ---
 title: "The Complete Guide to ETF Automated Investment — Build Your Own Dashboard"
-description: "A comprehensive guide to building an automated ETF investment dashboard. Covers portfolio tracking, backtesting, and AI-assisted decision making with real data."
+description: "A comprehensive guide to building an automated ETF investment dashboard. Covers portfolio tracking, backtesting, and AI-assisted decision making."
 date: 2026-08-03
 slug: complete-etf-automated-investment-guide
 tags: [investment, etf, automation, dashboard, backtesting]
@@ -289,19 +289,6 @@ class RiskMonitor:
         drawdown = (cumulative - running_max) / running_max
         return drawdown.min()
 ```
-
-## Real Results
-
-### Backtesting Results (2020-2026)
-
-| Strategy | Annual Return | Max Drawdown | Sharpe Ratio |
-|----------|--------------|--------------|--------------|
-| Buy & Hold SPY | 12.3% | -33.8% | 0.52 |
-| 60/40 Portfolio | 9.8% | -23.1% | 0.65 |
-| Optimized ETF (Auto) | 11.2% | -19.4% | 0.72 |
-| AI-Enhanced (Our Dashboard) | 12.1% | -17.2% | 0.78 |
-
-**Key insight:** The AI-enhanced strategy didn't dramatically outperform in raw returns, but it significantly reduced risk (lower max drawdown, higher Sharpe ratio). This is the real value of automation.
 
 ## Common Mistakes to Avoid
 
