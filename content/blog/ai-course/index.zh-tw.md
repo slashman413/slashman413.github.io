@@ -27,7 +27,6 @@ sitemap:
 ---
 
 <div class="product-landing">
-  <h1>繁體中文 AI 實戰課程 - 4 單元 17 堂，從零到進階的 AI 應用教學</h1>
   <p class="lead">繁體中文 AI 實戰課程完整教學，涵蓋 4 大單元 17 堂課，從 AI 基礎概念到進階應用實作。適合完全零基礎的學習者，教你掌握 ChatGPT、Claude 等 AI 工具。</p>
   
   <div class="product-card">

@@ -62,7 +62,7 @@ That's a bigger commitment with its own guardrails. Most solo operators never ne
 
 ## Picking Your Tools
 
-You don't need anything exotic. A free-tier automation platform (like Make or Zapier) for triggers and delivery, plus a general AI model (like OpenAI or Anthropic) for the transform step, covers all six automations above. Choose the automation platform that already connects to the apps you use, and don't over-invest in tooling before you've shipped your first working automation. 
+You don't need anything exotic. A free-tier automation platform (like Make or Zapier) for triggers and delivery, plus a general AI model (like OpenAI or Anthropic) for the transform step, covers all six automations above. Choose the automation platform that already connects to the apps you use, and don't over-invest in tooling before you've shipped your first working automation. If you want to compare options, see our [AI workflow builder comparison](/blog/ai-workflow-builder/).
 
 ## Takeaways
 
