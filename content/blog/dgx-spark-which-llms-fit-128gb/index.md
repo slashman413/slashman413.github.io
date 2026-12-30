@@ -6,6 +6,7 @@ date: "2026-12-23T21:00:00+08:00"
 lastmod: "2026-12-28T13:18:18+08:00"
 draft: false
 slug: "dgx-spark-which-llms-fit-128gb"
+hide_dgx_offer: true
 author: "Wayne Chang"
 tags: ["gb10", "dgx-spark", "local-llm", "llama.cpp", "sglang", "quantization", "benchmark"]
 keywords: ["which llms fit dgx spark 128gb", "dgx spark model fit", "best local llm dgx spark 128gb", "dgx spark llama.cpp benchmark", "gb10 tokens per second", "dgx spark 70b", "dgx spark gpt-oss-120b"]
@@ -23,6 +24,14 @@ faq:
   - q: "Can a DGX Spark run gpt-oss-120b?"
     a: "Yes. gpt-oss-120b MXFP4 (59.02 GiB file) loaded in 60.7 to 63.2 s and peaked at 61,177 MiB, or 61,339 MiB when serving a 32,768-token context. Prefill was 591.34 tokens/s. Generation was 29.15 ± 8.33 tokens/s over 3 repetitions, a spread too wide to call a settled number. Even with that spread, this mixture-of-experts model generated far faster than the dense Llama 3.3 70B on the same box: means of 29.15 against 4.55 tokens/s."
 ---
+
+<div id="dgx-offer" data-cta="dgx-fit-atf-cta" style="margin:18px 0 24px;padding:18px 20px;background:rgba(74,222,128,.08);border:2px solid rgba(74,222,128,.5);border-radius:12px">
+  <p style="font-size:16px;font-weight:800;color:#f0f0f8;margin:0 0 12px;line-height:1.45">Skip the 128 GB OOM guesswork: get tested GB10 model-fit configs, memory budget worksheet &amp; 9 OOM playbooks — <span style="color:#4ade80">$47</span> <span style="color:var(--muted);font-weight:600;text-decoration:line-through">$79</span> with code <code style="background:rgba(74,222,128,.16);color:#bbf7d0;padding:2px 6px;border-radius:5px">NEWYEAR40</code>.</p>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+    <a href="https://slashmaster6.gumroad.com/l/bppdqp/NEWYEAR40?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=dgx-spark-which-llms-fit-128gb-atf" target="_blank" rel="noopener" data-track="dgx-spark-which-llms-fit-128gb-atf" style="display:inline-block;padding:11px 22px;background:#4ade80;color:#06140b;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">Get the GB10 Fit &amp; Deployment Kit ($47) →</a>
+    <span style="font-size:12.5px;color:var(--muted)">Code NEWYEAR40 auto-applied · Ends Jan 3, 23:59 UTC · 30-day refund</span>
+  </div>
+</div>
 
 **Short answer:** All seven configurations we loaded on our DGX Spark fit. Four llama.cpp models from 4B to 20B (Qwen3-4B Q4_K_M, Qwen3-8B Q4_K_M and Q8_0, gpt-oss-20b MXFP4) loaded and ran **beside** our resident Qwen3.8-27B NVFP4 production model, which itself serves a 131,072-token context on SGLang. Two larger models also fit with the production model paused: Llama 3.3 70B Q4_K_M (39.59 GiB file, peak 46,221 MiB on GPU) and gpt-oss-120b MXFP4 (59.02 GiB file, peak 61,177 MiB). The fastest small model was the mixture-of-experts gpt-oss-20b at 71.4 tokens/s; the 120b MoE prefilled at 591.34 tokens/s and generated at 29.15 ± 8.33 tokens/s (a noisy result, see below), while the dense 70B prefilled at 286.33 tokens/s but generated at only 4.55 tokens/s. Every number below comes from one DGX Spark on 2026-12-23. Raw logs are linked at the bottom of the page. Anything we did not measure still says **not tested**.
 
