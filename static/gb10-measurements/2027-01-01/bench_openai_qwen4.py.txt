@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Stream chat completions from an OpenAI-compatible server and report
+prompt tokens, TTFT, prefill tok/s (prompt_tokens/TTFT), decode tok/s.
+Adapted directly from 2026-12-25/bench_openai.py.txt with Qwen4 thinking-off
+support and structured JSONL output.
+Usage: bench_openai_qwen4.py URL MODEL TARGET_WORDS RUNS MAX_TOKENS OUT_JSONL LABEL
+"""
+import json, os, sys, time, random, statistics, urllib.request
+
+url, model, words, runs, max_tokens, out_jsonl, label = (
+    sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]),
+    int(sys.argv[5]), sys.argv[6], sys.argv[7]
+)
+vocab = (
+    "memory bandwidth unified pool kernel cache tensor weight decode prefill server "
+    "container systemd budget context window quantization expert router token batch"
+).split()
+
+rows = []
+for r in range(runs):
+    rnd = random.Random(time.time_ns())
+    filler = " ".join(rnd.choice(vocab) for _ in range(words))
+    prompt = (
+        f"[run-nonce {time.time_ns()}] Here is a long log of words: {filler}\n\n"
+        "Ignore the log above. Write a detailed 300-word explanation of why memory bandwidth "
+        "limits LLM decode speed on a unified-memory machine."
+    )
+    body = json.dumps({
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": max_tokens,
+        "temperature": 0,
+        "ignore_eos": True,
+        "stream": True,
+        "stream_options": {"include_usage": True},
+        "chat_template_kwargs": {"enable_thinking": False},
+        "reasoning_effort": "none",
+    }).encode()
+    req = urllib.request.Request(
+        f"{url}/v1/chat/completions", data=body,
+        headers={"Content-Type": "application/json"}
+    )
+    t0 = time.perf_counter()
+    tf = tl = None
+    usage = None
+    chunks = 0
+    with urllib.request.urlopen(req, timeout=600) as resp:
+        for raw in resp:
+            line = raw.decode("utf-8", "replace").strip()
+            if not line.startswith("data:"):
+                continue
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            j = json.loads(data)
+            if j.get("usage"):
+                usage = j["usage"]
+            for ch in j.get("choices", []):
+                d = ch.get("delta", {})
+                if d.get("content") or d.get("reasoning") or d.get("reasoning_content"):
+                    now = time.perf_counter()
+                    if tf is None:
+                        tf = now
+                    tl = now
+                    chunks += 1
+    if tf is None or tl is None or usage is None:
+        raise SystemExit(f"Incomplete stream on run {r}: tf={tf} tl={tl} usage={usage}")
+    pt = int(usage["prompt_tokens"])
+    ct = int(usage["completion_tokens"])
+    ttft_s = tf - t0
+    gen_s = max(tl - tf, 1e-9)
+    prefill_tps = pt / ttft_s
+    decode_tps = (ct - 1) / gen_s if ct > 1 else ct / gen_s
+    row = {
+        "label": label,
+        "run": r + 1,
+        "prompt_tokens": pt,
+        "completion_tokens": ct,
+        "ttft_ms": round(ttft_s * 1000.0, 2),
+        "prefill_tok_s": round(prefill_tps, 2),
+        "decode_tok_s": round(decode_tps, 2),
+        "wall_s": round(tl - t0, 3),
+    }
+    rows.append(row)
+    with open(out_jsonl, "a") as f:
+        f.write(json.dumps(row) + "\n")
+    print(f"[{label} run {r+1}/{runs}] prompt_tok={pt} out_tok={ct} ttft={row['ttft_ms']}ms prefill={row['prefill_tok_s']} tok/s decode={row['decode_tok_s']} tok/s wall={row['wall_s']}s", flush=True)
+
+print(
+    f"MEDIAN [{label}]: prompt_tok={int(statistics.median(x['prompt_tokens'] for x in rows))} "
+    f"ttft={statistics.median(x['ttft_ms'] for x in rows):.2f}ms "
+    f"prefill={statistics.median(x['prefill_tok_s'] for x in rows):.2f} tok/s "
+    f"decode={statistics.median(x['decode_tok_s'] for x in rows):.2f} tok/s",
+    flush=True,
+)

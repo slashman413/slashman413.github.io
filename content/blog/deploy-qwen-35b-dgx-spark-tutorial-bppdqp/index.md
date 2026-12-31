@@ -1,24 +1,26 @@
 ---
-title: "Deploy Qwen4-35B-A3B on a DGX Spark (GB10): SGLang vs Basalt, Measured"
-seo_title: "Qwen4-35B-A3B on DGX Spark: SGLang vs Basalt, Measured"
-description: "Run Qwen4-35B-A3B on one DGX Spark (GB10): Basalt install, config and systemd unit, plus 18 measured SGLang vs Basalt cases with tok/s and TTFT."
+title: "Qwen4-35B-A3B on DGX Spark (GB10): vLLM, SGLang & Basalt Setup and Benchmarks"
+seo_title: "Qwen4-35B-A3B on DGX Spark (GB10): vLLM, SGLang & Basalt Measured"
+description: "Run Qwen4-35B-A3B on one DGX Spark (GB10): measured vLLM AWQ 4-bit (1–16 users, prefill & memory), plus Basalt install, systemd unit, and 18 SGLang vs Basalt cases."
 date: "2026-08-05T08:00:00+08:00"
-lastmod: "2027-01-01T00:05:00+08:00"
+lastmod: "2027-01-01T01:58:00+08:00"
 draft: false
 slug: "deploy-qwen-35b-dgx-spark-tutorial-bppdqp"
 author: "Wayne Chang"
-tags: ["gb10", "dgx-spark", "local-llm", "qwen", "basalt", "sglang", "systemd", "benchmark"]
-keywords: ["qwen4-35b-a3b dgx spark", "qwen 35b dgx spark", "basalt dgx spark", "sglang vs basalt", "gb10 qwen4", "dgx spark tokens per second"]
+tags: ["gb10", "dgx-spark", "local-llm", "qwen", "vllm", "basalt", "sglang", "systemd", "benchmark"]
+keywords: ["qwen4-35b-a3b dgx spark", "qwen 35b dgx spark", "qwen4-35b-a3b vllm dgx spark", "basalt dgx spark", "sglang vs basalt", "gb10 qwen4", "dgx spark tokens per second"]
 faq:
   - q: "How fast is Qwen4-35B-A3B on one DGX Spark?"
-    a: "With Basalt v0.11.0 and thinking off, a single request decoded at 167.8 tok/s on a code prompt, 81.1 tok/s on English prose and 65.3 tok/s on Traditional Chinese. With five concurrent requests, aggregate throughput was 305.8, 202.5 and 177.6 tok/s. Each figure is the median of 3 repetitions on one GB10, measured on 2026-12-25."
+    a: "With Basalt v0.11.0 (NVFP4) and thinking off, a single request decoded at 167.8 tok/s on code, 81.1 tok/s on English prose and 65.3 tok/s on Traditional Chinese (up to 305.8 tok/s aggregate at 5 concurrent requests). With vLLM nightly (0.36.0rc1.dev1215, AWQ 4-bit W4A16, FP8 KV cache, no MTP), single-stream decoded 38.67–40.18 tok/s with 3,779–4,573 tok/s prefill, and scaled to 108.54 tok/s at 4 requests and 228.15 output tok/s at 16 concurrent requests."
+  - q: "Does Qwen4-35B-A3B run on vLLM on a DGX Spark?"
+    a: "Yes, using vllm/vllm-openai:nightly (vLLM 0.36.0rc1.dev1215+gc314ea5e6, transformers 5.27.1). NVIDIA's NGC nvcr.io/nvidia/vllm:26.12-py3 image fails on qwen4_moe. Serving Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16 with --language-model-only, --kv-cache-dtype fp8, and --engram-config '{\"disk_offload\":true}' peaked at 52,264 MiB GPU memory and reached 228.15 output tok/s at 16 concurrent requests."
   - q: "Is Basalt faster than SGLang on a DGX Spark?"
     a: "In our test, yes for decode speed: Basalt was faster in all 18 cases. In the eight thinking-off cases where SGLang had no overlapping traffic, Basalt was 1.79× to 2.06× faster per request. SGLang had the lower time to first token in 14 of the 18 cases. The two engines were not tested under matched load, and they used different model files and KV cache types."
   - q: "How much context can Qwen4-35B-A3B use on a DGX Spark?"
     a: "Both engines were configured for 262,144 tokens of context and up to five concurrent requests. Both recalled a planted string from a 209,052-token prompt."
 ---
 
-**Short answer:** Qwen4-35B-A3B runs on one DGX Spark (GB10, 128 GB unified memory) with a 262,144-token context and up to five concurrent requests. We measured the same 18 cases on two engines. **Basalt decoded faster than SGLang in all 18.** In the eight thinking-off cases where SGLang had the box's LLM traffic to itself (rows 8–15), Basalt was **1.79× to 2.06×** faster per request. SGLang returned the first token sooner in 14 of the 18 cases.
+**Short answer:** Qwen4-35B-A3B runs on one DGX Spark (GB10, 128 GB unified memory) on **Basalt**, **SGLang**, and **vLLM**. For single-user and 1–5 stream decode speed, **Basalt v0.11.0 (NVFP4)** led in all 18 cases (**65.3–167.8 tok/s** single-stream, **177.6–305.8 tok/s** at 5 streams, 1.79×–2.06× faster than SGLang on the clean thinking-off rows 8–15). For high-concurrency OpenAI serving in Docker, **vLLM nightly (`0.36.0rc1.dev1215`, AWQ 4-bit W4A16, no MTP)** decoded **38.67–40.18 tok/s** single-stream (**3,779–4,573 tok/s** prefill) and scaled cleanly to **108.54 tok/s** at 4 users and **228.15 output tok/s** at 16 concurrent users while peaking at **52,264 MiB**.
 
 The two engines were **not tested under matched load**, so read [the caveats](#caveats) before you quote a ratio.
 
@@ -34,7 +36,9 @@ Below are the Basalt install, the config and systemd unit we run, and the full t
 | Basalt model file | `Qwen4-35B-A3B-NVFP4.basalt` from [`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt) |
 | SGLang | `0.5.24.dev1+gcd1dc28` container, `BF16` KV cache |
 | SGLang model files | `RadixArk/Qwen4-35B-A3B-NVFP4` plus the `RadixArk/Qwen4-35B-A3B-Dflash2` draft model |
-| Benchmark date | 2026-12-25, both engines |
+| vLLM | `vllm/vllm-openai:nightly` (`vLLM 0.36.0rc1.dev1215+gc314ea5e6`, `torch 2.14.0+cu132`, `CUDA 13.2`, `transformers 5.27.1`), FP8 KV cache, no MTP |
+| vLLM model file | [`Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16`](https://huggingface.co/Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16) (35.31 GiB, AWQ 4-bit W4A16 `group_size=32`, disk-offloaded PLE table) |
+| Benchmark dates | 2026-12-25 (Basalt & SGLang), 2027-01-01 (vLLM; driver 580.196.11, kernel 7.0.0-1028-nvidia) |
 
 ## Step 1: Install Basalt v0.11.0
 
@@ -208,11 +212,49 @@ This table is copied unchanged from the recipe, where a script generates it from
 
 The pinned recipe explains SGLang's lower speed more confidently than the logs support. The [current version of the recipe](https://github.com/slashman413/dgx-spark-field-notes/tree/main/qwen4-35b-a3b) corrects that. The table is the same in both.
 
+## vLLM on DGX Spark for Qwen4-35B-A3B: Docker setup and measured tok/s {#vllm-qwen4-35b}
+
+On **2027-01-01** we ran Qwen4-35B-A3B on the same GB10 with vLLM using the same single-stream and `vllm bench serve` harness as our [vLLM on DGX Spark guide](/blog/vllm-dgx-spark-gb10/).
+
+**Two blockers to avoid first:**
+- **Do not use NGC `nvcr.io/nvidia/vllm:26.12-py3`:** its `vLLM 0.35.0+5f81e324.dev` / `transformers 5.25.1` fails immediately on `qwen4_moe` (`The checkpoint you are trying to load has model type 'qwen4_moe' but Transformers does not recognize this architecture`; [failure log](/gb10-measurements/2027-01-01/attempt1-ngc-26.12-unsupported-arch.log.txt)).
+- **Add `--language-model-only` on R580 drivers** (the Qwen4 vision encoder needs R595+ / CUDA 13.2) and `--engram-config '{"disk_offload":true}'` to stream the PLE n-gram table from NVMe so the engine fits beside other processes. Full BF16 (`Qwen/Qwen4-35B-A3B`, 105.84 GiB) will not fit alongside resident services (~53 GiB free on our box).
+
+```bash
+docker run -d --name vllm-bench --gpus all --shm-size=8g \
+  -p 127.0.0.1:8010:8000 \
+  -v ~/models/vllm-bench:/models \
+  vllm/vllm-openai:nightly \
+  /models/Qwen4-35B-A3B-AWQ-W4A16 \
+    --served-model-name qwen4-35b-a3b \
+    --trust-remote-code \
+    --language-model-only \
+    --disable-flashinfer-autotune \
+    --gpu-memory-utilization 0.33 \
+    --max-model-len 16384 \
+    --max-num-seqs 16 \
+    --engram-config '{"disk_offload":true}' \
+    --kv-cache-dtype fp8 \
+    --host 0.0.0.0 --port 8000
+```
+
+Startup took **167.59 s** (`docker run` → `/health` 200; weights took 22.34 GiB in 33.6 s, FP8 KV cache got 26.92 GiB = 981,479 tokens). `VLLM::EngineCore` peaked at **52,264 MiB** per `nvidia-smi` (0.5 s sampling; host `MemAvailable` low of 9.97 GiB while Basalt and idle ComfyUI stayed resident).
+
+| Workload (vLLM nightly, AWQ 4-bit, thinking off, no MTP) | Conc (reqs) | Prompt / Out tok | Decode (tok/s) | Prefill (tok/s) | Aggregate out (tok/s) | Median TTFT (ms) | P99 TTFT (ms) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Single-stream short (`bench_openai_qwen4.py`) | 1 (3) | 845 / 256 | **38.67** | **3,779.41** | — | **223.58** | 321.13 |
+| Single-stream long (`bench_openai_qwen4.py`) | 1 (3) | 6,410 / 256 | **40.18** | **4,572.84** | — | **1,401.32** | 1,462.19 |
+| `vllm bench serve` random (1k in / 256 out) | 1 (8) | 1,024 / 256 | 40.27 | — | **38.72** | **264.02** | 322.93 |
+| `vllm bench serve` random (1k in / 256 out) | 4 (16) | 1,024 / 256 | 29.37 | — | **108.54** | **718.37** | 952.17 |
+| `vllm bench serve` random (1k in / 256 out) | 16 (64) | 1,024 / 256 | 15.44 | — | **228.15** | **1,369.38** | 3,818.66 |
+
+Note that vLLM ran without MTP speculative decoding (unlike Basalt and SGLang's DFlash2 draft model) and used different prompts (1k/6.4k synthetic filler and `vllm bench serve` random 1024/256), so compare trends rather than exact 1:1 ratios. Full raw data: [results.csv](/gb10-measurements/2027-01-01/results.csv) · [run.log.txt](/gb10-measurements/2027-01-01/run.log.txt) · [server-full.log.txt](/gb10-measurements/2027-01-01/server-full.log.txt) · [mem-samples.txt](/gb10-measurements/2027-01-01/mem-samples.txt.txt) · [c=1](/gb10-measurements/2027-01-01/vllm-bench-serve-c1.json) · [c=4](/gb10-measurements/2027-01-01/vllm-bench-serve-c4.json) · [c=16](/gb10-measurements/2027-01-01/vllm-bench-serve-c16.json).
+
 ## Which one to pick
 
-- **Pick Basalt** if decode speed matters most, for one user or a few agents. It led in every row, including the rows without overlapping traffic.
-- **Pick SGLang** if you need the `RadixArk` checkpoint with a `BF16` KV cache, a container, or SGLang-only features. Measure it on your own prompts first.
-- **Look at vLLM** if you serve a small model to several clients. We have not run Qwen4-35B-A3B on it, but [vLLM on this GB10](/blog/vllm-dgx-spark-gb10/) reached 386.5 tok/s in total at 8 requests with Qwen3-4B AWQ.
+- **Pick Basalt** if decode speed matters most, for one user or up to 5 concurrent agents. It led SGLang in every row (65.3–167.8 tok/s single-stream, up to 305.8 tok/s aggregate at 5 streams).
+- **Pick vLLM** if you want a standard OpenAI-compatible Docker server scaling past 5 streams (16 concurrent users hit **228.15 output tok/s** with 981k tokens of FP8 KV cache headroom) or need `compressed-tensors` AWQ weights on a shared GB10. See [vLLM on DGX Spark (GB10)](/blog/vllm-dgx-spark-gb10/) for full Qwen3-4B and Qwen4-35B-A3B vLLM tuning.
+- **Pick SGLang** if you need the `RadixArk` NVFP4 + DFlash2 draft checkpoint with a `BF16` KV cache or SGLang-only features. Measure it on your own prompts first.
 
 Hosted Qwen4-35B-A3B is cheap, so running it yourself may not save money. Our [DGX Spark vs cloud API cost comparison](/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) has the break-even figures.
 

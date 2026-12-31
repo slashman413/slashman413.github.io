@@ -1,14 +1,14 @@
 ---
-title: "vLLM on DGX Spark (GB10): Docker Command, Memory Use and Measured tok/s"
-seo_title: "vLLM on DGX Spark (GB10): Docker Command, Memory and tok/s"
-description: "vLLM on DGX Spark, measured: the NGC 26.12 Docker command for Qwen3-4B in BF16 and AWQ 4-bit on GB10, memory use in GiB, and tok/s at 1-16 users."
+title: "vLLM on DGX Spark (GB10): Docker Setup, Qwen3-4B & Qwen4-35B-A3B Benchmarks"
+seo_title: "vLLM on DGX Spark (GB10): Docker Setup & Qwen 35B / 4B tok/s"
+description: "vLLM on DGX Spark (GB10), measured: working Docker commands, unified-memory sizing, and tok/s at 1–16 users for Qwen3-4B (BF16, AWQ) and Qwen4-35B-A3B (AWQ 4-bit)."
 date: "2026-12-25T21:00:00+08:00"
-lastmod: "2027-01-01T00:05:00+08:00"
+lastmod: "2027-01-01T01:58:00+08:00"
 draft: false
 slug: "vllm-dgx-spark-gb10"
 author: "Wayne Chang"
-tags: ["vllm", "gb10", "dgx-spark", "local-llm", "docker", "benchmark"]
-keywords: ["dgx spark vllm", "vllm dgx spark", "gb10 vllm", "spark vllm docker", "vllm on dgx spark", "dgx spark vllm playbook", "vllm gpu-memory-utilization unified memory", "vllm awq dgx spark", "qwen3-4b-awq vllm"]
+tags: ["vllm", "gb10", "dgx-spark", "local-llm", "docker", "benchmark", "qwen"]
+keywords: ["dgx spark vllm", "vllm dgx spark", "gb10 vllm", "spark vllm docker", "vllm on dgx spark", "dgx spark vllm playbook", "vllm gpu-memory-utilization unified memory", "vllm awq dgx spark", "qwen3-4b-awq vllm", "qwen4-35b-a3b vllm dgx spark"]
 faq:
   - q: "Does vLLM run on a DGX Spark?"
     a: "Yes. On our GB10 (DGX OS 7.4, driver 580.173.02), NVIDIA's NGC container nvcr.io/nvidia/vllm:26.12-py3 (arm64) ran Qwen3-4B with no source build and no patches. Inside the container it reports vLLM 0.35.0+5f81e324.dev, torch 2.16.0a0 (nv26.12), CUDA 13.5 and compute capability (12, 1), which is sm_121. We measured it on 2026-12-25."
@@ -21,12 +21,14 @@ faq:
   - q: "Does vLLM run AWQ 4-bit models on a DGX Spark?"
     a: "Yes. The same NGC 26.12 container ran Qwen/Qwen3-4B-AWQ with no extra flags on our GB10. In the 2026-12-27 test (512 tokens in, 256 out, median of five runs) it decoded 66.4 tok/s for one user, against 21.4 for BF16, and produced 386.5 tok/s in total at 8 simultaneous requests, against 181.4. The weights took 2.5 GiB of memory. We did not compare answer quality."
   - q: "Is vLLM faster than llama.cpp on a DGX Spark?"
-    a: "For one user on a small model, not in our runs. llama.cpp generated 57.8 tokens/s on Qwen3-4B Q4_K_M, against 21.1 for vLLM on Qwen3-4B BF16. That gap is mostly the weights (2.32 GiB Q4 against 7.49 GiB BF16 read per token), not the engine. vLLM's advantage is concurrency: 16 concurrent requests reached 260.22 output tokens/s on the same box."
+    a: "It depends on quantization and concurrency. In our matched 2026-12-27 same-harness test on Qwen3-4B (512 in, 256 out, median of five runs), at 4-bit precision vLLM AWQ slightly edged out llama.cpp Q4_K_M for one user (66.4 vs 65.9 tok/s) and led at 4 requests (232.2 vs 222.6 tok/s) and 8 requests (386.5 vs 342.8 tok/s, +13%). At matched BF16 precision, llama.cpp was faster for one user (28.2 vs 21.4 tok/s), while vLLM pulled ahead at 4 requests (97.8 vs 93.7 tok/s) and 8 requests (181.4 vs 164.5 tok/s, +10%)."
+  - q: "Does vLLM run Qwen4-35B-A3B on a DGX Spark?"
+    a: "Yes, with vllm/vllm-openai:nightly (vLLM 0.36.0rc1.dev1215+gc314ea5e6, transformers 5.27.1), not NGC 26.12-py3 (which rejects qwen4_moe). Serving Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16 (4-bit AWQ, FP8 KV cache, disk-offloaded PLE table, --language-model-only) on our GB10 decoded 38.67–40.18 tok/s single-stream and scaled to 228.15 aggregate output tok/s at 16 concurrent requests, peaking at 52,264 MiB GPU memory."
   - q: "How long does vLLM take to start on a DGX Spark?"
     a: "From docker run to /health returning 200 took 166.9 s for Qwen3-4B. Loading the 7.49 GiB of weights took only 2.91 s. Most of the startup went into torch.compile (9.40 s) and CUDA graph capture (38 s and then 76 s). The engine's own init line reported 135.95 s."
 ---
 
-**Short answer:** vLLM runs on a DGX Spark without a source build. We used NVIDIA's NGC container `nvcr.io/nvidia/vllm:26.12-py3`. On our GB10 it ran Qwen3-4B (BF16) and reported compute capability **(12, 1)**, which is sm_121. With `--gpu-memory-utilization 0.25` vLLM took **30.41 GiB** of the 121.63 GiB pool, and **21.27 GiB** of that went to the KV cache (154,880 tokens). It started in **166.9 s**. One user got a median **21.1 tok/s** of generation. At 16 concurrent requests the same server produced **260.22 output tok/s**. In a second test, a 4-bit AWQ checkpoint ran **3.1× faster for one user** than BF16; the [AWQ quick run](#awq-4-bit) has the command. Every number comes from one GB10: the BF16 figures from 2026-12-25 and the AWQ comparison from 2026-12-27. The raw logs are linked at the bottom.
+**Short answer:** vLLM runs on a DGX Spark without a source build. On our GB10, NVIDIA's NGC container `nvcr.io/nvidia/vllm:26.12-py3` (sm_121) ran `Qwen3-4B` in BF16 (**21.1 tok/s** for 1 user, **260.22 tok/s** at 16 users) and AWQ 4-bit (**66.4 tok/s** for 1 user, **386.5 tok/s** at 8 users). For a production-size 35B MoE model, **`Qwen4-35B-A3B` requires `vllm/vllm-openai:nightly`** (NGC `26.12-py3` rejects `qwen4_moe`): serving the 4-bit AWQ checkpoint (`Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16`) with FP8 KV cache and disk-offloaded PLE embeddings decoded **38.67–40.18 tok/s** single-stream (**3,779–4,573 tok/s** prefill) and reached **228.15 output tok/s** at 16 concurrent requests while peaking at **52,264 MiB** beside our resident services. Every number comes from one GB10 (2026-12-25, 2026-12-27, and 2027-01-01). The raw CSVs and logs are linked at the bottom.
 
 Most "vLLM on DGX Spark" pages hand you a command from a nightly tag or a 2025 forum build, and stop when the server starts. On a unified-memory box the questions come after that. How much of the pool does `--gpu-memory-utilization` actually take? Does vLLM start beside the other things already running? How fast is it for one user, and for several? This page measures those answers on a working server rather than on an empty lab box.
 
@@ -197,6 +199,59 @@ This is **not** an engine-against-engine race, because the checkpoints differ. D
 
 On a GB10, loading the weights is the fast part. Compilation and graph capture take most of the startup. Set your systemd `TimeoutStartSec` and client retry budget above about 3 minutes for a small model, and above that for larger ones. [Plan model load time](/blog/plan-model-load-time/) covers the rest. Our compile cache stayed inside the container, so we did not measure a warm restart.
 
+## Qwen4-35B-A3B on vLLM (GB10): Docker command, memory and measured tok/s {#qwen4-35b-a3b}
+
+Measured on **2027-01-01** on the same GB10 (Ubuntu 24.04, kernel `7.0.0-1028-nvidia`, driver `580.196.11`, CUDA 13.0 host, `52.9 GiB` host `MemAvailable` before start beside our resident 24,979 MiB production server and 17,081 MiB idle ComfyUI).
+
+### Why NGC `26.12-py3` and BF16 did not load
+
+- **NGC `nvcr.io/nvidia/vllm:26.12-py3` failed immediately:** it ships `vLLM 0.35.0+5f81e324.dev` and `transformers 5.25.1`, which do not recognize `qwen4_moe`. Exact error logged in [attempt1-ngc-26.12-unsupported-arch.log.txt](/gb10-measurements/2027-01-01/attempt1-ngc-26.12-unsupported-arch.log.txt): `Value error, The checkpoint you are trying to load has model type 'qwen4_moe' but Transformers does not recognize this architecture.`
+- **BF16 (`Qwen/Qwen4-35B-A3B`, 105.84 GiB safetensors)** exceeds the ~53 GiB available on this shared GB10 (and leaves minimal KV headroom even on an empty 121 GiB Spark).
+- **What worked:** `vllm/vllm-openai:nightly` (`arm64`, digest `sha256:4d78546766722235b0869b5e0132bd6e9a8dc5f2ee4469e7af2857a392fa5b20`, reporting **vLLM `0.36.0rc1.dev1215+gc314ea5e6`**, `torch 2.14.0+cu132`, `CUDA 13.2`, `transformers 5.27.1`, compute capability `(12, 1)`), serving the 4-bit AWQ checkpoint [`Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16`](https://huggingface.co/Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16) (35.31 GiB total safetensors; INT4 `W4A16` group size 32 `compressed-tensors` on routed experts, BF16 attention/DeltaNet/routers, NVFP4 PLE n-gram table streamed via `--engram-config '{"disk_offload":true}'`). We passed `--language-model-only` because the vision encoder requires driver R595+ (CUDA 13.2).
+
+```bash
+HF_HUB_DISABLE_XET=1 hf download Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16 \
+  --local-dir ~/models/vllm-bench/Qwen4-35B-A3B-AWQ-W4A16
+
+docker run -d --name vllm-bench --gpus all --shm-size=8g \
+  -p 127.0.0.1:8010:8000 \
+  -v ~/models/vllm-bench:/models \
+  vllm/vllm-openai:nightly \
+  /models/Qwen4-35B-A3B-AWQ-W4A16 \
+    --served-model-name qwen4-35b-a3b \
+    --trust-remote-code \
+    --language-model-only \
+    --disable-flashinfer-autotune \
+    --gpu-memory-utilization 0.33 \
+    --max-model-len 16384 \
+    --max-num-seqs 16 \
+    --engram-config '{"disk_offload":true}' \
+    --kv-cache-dtype fp8 \
+    --host 0.0.0.0 --port 8000
+```
+
+### Startup and memory (`--gpu-memory-utilization 0.33`)
+
+- **`docker run` → `/health` 200:** **167.59 s** (worker startup 138.9 s: 33.6 s model load taking 22.34 GiB, 9.0 s JIT/Triton warmup, 2.9 s CUDA graphs).
+- **KV cache:** **26.92 GiB** FP8 KV cache = **981,479 tokens** (59.9× max concurrency at 16,384 tokens/request).
+- **Peak GPU memory (`VLLM::EngineCore` via 0.5 s `nvidia-smi`):** **52,264 MiB** (51,230 MiB right after load); host `MemAvailable` dropped from 52.9 GiB to a **9.97 GiB** low while the resident production server and ComfyUI stayed loaded.
+
+### Measured speed (same harness as Qwen3-4B)
+
+Single-stream tests used streaming `/v1/chat/completions` (3 runs each, 256 output tokens, `temperature: 0`, `ignore_eos: true`, thinking disabled, unique nonce per run). Concurrency tests used `vllm bench serve` inside the container (random prompts, 1,024 tokens in / 256 out, `--ignore-eos`, `--save-result`).
+
+| Test | Concurrency (requests) | Prompt / Out tokens | Single-stream decode (tok/s) | Prefill (tok/s) | Aggregate output (tok/s) | Total in+out (tok/s) | Median TTFT (ms) | Mean / P99 TTFT (ms) | Mean TPOT (ms) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Single-stream (~1k) | 1 (3 runs) | 845 / 256 | **38.67** | **3,779.41** | — | — | **223.58** | 250.38 / 321.13 | — |
+| Single-stream (~6.4k) | 1 (3 runs) | 6,410 / 256 | **40.18** | **4,572.84** | — | — | **1,401.32** | 1,411.45 / 1,462.19 | — |
+| `vllm bench serve` c=1 | 1 (8 reqs) | 1,024 / 256 | 40.27 *(1/med TPOT)* | — | **38.72** | 193.58 | **264.02** | 273.56 / 322.93 | 24.86 |
+| `vllm bench serve` c=4 | 4 (16 reqs) | 1,024 / 256 | 29.37 *(per-req)* | — | **108.54** | 542.71 | **718.37** | 710.03 / 952.17 | 34.17 |
+| `vllm bench serve` c=16 | 16 (64 reqs) | 1,024 / 256 | 15.44 *(per-req)* | — | **228.15** | 1,140.76 | **1,369.38** | 1,592.25 / 3,818.66 | 64.00 |
+
+- **Aggregate throughput scaled 5.9× from 1 to 16 concurrent users** (`38.72` → `108.54` → `228.15` output tok/s), with each of the 16 users still getting ~15.4 tok/s and peak KV cache utilization at just 7.6%.
+- **Long prompts stayed fast:** at 6,410 input tokens, prefill averaged **4,573 tok/s** (1.40 s TTFT) with no decode drop (`40.18 tok/s`).
+- For how this vLLM run compares with Basalt and SGLang on the same GB10, see our [Qwen4-35B-A3B on DGX Spark guide (vLLM, SGLang & Basalt)](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/). Raw CSV and logs: [results.csv](/gb10-measurements/2027-01-01/results.csv).
+
 ## Not tested (yet)
 
 - **FP8 or NVFP4 checkpoints on vLLM.** Not measured yet. This page covers BF16 and [AWQ 4-bit](#awq-4-bit).
@@ -245,6 +300,13 @@ AWQ and BF16 comparison, 2026-12-27:
 
 - [results.csv](/gb10-measurements/2026-12-27/results.csv) · [vllm-AWQ run log](/gb10-measurements/2026-12-27/vllm-AWQ.log.txt) · [vllm-AWQ server log](/gb10-measurements/2026-12-27/vllm-AWQ.server.log.txt) · [vllm-AWQ memory samples](/gb10-measurements/2026-12-27/vllm-AWQ.mem.csv) · [vllm-BF16 run log](/gb10-measurements/2026-12-27/vllm-BF16.log.txt)
 - Scripts: [run_one.sh](/gb10-measurements/2026-12-27/run_one.sh.txt) · [bench_client.py](/gb10-measurements/2026-12-27/bench_client.py.txt)
+
+Qwen4-35B-A3B AWQ 4-bit on `vllm/vllm-openai:nightly`, 2027-01-01:
+
+- Summary CSV & single-stream JSONL: [results.csv](/gb10-measurements/2027-01-01/results.csv) · [single-stream.jsonl](/gb10-measurements/2027-01-01/single-stream.jsonl)
+- Full logs & memory samples: [run.log.txt](/gb10-measurements/2027-01-01/run.log.txt) · [server-full.log.txt](/gb10-measurements/2027-01-01/server-full.log.txt) · [mem-samples.txt](/gb10-measurements/2027-01-01/mem-samples.txt.txt) · [NGC 26.12 failure log](/gb10-measurements/2027-01-01/attempt1-ngc-26.12-unsupported-arch.log.txt)
+- `vllm bench serve` results: [c=1](/gb10-measurements/2027-01-01/vllm-bench-serve-c1.json) · [c=4](/gb10-measurements/2027-01-01/vllm-bench-serve-c4.json) · [c=16](/gb10-measurements/2027-01-01/vllm-bench-serve-c16.json)
+- Scripts: [run_qwen35b_vllm_bench.sh](/gb10-measurements/2027-01-01/run_qwen35b_vllm_bench.sh.txt) · [bench_openai_qwen4.py](/gb10-measurements/2027-01-01/bench_openai_qwen4.py.txt)
 
 ## Related reading
 
