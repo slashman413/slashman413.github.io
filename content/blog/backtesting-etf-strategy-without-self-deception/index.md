@@ -59,7 +59,7 @@ df = df[(df['date'] >= df['listing_date']) &
         ((df['delisting_date'].isna()) | (df['date'] < df['delisting_date']))]
 ```
 
-Also beware adjusted close from vendors. It is usually retroactively adjusted for splits and dividends, which is useful for total return, but if you use it for signal levels and execution prices, you may introduce future information. Keep two series: raw prices for execution and total-return series for performance attribution.
+Also beware adjusted close from vendors. It is usually retroactively adjusted for splits and dividends, which is useful for total return, but if you use it for signal levels and execution prices, you may introduce future information. Keep two series: raw prices for execution and total-return series for performance attribution. And check the vendor's adjustments before you trust them: in our [0050 vs 0056 comparison](/blog/0050-vs-0056-taiwan-etf/), Yahoo's adjusted close missed part of a stock split and several dividends, and picked the wrong winner.
 
 ## Count dividends and frictions honestly
 

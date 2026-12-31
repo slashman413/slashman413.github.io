@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""0050.TW vs 0056.TW from Yahoo monthly bars, with Yahoo's known errors repaired.
+
+usage: etf_0050_0056.py RAW_DIR OUT_DIR
+RAW_DIR needs: {0050,0056}-1mo.json (Yahoo chart API v8, interval=1mo, events=div,splits),
+               twse-exdividend.json (TWSE TWT49U rows), finmind-{0050,0056}.json (TWSE daily closes mirror),
+               twse-tai50-index.json (TWSE Taiwan 50 total-return index)
+Method: month-end Close -> undo missing split -> replace bars that disagree with the official
+close by >0.2% -> total-return index: every close before an ex-date is multiplied by
+(1 - dividend / official close before ex-date), i.e. dividends reinvested at the ex-date.
+"""
+import csv, datetime as dt, hashlib, json, math, os, statistics as st, sys
+RAW, OUT = sys.argv[1], sys.argv[2]
+TZ = dt.timezone(dt.timedelta(hours=8)); START, END = '2009-01', '2026-12'
+SPLIT_BAR = '2014-01'          # Yahoo's split adjustment only reaches back to this bar
+SPLIT_DAY = '2025-06-18'       # first post-split trading day
+load = lambda n: json.load(open(os.path.join(RAW, n)))
+def ym_add(k, n):
+    y, m = map(int, k.split('-')); i = y * 12 + m - 1 + n; return f'{i//12}-{i%12+1:02d}'
+def events(sym):
+    o = []
+    for y in load('twse-exdividend.json'):
+        for r in y['rows']:
+            if r[1] == sym:
+                a, b, c = [int(x) for x in r[0].replace('年', '-').replace('月', '-').replace('日', '').split('-')]
+                iso = f'{a+1911}-{b:02d}-{c:02d}'; pre, d = float(r[3]), float(r[5])
+                q = 4 if sym == '0050' and iso < SPLIT_DAY else 1
+                o.append(dict(ex=iso, div_paid=d, div_split_adj=d / q, preclose=pre, factor=1 - d / pre))
+    return sorted(o, key=lambda e: e['ex'])
+def stats(tr, months):
+    a, b = months[0], months[-1]; n = len(months) - 1; yrs = n / 12
+    total = tr[b] / tr[a] - 1
+    dca_units = sum(10000 / tr[m] for m in months[:-1]); val = dca_units * tr[b]
+    lo, hi = -.05, .1                       # monthly IRR of the DCA by bisection
+    for _ in range(200):
+        r = (lo + hi) / 2
+        fv = sum(10000 * (1 + r) ** (n - i) for i in range(n))
+        lo, hi = (r, hi) if fv < val else (lo, r)
+    return dict(start=a, end=b, years=round(yrs, 3), total_return=total, cagr=(1 + total) ** (1 / yrs) - 1,
+                dca_paid_in=10000 * n, dca_value=val, dca_irr_annual=(1 + r) ** 12 - 1)
+res = dict(generated_utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), window=[START, END], funds={}); series = {}
+os.makedirs(OUT, exist_ok=True)
+for s in ('0050', '0056'):
+    j = load(f'{s}-1mo.json')['chart']['result'][0]; ev = events(s)
+    y = {dt.datetime.fromtimestamp(t, TZ).strftime('%Y-%m'): (c, a) for t, c, a in
+         zip(j['timestamp'], j['indicators']['quote'][0]['close'], j['indicators']['adjclose'][0]['adjclose'])}
+    with open(f'{OUT}/yahoo-{s}.TW-monthly.csv', 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['month', 'close', 'adj_close'])
+        for k, (c, a) in sorted(y.items()):
+            if START <= k <= END: w.writerow([k, c, a])
+    with open(f'{OUT}/yahoo-{s}.TW-events.csv', 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['date', 'type', 'value']); e = j.get('events', {})
+        for v in sorted(e.get('dividends', {}).values(), key=lambda v: v['date']): w.writerow([dt.datetime.fromtimestamp(v['date'], TZ).date(), 'dividend', v['amount']])
+        for v in e.get('splits', {}).values(): w.writerow([dt.datetime.fromtimestamp(v['date'], TZ).date(), 'split', v['splitRatio']])
+    off = {}
+    for r in load(f'finmind-{s}.json')['data']:
+        if r['close'] > 0: off[r['date'][:7]] = (r['date'], r['close'] / (4 if s == '0050' and r['date'] < SPLIT_DAY else 1))
+    months = []; k = START
+    while k <= END: months.append(k); k = ym_add(k, 1)
+    px, fixes = {}, []
+    for k in months:
+        c = y[k][0]
+        if s == '0050' and k < SPLIT_BAR: c /= 4
+        d, o = off[k]
+        if abs(c / o - 1) > .002: fixes.append(dict(month=k, yahoo=round(c, 4), official=o, official_date=d, diff=c / o - 1)); c = o
+        px[k] = c
+    tr = {}
+    for k in months:
+        f = 1.0
+        for e in ev:
+            if e['ex'][:7] > k and e['ex'] <= off[END][0]: f *= e['factor']
+        tr[k] = px[k] * f
+    series[s] = (px, tr)
+    ret = {b: tr[b] / tr[a] - 1 for a, b in zip(months, months[1:])}
+    peak, mdd = months[0], (0, None, None)
+    for k in months:
+        if tr[k] > tr[peak]: peak = k
+        if tr[k] / tr[peak] - 1 < mdd[0]: mdd = (tr[k] / tr[peak] - 1, peak, k)
+    rec = next((k for k in months if k > mdd[2] and tr[k] >= tr[mdd[1]]), None)
+    cal = {str(yy): tr[f'{yy}-12'] / tr[f'{yy-1}-12'] - 1 for yy in range(2010, 2027)}
+    cal_partial = tr['2009-12'] / tr['2009-01'] - 1; worst = min(cal, key=cal.get)
+    ttm = [e for e in ev if '2026-01-01' <= e['ex'] <= '2026-12-31']; dsum = sum(e['div_split_adj'] for e in ttm)
+    yd = [v['amount'] for v in j['events']['dividends'].values() if dt.datetime.fromtimestamp(v['date'], TZ).year == 2026]
+    n = len(months) - 1; naive = y[END][1] / y[START][1] - 1
+    res['funds'][s] = dict(
+        close_2026_12=px[END], close_2009_01_split_adj=px[START], full=stats(tr, months),
+        y10=stats(tr, months[-121:]), y5=stats(tr, months[-61:]), y3=stats(tr, months[-37:]),
+        price_only_total=px[END] / px[START] - 1, price_only_cagr=(px[END] / px[START]) ** (12 / n) - 1,
+        max_drawdown=dict(depth=mdd[0], peak=mdd[1], trough=mdd[2], recovered=rec),
+        volatility_annualised=st.stdev(ret.values()) * math.sqrt(12),
+        worst_calendar_year=dict(year=worst, ret=cal[worst]), calendar_years=cal, partial_2009_feb_dec=cal_partial,
+        ttm_dividends=[(e['ex'], e['div_split_adj']) for e in ttm], ttm_dividend_sum=dsum, ttm_yahoo_dividend_sum=sum(yd), trailing_yield=dsum / px[END],
+        yahoo_raw_adjclose_total=naive, yahoo_raw_adjclose_cagr=(1 + naive) ** (12 / n) - 1,
+        price_bars_replaced=fixes)
+    with open(f'{OUT}/dividends-{s}-twse.csv', 'w', newline='') as f:
+        w = csv.DictWriter(f, ev[0].keys()); w.writeheader(); w.writerows(ev)
+    # self-check: where Yahoo's own adjustment is clean, the rebuilt series must agree with it
+    a, b = ('2015-01', '2022-06') if s == '0050' else ('2013-11', '2026-10')
+    res['funds'][s]['check_vs_yahoo_adj_clean_window'] = dict(window=[a, b], rebuilt=tr[b] / tr[a] - 1, yahoo=y[b][1] / y[a][1] - 1)
+ix = load('twse-tai50-index.json'); g = lambda m: float(ix[f'TAI50I-{m}']['last'][2].replace(',', ''))
+t = series['0050'][1]; chk = {}
+for a, n in (('200901', 215), ('201612', 120), ('202112', 60), ('202312', 36)):
+    k = f'{a[:4]}-{a[4:]}'; f, i = t[END] / t[k], g('202612') / g(a)
+    chk[k] = dict(fund_total=f - 1, index_total=i - 1, fund_cagr=f ** (12 / n) - 1, index_cagr=i ** (12 / n) - 1)
+res['check_0050_vs_published_taiwan50_total_return_index'] = chk
+A, B = series['0050'][1], series['0056'][1]; ms = sorted(A)
+wins = [A[b] / A[a] > B[b] / B[a] for a, b in zip(ms, ms[120:])]
+res['rolling_10y'] = dict(windows=len(wins), wins_0050=sum(wins))
+yr = [(x, res['funds']['0050']['calendar_years'][x] > res['funds']['0056']['calendar_years'][x]) for x in res['funds']['0050']['calendar_years']]
+res['calendar_years_0050_won'] = dict(years=len(yr), won=sum(w for _, w in yr), lost=[x for x, w in yr if not w])
+json.dump(res, open(f'{OUT}/metrics.json', 'w'), indent=1)
+with open(f'{OUT}/total-return-index-monthly.csv', 'w', newline='') as f:
+    w = csv.writer(f); w.writerow(['month', '0050_close_split_adj', '0056_close', '0050_growth_of_1', '0056_growth_of_1'])
+    for k in ms: w.writerow([k, round(series['0050'][0][k], 4), round(series['0056'][0][k], 4), round(A[k] / A[START], 4), round(B[k] / B[START], 4)])
+man = []
+for d, _, fs in os.walk(os.path.dirname(OUT.rstrip('/')) if os.path.basename(OUT.rstrip('/')) == 'out' else OUT):
+    for n_ in fs:
+        p = os.path.join(d, n_)
+        if n_ != 'SHA256SUMS': man.append((hashlib.sha256(open(p, 'rb').read()).hexdigest(), os.path.relpath(p, OUT)))
+open(f'{OUT}/SHA256SUMS', 'w').writelines(f'{h}  {p}\n' for h, p in sorted(man, key=lambda x: x[1]))
+print(json.dumps(res, indent=1))
