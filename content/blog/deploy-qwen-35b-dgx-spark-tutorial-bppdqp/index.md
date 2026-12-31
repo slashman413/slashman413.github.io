@@ -3,7 +3,7 @@ title: "Qwen4-35B-A3B on DGX Spark (GB10): vLLM, SGLang & Basalt Setup and Bench
 seo_title: "Qwen4-35B-A3B on DGX Spark (GB10): vLLM, SGLang & Basalt Measured"
 description: "Run Qwen4-35B-A3B on one DGX Spark (GB10): measured vLLM AWQ 4-bit (1–16 users, prefill & memory), plus Basalt install, systemd unit, and 18 SGLang vs Basalt cases."
 date: "2026-08-05T08:00:00+08:00"
-lastmod: "2027-01-01T01:58:00+08:00"
+lastmod: "2027-01-01T02:20:00+08:00"
 draft: false
 slug: "deploy-qwen-35b-dgx-spark-tutorial-bppdqp"
 author: "Wayne Chang"
@@ -14,6 +14,8 @@ faq:
     a: "With Basalt v0.11.0 (NVFP4) and thinking off, a single request decoded at 167.8 tok/s on code, 81.1 tok/s on English prose and 65.3 tok/s on Traditional Chinese (up to 305.8 tok/s aggregate at 5 concurrent requests). With vLLM nightly (0.36.0rc1.dev1215, AWQ 4-bit W4A16, FP8 KV cache, no MTP), single-stream decoded 38.67–40.18 tok/s with 3,779–4,573 tok/s prefill, and scaled to 108.54 tok/s at 4 requests and 228.15 output tok/s at 16 concurrent requests."
   - q: "Does Qwen4-35B-A3B run on vLLM on a DGX Spark?"
     a: "Yes, using vllm/vllm-openai:nightly (vLLM 0.36.0rc1.dev1215+gc314ea5e6, transformers 5.27.1). NVIDIA's NGC nvcr.io/nvidia/vllm:26.12-py3 image fails on qwen4_moe. Serving Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16 with --language-model-only, --kv-cache-dtype fp8, and --engram-config '{\"disk_offload\":true}' peaked at 52,264 MiB GPU memory and reached 228.15 output tok/s at 16 concurrent requests."
+  - q: "Does MTP speculative decoding speed up Qwen4-35B-A3B on vLLM on a DGX Spark?"
+    a: "For one user, yes. On our GB10 on 2027-01-01, MTP with 3 speculative tokens raised output from 39.55 to 51.78 tok/s (+31%). At 4 and 8 concurrent users it did not help: 106.48 vs 112.25 tok/s and 159.29 vs 164.09 tok/s with MTP off. Draft acceptance was 34.5% to 46.1% in those tests."
   - q: "Is Basalt faster than SGLang on a DGX Spark?"
     a: "In our test, yes for decode speed: Basalt was faster in all 18 cases. In the eight thinking-off cases where SGLang had no overlapping traffic, Basalt was 1.79× to 2.06× faster per request. SGLang had the lower time to first token in 14 of the 18 cases. The two engines were not tested under matched load, and they used different model files and KV cache types."
   - q: "How much context can Qwen4-35B-A3B use on a DGX Spark?"
@@ -248,7 +250,28 @@ Startup took **167.59 s** (`docker run` → `/health` 200; weights took 22.34 Gi
 | `vllm bench serve` random (1k in / 256 out) | 4 (16) | 1,024 / 256 | 29.37 | — | **108.54** | **718.37** | 952.17 |
 | `vllm bench serve` random (1k in / 256 out) | 16 (64) | 1,024 / 256 | 15.44 | — | **228.15** | **1,369.38** | 3,818.66 |
 
-Note that vLLM ran without MTP speculative decoding (unlike Basalt and SGLang's DFlash2 draft model) and used different prompts (1k/6.4k synthetic filler and `vllm bench serve` random 1024/256), so compare trends rather than exact 1:1 ratios. Full raw data: [results.csv](/gb10-measurements/2027-01-01/results.csv) · [run.log.txt](/gb10-measurements/2027-01-01/run.log.txt) · [server-full.log.txt](/gb10-measurements/2027-01-01/server-full.log.txt) · [mem-samples.txt](/gb10-measurements/2027-01-01/mem-samples.txt.txt) · [c=1](/gb10-measurements/2027-01-01/vllm-bench-serve-c1.json) · [c=4](/gb10-measurements/2027-01-01/vllm-bench-serve-c4.json) · [c=16](/gb10-measurements/2027-01-01/vllm-bench-serve-c16.json).
+Note that vLLM ran without MTP speculative decoding in this table ([MTP results below](#vllm-mtp); unlike Basalt and SGLang's DFlash2 draft model) and used different prompts (1k/6.4k synthetic filler and `vllm bench serve` random 1024/256), so compare trends rather than exact 1:1 ratios. Full raw data: [results.csv](/gb10-measurements/2027-01-01/results.csv) · [run.log.txt](/gb10-measurements/2027-01-01/run.log.txt) · [server-full.log.txt](/gb10-measurements/2027-01-01/server-full.log.txt) · [mem-samples.txt](/gb10-measurements/2027-01-01/mem-samples.txt.txt) · [c=1](/gb10-measurements/2027-01-01/vllm-bench-serve-c1.json) · [c=4](/gb10-measurements/2027-01-01/vllm-bench-serve-c4.json) · [c=16](/gb10-measurements/2027-01-01/vllm-bench-serve-c16.json).
+
+### vLLM with MTP on vs off {#vllm-mtp}
+
+The table above is MTP off. On **2027-01-01** we also ran MTP off and on back to back, with the same image (`vllm/vllm-openai:nightly`, digest `sha256:4d78546766722235b0869b5e0132bd6e9a8dc5f2ee4469e7af2857a392fa5b20`) and the same `docker run` flags as above. The MTP-on run adds `--speculative-config '{"method":"mtp","num_speculative_tokens":3}'`.
+
+| Test | MTP | Requests | Decode per stream (tok/s) | Aggregate output (tok/s) | TTFT p50 (ms) | TTFT p95 (ms) | MTP acceptance | Peak engine memory (MiB) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Single-stream, ~850 tok prompt | off | 3 | 40.86 | — | 200.38 | — | — | 40,138 |
+| Single-stream, ~850 tok prompt | **on** | 3 | 50.62 | — | 256.04 | — | 39.4% | 39,840 |
+| Single-stream, ~6.4k tok prompt | off | 3 | 40.83 | — | 1,367.48 | — | — | 40,146 |
+| Single-stream, ~6.4k tok prompt | **on** | 3 | 46.69 | — | 1,432.14 | — | 38.0% | 39,840 |
+| 1 user | off | 8 | 41.03 | 39.55 | 245.95 | 277.11 | — | 40,146 |
+| 1 user | **on** | 8 | 58.82 | 51.78 | 312.64 | 336.99 | 46.1% | 39,840 |
+| 4 users | off | 16 | 30.75 | 112.25 | 749.89 | 917.19 | — | 40,146 |
+| 4 users | **on** | 16 | 31.72 | 106.48 | 405.92 | 1,019.79 | 34.5% | 39,840 |
+| 8 users | off | 32 | 22.50 | 164.09 | 1,043.70 | 1,782.02 | — | 40,146 |
+| 8 users | **on** | 32 | 23.78 | 159.29 | 462.79 | 1,905.33 | 38.7% | 39,840 |
+
+**Turn MTP on for one user:** output rose from 39.55 to **51.78 tok/s (+31%)**. **At 4 and 8 users it did not help:** aggregate output was 5% and 3% lower, which is close to our run-to-run variation. MTP also cut the KV cache from 550,034 to 263,136 tokens inside the same memory limit. Each configuration ran once.
+
+The [vLLM on DGX Spark guide](/blog/vllm-dgx-spark-gb10/#mtp) covers the method, the vLLM warning we saw, and why this baseline used less memory than the run above. Raw data: [results.csv](/gb10-measurements/2027-01-01-mtp/results.csv) · [MTP-off log](/gb10-measurements/2027-01-01-mtp/mtp-off/run.log.txt) · [MTP-on log](/gb10-measurements/2027-01-01-mtp/mtp-on/run.log.txt)
 
 ## Which one to pick
 

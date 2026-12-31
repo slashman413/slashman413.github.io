@@ -3,7 +3,7 @@ title: "vLLM on DGX Spark (GB10): Docker Setup, Qwen3-4B & Qwen4-35B-A3B Benchma
 seo_title: "vLLM on DGX Spark (GB10): Docker Setup & Qwen 35B / 4B tok/s"
 description: "vLLM on DGX Spark (GB10), measured: working Docker commands, unified-memory sizing, and tok/s at 1–16 users for Qwen3-4B (BF16, AWQ) and Qwen4-35B-A3B (AWQ 4-bit)."
 date: "2026-12-25T21:00:00+08:00"
-lastmod: "2027-01-01T01:58:00+08:00"
+lastmod: "2027-01-01T02:20:00+08:00"
 draft: false
 slug: "vllm-dgx-spark-gb10"
 author: "Wayne Chang"
@@ -24,6 +24,8 @@ faq:
     a: "It depends on quantization and concurrency. In our matched 2026-12-27 same-harness test on Qwen3-4B (512 in, 256 out, median of five runs), at 4-bit precision vLLM AWQ slightly edged out llama.cpp Q4_K_M for one user (66.4 vs 65.9 tok/s) and led at 4 requests (232.2 vs 222.6 tok/s) and 8 requests (386.5 vs 342.8 tok/s, +13%). At matched BF16 precision, llama.cpp was faster for one user (28.2 vs 21.4 tok/s), while vLLM pulled ahead at 4 requests (97.8 vs 93.7 tok/s) and 8 requests (181.4 vs 164.5 tok/s, +10%)."
   - q: "Does vLLM run Qwen4-35B-A3B on a DGX Spark?"
     a: "Yes, with vllm/vllm-openai:nightly (vLLM 0.36.0rc1.dev1215+gc314ea5e6, transformers 5.27.1), not NGC 26.12-py3 (which rejects qwen4_moe). Serving Mohammed-nabulsi/Qwen4-35B-A3B-AWQ-W4A16 (4-bit AWQ, FP8 KV cache, disk-offloaded PLE table, --language-model-only) on our GB10 decoded 38.67–40.18 tok/s single-stream and scaled to 228.15 aggregate output tok/s at 16 concurrent requests, peaking at 52,264 MiB GPU memory."
+  - q: "Does MTP speculative decoding speed up Qwen4-35B-A3B on vLLM on a DGX Spark?"
+    a: "For one user, yes. On our GB10 on 2027-01-01, MTP with 3 speculative tokens raised output from 39.55 to 51.78 tok/s (+31%). At 4 and 8 concurrent users it did not help: 106.48 vs 112.25 tok/s and 159.29 vs 164.09 tok/s with MTP off. Draft acceptance was 34.5% to 46.1% in those tests."
   - q: "How long does vLLM take to start on a DGX Spark?"
     a: "From docker run to /health returning 200 took 166.9 s for Qwen3-4B. Loading the 7.49 GiB of weights took only 2.91 s. Most of the startup went into torch.compile (9.40 s) and CUDA graph capture (38 s and then 76 s). The engine's own init line reported 135.95 s."
 ---
@@ -251,6 +253,37 @@ Single-stream tests used streaming `/v1/chat/completions` (3 runs each, 256 outp
 - **Aggregate throughput scaled 5.9× from 1 to 16 concurrent users** (`38.72` → `108.54` → `228.15` output tok/s), with each of the 16 users still getting ~15.4 tok/s and peak KV cache utilization at just 7.6%.
 - **Long prompts stayed fast:** at 6,410 input tokens, prefill averaged **4,573 tok/s** (1.40 s TTFT) with no decode drop (`40.18 tok/s`).
 - For how this vLLM run compares with Basalt and SGLang on the same GB10, see our [Qwen4-35B-A3B on DGX Spark guide (vLLM, SGLang & Basalt)](/blog/deploy-qwen-35b-dgx-spark-tutorial-bppdqp/). Raw CSV and logs: [results.csv](/gb10-measurements/2027-01-01/results.csv).
+
+### MTP speculative decoding: on vs off at 1, 4 and 8 users {#mtp}
+
+Measured on **2027-01-01**, in a separate pair of runs from the table above. Both runs used the same image (`vllm/vllm-openai:nightly`, digest `sha256:4d78546766722235b0869b5e0132bd6e9a8dc5f2ee4469e7af2857a392fa5b20`), the same checkpoint and the same `docker run` flags as above, including `--gpu-memory-utilization 0.33` and `--max-model-len 16384`. The MTP-on run adds one flag:
+
+```bash
+--speculative-config '{"method":"mtp","num_speculative_tokens":3}'
+```
+
+| Test | MTP | Requests | Decode per stream (tok/s) | Aggregate output (tok/s) | TTFT p50 (ms) | TTFT p95 (ms) | MTP acceptance | Peak engine memory (MiB) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Single-stream, ~850 tok prompt | off | 3 | 40.86 | — | 200.38 | — | — | 40,138 |
+| Single-stream, ~850 tok prompt | **on** | 3 | 50.62 | — | 256.04 | — | 39.4% | 39,840 |
+| Single-stream, ~6.4k tok prompt | off | 3 | 40.83 | — | 1,367.48 | — | — | 40,146 |
+| Single-stream, ~6.4k tok prompt | **on** | 3 | 46.69 | — | 1,432.14 | — | 38.0% | 39,840 |
+| 1 user | off | 8 | 41.03 | 39.55 | 245.95 | 277.11 | — | 40,146 |
+| 1 user | **on** | 8 | 58.82 | 51.78 | 312.64 | 336.99 | 46.1% | 39,840 |
+| 4 users | off | 16 | 30.75 | 112.25 | 749.89 | 917.19 | — | 40,146 |
+| 4 users | **on** | 16 | 31.72 | 106.48 | 405.92 | 1,019.79 | 34.5% | 39,840 |
+| 8 users | off | 32 | 22.50 | 164.09 | 1,043.70 | 1,782.02 | — | 40,146 |
+| 8 users | **on** | 32 | 23.78 | 159.29 | 462.79 | 1,905.33 | 38.7% | 39,840 |
+
+- **One user: turn MTP on.** Output went from 39.55 to **51.78 tok/s (+31%)** on the 1,024-token random prompts. The single-stream prose prompts gained 24% (~850 tokens) and 14% (~6.4k tokens).
+- **Four and eight users: no throughput gain.** Aggregate output was 5% lower at 4 users and 3% lower at 8. Our MTP-off result at 4 users moved by about 3% between two runs with the same flags, so read these as level, not as a clear loss.
+- **Time to first token was mixed.** With MTP on, p50 was lower at 4 and 8 users but higher for one user, and p95 was higher in all three `vllm bench serve` tests.
+- **MTP takes KV cache.** Inside the same 0.33 limit, the KV cache held 263,136 tokens with MTP on and 550,034 with it off.
+- **vLLM warned about its own defaults.** With MTP on it logged `max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance` and suggested raising `max_num_batched_tokens`. We kept the baseline flags, so a tuned setup may do better under load.
+
+**Same flags, different KV cache.** The run in the previous section got 981,479 KV tokens and peaked at 52,264 MiB. This MTP-off run got 550,034 tokens and peaked at 40,146 MiB. vLLM's startup log counted 11.81 GiB of weights and non-torch memory in the first and 24.03 GiB in the second. On a shared unified-memory box, check the `GPU KV cache size` line at every start.
+
+"Decode per stream" is the median of 3 streamed runs for single-stream tests and 1000 ÷ median time per output token for the user tests. Acceptance is accepted ÷ drafted tokens from vLLM's `/metrics` counters. Each configuration ran once, and random-token prompts may accept drafts at a different rate than your traffic. Raw data: [results.csv](/gb10-measurements/2027-01-01-mtp/results.csv) · MTP off [run log](/gb10-measurements/2027-01-01-mtp/mtp-off/run.log.txt), [server log](/gb10-measurements/2027-01-01-mtp/mtp-off/server-full.log.txt) · MTP on [run log](/gb10-measurements/2027-01-01-mtp/mtp-on/run.log.txt), [server log](/gb10-measurements/2027-01-01-mtp/mtp-on/server-full.log.txt) · [benchmark script](/gb10-measurements/2027-01-01-mtp/run_qwen35b_vllm_bench.sh.txt)
 
 ## Not tested (yet)
 
