@@ -3,7 +3,7 @@ title: "Ollama vs vLLM on DGX Spark (GB10): Measured at 1, 4 and 8 Users"
 seo_title: "Ollama vs vLLM on DGX Spark (GB10): Measured tok/s"
 description: "Ollama vs vLLM on DGX Spark, measured on one GB10 with Qwen3-4B: tok/s, time to first token, and throughput at 4 and 8 users, with llama.cpp and raw logs."
 date: "2026-12-27T03:00:00+08:00"
-lastmod: "2026-12-28T13:18:18+08:00"
+lastmod: "2027-01-01T00:05:00+08:00"
 draft: false
 slug: "dgx-spark-ollama-vs-vllm"
 author: "Wayne Chang"
@@ -39,7 +39,7 @@ Each request had 512 tokens in and 256 out. The figures are medians of five meas
 
 "Aggregate" is the total output of all simultaneous requests. We did not measure 8-bit models on vLLM.
 
-**4-bit vLLM (added 2026-12-27):** the AWQ checkpoint made vLLM 3.1× faster than BF16 for one user and 2.1× faster in total at 8 requests. Against Ollama with Q4_K_M it was about level for one user (66.4 against 65.0 tok/s) and 20% ahead at 8 requests (386.5 against 321.6). AWQ and Q4_K_M are different 4-bit formats, so this compares two practical 4-bit setups, not identical weights.
+**4-bit vLLM (added 2026-12-27):** the AWQ checkpoint made vLLM 3.1× faster than BF16 for one user and 2.1× faster in total at 8 requests. Against Ollama with Q4_K_M it was about level for one user (66.4 against 65.0 tok/s) and 20% ahead at 8 requests (386.5 against 321.6). AWQ and Q4_K_M are different 4-bit formats, so this compares two practical 4-bit setups, not identical weights. To run it yourself, copy the [vLLM AWQ 4-bit quick run for GB10](/blog/vllm-dgx-spark-gb10/#awq-4-bit).
 
 Three things stand out:
 

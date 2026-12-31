@@ -3,7 +3,7 @@ title: "GB10 Local LLM Server: A DGX Spark Setup Checklist"
 seo_title: "GB10 Local LLM Server: 9-Step DGX Spark Setup Checklist"
 description: "Set up a GB10 local LLM server that stays up: memory budget, model size, vLLM or SGLang, systemd, health checks. Tested on our DGX Spark, with real tok/s."
 date: "2026-09-14T08:00:00+08:00"
-lastmod: "2026-12-28T00:20:00+08:00"
+lastmod: "2027-01-01T00:05:00+08:00"
 draft: false
 slug: "gb10-local-llm-server-checklist"
 author: "Wayne Chang"
@@ -69,6 +69,8 @@ The procedure:
 3. Set the engine's memory fraction against the total so that *fraction × total* lands inside the post-reserve budget.
 4. Cap the container itself with `--memory` so a leak in the server cannot take the host with it.
 5. After the first start, read `free -g` again under load. If "available" falls into single digits, lower the fraction or the context.
+
+vLLM's `--gpu-memory-utilization` works the same way: on our box, 0.25 meant 30.41 GiB, and [the vLLM on GB10 guide](/blog/vllm-dgx-spark-gb10/) shows how it split between weights and KV cache.
 
 What this looks like on our box (*measured*, SGLang):
 

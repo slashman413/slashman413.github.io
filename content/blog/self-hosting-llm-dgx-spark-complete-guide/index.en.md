@@ -3,7 +3,7 @@ title: "Self-Hosting an LLM on DGX Spark (GB10): A Local LLM Guide With Measured
 seo_title: "DGX Spark Local LLM Guide: Self-Hosting on GB10, Measured"
 description: "Self-host an LLM on a DGX Spark: which models fit in 128 GB, Ollama vs vLLM speed, a systemd setup and break-even cost, with numbers from our own GB10."
 date: 2026-08-03
-lastmod: 2026-12-28
+lastmod: 2027-01-01
 slug: self-hosting-llm-dgx-spark-complete-guide
 tags: [ai, llm, self-hosting, dgx, vllm, local-llm]
 keywords: ["self hosting llm dgx spark", "dgx spark local llm guide", "dgx spark local llm", "gb10 local llm server", "dgx spark vllm"]
@@ -76,7 +76,7 @@ We ran the same small model, Qwen3-4B, on three engines on the same box:
 *Measured 2026-12-27, median of five runs, 512 tokens in and 256 out. AWQ and Q4_K_M are different 4-bit formats. Source: [Ollama vs vLLM on DGX Spark](/blog/dgx-spark-ollama-vs-vllm/).*
 
 - **One user:** pick Ollama. At 4 bits the three engines are within about 2% of each other, and Ollama is the least work.
-- **Several users or agents:** pick vLLM with a 4-bit checkpoint.
+- **Several users or agents:** pick vLLM with a 4-bit checkpoint. Our [vLLM AWQ quick run](/blog/vllm-dgx-spark-gb10/#awq-4-bit) compares it with BF16 on the same box.
 - **Several users on Ollama:** set `OLLAMA_NUM_PARALLEL`. Without it, requests wait in line and the total never rises. Our [Ollama parallel guide](/blog/ollama-gb10-num-parallel/) has the exact settings and their memory cost.
 
 These results are for one 4-billion-parameter model. Larger models may rank differently.
