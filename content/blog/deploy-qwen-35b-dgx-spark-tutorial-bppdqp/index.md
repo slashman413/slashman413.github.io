@@ -3,7 +3,7 @@ title: "Qwen4-35B-A3B on DGX Spark (GB10): vLLM, SGLang & Basalt Setup and Bench
 seo_title: "Qwen4-35B-A3B on DGX Spark (GB10): vLLM, SGLang & Basalt Measured"
 description: "Run Qwen4-35B-A3B on one DGX Spark (GB10): measured vLLM AWQ 4-bit (1–16 users, prefill & memory), plus Basalt install, systemd unit, and 18 SGLang vs Basalt cases."
 date: "2026-08-05T08:00:00+08:00"
-lastmod: "2027-01-01T02:20:00+08:00"
+lastmod: "2027-01-01T03:48:00+08:00"
 draft: false
 slug: "deploy-qwen-35b-dgx-spark-tutorial-bppdqp"
 author: "Wayne Chang"
@@ -106,6 +106,8 @@ The settings that matter most on a GB10:
 - **`"resident-budget-gib": 0.5`** keeps the pinned RAM cache small. CPU and GPU share one memory pool on a GB10, so a second copy of the experts in RAM would be wasted.
 - **`"host": "127.0.0.1"`** accepts local connections only. Change it only if you also control who can reach the port.
 
+These values are for this model on our box. Before you load a different one, run the [five unified-memory checks for choosing a model](/blog/model-choice-unified-memory-checks/): weight size, other processes, load time, context length and what happens at the limit.
+
 ## Step 4: Run it as a systemd user service
 
 Put an API key on the first line of a file that only you can read, and use its path for `<PATH_TO_API_KEY_FILE>`. Save the unit as `~/.config/systemd/user/basalt-qwen4.service`:
@@ -155,6 +157,8 @@ curl -sS http://127.0.0.1:8001/v1/chat/completions \
 ```
 
 Wait until `/health` shows `"loaded": true`. Any OpenAI-compatible client can then use `http://127.0.0.1:8001/v1` with the model name `qwen4-35b-a3b`.
+
+A passing health check only covers this moment. To catch slow memory growth, hangs and restart loops, follow our [one-week monitoring plan for a home DGX LLM server](/blog/watching-a-home-dgx-llm-server/). Its examples use vLLM, so change the service and metric names for Basalt.
 
 ## SGLang vs Basalt: all 18 cases
 
@@ -279,7 +283,7 @@ The [vLLM on DGX Spark guide](/blog/vllm-dgx-spark-gb10/#mtp) covers the method,
 - **Pick vLLM** if you want a standard OpenAI-compatible Docker server scaling past 5 streams (16 concurrent users hit **228.15 output tok/s** with 981k tokens of FP8 KV cache headroom) or need `compressed-tensors` AWQ weights on a shared GB10. See [vLLM on DGX Spark (GB10)](/blog/vllm-dgx-spark-gb10/) for full Qwen3-4B and Qwen4-35B-A3B vLLM tuning.
 - **Pick SGLang** if you need the `RadixArk` NVFP4 + DFlash2 draft checkpoint with a `BF16` KV cache or SGLang-only features. Measure it on your own prompts first.
 
-Hosted Qwen4-35B-A3B is cheap, so running it yourself may not save money. Our [DGX Spark vs cloud API cost comparison](/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) has the break-even figures.
+Hosted Qwen4-35B-A3B is cheap, so running it yourself may not save money. Our [DGX Spark vs cloud API cost comparison](/blog/dgx-spark-vs-cloud-llm-services-analysis-bppdqp/) has the break-even figures. Price is only part of it: [running a home LLM server instead of a cloud API](/blog/home-llm-server-vs-cloud/) also makes you responsible for updates, monitoring and recovery.
 
 ## Related reading
 
