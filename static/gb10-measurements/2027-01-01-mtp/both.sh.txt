@@ -1,0 +1,7 @@
+#!/bin/bash
+H=$(cd "$(dirname "$0")" && pwd); O=$H/../outputs/bench-2027-01-02-qwen35b-vllm-mtp
+B='--engram-config {"disk_offload":true} --kv-cache-dtype fp8'
+IMG=vllm/vllm-openai:nightly
+CONFIG_LABEL=mtp-off bash $H/run_qwen35b_vllm_bench.sh $IMG Qwen4-35B-A3B-AWQ-W4A16 qwen4-35b-a3b 0.33 16384 "$B" $O/mtp-off
+sleep 5
+CONFIG_LABEL=mtp-on bash $H/run_qwen35b_vllm_bench.sh $IMG Qwen4-35B-A3B-AWQ-W4A16 qwen4-35b-a3b 0.33 16384 "$B --speculative-config {\"method\":\"mtp\",\"num_speculative_tokens\":3}" $O/mtp-on

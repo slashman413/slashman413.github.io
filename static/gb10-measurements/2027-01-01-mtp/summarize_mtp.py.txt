@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Summarise mtp-off / mtp-on run folders into results.csv (one row per cell). Usage: summarize_mtp.py BENCH_DIR"""
+import csv,json,os,re,statistics as st,sys
+D=sys.argv[1]; rows=[]
+def met(p,n):
+    v=[float(l.split()[-1]) for l in open(p) if re.match(rf'vllm:{n}(\{{| )',l)] if os.path.isfile(p) else []
+    return sum(v) if v else None
+for cfg in('mtp-off','mtp-on'):
+    d=f'{D}/{cfg}'
+    if not os.path.isfile(f'{d}/run.log'): continue
+    log=open(f'{d}/run.log').read()
+    ver=re.search(r'^vllm (\S+) torch',log,re.M); dig=re.search(r'vllm/vllm-openai@(sha256:\w+)',log); up=re.search(r'health ok=1 after ([\d.]+)s',log)
+    if not up: continue
+    cells={}
+    for l in open(f'{d}/cells.txt'):
+        t,k,n=l.split(); cells.setdefault(n,{})[k]=float(t)
+    mem=[]
+    for l in open(f'{d}/mem-samples.txt'):
+        p=l.split(' | ')
+        if len(p)<3: continue
+        m=re.search(r'VLLM::EngineCore, (\d+) MiB',p[1]); mem.append((float(p[0]),int(m.group(1)) if m else None,int(re.search(r'(\d+)kB',p[2]).group(1))/1048576))
+    ss=[json.loads(l) for l in open(f'{d}/single-stream.jsonl')]
+    for n in('single_1k','single_8k','c1','c4','c8'):
+        w=cells.get(n,{})
+        if 'end' not in w: continue
+        S=[x for x in mem if w['start']<=x[0]<=w['end']]
+        r=dict(config=cfg,cell=n,date='2027-01-01',vllm=ver.group(1),image_digest=dig.group(1))
+        if n[0]=='c':
+            j=json.load(open(f'{d}/vllm-bench-serve-{n}.json'))
+            r.update(concurrency=int(n[1:]),requests=j['completed'],failed=j.get('failed',''),prompt_tok=round(j['total_input_tokens']/j['completed']),output_tok=round(j['total_output_tokens']/j['completed']),
+              decode_tok_s_per_stream=round(1000/j['median_tpot_ms'],2),decode_method='1000/median TPOT',aggregate_output_tok_s=round(j['output_throughput'],2),
+              ttft_p50_ms=round(j['median_ttft_ms'],2),ttft_p95_ms=round(j['p95_ttft_ms'],2),tpot_mean_ms=round(j['mean_tpot_ms'],2))
+        else:
+            q=[x for x in ss if x['label']==n]; m=lambda k:round(st.median(x[k] for x in q),2)
+            r.update(concurrency=1,requests=len(q),failed=0,prompt_tok=int(m('prompt_tokens')),output_tok=int(m('completion_tokens')),decode_tok_s_per_stream=m('decode_tok_s'),
+              decode_method='client stream, median of 3',aggregate_output_tok_s='',ttft_p50_ms=m('ttft_ms'),ttft_p95_ms='',tpot_mean_ms='')
+        r['peak_vllm_gpu_mib']=max((x[1] for x in S if x[1]),default=''); r['min_host_memavailable_gib']=round(min(x[2] for x in S),2) if S else ''
+        g=lambda k:(lambda a,b:None if a is None or b is None else b-a)(met(f'{d}/metrics-{n}-start.txt',k),met(f'{d}/metrics-{n}-end.txt',k))
+        dr,ac=g('spec_decode_num_draft_tokens_total'),g('spec_decode_num_accepted_tokens_total')
+        r['mtp_draft_tokens']=int(dr) if dr else ''; r['mtp_accepted_tokens']=int(ac) if dr else ''; r['mtp_acceptance_pct']=round(100*ac/dr,1) if dr else ''
+        r['startup_s']=up.group(1); rows.append(r)
+with open(f'{D}/results.csv','w',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+for r in rows: print({k:r[k] for k in r if k not in('vllm','image_digest','date','decode_method')})
