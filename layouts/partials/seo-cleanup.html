@@ -4,6 +4,9 @@
          redirect  → page renders as a meta-refresh + rel=canonical to the target
                      (GitHub Pages has no server-side 301); dropped from sitemap + hreflang
          drop      → kept as-is but left out of sitemap.xml
+       LINE sticker posts are matched by path prefix instead of being listed, so new ones
+       are covered automatically. They only set the same noindex flag, and meta.html prints
+       a single robots tag, so a post that is also in the list never gets two.
        Usage: {{ $sc := partial "seo-cleanup.html" . }} {{ if $sc.noindex }}…  */ -}}
 {{- $p := .RelPermalink -}}
 {{- $d := site.Data.seo_cleanup -}}
@@ -12,5 +15,8 @@
   {{- if in (.noindex | default slice) $p -}}{{- $noindex = true -}}{{- end -}}
   {{- with .redirect -}}{{- with index . $p -}}{{- $redirect = . -}}{{- end -}}{{- end -}}
   {{- if in (.drop_from_sitemap | default slice) $p -}}{{- $drop = true -}}{{- end -}}
+{{- end -}}
+{{- range slice "/blog/line-sticker-" "/blog/line-animated-sticker-" -}}
+  {{- if hasPrefix $p . -}}{{- $noindex = true -}}{{- end -}}
 {{- end -}}
 {{- return dict "noindex" $noindex "redirect" $redirect "drop" (or $drop $noindex (ne $redirect "")) -}}
