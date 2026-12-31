@@ -48,7 +48,7 @@ ETF Dashboard is a Taiwan-focused ETF analysis platform that combines real-time 
 ## Who Is It For?
 
 - **Dividend-stock investors (存股族)** who hold ETFs long-term and want entry/exit signals
-- **Taiwan retail investors** tracking 0050, 0056, 00878 and the rest of the local market
+- **Taiwan retail investors** tracking 0050, 0056, 00878 and the rest of the local market (see [0050 vs 0056, measured from 2009 to 2026](/blog/0050-vs-0056-taiwan-etf/))
 - **Beginners** who want a systematic, data-driven approach instead of gut feeling
 - **Active investors** who need indicator alerts and exportable reports
 
