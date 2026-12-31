@@ -2,7 +2,7 @@
 title: "DGX Spark vLLM Deployment Guide: Measured GB10 Benchmarks, Memory Budgets & Dual-Model Setup"
 seo_title: "DGX Spark vLLM Guide: GB10 Benchmarks, Memory & Dual-Model"
 date: "2026-08-02T08:20:00+08:00"
-lastmod: "2026-12-31T00:15:00+08:00"
+lastmod: "2027-01-01T00:05:00+08:00"
 description: "Run vLLM on NVIDIA DGX Spark (GB10): measured Qwen3-4B BF16/AWQ, Ollama vs vLLM, and Qwen4-35B-A3B SGLang vs Basalt benchmarks, memory budgets, and fixes."
 slug: "dgx-spark-kit"
 draft: false
@@ -101,7 +101,7 @@ Measured on **2026-12-27** on the same GB10 using one shared asyncio OpenAI-comp
 </div>
 
 **What these measurements prove for GB10 deployments:**
-1. **Quantization dominates single-stream speed on unified LPDDR5X.** Switching vLLM from BF16 (`7.56 GiB` loaded weights) to `Qwen/Qwen3-4B-AWQ` (`2.5 GiB` weights, `MarlinLinearKernel`, rev `74d4bd2b`) lifted single-user decode **3.1×** (`21.4` → `66.4 tok/s`) and 8-request aggregate throughput **2.1×** (`181.4` → `386.5 tok/s`).
+1. **Quantization dominates single-stream speed on unified LPDDR5X.** Switching vLLM from BF16 (`7.56 GiB` loaded weights) to `Qwen/Qwen3-4B-AWQ` (`2.5 GiB` weights, `MarlinLinearKernel`, rev `74d4bd2b`) lifted single-user decode **3.1×** (`21.4` → `66.4 tok/s`) and 8-request aggregate throughput **2.1×** (`181.4` → `386.5 tok/s`). The [AWQ quick run on GB10](/blog/vllm-dgx-spark-gb10/#awq-4-bit) has the download and launch commands.
 2. **vLLM leads at concurrency and TTFT.** At 8 simultaneous requests, vLLM led llama.cpp by **10%** at BF16 (`181.4` vs `164.5 tok/s`) and **13%** at 4-bit (`386.5` AWQ vs `342.8` Q4_K_M; **20%** over Ollama's `321.6 tok/s`), with the two lowest 8-request median TTFTs in the sweep (`509 ms` AWQ, `521 ms` BF16).
 3. **vLLM's trade-offs are startup time and KV reservation.** In the 2026-12-27 runs, vLLM took **134 s** (BF16) and **132 s** (AWQ) from `docker run` to ready, compared to **3.6 s** for `llama-server` Q4_K_M. And vLLM's `29–32 GiB` footprint reflects `--gpu-memory-utilization 0.25` preallocating KV cache rather than raw weight size.
 4. **Watch the Ollama default trap.** Leaving `OLLAMA_NUM_PARALLEL` unset serialized all 8 requests behind one slot (`61.8 tok/s` total, `14,628 ms` median TTFT). Setting `OLLAMA_NUM_PARALLEL=8` raised throughput 5.2× to `321.6 tok/s` while growing memory from `3,229` to `7,341 MiB`. See our [Ollama `OLLAMA_NUM_PARALLEL` tuning guide](/blog/ollama-gb10-num-parallel/).
