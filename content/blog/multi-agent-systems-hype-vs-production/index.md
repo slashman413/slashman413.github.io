@@ -130,11 +130,11 @@ My honest maturity read: single agent plus tools is production-ready; a supervis
 2. **Add hard limits.** `max_steps`, a handoff cap and a dollar ceiling per run, enforced by code that fails the run rather than warning you about it.
 3. **Make side effects idempotent** and checkpoint each node's output to a table or disk, so a resumed run cannot double-write.
 4. **Write 20 golden tasks** with expected artifacts and replay them on every prompt, model or tool change.
-5. **Log one structured record per node** — inputs, outputs, tokens, cost, duration, errors — keyed by run id, so a failure has an owner instead of a vibe. That is also the gap a tool like Cowork Pro fills: a one-time $59 dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history.
+5. **Log one structured record per node** — inputs, outputs, tokens, cost, duration, errors — keyed by run id, so a failure has an owner instead of a vibe. That is also the gap a tool like Cowork Pro fills: a $19/month dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-systems-hype-vs-production) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-systems-hype-vs-production) — **$19/month**, cancel anytime, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

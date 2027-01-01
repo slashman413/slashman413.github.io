@@ -131,11 +131,11 @@ Finally, put an escalation on forever-retrying jobs: if a task has not succeeded
 2. Write your retry policy down per task: max attempts, backoff, dead-letter target, alert severity.
 3. Add a heartbeat check that alerts on absence, not only on errors.
 4. Run the `uniq -c` query above over last month's failures and reclassify repeat offenders as design failures.
-5. If triage means ssh-ing into three boxes and reading four log formats, consolidate. Cowork Pro is a $59 USD one-time dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history, so "which agent failed at 3am" becomes a lookup. Tool or not, the habit matters more than the software: if the setup advice in the [full automation guide](/blog/ultimate-ai-automation-guide-2026/) leaves you with many agents and no shared run history, start with the logs before the dashboards.
+5. If triage means ssh-ing into three boxes and reading four log formats, consolidate. Cowork Pro is a $19/month dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history, so "which agent failed at 3am" becomes a lookup. Tool or not, the habit matters more than the software: if the setup advice in the [full automation guide](/blog/ultimate-ai-automation-guide-2026/) leaves you with many agents and no shared run history, start with the logs before the dashboards.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=triage-automation-failures-while-you-sleep) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=triage-automation-failures-while-you-sleep) — **$19/month**, cancel anytime, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

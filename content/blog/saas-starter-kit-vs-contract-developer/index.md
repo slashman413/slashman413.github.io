@@ -104,7 +104,7 @@ The structure people overlook is the hybrid: buy the kit, hire someone for one n
 - Answer the question of what happens when a webhook arrives twice for your planned flow. If you cannot, the kit is the cheaper place to learn it.
 - List every account the product will need — payment, database, DNS, email — and confirm each is registered to your entity, not a contractor's.
 - If you hire, paste the handoff block above into the statement of work. If you buy a kit, put a review of the auth and permission paths on your calendar before any feature work.
-- If the first ship needs auth, teams, roles, billing and API keys and nothing exotic beyond that, the [SaaS Starter Kit](https://slashmaster6.gumroad.com/l/kuvajr) is a $99.99 one-time download: a production-grade Next.js multi-tenant boilerplate with those pieces already wired up, offered as a free open-source core plus a paid Pro kit.
+- If the first ship needs auth, teams, roles, billing and API keys and nothing exotic beyond that, the [SaaS Starter Kit](https://slashmaster6.gumroad.com/l/kuvajr) is a $99.99 one-time download: a Next.js 16 multi-tenant boilerplate with those pieces included. A free MIT Lite edition covers authentication, teams and roles.
 
 ## Get SaaS Starter Kit
 

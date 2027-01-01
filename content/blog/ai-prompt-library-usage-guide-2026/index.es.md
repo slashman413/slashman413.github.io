@@ -46,7 +46,7 @@ Elegir la herramienta adecuada para alojar tu biblioteca de prompts es fundament
 
 Deja de perder horas tratando de obtener la respuesta adecuada de ChatGPT o Claude. Si quieres una colección probada en batalla de prompts que usamos en nuestros propios pipelines de producción, consigue nuestra biblioteca premium.
 
-[**Consigue la biblioteca completa de prompts de IA**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ai-prompt-library-usage-guide-2026): $29 por cientos de prompts estructurados y listos para usar en negocios, marketing y desarrollo.
+[**Consigue la biblioteca completa de prompts de IA**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ai-prompt-library-usage-guide-2026): $39 por cientos de prompts estructurados y listos para usar en negocios, marketing y desarrollo.
 
 ---
 

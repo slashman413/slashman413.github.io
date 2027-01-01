@@ -127,11 +127,11 @@ The worker owns one retry policy for everything: max attempts, exponential backo
 2. Add a `processed_jobs` table with a unique key column and route every webhook and queue consumer through it. This single change removes most duplicate-side-effect bugs.
 3. Move webhook handlers to ack-then-enqueue. Return 2xx in under a second and do the work in a worker.
 4. Point each cron job at a heartbeat monitor and alert on missed pings, not on lines that look scary in the log.
-5. If the queue is healthy but you cannot see what ran, when, or why it failed, a run-history dashboard helps. Cowork Pro ($59 one-time) is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. Use it for visibility, not as a replacement for your broker.
+5. If the queue is healthy but you cannot see what ran, when, or why it failed, a run-history dashboard helps. Cowork Pro ($19/month) is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history. Use it for visibility, not as a replacement for your broker.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cron-queue-event-trigger-scheduler) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cron-queue-event-trigger-scheduler) — **$19/month**, cancel anytime, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

@@ -43,9 +43,9 @@
     {{- /* zh-tw/zh-cn have translated product landing pages; ja/es do not, keep EN URLs */ -}}
     {{- $lang := $.Language.Lang }}
     {{- $landing := .url }}
-    {{- if and (or (eq $lang "zh-tw") (eq $lang "zh-cn")) .url }}{{ $landing = printf "/%s%s" $lang .url }}{{ end }}
+    {{- if and (or (eq $lang "zh-tw") (eq $lang "zh-cn")) .url (ne .localized false) }}{{ $landing = printf "/%s%s" $lang .url }}{{ end }}
     <li style="margin-bottom:10px;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px">
-      <a href="{{ $landing }}" style="color:#a5b4fc;text-decoration:none;font-weight:700">{{ .title }}{{ with .price }} — ${{ . }}{{ end }}</a>
+      <a href="{{ $landing }}" style="color:#a5b4fc;text-decoration:none;font-weight:700">{{ .title }}{{ if .price }} — ${{ .price }}{{ if eq .period "month" }}/month{{ end }}{{ end }}</a>
       {{ with .buy }}<a href="{{ . }}" rel="nofollow sponsored" style="color:#7878a0;font-size:13px;margin-left:10px">購買 ↗</a>{{ end }}
     </li>
     {{ end }}

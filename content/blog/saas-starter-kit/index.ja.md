@@ -1,11 +1,11 @@
 ---
-title: "SaaS Starter Kit：40-80時間を節約するオープンソースSaaS基盤"
+title: "SaaS Starter Kitレビュー：無料Lite版付きのマルチテナントNext.js 16基盤"
 date: "2026-08-06T09:00:00+08:00"
-description: "SaaS Starter Kitレビュー：本番グレードのNext.js 16 + TypeScriptマルチテナントSaaS基盤 — 認証、チーム、RBAC、Stripe課金、APIキー。無料オープンソースコア、Proキットは$99.99。正直な実践レビュー。"
+description: "SaaS Starter Kitレビュー：認証、チーム、RBAC、Stripe課金、APIキー、監査ログを備えたNext.js 16 + TypeScriptのマルチテナントSaaSボイラープレート。完全版は$99.99の買い切り、無料のMIT版LiteはGitHubで公開。"
 slug: "saas-starter-kit"
 draft: false
 schema: "ProductReview"
-tags: [saas, typescript, nextjs, starter-kit, boilerplate, auth, stripe, open-source, developer-tools]
+tags: [saas, typescript, nextjs, starter-kit, boilerplate, auth, stripe, developer-tools]
 product_url: "https://slashmaster6.gumroad.com/l/kuvajr"
 product_price: "99.99"
 product_brand: "Slashman Tools"
@@ -16,42 +16,43 @@ seo_title: 'SaaS Starter Kit：TypeScriptマルチテナントSaaS基盤'
 keywords: ['saas starter kit', 'nextjs saas boilerplate', 'typescript saas template', 'multi-tenant saas', 'stripe billing boilerplate', 'auth.js v5 template']
 faq:
   - q: 'SaaS Starter Kitには何が含まれますか？'
-    a: '本番グレードのTypeScript基盤です：Next.js 16（App Router）、PostgreSQL + Prisma、Auth.js v5（メール＋OAuth）、ロール付きの組織/チーム、Stripe課金フック、APIキー、監査ログ、シード済みデモテナント — 実際の製品の前にすべてのB2B SaaSが必要とする、退屈だが重要な配管です。'
+    a: 'TypeScriptのコードベースです。Next.js 16（App Router）、PostgreSQL + Prisma、Auth.js v5（メール＋Google）、組織と3つのロール、Stripe Checkout・カスタマーポータル・webhook、ハッシュ化したAPIキー、監査ログ、自動テストを含みます。'
   - q: '無料版はありますか？'
-    a: 'はい。オープンソースコアはGitHub（MIT）にあり、完全なマルチテナントMVPが動作します。GumroadのProキットには、90秒セットアップウォークスルー、デプロイ支援、優先サポート、生涯アップデートが追加されます。'
+    a: 'はい。SaaS Starter LiteがGitHubにあります（MIT、Next.js 15）。ログイン、組織、ロール、プロジェクトモジュールを含みます。課金、APIキー、監査ログは含みません。'
   - q: 'これは誰向けですか？'
     a: '40-80時間かけてボイラープレートを貼り合わせる代わりに、安全で型付けされた基盤が欲しい、初めてのB2B SaaSを出荷するソロ創業者、フリーランサー、小さなチーム向けです。TypeScriptとReactに慣れていることが前提です。'
-  - q: '$99.99のProキットには、無料リポジトリにない何が含まれますか？'
-    a: '90秒セットアップウォークスルー（env、DB、Stripeキー）、Vercel/Neon向けデプロイ支援、メンテナーからの優先サポート、スタックの進化に伴う生涯アップデートです。'
+  - q: '$99.99の完全版には、無料のLite版にない何が含まれますか？'
+    a: 'Stripe課金、ハッシュ化したAPIキーと公開API、組織ごとの監査ログ、自動テスト、Next.js 16、メールサポート、生涯アップデートです。'
 sitemap:
   priority: 1.0
   changefreq: monthly
 ---
 
-# SaaS Starter Kit：40-80時間を節約するオープンソースSaaS基盤
+# SaaS Starter Kitレビュー：マルチテナントNext.js 16基盤
 
 すべてのB2B SaaSは、実際の製品を構築する前に同じ退屈だが重要な配管を必要とします。認証、組織、ロール、課金フック、APIキー、監査証跡。*あなたのアイデア*を一行も書く前に、**40–80時間**が消えます。
 
-**SaaS Starter Kit**は、その配管を代わりにやってくれる本番グレードのTypeScript基盤です。そして機能するオープンソースファーストのモデルに従っています。**コアはGitHubで無料、Proキットは$99.99の買い切りです。**
+**SaaS Starter Kit**は、その基礎部分を用意したTypeScriptのコードベースです。**Lite版はGitHubで無料、完全版は$99.99の買い切りです。**
 
 👉 [**GumroadでSaaS Starter Kit完全版を入手（$99.99）**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
 
 ## 手に入るもの
 
-デモではなく、本物のスタートアップMVPとして構築されています：
+完全版に含まれるもの：
 
 - **Next.js 16（App Router）+ TypeScript** — 端から端まで厳密な型付け
-- **PostgreSQL + Prisma** — スキーマ、マイグレーション、シード済みデモテナント（owner@acme.test）
+- **PostgreSQL + Prisma** — スキーマと、ローカル開発用の任意のデモデータ
 - **Auth.js v5** — メール/パスワード＋OAuth、拡張準備完了
 - **マルチテナンシー + RBAC** — 組織、チーム、ロール、そして認可を宣言的にする`PERMISSIONS`マップ
-- **Stripe課金フック** — webhookはすでに署名を検証し、サブスクリプション状態を同期します
-- **APIキー + 監査ログ** — すべてのリクエストが帰属可能です
-- **本物のMVPの継ぎ目** — 招待にはResend、バックグラウンドジョブにはInngest/Trigger.devを差し替え可能
+- **Stripe課金** — Checkout、カスタマーポータル、署名を検証してサブスクリプション状態を同期するwebhook。Stripeのモックサーバーでテスト済みです。公開前にStripeのテストモードで一度購入してください
+- **APIキー + 監査ログ** — キーはハッシュ化して保存し、変更ごとに誰が何をしたかを記録します
+- **テスト** — 実際のPostgreSQLで課金、ロール確認、テナント分離を検証
+- **含まれないもの** — メール送信とバックグラウンドジョブ。Resend、Inngest、Trigger.devなどを自分で追加します
 
-## 無料 → Proモデル
+## Lite版と完全版
 
-- **無料（MIT、GitHub）：**オープンソースコア全体 — クローンして`npm run dev`を実行すれば、動作するマルチテナントMVPが手に入ります。READMEがデータベースセットアップ、デモデータ、Vercel/Neonデプロイ手順を案内します。
-- **Pro（$99.99買い切り）：****90秒セットアップウォークスルー**、デプロイ支援、**優先サポート**、**生涯アップデート** — コードにお金を払うのではなく、午前2時に環境変数のエラーを探して費やさずに済む時間にお金を払うのです。
+- **Lite（無料、MIT、GitHub）：** ログイン、組織、ロール、プロジェクトモジュール、Vercelへのワンクリックデプロイ。Next.js 15。
+- **完全版（$99.99買い切り）：** Liteの全機能をNext.js 16で提供し、Stripe課金、APIキー、監査ログ、テスト、メールサポート、生涯アップデートを追加。
 
 👉 [**GumroadでSaaS Starter Kit完全版を入手（$99.99）**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
 
@@ -64,15 +65,15 @@ sitemap:
 ## そうではないもの（正直に）
 
 - **ノーコードビルダーではありません** — TypeScriptを書きます。コードに触れたくないなら、これは違います。
-- **魔法のAIジェネレーターではありません** — コードは手書きで本番グレードです。自分で拡張します。
+- **魔法のAIジェネレーターではありません** — コードは自分で読み、拡張します。
 - **完全な製品ではありません** — これは基盤です。あなたのアイデアが依然として90%です。
 
 それが要点です。正直で、退屈で、信頼できる配管 — 節約した時間が、実際に製品を差別化する部分に注がれるように。
 
 ## 結論
 
-支払う前に検査できる無料MITコア付きで**$99.99の買い切り**であるSaaS Starter Kitは、リスクがほぼゼロに近い数少ない開発者向け購入品の一つです。リポジトリをクローンし、コードを読み、ウォークスルー、サポート、アップデートが節約できる40–80時間よりも価値がある場合にのみProキットを買ってください。
+まず無料のLite版をクローンしてコードを読んでください。完全版も同じ構造です。課金、APIキー、監査ログが必要なら**$99.99**を払い、Liteで足りるならLiteのままで構いません。購入後30日以内は返金できます。
 
 👉 [**GumroadでSaaS Starter Kit完全版を入手（$99.99）**](https://slashmaster6.gumroad.com/l/kuvajr?utm_source=blog&utm_medium=seo&utm_campaign=kuvajr)
 
-*Cowork ProとDGX Spark Kitを追加するには[AI Developer Stack Bundle（$79）](/ja/blog/ai-dev-stack/)と組み合わせるか、AIの旅の初期段階なら[AI Starter Bundle（$49）](/ja/blog/ai-starter/)から始めましょう。*
+*[DGX Spark デプロイキット](/ja/blog/dgx-spark-kit/)と[製品一覧](/ja/products/)もご覧ください。*

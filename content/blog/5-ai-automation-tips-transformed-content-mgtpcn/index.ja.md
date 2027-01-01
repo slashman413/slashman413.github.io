@@ -142,7 +142,7 @@ python3 scripts/test_pipeline.py
 
 ### 次にやること
 
-1. **[Ship With AIを入手する](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=5-ai-automation-tips-transformed-content-mgtpcn)** - $99の一回限りの支払い
+1. **[Ship With AIを入手する](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=5-ai-automation-tips-transformed-content-mgtpcn)** - $39の一回限りの支払い
 2. **[関連ガイドを探索する](/ja/blog/ultimate-ai-automation-guide-2026/)** - 完全なフレームワークとチュートリアル
 3. **[コミュニティに参加する](https://github.com/slashman413)** - サポートを受け、経験を共有する
 

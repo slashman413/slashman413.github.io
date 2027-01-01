@@ -40,7 +40,7 @@ sitemap:
 <li>API 可擴展設計</li>
     </ul>
     <a href="https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=product-page&utm_campaign=cowork-pro" target="_blank" rel="noopener" class="cta-button">
-      立即購買 $59 →
+      訂閱 $19/月 →
     </a>
   </div>
   

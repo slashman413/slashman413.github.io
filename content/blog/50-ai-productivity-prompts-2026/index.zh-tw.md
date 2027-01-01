@@ -16,7 +16,7 @@ aliases: ["/blog/2026-%E5%B9%B4%E4%BD%A0%E5%BF%85%E9%A0%88%E7%9F%A5%E9%81%93%E7%
 
 在本完整指南中，我們整理了 **2026 年你必須知道的 50 個 AI 效率提示詞**。按工作情境仔細分類，這些提示詞能幫助你在幾秒鐘內完成過去需要數小時才能完成的任務。
 
-如果你想在更進一步，取得超過 5000 個高階提示詞的專業提示詞庫，我們強烈建議購買我們的 **[AI 提示詞庫（只要 $29）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，讓你的效率成倍成長！
+如果你想在更進一步，取得超過 5000 個高階提示詞的專業提示詞庫，我們強烈建議購買我們的 **[AI 提示詞庫（只要 $39）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，讓你的效率成倍成長！
 
 ---
 
@@ -195,7 +195,7 @@ aliases: ["/blog/2026-%E5%B9%B4%E4%BD%A0%E5%BF%85%E9%A0%88%E7%9F%A5%E9%81%93%E7%
 🔥 **強烈推薦：[AI 提示詞庫](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)** 🔥
 
 只要 **$29**，你將獲得：
-- **5000+ 經過嚴格測試的專業提示詞**（涵蓋行銷、開發、設計、管理、以及數百個其他情境）。
+- **95+ 經過嚴格測試的專業提示詞**（涵蓋行銷、開發、設計、管理、以及數百個其他情境）。
 - **即貼即用**範本，一鍵複製貼上。
 - **定期更新**，確保提示詞能適應最新的 AI 模型（GPT-5、Claude 3.5 等）。
 

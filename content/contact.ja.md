@@ -1,13 +1,13 @@
 ---
 title: "お問い合わせ"
-description: "intelligent agentsへのお問い合わせ — フィードバック、バグ報告、ツールの提案、ビジネスのご相談。"
+description: "Slashman Toolsへのお問い合わせ — フィードバック、バグ報告、ツールの提案、ビジネスのご相談。"
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
 <nav><a href="/ja/">ホーム</a> · <a href="/ja/about/">概要</a> · <a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシー</a> · <a href="/ja/terms/">利用規約</a></nav>
 
 
-<p>intelligent agents（<a href="https://slashmantools.us/">slashmantools.us</a>）は、<strong>slashman413 / 「intelligent agents」</strong>というハンドルネームで一人で運営しています。フィードバック、バグの発見、新しいツールの提案、ビジネスのご相談など、ぜひお聞かせください。メールが最も確実で速い連絡方法です。</p>
+<p>Slashman Tools（<a href="https://slashmantools.us/">slashmantools.us</a>）は、<strong>slashman413 / Slashman Tools</strong>というハンドルネームで一人で運営しています。フィードバック、バグの発見、新しいツールの提案、ビジネスのご相談など、ぜひお聞かせください。メールが最も確実で速い連絡方法です。</p>
 
 <div class="card">
   <p><strong>メール：</strong> <a href="mailto:slashman413@gmail.com">slashman413@gmail.com</a></p>

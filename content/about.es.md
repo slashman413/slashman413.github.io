@@ -1,18 +1,17 @@
 ---
 title: "Acerca de"
-description: "Acerca de intelligent agents: una colección en crecimiento de herramientas gratuitas, respetuosas con la privacidad y basadas en el navegador, calculadoras, asistentes de IA y paneles financieros."
+description: "Acerca de Slashman Tools: una colección en crecimiento de herramientas gratuitas, respetuosas con la privacidad y basadas en el navegador, calculadoras, asistentes de IA y paneles financieros."
 date: 2026-07-01
-lastmod: 2026-07-20
+lastmod: 2027-01-02
 ---
 <nav><a href="/es/">Inicio</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/contact/">Contacto</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/es/terms/">Términos</a></nav>
 
 
-<p><strong>intelligent agents</strong> (<a href="https://slashmantools.us/">slashmantools.us</a>) es un proyecto independiente,
-de una sola persona, gestionado con el alias <strong>slashman413</strong>, también conocido como
-<strong>「intelligent agents」</strong>. Lo construye y mantiene un único desarrollador que trabaja en software y
-disfruta automatizando tareas tediosas. El sitio combina dos cosas que uso cada día: una colección en crecimiento de
-<strong>herramientas web gratuitas, rápidas y centradas en la privacidad</strong>, y una pequeña biblioteca de <strong>guías
-prácticas y aplicadas</strong> sobre IA, desarrollo y finanzas personales.</p>
+<p><strong>Slashman Tools</strong> (<a href="https://slashmantools.us/">slashmantools.us</a>) es un proyecto de software
+de una sola persona con base en Taiwán, a cargo de <a href="https://github.com/slashman413">slashman413 en GitHub</a>.
+Publica herramientas gratuitas para el navegador y guías de primera mano, y vende en Gumroad unos pocos productos para
+desarrolladores, como <a href="/saas/">SaaS Starter</a>, el <a href="/es/blog/dgx-spark-kit/">kit de despliegue para DGX Spark</a> y la
+<a href="/es/blog/ai-prompt-library/">biblioteca de prompts de IA</a>. Consulta <a href="/es/products/">todos los productos</a>.</p>
 
 <h2>Nuestra misión</h2>
 <p>La mayoría de las utilidades en línea están saturadas de ventanas emergentes, exigen subir archivos a un servidor u ocultan

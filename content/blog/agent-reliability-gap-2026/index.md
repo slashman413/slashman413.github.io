@@ -115,11 +115,11 @@ That sampler setting is the difference between an observability bill you can def
 2. Audit every step that writes to the outside world. If it has no idempotency key, it is not ready for retries.
 3. Wire one trace through your orchestrator with `run.id` and `step.id` on every span. One end-to-end trace is worth more than a dashboard of averages.
 4. Add `owner` and `terminal_when` to each step definition, then force a failure: kill the worker mid-run and confirm the run resumes instead of restarting.
-5. If assembling the prompt layer, the agent runtime and the deployment tooling separately is what is blocking you, the AI Developer Stack Bundle is a $79 one-time bundle containing a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
+5. If assembling the prompt layer, the agent runtime and the deployment tooling separately is what is blocking you, the AI Developer Stack Bundle is a $199 one-time bundle containing a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-reliability-gap-2026) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-reliability-gap-2026) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

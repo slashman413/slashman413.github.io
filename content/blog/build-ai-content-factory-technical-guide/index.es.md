@@ -334,7 +334,7 @@ Cowork Pro handles the routing automatically through its brain registry and disp
 
 **Related:**
 - [Cowork Pro](/blog/cowork-pro/) — Orchestrate your content factory
-- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ prompts for content production
+- [AI Prompt Library](/blog/ai-prompt-library/) — 95+ prompts for content production
 - [Self-Hosting LLMs on DGX Spark](/blog/self-hosting-llm-dgx-spark-complete-guide/) — Run models locally
 - [Automated Content Pipeline](/blog/automated-content-pipeline-cowork-pro/) — Step-by-step guide
 - [Productivity Topic Hub](/categories/productivity/) — All productivity guides & tools

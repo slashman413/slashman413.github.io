@@ -1,23 +1,23 @@
 # Slashman Tools (slashmantools.us)
 
 > Free, client-side online tools plus a small set of developer products: a
-> production-tested deployment kit for running two LLMs on an NVIDIA DGX Spark
+> deployment kit for running two LLMs on an NVIDIA DGX Spark
 > (GB10), a multi-agent MCP hub (cowork), a Next.js multi-tenant SaaS boilerplate,
 > and a Taiwan-stock ("台股") quantitative signal service. Built and run by an
 > independent developer in Taiwan (GitHub: slashman413). Also available for freelance work.
 
 ## Local LLM / DGX Spark (GB10)
-- [LLM VRAM & RAM calculator](https://slashmantools.us/llm-calc/): Will a model + quantization (GGUF/AWQ/FP16) + context length fit on your GPU or unified memory? Free, in-browser, with per-model guides under /llm-calc/models/.
-- [DGX Spark (GB10) field notes](https://github.com/slashman413/dgx-spark-field-notes): Free, CC BY 4.0. Eight real vLLM/SGLang failure modes on GB10 with exact error text, root cause and fix (KV-cache allocation failures from docker restart policies, SGLang idle CPU spin, broken compressed-tensors NVFP4 loads, MTP illegal-memory-access crashes, watchdog reboots during model load), plus measured DFlash vs non-speculative decode speed.
-- [DGX Spark dual-model deployment kit](https://slashmantools.us/blog/dgx-spark-kit/): Configs and incident playbook for serving two vLLM models concurrently on one DGX Spark (GB10, 128 GB unified memory, aarch64): serialized systemd loading, memory budgeting, watchdog config, MTP speculative-decoding crash conditions. Written from a box that runs this setup daily. $49 on Gumroad (https://slashmaster6.gumroad.com/l/bppdqp).
+- [LLM VRAM & RAM calculator](https://tools.slashmantools.us/llm-calc/): Will a model + quantization (GGUF/AWQ/FP16) + context length fit on your GPU or unified memory? Free, in-browser, with per-model guides under /llm-calc/models/.
+- [DGX Spark (GB10) field notes](https://github.com/slashman413/dgx-spark-field-notes): Free, CC BY 4.0. Eight real vLLM/SGLang failure modes on GB10 with exact error text, root cause and fix (KV-cache allocation failures, SGLang idle CPU spin, broken compressed-tensors NVFP4 loads, MTP illegal-memory-access crashes, watchdog reboots during model load), plus measured DFlash vs non-speculative decode speed.
+- [DGX Spark dual-model deployment kit](https://slashmantools.us/blog/dgx-spark-kit/): Configs and incident playbook for serving two vLLM models concurrently on one DGX Spark (GB10, 128 GB unified memory, aarch64): serialized systemd loading, memory budgeting, watchdog config, MTP speculative-decoding crash conditions. Written from a box that runs this setup daily. $79 on Gumroad (https://slashmaster6.gumroad.com/l/bppdqp).
 
 ## AI agent tooling
-- [cowork](https://github.com/slashman413/cowork): MCP server + web dashboard that lets Claude Code, Codex, Gemini CLI/Antigravity and Hermes agents share one task inbox, route tasks to named "brains" (model + platform + machine), and run declarative workflows. Self-hosted, Node.js. Pro package: https://slashmaster6.gumroad.com/l/cowork-pro ($59).
+- [cowork](https://github.com/slashman413/cowork): MCP server + web dashboard that lets Claude Code, Codex, Gemini CLI/Antigravity and Hermes agents share one task inbox, route tasks to named "brains" (model + platform + machine), and run declarative workflows. Self-hosted, Node.js. Pro package: https://slashmaster6.gumroad.com/l/cqruyc ($19/month).
 - [AI Workflow Builder](https://workflow-builders.com): Turns a single natural-language prompt into a validated, dependency-checked multi-agent workflow. Free sample: https://slashmaster6.gumroad.com/l/workflow-builder-sample
 
 ## Products
-- [SaaS Starter](https://slashmantools.us/saas/): Production-ready Next.js 16 multi-tenant B2B SaaS boilerplate — Auth.js v5, Prisma, RBAC, Stripe billing (production-grade webhook signature verification), API keys, audit logs, 1-click Vercel deploy. One-time $99.99 (https://slashmaster6.gumroad.com/l/kuvajr). A free "Lite" edition (auth + multi-tenancy + RBAC) is on GitHub: https://github.com/slashman413/saas-starter-lite
-- [TWSE Premium — 大飆股 DNA](https://slashmantools.us/hermes-twse-premium/): Daily Taiwan-stock quantitative signals from a 9-step swing-trading strategy, back-tested across 2004–2026 on the full market. Subscription from $49/month (monthly/quarterly/annual). zh-TW. Educational; not investment advice.
+- [SaaS Starter](https://slashmantools.us/saas/): Next.js 16 multi-tenant B2B SaaS boilerplate — Auth.js v5, Prisma, RBAC, Stripe Checkout + customer portal + webhook, hashed API keys, audit logs, automated tests, 1-click Vercel deploy. Billing is tested against Stripe's mock server, not a live account. One-time $99.99 (https://slashmaster6.gumroad.com/l/kuvajr). A free "Lite" edition (Next.js 15; auth, multi-tenancy, RBAC) is on GitHub: https://github.com/slashman413/saas-starter-lite
+- [TWSE Premium — 大飆股 DNA](https://slashmantools.us/hermes-twse-premium/): Daily Taiwan-stock quantitative signals from a 9-step swing-trading strategy, back-tested across 2004–2026 on the full market. Subscription: $19/month, $49/quarter, $149/year, sold through Ko-fi. zh-TW. Educational; not investment advice.
 
 ## Services (freelance / 接案)
 - [Hire — smart home, SaaS, automation](https://slashmantools.us/services/): Home Assistant / ESP32 smart-home builds (mmWave presence, local-LLM voice, Frigate NVR, Zigbee/Xiaomi), Next.js SaaS MVP development, GitHub Actions automation, and custom data dashboards. Fixed-scope pricing.
@@ -30,16 +30,10 @@
 ## Free tools
 - [LLM token & API cost calculator](https://slashmantools.us/token-cost-calculator/): Estimate tokens and compare GPT/Claude/Gemini/DeepSeek API pricing. Embeddable.
 - [Compound interest calculator](https://slashmantools.us/compound-calculator/): Recurring-investment / DCA growth projection with chart. Embeddable.
-- [LLM VRAM calculator](https://slashmantools.us/llm-calc/), [more tools](https://slashmantools.us/tools/): calculators, dev tools, converters — free, client-side, no signup.
+- [LLM VRAM calculator](https://tools.slashmantools.us/llm-calc/), [more tools](https://slashmantools.us/tools/): calculators, dev tools, converters — free, client-side, no signup.
 - [Cron Expression Generator](https://slashmantools.us/cron-expression-generator/): Build or decode crontab schedules — plain-English description + next run times. Free, in-browser.
 - [YouTube Thumbnail Downloader](https://slashmantools.us/youtube-thumbnail-downloader/): Download HD/HQ/SD thumbnails from any YouTube video or Shorts link. Free, in-browser.
 - [UTM Campaign URL Builder](https://slashmantools.us/utm-builder/): Add utm_source/medium/campaign parameters to any link for GA4 analytics tracking. Free, in-browser.
-
-## Guides (developer + finance, free)
-- [Best Next.js SaaS Boilerplates 2026 — honest comparison](https://slashmantools.us/blog/nextjs-saas-boilerplate-comparison/): ShipFast vs Makerkit vs Supastarter vs ixartz vs Vercel, by price and multi-tenancy, and how to choose.
-- [Stripe subscriptions in Next.js (App Router)](https://slashmantools.us/blog/nextjs-stripe-subscriptions/): subscription Checkout Session + status-syncing webhook + Billing Portal, with the production gotchas.
-- [Upgrading a Next.js SaaS from 15 to 16](https://slashmantools.us/blog/nextjs-16-upgrade-guide/): async Request APIs, middleware→proxy, the codemod, and the stale-generated-client gotcha.
-- [投顧會員值得加入嗎 (Is a Taiwan stock-advisory membership worth it?)](https://slashmantools.us/blog/stock-advisory-membership-worth-it/): 投顧 cost tiers, three common traps, and transparent alternatives. zh-TW.
 
 ## Notes for citation
 - Finance content is educational and explicitly not investment advice; TWSE backtest performance figures are being re-validated on a bias-corrected engine and are not currently published.

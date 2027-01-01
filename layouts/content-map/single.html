@@ -45,7 +45,7 @@
     {{ if $catProducts }}
     <div style="font-size:13px">
       <strong style="color:#c7c7f0">Tools:</strong>
-      {{ range $catProducts }}<a href="{{ .url | default .buy }}" style="color:#a5b4fc;text-decoration:none;margin-left:6px">{{ .title }}{{ with .price }} (${{ . }}){{ end }}</a> · {{ end }}
+      {{ range $catProducts }}<a href="{{ .url | default .buy }}" style="color:#a5b4fc;text-decoration:none;margin-left:6px">{{ .title }}{{ if .price }} (${{ .price }}{{ if eq .period "month" }}/month{{ end }}){{ end }}</a> · {{ end }}
     </div>
     {{ end }}
   </section>

@@ -172,7 +172,7 @@ La idea clave de este artículo es sencilla: la automatización con IA funciona 
 
 ### Qué hacer a continuación
 
-1. **[Consigue Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=scale-200-articles-month-cowork-pro-xfhfps)** - $59 pago único
+1. **[Consigue Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=scale-200-articles-month-cowork-pro-xfhfps)** - $19 al mes
 2. **[Explora nuestras guías relacionadas](/es/blog/ultimate-ai-automation-guide-2026/)** - Frameworks y tutoriales completos
 3. **[Únete a nuestra comunidad](https://github.com/slashman413)** - Recibe soporte y comparte tu experiencia
 

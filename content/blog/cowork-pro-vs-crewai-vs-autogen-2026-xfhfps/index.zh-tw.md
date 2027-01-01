@@ -172,7 +172,7 @@ python3 scripts/test_pipeline.py
 
 ### 下一步做什麼
 
-1. **[Get Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-vs-autogen-2026-xfhfps) - $59 一次性付款
+1. **[Get Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-vs-crewai-vs-autogen-2026-xfhfps) - $19/月
 2. **[探索我們相關指南](/blog/ultimate-ai-automation-guide-2026/) - 完整框架與教學
 3. **[加入我們的社群](https://github.com/slashman413) - 取得支援並分享你的經驗
 

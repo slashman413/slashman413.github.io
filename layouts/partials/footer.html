@@ -34,8 +34,8 @@
         {{- $lang := .Language.Lang -}}
         {{ range first 5 site.Data.products }}
         {{- $url := .url | default .buy -}}
-        {{- if and (or (eq $lang "zh-tw") (eq $lang "zh-cn")) .url }}{{ $url = printf "/%s%s" $lang .url }}{{ end }}
-        <a href="{{ $url }}">{{ .title }}{{ with .price }} — ${{ . }}{{ end }}</a><br>
+        {{- if and (or (eq $lang "zh-tw") (eq $lang "zh-cn")) .url (ne .localized false) }}{{ $url = printf "/%s%s" $lang .url }}{{ end }}
+        <a href="{{ $url }}">{{ .title }}{{ if .price }} — ${{ .price }}{{ if eq .period "month" }}/month{{ end }}{{ end }}</a><br>
         {{ end }}
         {{ $remaining := sub (len site.Data.products) 5 }}
         {{ if gt $remaining 0 }}

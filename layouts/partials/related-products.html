@@ -77,8 +77,8 @@ document.addEventListener('DOMContentLoaded', function(){
       {{- $lang := $.Language.Lang -}}
       {{ $titleHref := .url }}
       {{ if not $titleHref }}{{ $titleHref = .buy }}{{ end }}
-      {{ if and (or (eq $lang "zh-tw") (eq $lang "zh-cn")) .url }}{{ $titleHref = printf "/%s%s" $lang .url }}{{ end }}
-      <a href="{{ $titleHref }}"{{ if not .url }} rel="nofollow sponsored"{{ end }} style="color:#a5b4fc;text-decoration:none;font-weight:600">{{ .title }}{{ with .price }} — ${{ . }}{{ end }} →</a>
+      {{ if and (or (eq $lang "zh-tw") (eq $lang "zh-cn")) .url (ne .localized false) }}{{ $titleHref = printf "/%s%s" $lang .url }}{{ end }}
+      <a href="{{ $titleHref }}"{{ if not .url }} rel="nofollow sponsored"{{ end }} style="color:#a5b4fc;text-decoration:none;font-weight:600">{{ .title }}{{ if .price }} — ${{ .price }}{{ if eq .period "month" }}/month{{ end }}{{ end }} →</a>
       {{ if and $dgxOffer (eq .slug "dgx-spark-kit") }}<a href="{{ replace .buy "/l/bppdqp?" (printf "/l/bppdqp/%s?" $dgxOffer.code) }}" rel="nofollow sponsored" style="color:#4ade80;font-size:13px;margin-left:8px">Get it for ${{ $dgxOffer.price }} ↗</a>
       {{ else }}{{ with .buy }}<a href="{{ . }}" rel="nofollow sponsored" style="color:#7878a0;font-size:13px;margin-left:8px">Get it ↗</a>{{ end }}{{ end }}
     </li>

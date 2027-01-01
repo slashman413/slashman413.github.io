@@ -110,11 +110,11 @@ Do these this week:
 2. Pick one failure test. Change one prompt field, one agent hook, or one deployment env var, and see how the system reacts. This tells you how much integration code you actually own.
 3. Decide your maintenance owner. If no one owns the glue, prefer a bundle or a smaller stack. If a platform owner exists, DIY can be safer.
 4. Compare the two paths with a one-page note. Record time-to-working assumptions, update risks, and the tools you would keep or discard.
-5. If you want a pre-wired starting point, note that the AI Developer Stack Bundle is a $79 one-time bundle for developers building AI products: prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
+5. If you want a pre-wired starting point, note that the AI Developer Stack Bundle is a $199 one-time bundle for developers building AI products: prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=bundle-vs-diy-ai-dev-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=bundle-vs-diy-ai-dev-stack) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

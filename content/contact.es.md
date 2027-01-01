@@ -1,14 +1,14 @@
 ---
 title: "Contacto"
-description: "Contacta con intelligent agents: comentarios, informes de errores, sugerencias de herramientas y consultas comerciales."
+description: "Contacta con Slashman Tools: comentarios, informes de errores, sugerencias de herramientas y consultas comerciales."
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
 <nav><a href="/es/">Inicio</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/contact/">Contacto</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/es/terms/">Términos</a></nav>
 
 
-<p>intelligent agents (<a href="https://slashmantools.us/">slashmantools.us</a>) lo gestiona una sola persona con el
-alias <strong>slashman413 / 「intelligent agents」</strong>. ¿Tienes comentarios, encontraste un error, quieres sugerir una nueva
+<p>Slashman Tools (<a href="https://slashmantools.us/">slashmantools.us</a>) lo gestiona una sola persona con el
+alias <strong>slashman413 / Slashman Tools</strong>. ¿Tienes comentarios, encontraste un error, quieres sugerir una nueva
 herramienta o tienes una consulta comercial? Me encantaría saber de ti: el correo electrónico es la forma mejor y más rápida de
 contactarme.</p>
 

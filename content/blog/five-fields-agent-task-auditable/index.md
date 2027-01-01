@@ -135,7 +135,7 @@ If you would rather not maintain the schema and the run history by hand, Cowork 
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=five-fields-agent-task-auditable) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=five-fields-agent-task-auditable) — **$19/month**, cancel anytime, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

@@ -172,7 +172,7 @@ python3 scripts/test_pipeline.py
 
 ### 下一步該做什麼
 
-1. **[取得 Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=5-ai-automation-tips-transformed-content-mgtpcn) - $99 一次性付款
+1. **[取得 Ship With AI**](https://slashmaster6.gumroad.com/l/mgtpcn?utm_source=blog&utm_medium=article&utm_campaign=5-ai-automation-tips-transformed-content-mgtpcn) - $39 一次性付款
 2. **[探索我們的相關指南](/blog/ultimate-ai-automation-guide-2026/) - 完整框架與教學
 3. **[加入我們的社群](https://github.com/slashman413) - 取得支援並分享你的經驗
 

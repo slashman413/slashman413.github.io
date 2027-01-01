@@ -103,8 +103,8 @@ monitoring:
 
 <div style="margin:24px 0;padding:20px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.3);border-radius:12px">
   <p style="margin:0 0 8px;font-weight:700;font-size:16px;color:#a5b4fc">🚀 パッケージ化された本番セットアップが欲しいですか？</p>
-  <p style="margin:0 0 12px;font-size:14.5px"><strong><a href="/ja/blog/dgx-spark-kit/" style="color:#c7c7f0">DGX Spark LLM Deployment Kit ($99)</a></strong>は、事前に調整されたデュアルモデル<code>docker-compose.yml</code>、自動化された<code>systemd</code> GPUウォッチドッグ、OpenAI互換Nginxゲートウェイ、再現可能なベンチマークハーネスとともに提供されます。</p>
-  <a href="https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=local-llms-2026-running-own-hardware-bppdqp" rel="nofollow sponsored" style="display:inline-block;padding:9px 18px;background:#818cf8;color:#0a0a0f;font-weight:700;border-radius:8px;text-decoration:none;font-size:14px">DGX Spark Deployment Kitを入手 ($99) ↗</a>
+  <p style="margin:0 0 12px;font-size:14.5px"><strong><a href="/ja/blog/dgx-spark-kit/" style="color:#c7c7f0">DGX Spark LLM Deployment Kit ($79)</a></strong>は、事前に調整されたデュアルモデル<code>docker-compose.yml</code>、自動化された<code>systemd</code> GPUウォッチドッグ、OpenAI互換Nginxゲートウェイ、再現可能なベンチマークハーネスとともに提供されます。</p>
+  <a href="https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=local-llms-2026-running-own-hardware-bppdqp" rel="nofollow sponsored" style="display:inline-block;padding:9px 18px;background:#818cf8;color:#0a0a0f;font-weight:700;border-radius:8px;text-decoration:none;font-size:14px">DGX Spark Deployment Kitを入手 ($79) ↗</a>
 </div>
 
 ---

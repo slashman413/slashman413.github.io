@@ -118,7 +118,7 @@ One last note: log the permission decision, not just the outcome. A denied reque
 2. Write the permission function with a resource argument on day one, then point both the UI and the API at it. Delete any second check you find.
 3. Move every limit into one entitlement resolver, and add a CI grep that fails when `tenant.plan` appears in a route handler.
 4. Freeze the auth, billing and API key tests and run them after each migration so a schema change cannot quietly rewrite the parts you decided to keep.
-5. If you would rather start from a wired baseline than wire one yourself, SaaS Starter Kit is a one-time $99.99 production-grade Next.js multi-tenant boilerplate with authentication, teams, RBAC, Stripe billing and API keys already in place, with a free open-source core plus the paid Pro kit, available at [https://slashmaster6.gumroad.com/l/kuvajr](https://slashmaster6.gumroad.com/l/kuvajr).
+5. If you would rather start from a wired baseline than wire one yourself, SaaS Starter Kit is a Next.js 16 multi-tenant boilerplate with authentication, teams, RBAC, Stripe billing and API keys, with a free MIT Lite edition. It costs $99.99 one-time, available at [https://slashmaster6.gumroad.com/l/kuvajr](https://slashmaster6.gumroad.com/l/kuvajr).
 
 ## Get SaaS Starter Kit
 

@@ -2,11 +2,11 @@
 title: "Términos de servicio"
 description: "Términos de servicio de las herramientas en línea gratuitas de slashmantools.us."
 date: 2026-07-01
-lastmod: 2026-07-20
+lastmod: 2027-01-02
 ---
 <nav><a href="/es/">Inicio</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/contact/">Contacto</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/es/terms/">Términos</a></nav>
 
-<p class="muted">Última actualización: 2026-06-28</p>
+<p class="muted">Última actualización: 2027-01-02</p>
 
 <p>Estos Términos rigen tu uso de las herramientas en línea gratuitas y los paneles publicados en
 <a href="https://slashmantools.us/">slashmantools.us</a> («el sitio», «nosotros»). Al usar el
@@ -15,7 +15,20 @@ sitio aceptas estos Términos.</p>
 <h2>1. El servicio</h2>
 <p>El sitio ofrece utilidades gratuitas basadas en el navegador: calculadoras, conversores, herramientas para desarrolladores,
 herramientas asistentes de IA y paneles financieros/de datos. Las herramientas se ofrecen con fines informativos generales y de
-comodidad. No se requiere cuenta ni pago.</p>
+comodidad. Las herramientas gratuitas no requieren
+cuenta ni pago. También vendemos productos digitales, descritos en la sección 1A.</p>
+
+<h2>1A. Productos de pago</h2>
+<p>Las descargas digitales, como SaaS Starter, el kit de despliegue para DGX Spark y la biblioteca de prompts de IA, son
+compras únicas. Cowork Pro es una suscripción mensual. Gumroad gestiona el pago de estos productos y nunca recibimos el
+número completo de tu tarjeta. TWSE Premium es una suscripción que se vende a través de Ko-fi.</p>
+<p>El precio que pagas es el que aparece al finalizar la compra. Cada página de producto indica qué incluye.</p>
+<p><strong>Reembolsos de descargas digitales.</strong> Responde a tu recibo de Gumroad o escríbenos dentro de los 30 días
+posteriores a la compra para obtener un reembolso completo.</p>
+<p><strong>Suscripciones.</strong> Puedes cancelar en cualquier momento y no se harán más cobros. Los reembolsos de TWSE
+Premium se deciden caso por caso, como indica su página.</p>
+<p><strong>Trabajo a medida.</strong> Los servicios y proyectos a medida se rigen por las condiciones acordadas para ese
+trabajo.</p>
 
 <h2>2. Uso aceptable</h2>
 <p>Aceptas usar el sitio de forma lícita y no intentar interrumpirlo, sobrecargarlo, extraer datos de forma abusiva ni aplicarle

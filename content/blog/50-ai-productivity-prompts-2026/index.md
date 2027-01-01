@@ -332,8 +332,8 @@ Don't waste another week reinventing prompt instructions from scratch:
 ---
 
 **Related Reading:**
-- [AI Prompt Library Review & Complete Breakdown](/blog/ai-prompt-library/) — Full catalog of 300+ tested prompts
-- [300+ AI Prompts That Actually Work: Category Breakdown](/blog/300-ai-prompts-actually-work-breakdown-diwoc/) — Inside the full library architecture
+- [AI Prompt Library Review & Complete Breakdown](/blog/ai-prompt-library/) — Full catalog of 95+ tested prompts
+- [95+ AI Prompts That Actually Work: Category Breakdown](/blog/300-ai-prompts-actually-work-breakdown-diwoc/) — Inside the full library architecture
 - [50 AI Productivity Prompts (Traditional Chinese / 繁體中文版)](/zh-tw/blog/50-ai-productivity-prompts-you-must-know-in-2026/) — 2026 必學 50 個 AI 生產力提示詞
 - [Free AI Workflow Templates: 8 Copy-Paste Automation Blueprints](/blog/free-ai-workflow-templates/) — Turn prompts into multi-agent workflows
 - [Best AI Workflow Builder for Multi-Agent Systems in 2026](/blog/ai-workflow-builder/) — Convert one prompt into a validated DAG

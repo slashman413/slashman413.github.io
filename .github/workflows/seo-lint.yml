@@ -46,6 +46,13 @@ jobs:
           echo "$dir" >> "$GITHUB_PATH"
           "$dir/hugo" version
 
+      # Compares every price on the site with data/products.yaml, and that file
+      # with the live Gumroad catalogue when the token is available.
+      - name: Product prices match
+        env:
+          GUMROAD_TOKEN: ${{ secrets.GUMROAD_SLASHMASTER6_TOKEN }}
+        run: python3 scripts/check_product_prices.py
+
       - name: Build (fail on WARNING)
         run: hugo --gc --minify --baseURL "https://slashmantools.us/" --logLevel warn --panicOnWarning
 

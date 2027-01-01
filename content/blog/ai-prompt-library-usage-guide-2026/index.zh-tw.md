@@ -46,7 +46,7 @@ author: "Wayne Chang"
 
 別再花好幾個小時試圖從 ChatGPT 或 Claude 套出正確的回應。如果你想要一套我們在自家正式流程中使用的、經過實戰驗證的提示詞收藏，就來取得我們的進階提示詞庫。
 
-[**取得完整 AI 提示詞庫**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ai-prompt-library-usage-guide-2026) - $29，包含數百條結構化、隨取隨用的提示詞，涵蓋商業、行銷與開發。
+[**取得完整 AI 提示詞庫**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ai-prompt-library-usage-guide-2026) - $39，包含數百條結構化、隨取隨用的提示詞，涵蓋商業、行銷與開發。
 
 ---
 

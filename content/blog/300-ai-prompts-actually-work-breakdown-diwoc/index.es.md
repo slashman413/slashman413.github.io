@@ -172,7 +172,7 @@ La idea clave de este artículo es simple: la automatización con IA funciona cu
 
 ### Qué hacer a continuación
 
-1. **[Consigue AI Prompt Library](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=300-ai-prompts-actually-work-breakdown-diwoc)**: pago único de $29
+1. **[Consigue AI Prompt Library](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=300-ai-prompts-actually-work-breakdown-diwoc)**: pago único de $39
 2. **[Explora nuestras guías relacionadas](/es/blog/ultimate-ai-automation-guide-2026/)**: frameworks y tutoriales completos
 3. **[Únete a nuestra comunidad](https://github.com/slashman413)**: obtén soporte y comparte tu experiencia
 

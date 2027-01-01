@@ -142,7 +142,7 @@ python3 scripts/test_pipeline.py
 
 ### 下一步
 
-1. **[取得 Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=scale-200-articles-month-cowork-pro-xfhfps)** — 一次性付款 99 美元
+1. **[取得 Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=scale-200-articles-month-cowork-pro-xfhfps)** — $19/月
 2. **[探索我們的相關指南](/blog/ultimate-ai-automation-guide-2026/)** — 完整框架與教學
 3. **[加入我們的社群](https://github.com/slashman413)** — 獲得支援並分享你的經驗
 

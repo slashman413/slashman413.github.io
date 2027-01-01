@@ -125,7 +125,7 @@ Then route every call through one function that logs `promptId`, `model` and tok
 4. Pin the AI call: copy the model string and prompt into a versioned module, add a schema check plus one fixture, and log the `promptId` on every request.
 5. Set up the two remotes and merge upstream by tag. Keep a short changelog of the wiring files you edit so the next merge takes minutes.
 
-If you would rather start from something that already has the core wired, the SaaS Starter Kit is a production-grade Next.js multi-tenant boilerplate with authentication, teams, RBAC, Stripe billing and API keys built in, available as a free open-source core plus a paid Pro kit for $99.99 one-time at https://slashmaster6.gumroad.com/l/kuvajr.
+If you would rather start from something that already has the core wired, the SaaS Starter Kit is a Next.js 16 multi-tenant boilerplate with authentication, teams, RBAC, Stripe billing and API keys, with a free MIT Lite edition. The full version is $99.99 one-time at https://slashmaster6.gumroad.com/l/kuvajr.
 
 ## Get SaaS Starter Kit
 

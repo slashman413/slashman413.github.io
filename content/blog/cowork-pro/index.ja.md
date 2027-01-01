@@ -33,9 +33,9 @@ sitemap:
 
 AIエージェントを1つ動かすのは簡単です。10個を——異なるモデル、マシン、ツールにまたがって——動かすところで、ほとんどの自動化プロジェクトは死にます。散らかったターミナル、半分終わったタスク、そして自分のAI軍団が実際に何をしているかの一覧表示がない状態に陥るのです。
 
-**Cowork Pro**はまさにそれを解決します。ファイルシステムベースの**MCPサーバー**とWebダッシュボードで、Claude Code、Antigravity（AGY）、Hermes、そしてあらゆるローカル／リモートモデルなど、複数プラットフォームのAIエージェントを一つの画面で調整できます。ここでは、その機能、対象ユーザー、そして2026年に$59の価格に見合うかどうかを、深く実践的にレビューします。
+**Cowork Pro**はまさにそれを解決します。ファイルシステムベースの**MCPサーバー**とWebダッシュボードで、Claude Code、Antigravity（AGY）、Hermes、そしてあらゆるローカル／リモートモデルなど、複数プラットフォームのAIエージェントを一つの画面で調整できます。ここでは、その機能、対象ユーザー、そして2026年に$19/monthの価格に見合うかどうかを、深く実践的にレビューします。
 
-👉 [**GumroadでCowork Proを今すぐ入手（$59）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**GumroadでCowork Proを今すぐ入手（$19/月）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## Cowork Proとは？
 
@@ -85,7 +85,7 @@ COWORK_URL=http://<host>:6868 HOST=<you> node cowork/deploy/remote-brain-client.
 
 ライブのCPU/GPU/メモリ/温度メトリクス、未完了タスクと名簿のカウンター、ディスパッチャーの現在のチェーン、アクティビティフィード。ヘッドレスなマシンではブラウザでダッシュボードを実行し、デスクトップではピン留めしたタブに置いておきます。
 
-👉 [**統括を始めよう — Cowork Proを購入（$59）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**統括を始めよう — Cowork Proを購入（$19/月）**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ## Cowork Proは誰向け？
 
@@ -108,7 +108,7 @@ COWORK_URL=http://<host>:6868 HOST=<you> node cowork/deploy/remote-brain-client.
 
 ## 価格と価値
 
-Cowork ProはGumroadで**$59の買い切り**です。サブスクリプションもシート単位の料金もありません。ユーザーあたり月額$30–50かかるシート課金のSaaSオーケストレーションツールと比較してください。本格的な自動化の最初の2か月で元が取れます。フレームワークのソース、デプロイスクリプト、ブレイン参加クライアントも手に入るので、ロックインされることはありません。
+Cowork ProはGumroadで**月額$19**のサブスクリプションです。シート単位の料金はなく、いつでも解約できます。タスクキュー、CLI、ポータル、MCPサーバーの本体は[GitHub](https://github.com/slashman413/cowork)で無料公開しています（MIT）。有料分はワークフローテンプレート、ポータルプラグイン、優先メールサポート、新しいテンプレートの先行提供です。まず無料版を試し、毎日使って追加分が必要になったら契約してください。
 
 ## 結論
 
@@ -116,7 +116,7 @@ Cowork ProはGumroadで**$59の買い切り**です。サブスクリプショ�
 
 **評価**：3つ以上のAIエージェントを日常的に動かす人には価値があります。週末にセットアップすれば、月曜にはエージェントが受信トレイではなくキューからタスクを受け取るようになります。
 
-👉 [**GumroadでCowork Proを購入 — $59買い切り**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
+👉 [**GumroadでCowork Proを購入 — 月額$19**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=seo&utm_campaign=xfhfps)
 
 ---
 

@@ -1,14 +1,14 @@
 ---
 title: "聯絡我們"
-description: "聯絡 intelligent agents — 意見回饋、錯誤回報、工具建議與商務洽詢。"
+description: "聯絡 Slashman Tools — 意見回饋、錯誤回報、工具建議與商務洽詢。"
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
 <nav><a href="/">首頁</a> · <a href="/about/">關於我們</a> · <a href="/contact/">聯絡我們</a> · <a href="/privacy/">隱私權</a> · <a href="/terms/">服務條款</a></nav>
 
 
-<p>intelligent agents（<a href="https://slashmantools.us/">slashmantools.us</a>）由一人經營，
-帳號是 <strong>slashman413 / 「intelligent agents」</strong>。有意見回饋、發現錯誤、想建議新工具，
+<p>Slashman Tools（<a href="https://slashmantools.us/">slashmantools.us</a>）由一人經營，
+帳號是 <strong>slashman413 / Slashman Tools</strong>。有意見回饋、發現錯誤、想建議新工具，
 或有商務洽詢嗎？我很樂意聽你說——電子郵件是最快聯絡到我的方式。</p>
 
 <div class="card" id="quote">

@@ -6,7 +6,7 @@ date: 2026-08-02
 slug: ai-starter
 tags: [ai, bundle, beginners, prompts, learning]
 product_url: "https://slashmaster6.gumroad.com/l/everything-bundle"
-product_price: "79"
+product_price: "199"
 product_brand: "Slashman Tools"
 product_sku: "SMT-AST"
 product_category: "Software > AI Tools"
@@ -30,6 +30,9 @@ sitemap:
   priority: 0.8
   changefreq: monthly
 ---
+
+> **2027 年 1 月更新：** 這個組合包已不再單獨販售。本頁連結會導向 **$199 的 Everything Bundle**，內含 15 項一次性購買的產品，不含 Cowork Pro 等訂閱服務。
+
 <div class="product-landing">
   <p class="lead">AI 新手入門最常卡在「不知道從哪裡開始」。這頁先給你一條不用花錢也能照走的 <strong>30 天 AI 新手學習路徑</strong>，再說明 AI 入門組合（提示詞庫＋系統教學）適合誰、能幫你省下哪些摸索時間。</p>
 
@@ -43,7 +46,7 @@ sitemap:
 <li>一次購買，永久使用</li>
     </ul>
     <a href="https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=product-page&utm_campaign=ai-starter" target="_blank" rel="noopener" class="cta-button">
-      立即購買 $79 →
+      立即購買 $199 →
     </a>
   </div>
 

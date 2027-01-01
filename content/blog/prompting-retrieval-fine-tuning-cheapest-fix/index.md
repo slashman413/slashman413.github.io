@@ -132,11 +132,11 @@ Two ways people skip ahead and regret it. First, fine-tuning to add facts: the m
 4. Enforce structured output with a schema before you consider fine-tuning. Format drift is a prompting problem far more often than a training problem.
 5. Add retrieval only once you have confirmed the fact is missing from context, and log the retrieved chunks so failures stay diagnosable. If you are wiring that pipeline for the first time, the [ultimate AI automation guide](/blog/ultimate-ai-automation-guide-2026/) walks through a working setup.
 
-If you would rather start from a working baseline than a blank file, the AI Developer Stack Bundle is $79 one-time and bundles a prompt library, agent framework, deployment tooling and tutorials that are pre-configured to work together. It does not decide which lever you need, but it removes the setup tax once you have.
+If you would rather start from a working baseline than a blank file, the AI Developer Stack Bundle is $199 one-time and bundles a prompt library, agent framework, deployment tooling and tutorials that are pre-configured to work together. It does not decide which lever you need, but it removes the setup tax once you have.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=prompting-retrieval-fine-tuning-cheapest-fix) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=prompting-retrieval-fine-tuning-cheapest-fix) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

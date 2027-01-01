@@ -46,7 +46,7 @@ Choosing the right tool to host your prompt library is crucial for team collabor
 
 Stop wasting hours trying to coax the right response out of ChatGPT or Claude. If you want a battle-tested collection of prompts that we use in our own production pipelines, grab our premium library.
 
-[**Get the Complete AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ai-prompt-library-usage-guide-2026) - $29 for hundreds of structured, ready-to-use prompts for business, marketing, and development.
+[**Get the Complete AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=ai-prompt-library-usage-guide-2026) - $39 for hundreds of structured, ready-to-use prompts for business, marketing, and development.
 
 ---
 

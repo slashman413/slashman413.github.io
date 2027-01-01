@@ -131,11 +131,11 @@ A useful test before adding any memory feature: write down the record you expect
 4. Add scope keys to every record and move the scope filter into the retrieval query. Then archive one finished project and confirm its memory actually disappears.
 5. Write the delete path before your next memory feature, and keep the deletion test in CI. It is the same habit as [triaging automations that fail while nobody is watching](/blog/triage-automation-failures-while-you-sleep/).
 
-If you would rather not assemble the pieces yourself, the AI Developer Stack Bundle is a $79 one-time download at https://slashmaster6.gumroad.com/l/everything-bundle: a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
+If you would rather not assemble the pieces yourself, the AI Developer Stack Bundle is a $199 one-time download at https://slashmaster6.gumroad.com/l/everything-bundle: a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-memory-failure-modes-2026) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-memory-failure-modes-2026) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

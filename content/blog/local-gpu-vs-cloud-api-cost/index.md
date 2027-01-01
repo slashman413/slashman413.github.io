@@ -145,7 +145,7 @@ If you stack several providers and runners behind one workflow, the routing logi
 2. Time one driver or vLLM upgrade end to end, including the failed attempt. Multiply by your hourly rate to get `W * m`, then put it in the model.
 3. Run the metrics loop above under realistic concurrency for one day. Record sustained output tokens per second, not the best single stream.
 4. Build a 50-task evaluation set from your own work and score both the hosted model and the model you plan to run locally. Convert the score gap into minutes of human review per thousand tasks.
-5. Only then decide. If you conclude local is worth it and the remaining risk is operational, the DGX Spark LLM Deployment Kit ($49 one-time) is a deployment kit for running vLLM models on an NVIDIA GB10 (DGX Spark): systemd units, memory planning, health checks, a watchdog and a troubleshooting playbook. It removes setup work; it does not change the arithmetic above, which is still yours to run.
+5. Only then decide. If you conclude local is worth it and the remaining risk is operational, the DGX Spark LLM Deployment Kit ($79 one-time) is a deployment kit for running vLLM models on an NVIDIA GB10 (DGX Spark): systemd units, memory planning, health checks, a watchdog and a troubleshooting playbook. It removes setup work; it does not change the arithmetic above, which is still yours to run.
 
 ## Get DGX Spark LLM Deployment Kit
 

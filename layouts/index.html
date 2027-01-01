@@ -128,10 +128,10 @@
 <ul class="postlist">
   {{ range site.Data.products }}
   {{- $url := .url -}}
-  {{- if or (eq $lang "zh-tw") (eq $lang "zh-cn") }}{{ $url = printf "/%s%s" $lang .url }}{{ end }}
+  {{- if and (or (eq $lang "zh-tw") (eq $lang "zh-cn")) .url (ne .localized false) }}{{ $url = printf "/%s%s" $lang .url }}{{ end }}
   <li><a class="card" href="{{ $url }}">
     <div class="t">{{ .title }}</div>
-    <div class="d">From ${{ .price }} — on-site review &amp; hands-on guide{{ with .tags }} · {{ delimit (first 3 .) ", " }}{{ end }}</div>
+    <div class="d">${{ .price }}{{ if eq .period "month" }}/month{{ end }} — details &amp; guide{{ with .tags }} · {{ delimit (first 3 .) ", " }}{{ end }}</div>
   </a></li>
   {{ end }}
 </ul>

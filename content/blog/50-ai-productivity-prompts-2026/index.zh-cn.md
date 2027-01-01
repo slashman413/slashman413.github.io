@@ -11,7 +11,7 @@ tags: [prompts, productivity, ai, writing, chatgpt]
 
 在这篇完整的指南中，我们为您整理了 **2026 年必知的 50 个 AI 提效提示词**。这些提示词被精心分类为不同的工作场景，帮助您在几秒钟内完成过去需要数小时才能完成的任务。
 
-如果您想更进一步，获得超过 5000+ 种专业场景的高级提示词库，强烈建议您获取我们的 **[AI Prompt Library（仅需 $29）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，让您的生产力呈现指数级增长！
+如果您想更进一步，获得超过 95+ 种专业场景的高级提示词库，强烈建议您获取我们的 **[AI Prompt Library（仅需 $39）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，让您的生产力呈现指数级增长！
 
 ---
 
@@ -190,7 +190,7 @@ tags: [prompts, productivity, ai, writing, chatgpt]
 🔥 **隆重推荐：[AI Prompt Library](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)** 🔥
 
 只需 **$29**，您将获得：
-- **5000+ 个精心测试的专业提示词**（涵盖营销、开发、设计、管理等百种场景）。
+- **95+ 个精心测试的专业提示词**（涵盖营销、开发、设计、管理等百种场景）。
 - **即插即用**的模板，一键复制粘贴。
 - **定期更新**，确保提示词适应最新的 AI 模型（GPT-5, Claude 3.5 等）。
 

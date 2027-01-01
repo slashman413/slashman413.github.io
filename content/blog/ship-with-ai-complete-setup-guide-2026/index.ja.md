@@ -46,7 +46,7 @@ This guide walks you through the exact setup I used, based on experience deployi
 | [Ship With AI Course](https://slashmaster6.gumroad.com/l/mgtpcn) | Full curriculum + scripts | $39 one-time |
 | Docker | Container orchestration | Free |
 | GitHub | Hosting + CI/CD | Free |
-| Cowork Pro | Agent orchestration | $59 one-time |
+| Cowork Pro | Agent orchestration | $19/month |
 | AI Model API | Content generation | ~$10-30/mo |
 | Domain | Brand identity | ~$12/yr |
 

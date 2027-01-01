@@ -1,18 +1,16 @@
 ---
 title: "關於我們"
-description: "關於 intelligent agents — 一套持續擴充的免費、重視隱私、以瀏覽器為基礎的工具、計算機、AI 助手與財經儀表板。"
+description: "關於 Slashman Tools — 一套持續擴充的免費、重視隱私、以瀏覽器為基礎的工具、計算機、AI 助手與財經儀表板。"
 date: 2026-07-01
-lastmod: 2026-07-20
+lastmod: 2027-01-02
 ---
 <nav><a href="/">首頁</a> · <a href="/about/">關於我們</a> · <a href="/contact/">聯絡我們</a> · <a href="/privacy/">隱私權</a> · <a href="/terms/">服務條款</a></nav>
 
 
-<p><strong>intelligent agents</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）是一個獨立的
-一人專案，由 <strong>slashman413</strong> 經營——也就是
-<strong>「intelligent agents」</strong>。本站由一位從事軟體開發、喜歡把繁瑣工作自動化的開發者
-獨自建立與維護，結合了我每天都在用的兩樣東西：一套持續擴充的
-<strong>免費、快速、隱私優先的線上工具</strong>，以及一小批關於 AI、開發與個人理財的
-<strong>實用、動手做導向指南</strong>。</p>
+<p><strong>Slashman Tools</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）是位於台灣的一人軟體專案，由
+<a href="https://github.com/slashman413">GitHub 上的 slashman413</a> 開發與維護。本站提供免費的瀏覽器工具與第一手實作指南，
+並透過 Gumroad 販售少量開發者產品，包括 <a href="/saas/">SaaS Starter</a>、<a href="/zh-tw/blog/dgx-spark-kit/">DGX Spark 部署套件</a>與
+<a href="/zh-tw/blog/ai-prompt-library/">AI 提示詞庫</a>。查看<a href="/zh-tw/products/">所有產品</a>。</p>
 
 <h2>我們的使命</h2>
 <p>大多數線上工具充斥著彈出視窗、要求把檔案上傳到伺服器，或把基本功能藏在註冊牆後面。
