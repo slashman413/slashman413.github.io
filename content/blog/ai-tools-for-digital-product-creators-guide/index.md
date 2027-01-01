@@ -82,7 +82,7 @@ Instead of juggling tools randomly, chain them into a fixed 5-day sprint:
 4.  **Day 4 (Package):** Export PDFs, create cover mockups in Canva/Midjourney, and record a 3-minute proof-of-work demo in Descript.
 5.  **Day 5 (Launch):** Publish the listing using our [Gumroad Seller Guide 2026](/blog/gumroad-seller-guide-2026/) checklist and link it from a deep tutorial post.
 
-**[🌟 Ready to skip the blank page? Get our 300+ AI Prompt Library & Creator Toolkit on Gumroad—including battle-tested prompt workflows, templates, and automation blueprints to launch your next digital product faster!](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**
+**[🌟 Ready to skip the blank page? Get our 95+ AI Prompt Library & Creator Toolkit on Gumroad—including battle-tested prompt workflows, templates, and automation blueprints to launch your next digital product faster!](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**
 
 ---
 📬 **Want weekly AI product teardown notes and workflow templates?** [Subscribe to our newsletter](https://slashmantools.us/newsletter/) for practical guides on building and scaling digital products.

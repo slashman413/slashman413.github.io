@@ -72,7 +72,7 @@ These 20 prompts cover the highest-value daily use cases: writing, coding, analy
 
 ## Ready for the next level?
 
-These 20 prompts are the starter pack. The [AI Prompt Library](https://slashmantools.us/blog/ai-prompt-library/) contains **300+ battle-tested prompts** organized by use case — writing, coding, marketing, data, and automation — with step-by-step guides on when and how to use each one.
+These 20 prompts are the starter pack. The [AI Prompt Library](https://slashmantools.us/blog/ai-prompt-library/) contains **95+ battle-tested prompts** organized by use case — writing, coding, marketing, data, and automation — with step-by-step guides on when and how to use each one.
 
 **[Get the full AI Prompt Library →](https://slashmantools.us/blog/ai-prompt-library/)**
 

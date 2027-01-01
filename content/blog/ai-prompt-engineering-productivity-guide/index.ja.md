@@ -146,7 +146,7 @@ deadline), open questions, and risks. Format as a table. Do not invent items.
 3. **テストする** — 信頼する前に、各テンプレートを2–3のバリエーションで実行する
 4. **バージョン管理する** — モデル更新で挙動が変わったら、テンプレートに記録する
 
-これはまさに[AI Prompt Library](/ja/blog/ai-prompt-library/)製品そのものです。仕事別に整理された300以上のプロンプト（ライティング、分析、コーディング、マーケティング）がテストされテンプレート化されており、空白のボックスではなくライブラリから始められます。[AI Starter](/ja/blog/ai-starter/)バンドルは、それを基盤となる方法を教えるコースと組み合わせています。
+これはまさに[AI Prompt Library](/ja/blog/ai-prompt-library/)製品そのものです。仕事別に整理された95以上のプロンプト（ライティング、分析、コーディング、マーケティング）がテストされテンプレート化されており、空白のボックスではなくライブラリから始められます。[AI Starter](/ja/blog/ai-starter/)バンドルは、それを基盤となる方法を教えるコースと組み合わせています。
 
 ## プロンプト衛生：システムプロンプト、メモリ、再利用
 
@@ -183,7 +183,7 @@ Output: 3 sections, under 150 words total.
 今日から始めてください。繰り返しタスクを1つ取り、強いプロンプトを書き、テンプレートを保存してください。来週、さらに2つ行ってください。それがシステムのすべてです。
 
 **関連：**
-- [AI Prompt Library](/ja/blog/ai-prompt-library/) — 仕事別に整理された300以上のテスト済みプロンプト
+- [AI Prompt Library](/ja/blog/ai-prompt-library/) — 仕事別に整理された95以上のテスト済みプロンプト
 - [AI Productivity Toolkit](/ja/blog/ai-productivity-toolkit-guide/) — 50以上のプロンプトとワークフローテンプレート
 - [AI Starter](/ja/blog/ai-starter/) — プロンプトライブラリ + コースのバンドル
 - [生産性トピックハブ](/ja/categories/productivity/) — すべての生産性ガイド＆ツール

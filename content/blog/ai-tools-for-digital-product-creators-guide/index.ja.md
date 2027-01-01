@@ -82,7 +82,7 @@ faq:
 4.  **4日目（パッケージ）：** PDFをエクスポートし、Canva/Midjourneyでカバーモックアップを作成し、Descriptで3分間の作業証明デモを録画します。
 5.  **5日目（ローンチ）：** [Gumroadセラーガイド2026](/ja/blog/gumroad-seller-guide-2026/)チェックリストを使って掲載を公開し、深いチュートリアル記事からリンクします。
 
-**[🌟 白紙を飛ばす準備はできましたか？Gumroadで300以上のAI Prompt Library＆クリエイターツールキットを入手してください。実戦検証済みのプロンプトワークフロー、テンプレート、自動化ブループリントを含み、次のデジタル製品をより速くローンチできます！](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**
+**[🌟 白紙を飛ばす準備はできましたか？Gumroadで95以上のAI Prompt Library＆クリエイターツールキットを入手してください。実戦検証済みのプロンプトワークフロー、テンプレート、自動化ブループリントを含み、次のデジタル製品をより速くローンチできます！](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**
 
 ---
 📬 **週間のAI製品分解ノートとワークフローテンプレートが欲しいですか？** [ニュースレターを購読](https://slashmantools.us/ja/newsletter/)して、デジタル製品の構築とスケーリングに関する実践ガイドを受け取ってください。
@@ -92,6 +92,6 @@ faq:
 - [2026年デジタル製品スタートアップ究極ガイド：月額$0から$5000へ](/ja/blog/the-ultimate-guide-to-digital-product-startups-in-2026-from-0-to-5000/) — ニッチ選択、製品ラダー、継続的トラフィックシステム
 - [Gumroadセラーガイド2026 — デジタル製品をローンチして販売する方法](/ja/blog/gumroad-seller-guide-2026/) — 掲載構造、手数料経済学、観客なしのローンチ
 - [比較対象がないときのデジタル製品の価格設定](/ja/blog/pricing-digital-product-no-comparables/) — 節約時間の基準を使って$29–$99の価格帯を設定する方法
-- [実際に機能する300以上のAIプロンプト：完全内訳](/ja/blog/300-ai-prompts-actually-work-breakdown-diwoc/) — 当社のベストセラープロンプトライブラリ製品の中身
+- [実際に機能する95以上のAIプロンプト：完全内訳](/ja/blog/300-ai-prompts-actually-work-breakdown-diwoc/) — 当社のベストセラープロンプトライブラリ製品の中身
 - [AIエージェントだけで10製品のデジタルビジネスを構築した方法](/ja/blog/ai-agents-digital-business-case-study/) — 完全な制作スタック、指標、得た教訓
 - [Grill-Meプロンプト＆対話仕様設計](/ja/blog/grill-me-spec-design/) — 構築前にAIに正しい仕様質問をさせる

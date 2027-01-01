@@ -152,7 +152,7 @@ AI 生產力工具包把提示從新奇變成系統：五個提示家族、三�
 從五個提示開始。建立一個工作流程。運行兩週。那就是整個工具包，運作中。
 
 **相關：**
-- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ 依工作組織的已測試提示
+- [AI Prompt Library](/blog/ai-prompt-library/) — 95+ 依工作組織的已測試提示
 - [提升生產力的 AI 提示工程](/blog/ai-prompt-engineering-productivity-guide/) — 提示背後的方法
 - [飛書範本提升團隊效率](/blog/how-to-increase-team-efficiency-by-300-with-feishu-templates/) — 團隊層級工作流程範本
 - [生產力主題中心](/categories/productivity/) — 所有生產力指南與工具

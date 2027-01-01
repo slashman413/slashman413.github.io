@@ -152,7 +152,7 @@ AI 生产力工具包把提示从新奇变成系统：五个提示家族、三�
 从五个提示开始。建立一个工作流。运行两周。那就是整个工具包，运行中。
 
 **相关：**
-- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ 依工作组织的已测试提示
+- [AI Prompt Library](/blog/ai-prompt-library/) — 95+ 依工作组织的已测试提示
 - [提升生产力的 AI 提示工程](/blog/ai-prompt-engineering-productivity-guide/) — 提示背后的方法
 - [飞书模板提升团队效率](/blog/how-to-increase-team-efficiency-by-300-with-feishu-templates/) — 团队层级工作流模板
 - [生产力主题中心](/categories/productivity/) — 所有生产力指南与工具

@@ -1,5 +1,5 @@
 ---
-title: "300+ 真正有效的 AI 提示詞：完整解析"
+title: "95+ 真正有效的 AI 提示詞：完整解析"
 description: "AI Prompt Library 的全面指南，以及它如何解決真實的商業問題。完整操作說明，附有程式碼範例、真實資料與 2026 年可執行的洞察。"
 date: 2026-08-03
 slug: 300-ai-prompts-actually-work-breakdown-diwoc
@@ -9,7 +9,7 @@ author: "Wayne Chang"
 
 
 
-# 300+ 真正有效的 AI 提示詞：完整解析
+# 95+ 真正有效的 AI 提示詞：完整解析
 
 ## 前言
 

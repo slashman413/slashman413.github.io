@@ -1,5 +1,5 @@
 ---
-title: "Más de 300 prompts de IA que sí funcionan: el análisis completo"
+title: "Más de 95 prompts de IA que sí funcionan: el análisis completo"
 description: "Una guía completa sobre AI Prompt Library y cómo resuelve problemas reales de negocio. Recorrido completo con ejemplos de código, datos reales e ideas accionables para 2026."
 date: 2026-08-03
 slug: 300-ai-prompts-actually-work-breakdown-diwoc
@@ -8,7 +8,7 @@ author: "Wayne Chang"
 ---
 
 
-# Más de 300 prompts de IA que sí funcionan: el análisis completo
+# Más de 95 prompts de IA que sí funcionan: el análisis completo
 
 ## Introducción
 
