@@ -1,5 +1,5 @@
 ---
-title: "実際に使える300以上のAIプロンプト：完全解説"
+title: "実際に使える95以上のAIプロンプト：完全解説"
 description: "AI Prompt Libraryと、それが実際のビジネス課題をどう解決するかの包括的ガイド。コード例、実データ、2026年に使える実践的な洞察を交えた完全ウォークスルー。"
 date: 2026-08-03
 slug: 300-ai-prompts-actually-work-breakdown-diwoc
@@ -8,7 +8,7 @@ author: "Wayne Chang"
 ---
 
 
-# 実際に使える300以上のAIプロンプト：完全解説
+# 実際に使える95以上のAIプロンプト：完全解説
 
 ## はじめに
 

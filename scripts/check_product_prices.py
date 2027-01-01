@@ -100,6 +100,25 @@ def check_pages(products):
     return bad
 
 
+# The AI Prompt Library holds 95+ prompts. Older posts said 300+, 500+ or 5000+.
+_PROMPT = r"(?=[^\n]{0,60}?(?:prompt|提示|プロンプト))"
+PROMPT_COUNT = re.compile(
+    r"(?<![\d$,.])(?:300|500|5,?000)(?:(?=\s?\+)|(?=\s?(?:以上|多|餘|余)))" + _PROMPT
+    + r"|(?:(?<=más de )|(?<=over )|(?<=more than )|(?<=超過 )|(?<=超过 ))(?:300|500|5,?000)\b" + _PROMPT,
+    re.I)
+
+
+def check_prompt_counts():
+    bad = []
+    extra = ["content/*.json", "static/**/*.md"]
+    for f in page_files() + [x for p in extra for x in glob.glob(os.path.join(ROOT, p), recursive=True)]:
+        text = open(f, encoding="utf-8").read()
+        for m in PROMPT_COUNT.finditer(text):
+            bad.append(f"{os.path.relpath(f, ROOT)}:{text.count(chr(10), 0, m.start()) + 1}: "
+                       f"says {m.group(0)} prompts, the AI Prompt Library has 95+")
+    return bad
+
+
 def fetch_gumroad(token):
     out, key = {}, None
     while True:
@@ -152,7 +171,7 @@ def main():
     missing = set(RULES) ^ set(products)
     if missing:
         sys.exit(f"RULES and data/products.yaml disagree on: {sorted(missing)}")
-    bad = check_pages(products)
+    bad = check_pages(products) + check_prompt_counts()
     token = os.environ.get("GUMROAD_TOKEN", "").strip()
     if "--offline" in sys.argv or not token:
         print("note: GUMROAD_TOKEN not set or --offline — live Gumroad comparison skipped")

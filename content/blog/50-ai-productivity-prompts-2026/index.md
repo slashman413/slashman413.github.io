@@ -14,7 +14,7 @@ faq:
   - q: "Can I use these AI productivity prompts with ChatGPT, Claude, and local LLMs?"
     a: "Yes. Every prompt in this guide is model-agnostic and tested across Claude Opus/Sonnet, GPT-4o/5, Gemini, and local Qwen 3 / Llama 3.3 models running on vLLM or Ollama."
   - q: "Where can I preview a free sample of the full AI Prompt Library?"
-    a: "You can test 12 full production prompts right on our site at /prompt-library-sample/ with one-click copy buttons before upgrading to the complete 300+ AI Prompt Library ($39)."
+    a: "You can test 12 full production prompts right on our site at /prompt-library-sample/ with one-click copy buttons before upgrading to the complete 95+ AI Prompt Library ($39)."
 ---
 
 Mastering **AI productivity prompts** in 2026 is the difference between spending three hours re-prompting a chat window and finishing a deliverable in one pass. Whether you use Claude, ChatGPT, or a self-hosted model, generic one-liners produce generic slop — while structured, constraint-driven prompts act like reusable software functions.
@@ -320,12 +320,12 @@ quality_gates:
 
 ---
 
-## Try 12 Prompts Free On-Site or Unlock the Full 300+ AI Prompt Library
+## Try 12 Prompts Free On-Site or Unlock the Full 95+ AI Prompt Library
 
 Don't waste another week reinventing prompt instructions from scratch:
 
 1. **Try the Free On-Site Sample First ($0):** Preview and copy 12 complete, parameterized production prompts immediately on our **[Free AI Prompt Library Sample page (`/prompt-library-sample/`)](/prompt-library-sample/)** — no login required.
-2. **Unlock the Complete AI Prompt Library ($39 One-Time):** Get 300+ battle-tested, categorized prompts across software engineering, multi-agent orchestration, SEO content factories, financial analysis, and executive reporting — with lifetime updates.
+2. **Unlock the Complete AI Prompt Library ($39 One-Time):** Get 95+ battle-tested, categorized prompts across software engineering, multi-agent orchestration, SEO content factories, financial analysis, and executive reporting — with lifetime updates.
 
 👉 **[Preview the 12 Free Sample Prompts (`/prompt-library-sample/`)](/prompt-library-sample/)** · **[Get the Full AI Prompt Library ($39 on Gumroad) →](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=50-ai-productivity-prompts-2026)**
 

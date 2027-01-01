@@ -16,7 +16,7 @@ aliases: ["/blog/2026-%E5%B9%B4%E4%BD%A0%E5%BF%85%E9%A0%88%E7%9F%A5%E9%81%93%E7%
 
 在本完整指南中，我們整理了 **2026 年你必須知道的 50 個 AI 效率提示詞**。按工作情境仔細分類，這些提示詞能幫助你在幾秒鐘內完成過去需要數小時才能完成的任務。
 
-如果你想在更進一步，取得超過 5000 個高階提示詞的專業提示詞庫，我們強烈建議購買我們的 **[AI 提示詞庫（只要 $39）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，讓你的效率成倍成長！
+如果你想在更進一步，取得超過 95 個高階提示詞的專業提示詞庫，我們強烈建議購買我們的 **[AI 提示詞庫（只要 $39）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，讓你的效率成倍成長！
 
 ---
 
@@ -199,7 +199,7 @@ aliases: ["/blog/2026-%E5%B9%B4%E4%BD%A0%E5%BF%85%E9%A0%88%E7%9F%A5%E9%81%93%E7%
 - **即貼即用**範本，一鍵複製貼上。
 - **定期更新**，確保提示詞能適應最新的 AI 模型（GPT-5、Claude 3.5 等）。
 
-不要讓工具限制了你的潛力。你可以先前往 **[免費 AI 提示詞樣本頁面 (`/prompt-library-sample/`)](/prompt-library-sample/)** 線上預覽並一鍵複製 12 組實戰提示詞，或直接查看 **[AI 提示詞庫完整評測](/zh-tw/blog/ai-prompt-library/)** 與 **[在 Gumroad 取得完整 300+ AI 提示詞庫 ($39)](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，讓你的效率翻倍，把時間留給真正重要的事情！
+不要讓工具限制了你的潛力。你可以先前往 **[免費 AI 提示詞樣本頁面 (`/prompt-library-sample/`)](/prompt-library-sample/)** 線上預覽並一鍵複製 12 組實戰提示詞，或直接查看 **[AI 提示詞庫完整評測](/zh-tw/blog/ai-prompt-library/)** 與 **[在 Gumroad 取得完整 95+ AI 提示詞庫 ($39)](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**，讓你的效率翻倍，把時間留給真正重要的事情！
 
 **延伸閱讀：**
 - [AI 提示詞庫完整介紹與評測](/zh-tw/blog/ai-prompt-library/)

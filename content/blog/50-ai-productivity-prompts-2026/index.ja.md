@@ -11,7 +11,7 @@ tags: [prompts, productivity, ai, writing, chatgpt]
 
 この完全ガイドでは、**2026年に知っておくべき50のAI生産性向上プロンプト**をまとめました。これらのプロンプトは、様々な作業シーンに合わせて慎重に分類されており、以前は数時間かかっていた作業を数秒で完了させるのに役立ちます。
 
-さらに一歩進んで、5000以上のプロフェッショナルなシナリオに対応する高度なプロンプトのライブラリを入手したい場合は、私たちの **[AI Prompt Library（わずか$29）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)** を入手することを強くお勧めします。あなたの生産性を指数関数的に向上させましょう！
+さらに一歩進んで、95以上のプロフェッショナルなシナリオに対応する高度なプロンプトのライブラリを入手したい場合は、私たちの **[AI Prompt Library（わずか$29）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)** を入手することを強くお勧めします。あなたの生産性を指数関数的に向上させましょう！
 
 ---
 
@@ -190,7 +190,7 @@ ChatGPT、Claude、そしてオープンソースモデルの大きな進歩に�
 🔥 **強くおすすめします：[AI Prompt Library](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)** 🔥
 
 わずか **$29** で、以下を手に入れることができます：
-- **5000以上の慎重にテストされたプロフェッショナルプロンプト**（マーケティング、開発、デザイン、管理など何百ものシーンを網羅）。
+- **95以上の慎重にテストされたプロフェッショナルプロンプト**（マーケティング、開発、デザイン、管理など何百ものシーンを網羅）。
 - **プラグアンドプレイ**のテンプレート。ワンクリックでコピー＆ペースト。
 - **定期的なアップデート**。プロンプトが最新のAIモデル（GPT-5, Claude 3.5など）に適応していることを保証します。
 

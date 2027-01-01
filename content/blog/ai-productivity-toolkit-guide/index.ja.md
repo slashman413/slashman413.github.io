@@ -153,7 +153,7 @@ AI生産性ツールキットはプロンプティングを新奇なものから
 5つのプロンプトから始めましょう。1つのワークフローを構築しましょう。2週間回しましょう。それがツールキット全体であり、機能しています。
 
 **関連：**
-- [AIプロンプトライブラリ](/ja/blog/ai-prompt-library/) — 仕事別に整理された300以上のテスト済みプロンプト
+- [AIプロンプトライブラリ](/ja/blog/ai-prompt-library/) — 仕事別に整理された95以上のテスト済みプロンプト
 - [生産性のためのAIプロンプトエンジニアリング](/ja/blog/ai-prompt-engineering-productivity-guide/) — プロンプトの背後にある方法
 - [チーム効率のためのFeishuテンプレート](/ja/blog/how-to-increase-team-efficiency-by-300-with-feishu-templates/) — チームレベルのワークフローテンプレート
 - [生産性トピックハブ](/ja/categories/productivity/) — すべての生産性ガイド＆ツール

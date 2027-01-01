@@ -143,7 +143,7 @@ PRODUCTS = {
         "name": "AI Prompt Library",
         "price": "$29",
         "url": "/blog/ai-prompt-library/",
-        "description": "300+ battle-tested AI prompts"
+        "description": "95+ battle-tested AI prompts"
     },
     "mgtpcn": {
         "name": "Ship With AI",

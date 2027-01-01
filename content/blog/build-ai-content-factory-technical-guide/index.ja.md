@@ -375,7 +375,7 @@ Cowork Proは、ブレインレジストリとディスパッチャーシステ�
 - [無料AIワークフローテンプレート：コピペ可能なJSON自動化ブループリント8選](/ja/blog/free-ai-workflow-templates/) — ダウンロード可能なマルチエージェントJSONテンプレート（Content Factory＆Digestブループリントを含む）と[ライブワークフローサンプル（`/workflow-builder-sample/`）](/ja/workflow-builder-sample/)
 - [2026年マルチエージェントシステム向け最良のAIワークフロービルダー](/ja/blog/ai-workflow-builder/) — 平易な英語のプロンプトを検証済みDAGに変える
 - [Cowork Pro](/ja/blog/cowork-pro/) — コンテンツファクトリーをオーケストレーション
-- [AI Prompt Library](/ja/blog/ai-prompt-library/) — コンテンツ生産用プロンプト300以上（[無料サンプルプロンプト12件を試す](/ja/prompt-library-sample/)）
+- [AI Prompt Library](/ja/blog/ai-prompt-library/) — コンテンツ生産用プロンプト95以上（[無料サンプルプロンプト12件を試す](/ja/prompt-library-sample/)）
 - [DGX SparkでLLMをセルフホスト](/ja/blog/self-hosting-llm-dgx-spark-complete-guide/) — モデルをローカルで実行
 - [自動コンテンツパイプライン](/ja/blog/automated-content-pipeline-cowork-pro/) — ステップバイステップガイド
 - [生産性トピックハブ](/ja/categories/productivity/) — すべての生産性ガイド＆ツール

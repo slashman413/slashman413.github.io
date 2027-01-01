@@ -146,7 +146,7 @@ Una biblioteca de prompts es el verdadero desbloqueo de productividad, igual que
 3. **Prueba**: ejecuta cada plantilla en 2 o 3 variaciones antes de confiar en ella.
 4. **Versiona**: cuando una actualización del modelo cambie el comportamiento, anótalo en la plantilla.
 
-Esto es exactamente lo que es el producto [biblioteca de prompts de IA](/es/blog/ai-prompt-library/): más de 300 prompts organizados por trabajo —escritura, análisis, código, marketing—, probados y convertidos en plantillas, para que empieces desde una biblioteca en lugar de una caja en blanco. El paquete [AI Starter](/es/blog/ai-starter/) lo combina con el curso que enseña el método subyacente.
+Esto es exactamente lo que es el producto [biblioteca de prompts de IA](/es/blog/ai-prompt-library/): más de 95 prompts organizados por trabajo —escritura, análisis, código, marketing—, probados y convertidos en plantillas, para que empieces desde una biblioteca en lugar de una caja en blanco. El paquete [AI Starter](/es/blog/ai-starter/) lo combina con el curso que enseña el método subyacente.
 
 ## Higiene de prompts: prompts de sistema, memoria y reutilización
 
@@ -183,7 +183,7 @@ La ingeniería de prompts es la habilidad de productividad con mayor retorno de 
 Empieza hoy: toma una tarea recurrente, escribe un prompt fuerte para ella y guarda la plantilla. La semana que viene, haz dos más. Ese es todo el sistema.
 
 **Relacionado:**
-- [Biblioteca de prompts de IA](/es/blog/ai-prompt-library/): más de 300 prompts probados organizados por trabajo
+- [Biblioteca de prompts de IA](/es/blog/ai-prompt-library/): más de 95 prompts probados organizados por trabajo
 - [Kit de productividad con IA](/es/blog/ai-productivity-toolkit-guide/): más de 50 prompts más plantillas de flujo de trabajo
 - [AI Starter](/es/blog/ai-starter/): paquete de biblioteca de prompts + curso
 - [Centro temático de productividad](/es/categories/productivity/): todas las guías y herramientas de productividad

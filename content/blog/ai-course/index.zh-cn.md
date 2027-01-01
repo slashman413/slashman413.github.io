@@ -62,4 +62,4 @@ At **$69**, this is a well-priced on-ramp for traditional-Chinese speakers who w
 
 👉 [**Get the AI Course on Gumroad ($69)**](https://slashmaster6.gumroad.com/l/vzalgb?utm_source=blog&utm_medium=seo&utm_campaign=vzalgb)
 
-*Want to practice what you learn? Pair the course with the [AI Prompt Library](/blog/ai-prompt-library/) for 300+ ready-to-use prompts.*
+*Want to practice what you learn? Pair the course with the [AI Prompt Library](/blog/ai-prompt-library/) for 95+ ready-to-use prompts.*

@@ -153,7 +153,7 @@ El kit de productividad con IA convierte el prompting de una novedad en un siste
 Empieza con cinco prompts. Construye un flujo de trabajo. Ejecútalo durante dos semanas. Eso es todo el kit, funcionando.
 
 **Relacionado:**
-- [Biblioteca de prompts de IA](/es/blog/ai-prompt-library/): más de 300 prompts probados organizados por trabajo
+- [Biblioteca de prompts de IA](/es/blog/ai-prompt-library/): más de 95 prompts probados organizados por trabajo
 - [Ingeniería de prompts de IA para la productividad](/es/blog/ai-prompt-engineering-productivity-guide/): el método detrás de los prompts
 - [Plantillas de Feishu para la eficiencia del equipo](/es/blog/how-to-increase-team-efficiency-by-300-with-feishu-templates/): plantillas de flujo de trabajo a nivel de equipo
 - [Centro temático de productividad](/es/categories/productivity/): todas las guías y herramientas de productividad
