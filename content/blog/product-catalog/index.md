@@ -13,12 +13,12 @@ author: "Wayne Chang"
 
 # Every Product We Sell on Gumroad: The Complete Catalog
 
-One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.gumroad.com), grouped by what problem it solves. Prices are the current ones as of October 2026; each link goes straight to the Gumroad checkout or product page.
+One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.gumroad.com), grouped by what problem it solves. Prices are the current ones as of January 2027; each link goes straight to the Gumroad checkout or product page.
 
 ## Prompts & content
 
 - **[AI Prompt Library — $39](https://slashmaster6.gumroad.com/l/diwoc)**
-  95+ battle-tested, copy-paste prompts for ChatGPT and Claude, organized by use case (copywriting, SEO, coding, design, business ops), plus the Top-10 High-Leverage Prompts pack. **Currently on 48-hour flash sale: $19.99, ending 2026-10-23 15:00 UTC+8** — see the [flash sale post](/blog/ai-prompt-library-flash-sale/).
+  95+ battle-tested, copy-paste prompts for ChatGPT and Claude, organized by use case (copywriting, SEO, coding, design, business ops), plus the Top-10 High-Leverage Prompts pack.
 
 ## Agent workflows & automation
 
@@ -26,15 +26,15 @@ One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.
   Turns complex prompts into production-ready, multi-agent workflows. Stop wrestling with syntax: the builder generates a validated DAG plus the Python project that runs it.
 - **[Ship With AI — $39](https://slashmaster6.gumroad.com/l/mgtpcn)**
   A 4-hour, no-code course: the exact blueprint we use to automate hours of manual work, from first workflow to a running automated pipeline.
-- **[Cowork Pro — $59](https://slashmaster6.gumroad.com/l/cqruyc)**
-  One workspace to manage your team's autonomous AI agents: schedule tasks, dispatch workflows, and review artifacts without leaving the platform.
+- **[Cowork Pro — $19/month](https://slashmaster6.gumroad.com/l/cqruyc)**
+  Workflow templates, portal plugins and priority email support on top of the free, open-source Cowork task queue.
 
 ## Developer tooling & LLM infrastructure
 
 - **[DGX Spark Deployment Kit — $79](https://slashmaster6.gumroad.com/l/bppdqp)**
   Run two LLMs on one DGX Spark (GB10) without OOM-killing it: the configs and a 9-incident playbook from a GB10 serving a vLLM + SGLang pair.
-- **[AI Developer Stack Bundle — $79](https://slashmaster6.gumroad.com/l/everything-bundle)**
-  Orchestrate, ship, and host: the complete developer bundle — the exact templates we use to launch SaaS-grade AI applications faster.
+- **[Everything Bundle — $199](https://slashmaster6.gumroad.com/l/everything-bundle)**
+  15 one-time products in one purchase. Subscriptions such as Cowork Pro are not included.
 
 ## Finance & dashboards
 
@@ -44,7 +44,7 @@ One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.
 ## Launch & SaaS
 
 - **[SaaS Starter Kit — $99.99](https://slashmaster6.gumroad.com/l/kuvajr)**
-  Launch your next SaaS product this weekend instead of next month: the complete boilerplate with authentication, payments, and AI integrations already wired.
+  A Next.js 16 multi-tenant boilerplate with authentication, teams, Stripe billing, API keys, audit logs and tests. A free Lite edition is on GitHub.
 
 ## Learning (Traditional Chinese)
 

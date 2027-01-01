@@ -1,18 +1,17 @@
 ---
 title: "About"
-description: "About intelligent agents — a growing collection of free, privacy-friendly, browser-based tools, calculators, AI helpers and finance dashboards."
+description: "About Slashman Tools — a growing collection of free, privacy-friendly, browser-based tools, calculators, AI helpers and finance dashboards."
 date: 2026-07-01
-lastmod: 2026-07-20
+lastmod: 2027-01-02
 ---
 <nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
 
 
-<p><strong>intelligent agents</strong> (<a href="https://slashmantools.us/">slashmantools.us</a>) is an independent,
-one-person project run under the handle <strong>slashman413</strong> — also known as
-<strong>「intelligent agents」</strong>. It is built and maintained by a single developer who works in software and
-enjoys automating tedious tasks. The site combines two things I use every day: a growing collection of
-<strong>free, fast, privacy-first web tools</strong>, and a small library of <strong>practical, hands-on
-guides</strong> on AI, development, and personal finance.</p>
+<p><strong>Slashman Tools</strong> (<a href="https://slashmantools.us/">slashmantools.us</a>) is a one-person software
+project based in Taiwan, run by the developer behind <a href="https://github.com/slashman413">slashman413 on GitHub</a>. It
+publishes free browser tools and first-hand guides, and sells a small set of developer products through Gumroad,
+including <a href="/saas/">SaaS Starter</a>, the <a href="/blog/dgx-spark-kit/">DGX Spark Deployment Kit</a> and the
+<a href="/blog/ai-prompt-library/">AI Prompt Library</a>. See <a href="/products/">all products</a>.</p>
 
 <h2>Our mission</h2>
 <p>Most online utilities are cluttered with pop-ups, demand file uploads to a server, or hide basic features

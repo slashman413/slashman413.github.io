@@ -1,13 +1,13 @@
 ---
 title: "概要"
-description: "intelligent agentsについて — 無料でプライバシーに配慮した、ブラウザベースのツール、計算機、AIヘルパー、金融ダッシュボードの増え続けるコレクション。"
+description: "Slashman Toolsについて — 無料でプライバシーに配慮した、ブラウザベースのツール、計算機、AIヘルパー、金融ダッシュボードの増え続けるコレクション。"
 date: 2026-07-01
-lastmod: 2026-07-20
+lastmod: 2027-01-02
 ---
 <nav><a href="/ja/">ホーム</a> · <a href="/ja/about/">概要</a> · <a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシー</a> · <a href="/ja/terms/">利用規約</a></nav>
 
 
-<p><strong>intelligent agents</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）は、<strong>slashman413</strong>、別名<strong>「intelligent agents」</strong>というハンドルネームで運営される独立した個人プロジェクトです。ソフトウェア業界で働き、面倒な作業の自動化が好きな一人の開発者が構築・維持しています。本サイトは、私が毎日使っている2つのものを組み合わせています。増え続ける<strong>無料で高速、プライバシー重視のWebツール</strong>と、AI、開発、個人金融に関する<strong>実践的でハンズオンなガイド</strong>の小さなライブラリです。</p>
+<p><strong>Slashman Tools</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）は、台湾を拠点とする個人のソフトウェアプロジェクトです。<a href="https://github.com/slashman413">GitHub の slashman413</a> が開発・運営しています。無料のブラウザツールと実体験に基づくガイドを公開し、<a href="/saas/">SaaS Starter</a>、<a href="/ja/blog/dgx-spark-kit/">DGX Spark デプロイキット</a>、<a href="/ja/blog/ai-prompt-library/">AI プロンプトライブラリ</a>など、少数の開発者向け製品を Gumroad で販売しています。<a href="/ja/products/">製品一覧</a>もご覧ください。</p>
 
 <h2>私たちの使命</h2>
 <p>オンラインのユーティリティの多くはポップアップで溢れ、サーバーへのファイルアップロードを要求したり、基本機能を登録の壁の向こうに隠したりしています。ここでの目標はその逆です。瞬時に読み込まれ、モバイルでも動作し、多言語に対応し、技術的に可能な限りブラウザ内でローカルに処理することでプライバシーを尊重する、シンプルで単一目的のツールです。ツールの利用にアカウントは一切不要です。</p>

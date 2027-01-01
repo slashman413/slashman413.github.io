@@ -115,7 +115,7 @@ python3 scripts/test_pipeline.py
 
 ### 次にすべきこと
 
-1. **[AI Developer Stackを入手](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms)** - $79買い切り
+1. **[AI Developer Stackを入手](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms)** - $199買い切り
 2. **[関連ガイドを見る](/ja/blog/ultimate-ai-automation-guide-2026/)** - 完全なフレームワークとチュートリアル
 3. **[コミュニティに参加](https://github.com/slashman413)** - サポートを受け、経験を共有しましょう
 

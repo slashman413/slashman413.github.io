@@ -172,7 +172,7 @@ python3 scripts/test_pipeline.py
 
 ### 次にやること
 
-1. **[ETF Dashboardを入手する](https://slashmaster6.gumroad.com/l/etf-dashboard?utm_source=blog&utm_medium=article&utm_campaign=best-practices-automated-etf-portfolio-management-etf-dashboard)** - $199の一括払い
+1. **[ETF Dashboardを入手する](https://slashmaster6.gumroad.com/l/etf-dashboard?utm_source=blog&utm_medium=article&utm_campaign=best-practices-automated-etf-portfolio-management-etf-dashboard)** - $29の一括払い
 2. **[関連ガイドを見る](/ja/blog/ultimate-ai-automation-guide-2026/) - 完全なフレームワークとチュートリアル
 3. **[コミュニティに参加する](https://github.com/slashman413) - サポートを受け、経験を共有しましょう
 

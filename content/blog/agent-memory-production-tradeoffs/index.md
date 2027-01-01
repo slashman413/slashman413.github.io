@@ -140,7 +140,7 @@ Evaluation. No public benchmark tells you whether your memory layer works on you
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-memory-production-tradeoffs) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-memory-production-tradeoffs) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

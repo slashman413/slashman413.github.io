@@ -46,7 +46,7 @@ tags: [ai, automation, ship-with-ai, course, tutorial, devops]
 | [Ship With AI 课程](https://slashmaster6.gumroad.com/l/mgtpcn) | 完整课程 + 脚本 | $39 一次性 |
 | Docker | 容器编排 | 免费 |
 | GitHub | 托管 + CI/CD | 免费 |
-| Cowork Pro | Agent 编排 | $59 一次性 |
+| Cowork Pro | Agent 编排 | $19/月 |
 | AI 模型 API | 内容产生 | 约 $10-30/月 |
 | 网域 | 品牌身份 | 约 $12/年 |
 

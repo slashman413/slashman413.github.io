@@ -19,12 +19,15 @@ faq:
     a: '兩者都有——把單獨購買的實際工具（提示詞、框架、部署設定）與串接教學打包在一起。'
   - q: '適合誰？'
     a: '正在開發 AI 產品、不想自己拼裝十種工具的開發者與技術型創業者。'
-  - q: '$79 比單買多出什麼？'
+  - q: '$199 比單買多出什麼？'
     a: '整合——各元件已預先設定可協同運作，加上最容易卡關的部署層設定。'
 sitemap:
   priority: 0.8
   changefreq: monthly
 ---
+
+> **2027 年 1 月更新：** 這個組合包已不再單獨販售。本頁連結會導向 **$199 的 Everything Bundle**，內含 15 項一次性購買的產品，不含 Cowork Pro 等訂閱服務。
+
 
 <div class="product-landing">
   <h1>AI 開發者工具組 - 從開發到部署的完整 AI 技術棧</h1>
@@ -40,7 +43,7 @@ sitemap:
 <li>終身更新與社群支援</li>
     </ul>
     <a href="https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=product-page&utm_campaign=ai-dev-stack" target="_blank" rel="noopener" class="cta-button">
-      立即購買 $79 →
+      立即購買 $199 →
     </a>
   </div>
   

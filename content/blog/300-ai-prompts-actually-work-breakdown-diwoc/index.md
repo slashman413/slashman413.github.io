@@ -1,5 +1,5 @@
 ---
-title: "300+ AI Prompts That Actually Work: The Complete Breakdown"
+title: "95+ AI Prompts That Actually Work: The Complete Breakdown"
 description: "A comprehensive guide to AI Prompt Library and how it solves real business problems. Complete walkthrough with code examples, real data, and actionable insights for 2026."
 date: 2026-08-03
 slug: 300-ai-prompts-actually-work-breakdown-diwoc
@@ -9,7 +9,7 @@ author: "Wayne Chang"
 
 
 
-# 300+ AI Prompts That Actually Work: The Complete Breakdown
+# 95+ AI Prompts That Actually Work: The Complete Breakdown
 
 ## Introduction
 
@@ -173,7 +173,7 @@ The key insight from this article is simple: AI automation works when you have t
 
 ### What to do next
 
-1. **[Get AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=300-ai-prompts-actually-work-breakdown-diwoc) - $29 one-time payment
+1. **[Get AI Prompt Library**](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=article&utm_campaign=300-ai-prompts-actually-work-breakdown-diwoc) - $39 one-time payment
 2. **[Explore our related guides](/blog/ultimate-ai-automation-guide-2026/) - Full frameworks and tutorials
 3. **[Join our community](https://github.com/slashman413) - Get support and share your experience
 

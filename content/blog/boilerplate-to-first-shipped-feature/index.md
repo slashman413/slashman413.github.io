@@ -150,7 +150,7 @@ If you are starting from someone else's kit rather than your own, read [what sur
 2. Create two real accounts in two teams this week and capture their session cookies into `SMOKE_COOKIE_A` and `SMOKE_COOKIE_B`. This is the slowest part of the verification step and it is pure setup.
 3. List the files in your kit that handle session, tenant resolution, the Stripe webhook and middleware, and put them on a do-not-edit list in the repo README.
 4. Run the smoke script against your current preview deploy, even with no new feature. Whatever fails now is not your feature's fault later.
-5. If you want a base where authentication, teams, RBAC, Stripe billing and API keys are already wired, the SaaS Starter Kit is a $99.99 one-time download with a free open-source core and a paid Pro kit, available at https://slashmaster6.gumroad.com/l/kuvajr. It removes the wiring you should not be touching; it does not remove the entity, the migration, or the smoke test.
+5. If you want a base where authentication, teams, RBAC, Stripe billing and API keys are already wired, the SaaS Starter Kit is a $99.99 one-time download, available at https://slashmaster6.gumroad.com/l/kuvajr. A free MIT Lite edition covers authentication, teams and roles. It removes the wiring you should not be touching; it does not remove the entity, the migration, or the smoke test.
 
 ## Get SaaS Starter Kit
 

@@ -140,7 +140,7 @@ pipeline:
 
 ### 下一步該做什麼
 
-1. **[取得 Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-production-multi-agent-systems-xfhfps)** - $59 一次性付款
+1. **[取得 Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=cowork-pro-production-multi-agent-systems-xfhfps)** - $19/月
 2. **[探索我們的相關指南](/blog/ultimate-ai-automation-guide-2026/)** - 完整框架與教學
 3. **[加入我們的社群](https://github.com/slashman413)** - 取得支援並分享你的經驗
 

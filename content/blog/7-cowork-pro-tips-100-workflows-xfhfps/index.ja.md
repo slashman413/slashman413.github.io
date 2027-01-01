@@ -142,7 +142,7 @@ python3 scripts/test_pipeline.py
 
 ### 次にやること
 
-1. **[Cowork Proを入手する](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=7-cowork-pro-tips-100-workflows-xfhfps)** - $99の一回限りの支払い
+1. **[Cowork Proを入手する](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=7-cowork-pro-tips-100-workflows-xfhfps)** - 月額$19
 2. **[関連ガイドを探索する](/ja/blog/ultimate-ai-automation-guide-2026/)** - 完全なフレームワークとチュートリアル
 3. **[コミュニティに参加する](https://github.com/slashman413)** - サポートを受け、経験を共有する
 

@@ -8,7 +8,7 @@ lastmod: 2026-11-04
 
 <p class="muted">最後更新：2026-11-04</p>
 
-<p>本站（<a href="https://slashmantools.us/">slashmantools.us</a>、「intelligent agents」、「我們」）
+<p>本站（<a href="https://slashmantools.us/">slashmantools.us</a>、Slashman Tools、「我們」）
 是一套免費、以瀏覽器為基礎的線上工具、計算機與資料儀表板。本隱私權政策
 說明你使用本站時涉及哪些資訊。</p>
 

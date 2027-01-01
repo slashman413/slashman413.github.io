@@ -29,7 +29,7 @@ aliases: ["/blog/the-ultimate-guide-to-digital-product-startups-in-2026-from-0-t
 1. **市場トレンドを観察する**：現在、AI関連ツールとテンプレートへの需要が非常に大きいです。
 2. **具体的な問題を解決する**：たとえば、多くの企業はAIを活用して生産性を高める方法を効果的に知りません。
 
-手早くスタートしたい場合は、私たちの**[AI Prompt Library（$29）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**をご覧ください。AIツールを楽に使いこなすための実践的なAIプロンプトが何百も含まれています。
+手早くスタートしたい場合は、私たちの**[AI Prompt Library（$39）](https://slashmaster6.gumroad.com/l/diwoc?utm_source=blog&utm_medium=seo&utm_campaign=diwoc)**をご覧ください。AIツールを楽に使いこなすための実践的なAIプロンプトが何百も含まれています。
 
 ## ステップ2：最初のデジタルプロダクトを構築する
 

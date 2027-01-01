@@ -46,7 +46,7 @@ Esta guía te recorre la configuración exacta que usé, basada en la experienci
 | [Curso Ship With AI](https://slashmaster6.gumroad.com/l/mgtpcn) | Plan completo + scripts | $39 pago único |
 | Docker | Orquestación de contenedores | Gratis |
 | GitHub | Alojamiento + CI/CD | Gratis |
-| Cowork Pro | Orquestación de agentes | $59 pago único |
+| Cowork Pro | Orquestación de agentes | $19 al mes |
 | API de modelo de IA | Generación de contenido | ~$10-30/mes |
 | Dominio | Identidad de marca | ~$12/año |
 

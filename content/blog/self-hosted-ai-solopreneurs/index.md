@@ -216,4 +216,4 @@ No. The highest-ROI architecture is **hybrid**: run 80–90% of high-volume, rep
 - **[Self-Hosting AI Models in 2026: Complete Local LLM & DGX Spark Guide](/blog/self-hosting-llm-dgx-spark-complete-guide/)** — Full hardware benchmarks, VRAM sizing tables, and GB10 production setup
 - **[Local LLM Deployment (2026): vLLM vs Ollama vs llama.cpp](/blog/local-llm-deployment-guide-2026/)** — Production Docker & systemd configs
 - **[Local LLMs in 2026: Model Benchmark & Hardware Matrix](/blog/local-llms-2026-running-own-hardware-bppdqp/)** — Qwen 3, Llama 3.3, and DeepSeek-R1 workload comparison
-- **[DGX Spark LLM Deployment Kit ($99)](/blog/dgx-spark-kit/)** — Ready-to-run dual-model `docker-compose.yml`, watchdog scripts, and benchmark suite
+- **[DGX Spark LLM Deployment Kit ($79)](/blog/dgx-spark-kit/)** — Ready-to-run dual-model `docker-compose.yml`, watchdog scripts, and benchmark suite

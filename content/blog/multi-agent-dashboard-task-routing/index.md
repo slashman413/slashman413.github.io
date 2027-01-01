@@ -139,11 +139,11 @@ If you are still deciding where routing should live, /blog/workflow-builder-vs-p
 4. **Split retry policy by error class.** Transient retries, configuration notifies, input transforms, model retries once. One global retry count is not a policy.
 5. **Audit for loops and stale routes.** Enable self-authorship filtering, then grep your route table for channel names and labels that no longer exist in the source system.
 
-Cowork Pro is a $59 one-time dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history — useful if you would rather configure an ordered route table and inspect per-run match decisions than build that layer yourself.
+Cowork Pro is a $19/month dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history — useful if you would rather configure an ordered route table and inspect per-run match decisions than build that layer yourself.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-dashboard-task-routing) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=multi-agent-dashboard-task-routing) — **$19/month**, cancel anytime, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

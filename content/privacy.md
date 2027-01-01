@@ -8,7 +8,7 @@ lastmod: 2026-11-04
 
 <p class="muted">Last updated: 2026-11-04</p>
 
-<p>This site (<a href="https://slashmantools.us/">slashmantools.us</a>, "intelligent agents", "we", "us")
+<p>This site (<a href="https://slashmantools.us/">slashmantools.us</a>, "Slashman Tools", "we", "us")
 is a collection of free, browser-based online tools, calculators and data dashboards. This Privacy Policy
 explains what information is involved when you use the site.</p>
 

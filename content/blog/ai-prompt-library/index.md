@@ -75,7 +75,7 @@ By analyzing the syntax and structure of the top-performing prompts, I started w
 
 ### Cons:
 - **Requires Notion**: To get the best experience, you need to use Notion (though exports are available).
-- **Overwhelming at First**: With hundreds of prompts, you need to spend time filtering to find what you need.
+- **Overwhelming at First**: With 95+ prompts, you need to spend time filtering to find what you need.
 
 ## The Final Verdict: Is It Worth $39?
 

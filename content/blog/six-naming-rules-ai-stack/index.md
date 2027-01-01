@@ -111,7 +111,7 @@ There is a second payoff when the bundle is sold or handed over. Naming is what 
 
 ## Get AI Developer Stack Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=six-naming-rules-ai-stack) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=six-naming-rules-ai-stack) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
 
 ## Related reading
 

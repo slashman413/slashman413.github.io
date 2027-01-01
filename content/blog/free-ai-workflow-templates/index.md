@@ -324,7 +324,7 @@ function downloadWfJson(btn, filename) {
 
 1. **Inspect the live interactive sample first:** Visit **[`/workflow-builder-sample/`](/workflow-builder-sample/)** to download a complete, pre-validated multi-agent workflow package for $0.
 2. **Replace the input slots:** Swap `{topic}`, `{audience}`, and webhook paths in any JSON blueprint above with your own data sources.
-3. **Compile into runnable Python or import into your orchestrator:** Use **[Slashman AI Workflow Builder ($99)](/blog/ai-workflow-builder/)** ([Gumroad checkout](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=free-ai-workflow-templates)) to run static pre-flight DAG validation and compile any template into a typed Python repository with retries and CI, or pair it with the **[AI Developer Stack Bundle ($79)](/blog/ai-dev-stack/)**.
+3. **Compile into runnable Python or import into your orchestrator:** Use **[Slashman AI Workflow Builder ($99)](/blog/ai-workflow-builder/)** ([Gumroad checkout](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=free-ai-workflow-templates)) to run static pre-flight DAG validation and compile any template into a typed Python repository with retries and CI, or pair it with the **[AI Developer Stack Bundle ($199)](/blog/ai-dev-stack/)**.
 
 ---
 

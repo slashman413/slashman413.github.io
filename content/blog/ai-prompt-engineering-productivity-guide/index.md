@@ -146,7 +146,7 @@ A prompt library is the real productivity unlock — the same way a carpenter's 
 3. **Test** — run each template on 2–3 variations before trusting it.
 4. **Version** — when a model update changes behavior, note it on the template.
 
-This is exactly what the [AI Prompt Library](/blog/ai-prompt-library/) product is: 300+ prompts organized by job — writing, analysis, coding, marketing — tested and templatized, so you start from a library instead of a blank box. The [AI Starter](/blog/ai-starter/) bundle pairs it with the course that teaches the underlying method.
+This is exactly what the [AI Prompt Library](/blog/ai-prompt-library/) product is: 95+ prompts organized by job — writing, analysis, coding, marketing — tested and templatized, so you start from a library instead of a blank box. The [AI Starter](/blog/ai-starter/) bundle pairs it with the course that teaches the underlying method.
 
 ## Prompt Hygiene: System Prompts, Memory, and Reuse
 
@@ -183,7 +183,7 @@ Prompt engineering is the highest-ROI productivity skill available right now bec
 Start today: take one recurring task, write a strong prompt for it, and save the template. Next week, do two more. That is the whole system.
 
 **Related:**
-- [AI Prompt Library](/blog/ai-prompt-library/) — 300+ tested prompts organized by job
+- [AI Prompt Library](/blog/ai-prompt-library/) — 95+ tested prompts organized by job
 - [AI Productivity Toolkit](/blog/ai-productivity-toolkit-guide/) — 50+ prompts plus workflow templates
 - [AI Starter](/blog/ai-starter/) — Prompt library + course bundle
 - [Productivity Topic Hub](/categories/productivity/) — All productivity guides & tools

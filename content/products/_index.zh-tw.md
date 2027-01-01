@@ -1,9 +1,9 @@
 ---
 title: "Slashman Tools 產品目錄 (2026)：AI 工作流建構器、本地 LLM 部署套件與生產力工具"
-description: "Slashman Tools 完整產品目錄 — AI Workflow Builder、DGX Spark 本地 LLM 部署套件、AI 提示詞庫、Cowork Pro 與開發者工具包。買斷制無訂閱費，附免費互動範例與實戰指南。"
+description: "Slashman Tools 完整產品目錄 — AI Workflow Builder、DGX Spark 本地 LLM 部署套件、AI 提示詞庫、Cowork Pro 與開發者工具包。除 Cowork Pro 外皆為買斷制，附免費互動範例與實戰指南。"
 ---
 
-**Slashman Tools** 的每一項產品皆源自我們在生產環境實測的自動化架構——涵蓋多代理（Multi-Agent）工作流編排、NVIDIA DGX Spark 本地 LLM 部署、結構化提示詞工程與自動化內容產線。所有工具皆採**一次買斷制**（無每月 SaaS 訂閱費用），並附上完整原始碼、設定檔與免費技術指南。
+**Slashman Tools** 的每一項產品皆源自我們在生產環境實測的自動化架構——涵蓋多代理（Multi-Agent）工作流編排、NVIDIA DGX Spark 本地 LLM 部署、結構化提示詞工程與自動化內容產線。除 **Cowork Pro（$19/月，可隨時取消）** 外，所有產品皆為一次買斷，並附上完整原始碼、設定檔與免費技術指南。
 
 ### 免費線上互動範例（免註冊直接體驗）
 

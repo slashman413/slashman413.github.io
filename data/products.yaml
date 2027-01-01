@@ -1,7 +1,10 @@
 # Product registry — single source of truth for internal linking + related-products CTA.
 # `url` is the ON-SITE landing page (used for internal SEO link equity).
 # `buy` is the external Gumroad checkout. `price` is USD, confirmed against the
-# live slashmaster6 Gumroad catalogue (all 10 products published).
+# live slashmaster6 Gumroad catalogue. scripts/check_product_prices.py re-checks
+# both this file against Gumroad and every price printed on the site against it.
+# `period: month` marks a subscription; leave it out for one-time purchases.
+# `localized: false` means the landing page exists only at the EN URL.
 # `tags` drive contextual article -> product matching in related-products.html.
 # `slug` MUST match the landing page's frontmatter `slug` so a product page never
 # recommends itself.
@@ -25,6 +28,7 @@
   url: /blog/cowork-pro/
   buy: https://slashmaster6.gumroad.com/l/cqruyc?utm_source=slashmantools&utm_medium=related-products&utm_campaign=cowork-pro
   price: "19"
+  period: month
   tags: [ai, agents, automation, orchestration, mcp, saas]
 
 - slug: ai-course
@@ -61,3 +65,11 @@
   buy: https://slashmaster6.gumroad.com/l/amwkf?utm_source=slashmantools&utm_medium=related-products&utm_campaign=ai-workflow-builder
   price: "99"
   tags: [ai, agents, workflow, automation, grill-me, dag, developer-tools]
+
+- slug: saas-starter
+  title: SaaS Starter
+  url: /saas/
+  localized: false
+  buy: https://slashmaster6.gumroad.com/l/kuvajr?utm_source=slashmantools&utm_medium=related-products&utm_campaign=saas-starter
+  price: "99.99"
+  tags: [nextjs, typescript, boilerplate, prisma, multi-tenant, starter-kit]

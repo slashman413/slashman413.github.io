@@ -149,7 +149,7 @@ A quieter break came earlier. The normalizer filled `budget_band` with `10k_to_2
 
 ## Get AI Starter Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=solo-consultant-intake-follow-up) — **$79**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
+[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=solo-consultant-intake-follow-up) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
 
 ## Related reading
 

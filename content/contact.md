@@ -1,14 +1,14 @@
 ---
 title: "Contact"
-description: "Contact intelligent agents — feedback, bug reports, tool suggestions and business enquiries."
+description: "Contact Slashman Tools — feedback, bug reports, tool suggestions and business enquiries."
 date: 2026-07-01
 lastmod: 2026-07-20
 ---
 <nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
 
 
-<p>intelligent agents (<a href="https://slashmantools.us/">slashmantools.us</a>) is run by one person under the
-handle <strong>slashman413 / 「intelligent agents」</strong>. Have feedback, found a bug, want to suggest a new tool,
+<p>Slashman Tools (<a href="https://slashmantools.us/">slashmantools.us</a>) is run by one person under the
+handle <strong>slashman413 / Slashman Tools</strong>. Have feedback, found a bug, want to suggest a new tool,
 or have a business enquiry? I'd love to hear from you — email is the best and fastest way to reach me.</p>
 
 <div class="card">

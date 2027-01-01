@@ -128,11 +128,11 @@ esac
 2. Add deadlines to every outbound call in your longest-running job. If you cannot name the timeout on a call, it does not have one.
 3. Write three lines into the README of your most important automation: the schedule, the exact re-run command, and what each exit code means.
 4. Add a heartbeat ping on success and an alert when the ping is missing. The absent-run alert catches more failures than the error alert does.
-5. If you are coordinating several agents rather than one cron job, the coordination problem grows: Cowork Pro ($59 one-time) is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history.
+5. If you are coordinating several agents rather than one cron job, the coordination problem grows: Cowork Pro ($19/month) is a dashboard for organising and orchestrating multiple AI agents on real projects, with task routing and run history.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=configuration-habits-keep-automations-alive) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=configuration-habits-keep-automations-alive) — **$19/month**, cancel anytime, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

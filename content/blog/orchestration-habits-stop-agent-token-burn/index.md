@@ -134,11 +134,11 @@ None of this works without per-step accounting. If run history only shows total 
 2. Move timestamps, run ids and usernames out of system prompts. Keep the stable prefix byte-identical so provider prompt caching can hit.
 3. Add schema validation before any step returns, set `max_attempts: 2`, and make the repair call send only the schema and the error.
 4. Write the routing table as config rather than habit. Assign a tier per step and escalate only on validation failure. The broader build sequence around orchestration and deployment is covered in [/blog/ultimate-ai-automation-guide-2026/](/blog/ultimate-ai-automation-guide-2026/).
-5. Log tokens and model per step, per run. If you want that on one screen instead of across four log files, Cowork Pro ($59 one-time) is a dashboard for organising and orchestrating multiple agents on real projects, with task routing and run history.
+5. Log tokens and model per step, per run. If you want that on one screen instead of across four log files, Cowork Pro ($19/month) is a dashboard for organising and orchestrating multiple agents on real projects, with task routing and run history.
 
 ## Get Cowork Pro
 
-[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=orchestration-habits-stop-agent-token-burn) — **$59**, one-time payment, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
+[**Cowork Pro**](https://slashmaster6.gumroad.com/l/cqruyc?utm_source=blog&utm_medium=article&utm_campaign=orchestration-habits-stop-agent-token-burn) — **$19/month**, cancel anytime, instant download. See the full breakdown on the [review page](/blog/cowork-pro/).
 
 ## Related reading
 

@@ -8,7 +8,7 @@ lastmod: 2026-11-04
 
 <p class="muted">Última actualización: 2026-11-04</p>
 
-<p>Este sitio (<a href="https://slashmantools.us/">slashmantools.us</a>, «intelligent agents», «nosotros»)
+<p>Este sitio (<a href="https://slashmantools.us/">slashmantools.us</a>, «Slashman Tools», «nosotros»)
 es una colección de herramientas en línea gratuitas basadas en el navegador, calculadoras y paneles de datos. Esta Política de
 privacidad explica qué información está implicada cuando usas el sitio.</p>
 

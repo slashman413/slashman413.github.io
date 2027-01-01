@@ -172,7 +172,7 @@ python3 scripts/test_pipeline.py
 
 ### 下一步做什么
 
-1. **[Get AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) - $79 一次性付费
+1. **[Get AI Developer Stack**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-agent-frameworks-2026-comparison-nulyms) - $199 一次性付费
 2. **[探索我们相关指南](/zh-cn/blog/ultimate-ai-automation-guide-2026/) - 完整框架与教学
 3. **[加入我们的社区](https://github.com/slashman413) - 获取支持并分享你的经验
 

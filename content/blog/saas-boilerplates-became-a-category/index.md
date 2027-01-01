@@ -104,7 +104,7 @@ Two lines of JSON beat a memory. The other half of the discipline is refusing th
 - Pick one upgrade rhythm — a monthly upstream diff onto a branch, with your edited-file list in the PR description — and write it down where you will find it.
 - Start a decision log for every deviation from the kit's defaults, beginning with the first one.
 
-If you want a floor rather than a hand-roll, the SaaS Starter Kit is a production-grade Next.js multi-tenant boilerplate with authentication, teams, RBAC, Stripe billing and API keys already wired up — a free open-source core plus a paid Pro kit at $99.99 one-time (https://slashmaster6.gumroad.com/l/kuvajr). It covers the commodity layer. The domain logic, the data model and the maintenance habit are still the part that decides whether the product ships at all.
+If you want a floor rather than a hand-roll, the SaaS Starter Kit is a Next.js 16 multi-tenant boilerplate with authentication, teams, RBAC, Stripe billing and API keys for $99.99 one-time (https://slashmaster6.gumroad.com/l/kuvajr), with a free MIT Lite edition. It covers the commodity layer. The domain logic, the data model and the maintenance habit are still the part that decides whether the product ships at all.
 
 ## Get SaaS Starter Kit
 

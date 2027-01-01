@@ -92,6 +92,6 @@ Instead of juggling tools randomly, chain them into a fixed 5-day sprint:
 - [The Ultimate Guide to Digital Product Startups in 2026: From $0 to $5000/Month](/blog/the-ultimate-guide-to-digital-product-startups-in-2026-from-0-to-5000/) — Niche selection, product ladders, and recurring traffic systems
 - [Gumroad Seller Guide 2026 — How to Launch and Sell Digital Products](/blog/gumroad-seller-guide-2026/) — Listing anatomy, fee economics, and launching without an audience
 - [Pricing a Digital Product When You Have No Comparables](/blog/pricing-digital-product-no-comparables/) — How to set $29–$99 price tiers using time-saved anchors
-- [300+ AI Prompts That Actually Work: The Complete Breakdown](/blog/300-ai-prompts-actually-work-breakdown-diwoc/) — Inside our best-selling prompt library product
+- [95+ AI Prompts That Actually Work: The Complete Breakdown](/blog/300-ai-prompts-actually-work-breakdown-diwoc/) — Inside our prompt library product
 - [How I Built a 10-Product Digital Business Using Only AI Agents](/blog/ai-agents-digital-business-case-study/) — Full production stack, metrics, and lessons learned
 - [Grill-Me Prompt & Interaction Specification Design](/blog/grill-me-spec-design/) — Make AI ask the right specification questions before you build

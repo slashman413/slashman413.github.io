@@ -103,8 +103,8 @@ We split our production local LLM documentation into three focused guides so you
 
 <div style="margin:24px 0;padding:20px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.3);border-radius:12px">
   <p style="margin:0 0 8px;font-weight:700;font-size:16px;color:#a5b4fc">🚀 Want the packaged production setup?</p>
-  <p style="margin:0 0 12px;font-size:14.5px">The <strong><a href="/blog/dgx-spark-kit/" style="color:#c7c7f0">DGX Spark LLM Deployment Kit ($99)</a></strong> ships with our pre-tuned dual-model <code>docker-compose.yml</code>, automated <code>systemd</code> GPU watchdog, OpenAI-compatible Nginx gateway, and reproducible benchmark harness.</p>
-  <a href="https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=local-llms-2026-running-own-hardware-bppdqp" rel="nofollow sponsored" style="display:inline-block;padding:9px 18px;background:#818cf8;color:#0a0a0f;font-weight:700;border-radius:8px;text-decoration:none;font-size:14px">Get the DGX Spark Deployment Kit ($99) ↗</a>
+  <p style="margin:0 0 12px;font-size:14.5px">The <strong><a href="/blog/dgx-spark-kit/" style="color:#c7c7f0">DGX Spark LLM Deployment Kit ($79)</a></strong> ships with our pre-tuned dual-model <code>docker-compose.yml</code>, automated <code>systemd</code> GPU watchdog, OpenAI-compatible Nginx gateway, and reproducible benchmark harness.</p>
+  <a href="https://slashmaster6.gumroad.com/l/bppdqp?utm_source=blog&utm_medium=article&utm_campaign=local-llms-2026-running-own-hardware-bppdqp" rel="nofollow sponsored" style="display:inline-block;padding:9px 18px;background:#818cf8;color:#0a0a0f;font-weight:700;border-radius:8px;text-decoration:none;font-size:14px">Get the DGX Spark Deployment Kit ($79) ↗</a>
 </div>
 
 ---
