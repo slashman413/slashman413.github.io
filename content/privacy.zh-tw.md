@@ -2,11 +2,11 @@
 title: "隱私權政策"
 description: "slashmantools.us 的隱私權政策 — cookie、廣告（Google AdSense）、分析、聯盟連結，以及我們的電子郵件訂閱表單所處理的個人資料。"
 date: 2026-07-01
-lastmod: 2026-11-04
+lastmod: 2027-01-02
 ---
 <nav><a href="/">首頁</a> · <a href="/about/">關於我們</a> · <a href="/contact/">聯絡我們</a> · <a href="/privacy/">隱私權</a> · <a href="/terms/">服務條款</a></nav>
 
-<p class="muted">最後更新：2026-11-04</p>
+<p class="muted">最後更新：2027-01-02</p>
 
 <p>本站（<a href="https://slashmantools.us/">slashmantools.us</a>、Slashman Tools、「我們」）
 是一套免費、以瀏覽器為基礎的線上工具、計算機與資料儀表板。本隱私權政策
@@ -53,6 +53,7 @@ lastmod: 2026-11-04
 <p>視工具而定，本站可能使用第三方服務，例如 Google（AdSense、Analytics）、
 Amazon（聯盟連結）、匿名瀏覽計數器，以及特定工具所需的圖片產生／QR 服務。
 你與這些服務的互動，受其各自的隱私權政策規範。</p>
+<p>購買產品時，結帳與付款由 Gumroad 處理；TWSE Premium 則由 Ko-fi 處理。它們會把你的電子郵件與訂單資料提供給我們，用於交付產品與回答問題。我們不會收到完整的卡號。</p>
 
 <h2>7. 電子郵件訂閱與訪客追蹤</h2>
 <p>與工具不同，選填的電子郵件訂閱表單（電子報、免費下載）確實會蒐集個人資料。</p>

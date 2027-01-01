@@ -2,11 +2,11 @@
 title: "Política de privacidad"
 description: "Política de privacidad de slashmantools.us: cookies, publicidad (Google AdSense), analítica, enlaces de afiliado y los datos personales que gestionan nuestros formularios de registro por correo electrónico."
 date: 2026-07-01
-lastmod: 2026-11-04
+lastmod: 2027-01-02
 ---
 <nav><a href="/es/">Inicio</a> · <a href="/es/about/">Acerca de</a> · <a href="/es/contact/">Contacto</a> · <a href="/es/privacy/">Privacidad</a> · <a href="/es/terms/">Términos</a></nav>
 
-<p class="muted">Última actualización: 2026-11-04</p>
+<p class="muted">Última actualización: 2027-01-02</p>
 
 <p>Este sitio (<a href="https://slashmantools.us/">slashmantools.us</a>, «Slashman Tools», «nosotros»)
 es una colección de herramientas en línea gratuitas basadas en el navegador, calculadoras y paneles de datos. Esta Política de
@@ -54,6 +54,8 @@ pequeña comisión <strong>sin coste extra para ti</strong>. Esto no influye en 
 <p>Según la herramienta, el sitio puede usar servicios de terceros como Google (AdSense, Analytics),
 Amazon (enlaces de afiliado), un contador anónimo de visitas y servicios de generación de imágenes/QR para herramientas
 concretas. Tu interacción con esos servicios se rige por sus propias políticas de privacidad.</p>
+<p>Si compras un producto, Gumroad gestiona el pago, o Ko-fi en el caso de TWSE Premium. Nos envían tu correo electrónico
+y los datos del pedido para que podamos entregar el producto y responder a tus preguntas. Nunca recibimos el número completo de tu tarjeta.</p>
 
 <h2>7. Registro por correo electrónico y seguimiento de visitantes</h2>
 <p>A diferencia de las herramientas, los formularios opcionales de registro por correo electrónico (boletín, descargas gratuitas)

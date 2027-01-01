@@ -1,0 +1,2 @@
+{{- /* Renders its content only while the offer in data/bppdqp_offer.yaml is running. */ -}}
+{{- if partial "dgx-offer-active.html" . -}}{{ .Inner }}{{- end -}}
