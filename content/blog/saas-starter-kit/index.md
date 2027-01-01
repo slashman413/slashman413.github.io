@@ -20,7 +20,7 @@ faq:
   - q: 'Is there a free version?'
     a: 'Yes. SaaS Starter Lite is on GitHub (MIT) and runs on Next.js 15. It covers sign-in, organizations, roles and a projects module. It does not include billing, API keys or audit logs.'
   - q: 'Who is this for?'
-    a: 'Solo founders, freelancers and small teams shipping their first B2B SaaS who want a secure, typed foundation instead of gluing boilerplate together for 40-80 hours. You should be comfortable with TypeScript and React.'
+    a: 'Solo founders, freelancers and small teams shipping their first B2B SaaS who want a secure, typed foundation instead of gluing boilerplate together. You should be comfortable with TypeScript and React.'
   - q: 'What does the $99.99 version include that the free Lite edition does not?'
     a: 'Stripe billing, hashed API keys with a versioned public API, per-organization audit logs, automated tests, Next.js 16, email support and lifetime updates.'
 sitemap:
@@ -30,7 +30,7 @@ sitemap:
 
 # SaaS Starter Kit Review: A Multi-Tenant Next.js 16 Foundation
 
-Every B2B SaaS needs the same boring-but-critical plumbing before you can build the actual product: authentication, organizations, roles, billing hooks, API keys, audit trails. That's **40–80 hours** gone before you write a single line of *your* idea.
+Every B2B SaaS needs the same boring-but-critical plumbing before you can build the actual product: authentication, organizations, roles, billing hooks, API keys, audit trails. All of it comes before the first line of *your* idea.
 
 The **SaaS Starter Kit** is a TypeScript codebase that does that plumbing for you. **The Lite edition is free on GitHub. The full version is $99.99 one-time.**
 

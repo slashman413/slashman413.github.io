@@ -2,11 +2,11 @@
 title: "Privacy Policy"
 description: "Privacy Policy for slashmantools.us — cookies, advertising (Google AdSense), analytics, affiliate links, and the personal data handled by our email sign-up forms."
 date: 2026-07-01
-lastmod: 2026-11-04
+lastmod: 2027-01-02
 ---
 <nav><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
 
-<p class="muted">Last updated: 2026-11-04</p>
+<p class="muted">Last updated: 2027-01-02</p>
 
 <p>This site (<a href="https://slashmantools.us/">slashmantools.us</a>, "Slashman Tools", "we", "us")
 is a collection of free, browser-based online tools, calculators and data dashboards. This Privacy Policy
@@ -54,6 +54,8 @@ commission at <strong>no extra cost to you</strong>. This does not influence the
 <p>Depending on the tool, the site may use third-party services such as Google (AdSense, Analytics),
 Amazon (affiliate links), an anonymous view-counter, and image-generation/QR services for specific tools.
 Your interaction with those services is governed by their own privacy policies.</p>
+<p>If you buy a product, checkout and payment are handled by Gumroad, or by Ko-fi for TWSE Premium. They send us
+your email address and order details so we can deliver the product and answer questions. We never receive your full card number.</p>
 
 <h2>7. Email Sign-Up and Visitor Tracking</h2>
 <p>Unlike the tools, the optional email sign-up forms (newsletter, free downloads) do collect personal data.</p>

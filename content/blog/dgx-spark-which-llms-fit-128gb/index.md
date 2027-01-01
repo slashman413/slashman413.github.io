@@ -25,6 +25,7 @@ faq:
     a: "Yes. gpt-oss-120b MXFP4 (59.02 GiB file) loaded in 60.7 to 63.2 s and peaked at 61,177 MiB, or 61,339 MiB when serving a 32,768-token context. Prefill was 591.34 tokens/s. Generation was 29.15 ± 8.33 tokens/s over 3 repetitions, a spread too wide to call a settled number. Even with that spread, this mixture-of-experts model generated far faster than the dense Llama 3.3 70B on the same box: means of 29.15 against 4.55 tokens/s."
 ---
 
+{{< dgx-offer-active >}}
 <div id="dgx-offer" data-cta="dgx-fit-atf-cta" style="margin:18px 0 24px;padding:18px 20px;background:rgba(74,222,128,.08);border:2px solid rgba(74,222,128,.5);border-radius:12px">
   <p style="font-size:16px;font-weight:800;color:#f0f0f8;margin:0 0 12px;line-height:1.45">Skip the 128 GB OOM guesswork: get tested GB10 model-fit configs, memory budget worksheet &amp; 9 OOM playbooks — <span style="color:#4ade80">$47</span> <span style="color:var(--muted);font-weight:600;text-decoration:line-through">$79</span> with code <code style="background:rgba(74,222,128,.16);color:#bbf7d0;padding:2px 6px;border-radius:5px">NEWYEAR40</code>.</p>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
@@ -32,6 +33,7 @@ faq:
     <span style="font-size:12.5px;color:var(--muted)">Code NEWYEAR40 auto-applied · Ends Jan 3, 23:59 UTC · 30-day refund</span>
   </div>
 </div>
+{{< /dgx-offer-active >}}
 
 <div id="gb10-starter-top" style="margin:0 0 24px;padding:14px 20px;background:rgba(74,222,128,.04);border:1px solid rgba(74,222,128,.35);border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
   <a href="https://slashmaster6.gumroad.com/l/gb10-starter?utm_source=blog&amp;utm_medium=cta&amp;utm_campaign=gb10_starter19" target="_blank" rel="noopener" data-track="gb10-starter19-atf" style="display:inline-block;padding:9px 18px;border:2px solid #4ade80;color:#4ade80;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px">GB10 Starter Tier: $19 →</a>
