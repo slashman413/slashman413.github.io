@@ -1,0 +1,63 @@
+{{- /* 0050 vs 0056 monthly-investing calculator. The default result is plain HTML from
+       data/etf_dca_0050_0056.json; static/js/etf-dca.js then reveals the form and updates the
+       table. Rebuild and check both with scripts/etf_dca_0050_0056.py. */ -}}
+{{- $d := site.Data.etf_dca_0050_0056 -}}
+{{- $r := $d.default.results -}}
+{{- $zh := eq .Page.Language.Lang "zh-tw" -}}
+{{- $t := dict
+  "money" "NT$%" "year" "%" "month" "%" "start" "%m %y" "join" " plus "
+  "months" (slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December")
+  "monthly" "% a month" "lump" "a lump sum of % in the first month"
+  "scenario" "%p, starting %s, %d. Values at the end of November 2026."
+  "reinvested" "dividends reinvested" "cash" "dividends taken as cash"
+  "valueLabel" "Final value" "valueLabelCash" "Final value, without the dividends"
+  "cashLabel" "Cash dividends (included above)" "cashLabelCash" "Cash dividends paid to you"
+-}}
+{{- $l := dict "start" "Start month" "startYear" "Start year" "monthly" "Each month (NT$)" "lump" "Starting lump sum (NT$)" "reinvest" "Reinvest dividends"
+  "item" "Result" "paid" "Total paid in" "irr" "Annual return (IRR)" "f50" "0050" "f56" "0056"
+  "error" "Enter whole NT$ amounts up to 99,999,999, with at least one above zero."
+  "noscript" "The input form needs JavaScript. The table below is the default result." -}}
+{{- if $zh -}}
+{{- $t = dict
+  "money" "% 元" "year" "% 年" "month" "%" "start" "%y 年 %m" "join" "，加上"
+  "months" (slice "1 月" "2 月" "3 月" "4 月" "5 月" "6 月" "7 月" "8 月" "9 月" "10 月" "11 月" "12 月")
+  "monthly" "每月投入 %" "lump" "第一個月單筆投入 %"
+  "scenario" "%s起，%p，%d。結算至 2026 年 11 月底。"
+  "reinvested" "股息再投入" "cash" "股息領現金"
+  "valueLabel" "期末市值" "valueLabelCash" "期末市值（不含領走的股息）"
+  "cashLabel" "累計現金股利（已計入市值）" "cashLabelCash" "累計領到的現金股利"
+-}}
+{{- $l = dict "start" "開始月份" "startYear" "開始年份" "monthly" "每月投入（元）" "lump" "期初單筆投入（元）" "reinvest" "股息再投入"
+  "item" "試算結果" "paid" "總投入本金" "irr" "年化報酬率（IRR）" "f50" "0050" "f56" "0056"
+  "error" "請輸入整數金額，上限 99,999,999 元，且至少一項大於 0。"
+  "noscript" "輸入欄位需要 JavaScript，下表為預設試算結果。" -}}
+{{- end -}}
+{{- $scenario := "NT$5,000 a month, starting January 2009, dividends reinvested. Values at the end of November 2026." -}}
+{{- if $zh -}}{{- $scenario = "2009 年 1 月起，每月投入 5,000 元，股息再投入。結算至 2026 年 11 月底。" -}}{{- end -}}
+<div id="dca" style="border:1px solid var(--border);border-radius:12px;padding:16px 16px 4px;margin:8px 0 18px;background:rgba(255,255,255,.03)">
+<style>#dca form:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 14px}#dca label{display:block;font-size:13.5px;color:#c7c7f0}#dca input[type=text],#dca select{width:100%;margin-top:4px;padding:9px 10px;background:#15151f;border:1px solid #6a6a90;border-radius:8px;color:#f0f0f8;font-size:16px}#dca .dca-start{display:flex;gap:8px;border:0}#dca .dca-start label{flex:1}#dca .dca-check{display:flex;align-items:center;gap:8px;font-size:15px}#dca .dca-check input{width:18px;height:18px}#dca td:not(:first-child),#dca th:not(:first-child){text-align:right;white-space:nowrap}</style>
+<form hidden autocomplete="off">
+<div class="dca-start"><label>{{ $l.startYear }}<select name="year"></select></label><label>{{ $l.start }}<select name="month"></select></label></div>
+<label>{{ $l.monthly }}<input type="text" inputmode="numeric" name="monthly" value="{{ $d.default.monthly }}"></label>
+<label>{{ $l.lump }}<input type="text" inputmode="numeric" name="lump" placeholder="0"></label>
+<label class="dca-check"><input type="checkbox" name="reinvest" checked>{{ $l.reinvest }}</label>
+</form>
+<noscript><p style="font-size:13.5px;color:#9898b8">{{ $l.noscript }}</p></noscript>
+<p data-dca-error role="alert" hidden style="margin-top:12px;color:#fca5a5">{{ $l.error }}</p>
+<p data-dca-scenario role="status" style="margin:14px 0 0">{{ $scenario }}</p>
+<table style="margin:10px 0 14px">
+<thead><tr><th>{{ $l.item }}</th><th>{{ $l.f50 }}</th><th>{{ $l.f56 }}</th></tr></thead>
+<tbody>
+{{- range $row := slice (slice "paid" $l.paid "") (slice "value" $t.valueLabel "data-dca-value-label") (slice "cash" $t.cashLabel "data-dca-cash-label") (slice "irr" $l.irr "") }}
+{{- $k := index $row 0 }}
+<tr><td {{ index $row 2 | safeHTMLAttr }}>{{ index $row 1 }}</td>
+{{- range $f := slice "0050" "0056" }}
+{{- $v := index (index $r $f) $k }}
+<td data-dca="{{ $f }}-{{ $k }}">{{ if eq $k "irr" }}{{ printf "%.1f%%" $v }}{{ else }}{{ replace $t.money "%" (lang.FormatNumberCustom 0 $v) }}{{ end }}</td>
+{{- end }}</tr>
+{{- end }}
+</tbody>
+</table>
+<script type="application/json" id="dca-data">{{ dict "start" $d.start "funds" $d.funds "text" $t }}</script>
+<script src="/js/etf-dca.js" defer></script>
+</div>
