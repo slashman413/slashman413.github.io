@@ -139,7 +139,7 @@ class ETFDashboard:
 
 ## Backtesting Your Strategy
 
-Backtesting validates your strategy before committing real money:
+Backtesting validates your strategy before committing real money. For a finished example, our [0050 vs 0056 comparison](/blog/0050-vs-0056-taiwan-etf/#calculator) has a calculator that replays monthly investing in two Taiwan ETFs since 2009, with dividends included.
 
 ### Historical Backtesting
 

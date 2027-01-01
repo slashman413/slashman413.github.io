@@ -102,7 +102,7 @@ A question every new investor asks: should I invest everything now, or spread it
 - **Lump sum** wins on expected returns, and is the right default if the money is earmarked for a 10+ year horizon and you can stomach a 20% drawdown in year one without selling.
 - **DCA** wins on psychology and on irregular income. Contributing a fixed amount monthly (automatically, from payroll or a scheduled transfer) removes the decision entirely — and consistency beats timing over a decade.
 
-The practical compromise used by most disciplined investors: **lump sum what you already have, DCA what you earn.** Put existing savings to work immediately; keep contributing monthly out of income. The automatic contribution is what makes the system run without willpower — and automation is exactly what turns DCA from a resolution into a routine.
+The practical compromise used by most disciplined investors: **lump sum what you already have, DCA what you earn.** Put existing savings to work immediately; keep contributing monthly out of income. The automatic contribution is what makes the system run without willpower — and automation is exactly what turns DCA from a resolution into a routine. To see what a monthly amount would have grown to in two real funds, try the [0050 vs 0056 monthly investing calculator](/blog/0050-vs-0056-taiwan-etf/#calculator), which uses prices and dividends from 2009 on.
 
 ### What This Means for Your Dashboard
 

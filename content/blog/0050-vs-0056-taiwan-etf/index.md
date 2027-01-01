@@ -3,6 +3,7 @@ title: "0050 vs 0056: Which Taiwan ETF to Buy? Returns Measured 2009–2026"
 seo_title: "0050 vs 0056: Which to Buy? Real Returns 2009–2026"
 description: "0050 returned 18.3% a year and 0056 returned 14.2% from 2009 to 2026, dividends reinvested. Yields, fees, drawdowns and monthly investing compared."
 date: 2027-01-01
+lastmod: 2027-01-02
 draft: false
 slug: "0050-vs-0056-taiwan-etf"
 author: "Wayne Chang"
@@ -48,6 +49,14 @@ faq:
 Except for the price-only row, all returns include dividends, reinvested on the day the fund went ex-dividend. Fees come from the issuer's pages for [0050](https://www.yuantaetfs.com/product/detail/0050/Basic_information) and [0056](https://www.yuantaetfs.com/product/detail/0056/Basic_information), read on 1 January 2027. They are the two charges Yuanta lists there. The full expense ratio also includes trading and other costs, so it is higher.
 
 <img src="/blog/0050-vs-0056-taiwan-etf/0050-vs-0056-growth.png" alt="Line chart of NT$100,000 invested in 0050 and 0056 at the end of January 2009 with dividends reinvested. By December 2026, 0050 reached NT$2.03 million and 0056 NT$1.08 million." width="1520" height="920" style="max-width:100%;height:auto;border-radius:12px;margin:8px 0 18px">
+
+## Try your own numbers: monthly investing calculator {#calculator}
+
+Pick a start month and an amount to see what each fund would have done with the same money.
+
+{{< etf-dca >}}
+
+The calculator uses the same prices and dividends as the comparison table above, fetched on 1 January 2027. It buys at every month-end close, up to and including November 2026. The table runs to the end of December 2026, when both funds were lower, so its monthly-investing values are lower too. IRR is the yearly return that allows for when each payment went in. With only a lump sum, it equals the CAGR. It is left blank for periods under 12 months. Fees and taxes are not included, and past returns don't guarantee future ones.
 
 ## Which one should you buy?
 
