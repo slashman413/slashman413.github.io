@@ -52,11 +52,11 @@
   price: "79"
   tags: [llm, deployment, nvidia, local-llm, qwen, gpu]
 
-- slug: ai-dev-stack
-  title: AI Developer Stack Bundle
-  url: /blog/ai-dev-stack/
-  buy: https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=related-products&utm_campaign=ai-dev-stack
-  price: "199"
+- slug: everything-bundle
+  title: Everything Bundle
+  url: /blog/product-catalog/
+  buy: https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=related-products&utm_campaign=everything-bundle
+  price: "149"
   tags: [ai, development, tools, bundle, deployment]
 
 - slug: ai-workflow-builder

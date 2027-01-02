@@ -148,7 +148,7 @@ If a prompt needs 300 words every time, it is a workflow file, not a prompt — 
 
 ## Conclusion
 
-The AI productivity toolkit turns prompting from a novelty into a system: five prompt families, three workflow templates (content, analysis, operations), and a weekly rhythm that uses them. The full 50+ prompt library — organized by job, tested, and ready to copy — is available in the [AI Prompt Library](/blog/ai-prompt-library/), and the [AI Starter](/blog/ai-starter/) bundle adds the course that teaches the method behind the prompts.
+The AI productivity toolkit turns prompting from a novelty into a system: five prompt families, three workflow templates (content, analysis, operations), and a weekly rhythm that uses them. The full 50+ prompt library — organized by job, tested, and ready to copy — is available in the [AI Prompt Library](/blog/ai-prompt-library/), and the [Ship With AI](/blog/ship-with-ai/) course teaches the method behind the prompts.
 
 Start with five prompts. Build one workflow. Run it for two weeks. That is the entire toolkit, working.
 

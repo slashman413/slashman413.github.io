@@ -1,6 +1,6 @@
 ---
 title: "Slashman Tools Products (2026): AI Workflow Builder, Local LLM Kits & Productivity Systems"
-description: "The complete Slashman Tools catalogue: AI Workflow Builder, DGX Spark Local LLM Deployment Kit, AI Prompt Library, Cowork Pro, and AI Developer Stack Bundle — with free interactive samples and hands-on guides."
+description: "The complete Slashman Tools catalogue: AI Workflow Builder, DGX Spark Local LLM Deployment Kit, AI Prompt Library, Cowork Pro, and the Everything Bundle — with free interactive samples and hands-on guides."
 ---
 
 Every tool in the **Slashman Tools** catalogue is built from production infrastructure we run ourselves—from multi-agent orchestration and local LLM serving on NVIDIA DGX Spark to structured prompt libraries and automated pipelines. All products are one-time purchases except **Cowork Pro ($19/month)**, which you can cancel any time. They include full source files, documentation, and free companion guides.
@@ -17,7 +17,7 @@ Before buying anything, test our two interactive browser samples—zero signup r
 |---|---|---|---|---|
 | **[AI Workflow Builder](/blog/ai-workflow-builder/)** | Turning plain-English specs into validated multi-agent Python DAGs | DAG compiler, Pydantic contracts, retry/fallback harness, CI tests | **$99** | [Complete Architecture Guide](/blog/ai-workflow-builder-complete-guide/) & [8 Free Templates](/blog/free-ai-workflow-templates/) |
 | **[DGX Spark Deployment Kit](/blog/dgx-spark-kit/)** | Self-hosting local LLMs (`vLLM`/`Ollama`) on DGX Spark GB10 or 24GB+ GPUs | Dual-model `docker-compose.yml`, `systemd` GPU watchdog, benchmark suite | **$79** | [Self-Hosting AI Models Guide](/blog/self-hosting-llm-dgx-spark-complete-guide/) & [Local LLM Setup](/blog/local-llm-deployment-guide-2026/) |
-| **[AI Developer Stack Bundle](/blog/ai-dev-stack/)** | Solo founders & small teams standardizing their local + cloud AI stack | Combined deployment, orchestration, and automation starter templates | **$199** (Everything Bundle) | [Self-Hosted AI for Solopreneurs](/blog/self-hosted-ai-solopreneurs/) |
+| **[Everything Bundle](/blog/product-catalog/#whats-in-the-everything-bundle)** | Buyers who want several of our tools at once | 10 one-time products ($600 bought separately) | **$149** | [Self-Hosted AI for Solopreneurs](/blog/self-hosted-ai-solopreneurs/) |
 | **[Cowork Pro](/blog/cowork-pro/)** | Daily users of the free Cowork task queue | Workflow templates, portal plugins, priority email support | **$19/month** | [Automated Content Pipeline Case Study](/blog/automated-content-pipeline-cowork-pro/) |
 | **[AI Prompt Library](/blog/ai-prompt-library/)** | Knowledge workers & engineers eliminating repetitive prompt drafting | 95+ prompts (in Traditional Chinese), role-anchored templates, YAML agent configs | **$39** | [50 AI Productivity Prompts (2026)](/blog/50-ai-productivity-prompts-you-must-know-in-2026/) |
 | **[Ship With AI](/blog/ship-with-ai/)** | Non-technical & technical builders launching automated workflows in 4 hours | Step-by-step build playbooks, automation blueprints, checklists | **$39** | [4-Hour Setup Guide](/blog/ship-with-ai-complete-setup-guide-2026/) |

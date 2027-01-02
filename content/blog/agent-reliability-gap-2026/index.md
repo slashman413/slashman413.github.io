@@ -115,11 +115,11 @@ That sampler setting is the difference between an observability bill you can def
 2. Audit every step that writes to the outside world. If it has no idempotency key, it is not ready for retries.
 3. Wire one trace through your orchestrator with `run.id` and `step.id` on every span. One end-to-end trace is worth more than a dashboard of averages.
 4. Add `owner` and `terminal_when` to each step definition, then force a failure: kill the worker mid-run and confirm the run resumes instead of restarting.
-5. If assembling the prompt layer, the agent runtime and the deployment tooling separately is what is blocking you, the AI Developer Stack Bundle is a $199 one-time bundle containing a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
+5. If assembling the prompt layer, the agent runtime and the deployment tooling separately is what is blocking you, the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit. They are separate products, not a pre-integrated stack.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-reliability-gap-2026) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-reliability-gap-2026) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

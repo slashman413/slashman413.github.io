@@ -127,11 +127,11 @@ The useful heuristic is to automate the boring middle and keep humans at the edg
 4. Add logging around retries, including the reason for each retry. Ten minutes now saves an afternoon of guessing later.
 5. Write down one task you will deliberately keep manual this quarter, and the reason. Putting the boundary in writing keeps you from drifting into automating something you never wanted automated.
 
-If you would rather start from prepared material than assemble it yourself, the AI Developer Stack Bundle is $199 USD one-time: an entry-level course plus a prompt library, aimed at people starting with no technical background.
+If you would rather start from prepared material than assemble it yourself, the Everything Bundle is $149 USD one-time. Its 10 products include Ship With AI, a four-hour no-code course in English, plus a beginner course and a 95+ prompt library in Traditional Chinese.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-literacy-skills-before-tools) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-literacy-skills-before-tools) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

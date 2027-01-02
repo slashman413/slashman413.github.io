@@ -148,7 +148,7 @@ Si un prompt necesita 300 palabras cada vez, es un archivo de flujo de trabajo, 
 
 ## Conclusión
 
-El kit de productividad con IA convierte el prompting de una novedad en un sistema: cinco familias de prompts, tres plantillas de flujo de trabajo (contenido, análisis, operaciones) y un ritmo semanal que las usa. La biblioteca completa de más de 50 prompts —organizada por trabajo, probada y lista para copiar— está disponible en la [biblioteca de prompts de IA](/es/blog/ai-prompt-library/), y el paquete [AI Starter](/es/blog/ai-starter/) añade el curso que enseña el método detrás de los prompts.
+El kit de productividad con IA convierte el prompting de una novedad en un sistema: cinco familias de prompts, tres plantillas de flujo de trabajo (contenido, análisis, operaciones) y un ritmo semanal que las usa. La biblioteca completa de más de 50 prompts —organizada por trabajo, probada y lista para copiar— está disponible en la [biblioteca de prompts de IA](/es/blog/ai-prompt-library/), y el curso [Ship With AI](/es/blog/ship-with-ai/) enseña el método detrás de los prompts.
 
 Empieza con cinco prompts. Construye un flujo de trabajo. Ejecútalo durante dos semanas. Eso es todo el kit, funcionando.
 

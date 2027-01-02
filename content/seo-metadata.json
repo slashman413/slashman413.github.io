@@ -14,11 +14,6 @@
     "description": "Cowork Pro 是功能強大的多智能體 AI 編排框架，提供 MCP 服務器、Web 儀表板和自動化工具。一站式管理 Claude、Gemini、GPT 等 AI 模型，自動分派任務、監控執行、收集結果。",
     "url": "https://slashmaster6.gumroad.com/l/cqruyc"
   },
-  "feishu-templates": {
-    "title": "AI Prompt Library (免費 Sample) - 12 個實戰提示詞模板，零成本入手",
-    "description": "免費 AI Prompt Library 樣品：12 個實戰提示詞模板（ChatGPT、Claude、Gemini），涵蓋行銷、程式開發、寫作、商業分析場景。零成本入手，提升 AI 使用效率。",
-    "url": "https://slashmaster6.gumroad.com/l/prompt-library-sample"
-  },
   "ai-course": {
     "title": "繁體中文 AI 實戰課程 - 4 單元 17 堂，從零到進階的 AI 應用教學",
     "description": "繁體中文 AI 實戰課程完整教學，涵蓋 4 大單元 17 堂課，從 AI 基礎概念到進階應用實作。適合完全零基礎的學習者，教你掌握 ChatGPT、Claude 等 AI 工具。",
@@ -33,16 +28,6 @@
     "title": "DGX Spark Qwen 3.6 Dual-Model LLM 部署套件",
     "description": "DGX Spark 部署套件幫你快速在 NVIDIA DGX Spark 上部署 Qwen 3.6 雙模型。包含完整設定檔、腳本、教學文件和除錯指南。",
     "url": "https://slashmaster6.gumroad.com/l/bppdqp"
-  },
-  "ai-dev-stack": {
-    "title": "AI Developer Stack Bundle - 完整開發工具包，從開發到部署一站式",
-    "description": "AI Developer Stack Bundle 是 AI 開發者的完整工具包，包含 Prompt 庫、開發框架、部署工具和教學資源。讓你快速開發和部署 AI 應用。",
-    "url": "https://slashmaster6.gumroad.com/l/everything-bundle"
-  },
-  "ai-starter": {
-    "title": "AI Developer Stack Bundle - 完整開發工具包，從開發到部署一站式",
-    "description": "AI Developer Stack Bundle 是 AI 開發者的完整工具包，包含 Prompt 庫、開發框架、部署工具和教學資源。讓你快速開發和部署 AI 應用。",
-    "url": "https://slashmaster6.gumroad.com/l/everything-bundle"
   },
   "ai-workflow-builder": {
     "title": "AI Workflow Builder - 一句提示詞，產生驗證過的多 Agent AI 工作流",

@@ -137,11 +137,11 @@ The loop closes on three habits, and none of them are optional:
 4. Write the page payload template once and paste it into your alerting tool. Then map the agent to an existing rotation so there is no "who owns this" on the night it fires.
 5. Schedule the weekly log review as a calendar event, and put the dead-letter drain on a timer with an alarm on depth.
 
-If you want the scaffolding that sits around these practices — prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together — the AI Developer Stack Bundle is a one-time $199. None of it replaces the runbook, but it removes a weekend of wiring before you get to write one.
+If you want tools to use alongside these practices, the Everything Bundle is a one-time $149 and includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit. They are separate products, not a pre-integrated stack. None of it replaces the runbook.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=runbook-for-unattended-ai-agents) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=runbook-for-unattended-ai-agents) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

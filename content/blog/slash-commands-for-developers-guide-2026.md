@@ -105,7 +105,7 @@ To understand the transformative power of modern slash commands for developers, 
 
 ### 5. Advanced Agentic Commands: `/goal` and `/plan`
 
-In advanced multi-agent systems (like the ones we discuss in our [AI Agent Trends 2026](/blog/ai-agent-trends-2026-working-next-nulyms/) post), slash commands go beyond single-turn interactions and enter the realm of autonomous agents.
+In advanced multi-agent systems (like the ones we discuss in [how to design multi-agent workflows](/blog/designing-multi-agent-ai-workflows-guide/)), slash commands go beyond single-turn interactions and enter the realm of autonomous agents.
 
 - **`/plan`:** When faced with a massive feature request, typing `/plan` prompts the AI to act as a Staff Engineer. It breaks the feature down into a step-by-step implementation strategy, complete with architectural diagrams, database schema changes, and a checklist of files to modify.
 - **`/goal`:** This is the ultimate hands-off command. By typing `/goal Migrate this authentication component to use the new OAuth 2.0 provider`, you authorize an autonomous agent to read the docs, make the code changes across multiple files, run the linter, fix its own mistakes, and resolve any errors until the overarching goal is definitively achieved.

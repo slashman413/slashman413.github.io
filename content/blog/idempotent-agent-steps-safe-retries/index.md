@@ -138,11 +138,11 @@ A dry-run flag only counts if it routes through the same code path with the sink
 2. Ship an `idempotency` table with a unique key column, a result column and a created-at column, and run the migration this week rather than in the middle of an incident.
 3. Take one direct send and move it to the outbox pattern above, including the provider idempotency header, so the decision to retry stops living in application code.
 4. Add the replay assertion to CI for one step and watch it fail before you fix it — that failure is cheaper than the duplicates you have not noticed yet.
-5. If you would rather start from a working skeleton than assemble the pieces yourself, the AI Developer Stack Bundle ($79, one-time) collects a prompt library, an agent framework, deployment tooling and tutorials that are pre-configured to work together, which is a reasonable base to apply these patterns to.
+5. If you would rather start from finished pieces, the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit. They are separate products, not a pre-integrated stack. You can apply these patterns to the workflows you build with them.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=idempotent-agent-steps-safe-retries) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=idempotent-agent-steps-safe-retries) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

@@ -133,5 +133,5 @@ Three levels:
 ## Next steps
 
 - Start with one workflow from this list — the one that matches your most hated weekly task.
-- Use the [AI Workflow Builder](https://slashmaster6.gumroad.com/l/ai-workflow-builder) (free sample [here](#free-sample-cta)) and the [AI Developer Stack Bundle](https://slashmaster6.gumroad.com/l/everything-bundle) when you are ready to run them as a full stack.
+- Use the [AI Workflow Builder](https://slashmaster6.gumroad.com/l/ai-workflow-builder) (free sample [here](#free-sample-cta)) or the [Everything Bundle](https://slashmaster6.gumroad.com/l/everything-bundle) when you want the builder together with nine other products.
 - Read the [AI workflow builder guide](/blog/ai-workflow-builder-complete-guide/) for the full build methodology.

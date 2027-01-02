@@ -146,7 +146,7 @@ tags: [prompts, ai, productivity, chatgpt, claude, tools]
 3. **測試** — 在信任每個範本前，用 2–3 種變體運行。
 4. **版本** — 當模型更新改變行為，在範本上註記。
 
-這正是 [AI Prompt Library](/blog/ai-prompt-library/) 產品：95+ 依工作組織的提示——寫作、分析、程式撰寫、行銷——經過測試與範本化，讓你從庫開始而不是空白框。[AI Starter](/blog/ai-starter/) 組合把它與教授底層方法的課程配對。
+這正是 [AI Prompt Library](/blog/ai-prompt-library/) 產品：95+ 依工作組織的提示——寫作、分析、程式撰寫、行銷——經過測試與範本化，讓你從庫開始而不是空白框。[Ship With AI](/blog/ship-with-ai/) 課程則教授底層方法。
 
 ## 提示衛生：系統提示、記憶與重用
 
@@ -185,5 +185,5 @@ tags: [prompts, ai, productivity, chatgpt, claude, tools]
 **相關：**
 - [AI Prompt Library](/blog/ai-prompt-library/) — 95+ 依工作組織的已測試提示
 - [AI 生產力工具包](/blog/ai-productivity-toolkit-guide/) — 50+ 提示加工作流程範本
-- [AI Starter](/blog/ai-starter/) — 提示庫 + 課程組合
+- [Ship With AI](/blog/ship-with-ai/) — 四小時無程式碼課程
 - [生產力主題中心](/categories/productivity/) — 所有生產力指南與工具

@@ -132,11 +132,11 @@ A throttling problem no one can see becomes a slow mystery. Emit a counter for e
 4. Cap concurrency per host, then check whether the cap ever binds. If it does not, lower it until it does at peak.
 5. Add conditional requests or a keyed local cache for your two most frequent read endpoints, and log the hit ratio.
 
-If you would rather start from something already assembled, the AI Developer Stack Bundle ($79, one-time) packages a prompt library, an agent framework, deployment tooling and tutorials that are pre-configured to work together.
+If you would rather start from finished pieces, the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit. They are separate products, not a pre-integrated stack.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=respecting-remote-apis-backoff-queues-caching) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=respecting-remote-apis-backoff-queues-caching) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

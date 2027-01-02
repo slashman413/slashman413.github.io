@@ -64,7 +64,7 @@ NVIDIA DGX Spark（GB10）是本地 AI 硬體的重大突破——128 GB 統一�
 
 ## 延伸閱讀
 
-完整的從零到生產部署流程，見 [自架 AI 模型完整指南](/blog/self-hosting-llm-dgx-spark-complete-guide/)。搭配 [AI 開發者工具組](/blog/ai-dev-stack/) 組成完整技術棧。
+完整的從零到生產部署流程，見 [自架 AI 模型完整指南](/blog/self-hosting-llm-dgx-spark-complete-guide/)。各層工具的選型比較見 [AI 開發者技術堆疊指南](/blog/ai-dev-stack/)（英文）。
 
 </div>
 

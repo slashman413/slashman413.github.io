@@ -136,11 +136,11 @@ Evaluation. No public benchmark tells you whether your memory layer works on you
 2. Move anything that must survive a restart into a typed state file with a `schema_version` and a validator. Leave the transcript as a log, not as state.
 3. Build a five-case eval file this week and run it after every prompt edit. Five cases beat zero cases by a wide margin.
 4. Add per-request logging of the rendered context and the source of each fact. One extra line in your trace is usually enough.
-5. If you are still assembling the pieces, the AI Developer Stack Bundle ($79, one-time) bundles a prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together, which removes some integration work before you start measuring your own memory design.
+5. If you are still assembling the pieces, the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit. They are separate products, not a pre-integrated stack. You still have to design and measure the memory layer yourself.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-memory-production-tradeoffs) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=agent-memory-production-tradeoffs) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

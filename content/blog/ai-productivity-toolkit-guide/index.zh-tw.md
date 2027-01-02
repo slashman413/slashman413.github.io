@@ -147,7 +147,7 @@ tags: [prompts, productivity, ai, workflow, tools, content]
 
 ## 結論
 
-AI 生產力工具包把提示從新奇變成系統：五個提示家族、三個工作流程範本（內容、分析、營運），以及使用它們的每週節奏。完整 50+ 提示庫——依工作組織、已測試、準備複製——在 [AI Prompt Library](/blog/ai-prompt-library/) 可得，[AI Starter](/blog/ai-starter/) 組合加上教授提示背後方法的課程。
+AI 生產力工具包把提示從新奇變成系統：五個提示家族、三個工作流程範本（內容、分析、營運），以及使用它們的每週節奏。完整 50+ 提示庫——依工作組織、已測試、準備複製——在 [AI Prompt Library](/blog/ai-prompt-library/) 可得，[Ship With AI](/blog/ship-with-ai/) 課程則教授提示背後的方法。
 
 從五個提示開始。建立一個工作流程。運行兩週。那就是整個工具包，運作中。
 

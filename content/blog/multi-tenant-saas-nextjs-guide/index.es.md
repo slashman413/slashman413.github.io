@@ -144,5 +144,5 @@ Toma las decisiones estructurales el viernes por la noche, escribe las pruebas d
 
 **Relacionado:**
 - [Autoalojar LLM en DGX Spark](/es/blog/self-hosting-llm-dgx-spark-complete-guide/): añade inferencia local a tu stack
-- [AI Dev Stack](/es/blog/ai-dev-stack/): la cadena completa de herramientas de desarrollo de IA
+- [Guía del stack de desarrollo de IA](/blog/ai-dev-stack/) (en inglés): comparación de cada capa
 - [Centro temático de herramientas para desarrolladores](/es/categories/developer-tools/): todas las guías de herramientas para desarrolladores
