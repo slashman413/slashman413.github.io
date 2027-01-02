@@ -34,7 +34,7 @@ One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.
 - **[DGX Spark Deployment Kit — $79](https://slashmaster6.gumroad.com/l/bppdqp)**
   Run two LLMs on one DGX Spark (GB10) without OOM-killing it: the configs and a 9-incident playbook from a GB10 serving a vLLM + SGLang pair.
 - **[Everything Bundle — $199](https://slashmaster6.gumroad.com/l/everything-bundle)**
-  15 one-time products in one purchase. Subscriptions such as Cowork Pro are not included.
+  14 one-time products in one purchase. Subscriptions such as Cowork Pro are not included.
 
 ## Finance & dashboards
 

@@ -26,7 +26,7 @@ sitemap:
   changefreq: monthly
 ---
 
-> **2027 年 1 月更新：** 這個組合包已不再單獨販售。本頁連結會導向 **$199 的 Everything Bundle**，內含 15 項一次性購買的產品，不含 Cowork Pro 等訂閱服務。
+> **2027 年 1 月更新：** 這個組合包已不再單獨販售。本頁連結會導向 **$199 的 Everything Bundle**，內含 14 項一次性購買的產品，不含 Cowork Pro 等訂閱服務。
 
 
 <div class="product-landing">

@@ -129,7 +129,7 @@ A production AI repository does not need 20 microservices. Keep all five runtime
 ```yaml
 # stack.config.yaml — minimal, vendor-neutral AI developer stack contract
 
-> **Update, January 2027:** This bundle is no longer sold on its own. The links on this page lead to the **$199 Everything Bundle**, which contains 15 one-time products. Subscriptions such as Cowork Pro are not included.
+> **Update, January 2027:** This bundle is no longer sold on its own. The links on this page lead to the **$199 Everything Bundle**, which contains 14 one-time products. Subscriptions such as Cowork Pro are not included.
 spec:
   prompt_dir: "./prompts"            # Git-versioned templates; no inline prompt strings
   schema_validation: strict          # Validate every LLM JSON output before downstream use

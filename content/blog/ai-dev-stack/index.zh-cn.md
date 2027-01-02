@@ -30,7 +30,7 @@ sitemap:
 
 # AI Developer Stack Bundle Review 2026: The Full AI Development Toolchain in One Package
 
-> **2027 年 1 月更新：** 这个组合包已不再单独销售。本页链接会导向 **$199 的 Everything Bundle**，内含 15 项一次性购买的产品，不含 Cowork Pro 等订阅服务。
+> **2027 年 1 月更新：** 这个组合包已不再单独销售。本页链接会导向 **$199 的 Everything Bundle**，内含 14 项一次性购买的产品，不含 Cowork Pro 等订阅服务。
 
 
 Building an AI product in 2026 means assembling a dozen tools: a prompt strategy, a development framework, deployment infrastructure, monitoring, and the knowledge to glue it all together. The **AI Developer Stack Bundle** packages that entire toolchain — plus the tutorials to use it — into one download. Here is our hands-on review of the **$199** bundle.
