@@ -4,8 +4,8 @@
 Two checks:
   1. data/products.yaml  vs the live Gumroad catalogue (needs GUMROAD_TOKEN;
      skipped with a notice when the token is absent, e.g. on fork PRs).
-  2. every price printed next to a product name in content/, static/llms.txt and
-     static/saas/ vs data/products.yaml.
+  2. every price printed next to a product name in content/ and static/llms.txt
+     vs data/products.yaml.
 
 Usage:
   python3 scripts/check_product_prices.py            # report, exit 1 on mismatch
@@ -35,7 +35,6 @@ RULES = {
     ),
     "ai-dev-stack": (r"AI Developer Stack(?: Bundle)?|Everything Bundle|/l/everything-bundle|/l/nulyms", {"15"}),
     "ai-workflow-builder": (r"AI Workflow Builder|/l/amwkf|/l/ai-workflow-builder", {"0", "8"}),
-    "saas-starter": (r"SaaS Starter(?: Kit)?|/l/kuvajr", {"0"}),
 }
 # Coupon prices count only when the coupon is named on the same line.
 COUPONS = {"49": "GB10EARLY", "47": "NEWYEAR40"}
@@ -77,7 +76,7 @@ def find_prices(line):
 
 
 def page_files():
-    pats = ["content/**/*.md", "static/llms.txt", "static/saas/index.html"]
+    pats = ["content/**/*.md", "static/llms.txt"]
     out = []
     for p in pats:
         out += glob.glob(os.path.join(ROOT, p), recursive=True)

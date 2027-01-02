@@ -19,7 +19,7 @@ purposes. The free tools need no account
 or payment. We also sell digital products, described in section 1A.</p>
 
 <h2>1A. Paid products</h2>
-<p>Digital downloads, such as SaaS Starter, the DGX Spark Deployment Kit and the AI Prompt Library, are one-time
+<p>Digital downloads, such as the DGX Spark Deployment Kit and the AI Prompt Library, are one-time
 purchases. Cowork Pro is a monthly subscription. Gumroad handles checkout and payment for these products, and we never
 receive your full card number. TWSE Premium is a subscription sold through Ko-fi.</p>
 <p>The price at checkout is the price you pay. Each product page states what is included.</p>

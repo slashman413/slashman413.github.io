@@ -41,11 +41,6 @@ One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.
 - **[ETF Dashboard — $29](https://slashmaster6.gumroad.com/l/etf-dashboard)**
   Track Taiwan high-yield and global ETFs with an automated, live-updating dashboard. Stop using messy spreadsheets for portfolio visibility.
 
-## Launch & SaaS
-
-- **[SaaS Starter Kit — $99.99](https://slashmaster6.gumroad.com/l/kuvajr)**
-  A Next.js 16 multi-tenant boilerplate with authentication, teams, Stripe billing, API keys, audit logs and tests. A free Lite edition is on GitHub.
-
 ## Learning (Traditional Chinese)
 
 - **[AI Practical Course (zh-TW) — $69](https://slashmaster6.gumroad.com/l/vzalgb)**

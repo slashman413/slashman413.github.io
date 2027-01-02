@@ -9,7 +9,7 @@ lastmod: 2027-01-02
 
 <p><strong>Slashman Tools</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）是位於台灣的一人軟體專案，由
 <a href="https://github.com/slashman413">GitHub 上的 slashman413</a> 開發與維護。本站提供免費的瀏覽器工具與第一手實作指南，
-並透過 Gumroad 販售少量開發者產品，包括 <a href="/saas/">SaaS Starter</a>、<a href="/zh-tw/blog/dgx-spark-kit/">DGX Spark 部署套件</a>與
+並透過 Gumroad 販售少量開發者產品，包括 <a href="/zh-tw/blog/dgx-spark-kit/">DGX Spark 部署套件</a>與
 <a href="/zh-tw/blog/ai-prompt-library/">AI 提示詞庫</a>。查看<a href="/zh-tw/products/">所有產品</a>。</p>
 
 <h2>我們的使命</h2>
