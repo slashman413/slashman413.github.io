@@ -32,7 +32,7 @@ Below are the Basalt install, the config and systemd unit we run, and the full t
 
 | Item | Value |
 |---|---|
-| Hardware | One NVIDIA DGX Spark (GB10, aarch64), 128 GB unified memory, about 121 GiB usable by the OS |
+| Hardware | One GIGABYTE AI TOP ATOM (GB10, the DGX Spark platform), aarch64, 128 GB unified memory, about 121 GiB usable by the OS |
 | Driver / CUDA | NVIDIA driver 580.173.02, CUDA 13.0, cuBLAS 13.1.1 |
 | Basalt | v0.11.0, native `linux-arm64` build, `int8` KV cache |
 | Basalt model file | `Qwen4-35B-A3B-NVFP4.basalt` from [`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt) |
