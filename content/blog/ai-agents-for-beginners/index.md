@@ -80,7 +80,7 @@ The fastest path in 2026 is not a framework — it is a **workflow builder with 
 4. Add a validation rule after the step: exactly 5 sources, each with URL + summary, no duplicates.
 5. Run it on a real topic. Check the sources are real (the classic beginner bug: the agent summarizes a URL it never opened — the validation rule catches it).
 
-One hour, no code, and you have a genuinely useful agent. Then extend it: a second agent that turns the 5 sources into a 500-word brief, and a third that formats it — congratulations, you just built a multi-agent system. The same idea, scaled up, is covered in our [AI agent frameworks comparison](/blog/ai-agent-frameworks-2026-comparison-nulyms/) and the [2026 agent trends overview](/blog/ai-agent-trends-2026-working-next-nulyms/).
+One hour, no code, and you have a genuinely useful agent. Then extend it: a second agent that turns the 5 sources into a 500-word brief, and a third that formats it — congratulations, you just built a multi-agent system. The same idea, scaled up, is covered in [how to design multi-agent workflows](/blog/designing-multi-agent-ai-workflows-guide/).
 
 ## Should you use agents or stay with plain automation?
 
@@ -105,5 +105,5 @@ For most small businesses, 80% of wins come from workflows with a couple of agen
 ## Next steps
 
 - Practice with the [free workflow sample](#free-sample-cta), then scale with the [AI Workflow Builder](https://slashmaster6.gumroad.com/l/ai-workflow-builder).
-- Read [how to design multi-agent workflows](/blog/designing-multi-agent-ai-workflows-guide/) and the [agent frameworks comparison](/blog/ai-agent-frameworks-2026-comparison-nulyms/).
+- Read [how to design multi-agent workflows](/blog/designing-multi-agent-ai-workflows-guide/).
 - If your first "agent" is really a long-running operation, look at [Cowork Pro](https://slashmaster6.gumroad.com/l/cqruyc) — a task-based multi-agent server for exactly that.

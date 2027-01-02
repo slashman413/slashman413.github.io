@@ -144,5 +144,5 @@ Webhookは間違って継ぎ合わされる部分です。**署名を検証**し
 
 **関連：**
 - [DGX SparkでのLLMセルフホスティング](/ja/blog/self-hosting-llm-dgx-spark-complete-guide/) — スタックにローカル推論を追加する
-- [AI Dev Stack](/ja/blog/ai-dev-stack/) — 完全なAI開発ツールチェーン
+- [AI開発スタックガイド](/blog/ai-dev-stack/)（英語）— 各レイヤーの比較
 - [開発者ツールトピックハブ](/ja/categories/developer-tools/) — すべての開発者ツールガイド

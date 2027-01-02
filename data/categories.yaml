@@ -32,7 +32,7 @@
 - slug: developer-tools
   title: "Developer Tools"
   description: "Ship software faster: local LLM deployment, GPU workstations, and AI development stacks."
-  products: [dgx-spark-kit, ai-dev-stack]
+  products: [dgx-spark-kit, everything-bundle]
   tags: [llm, deployment, self-hosting, dgx, vllm, gpu, saas, nextjs, development, boilerplate, nvidia, qwen, code]
 
 - slug: productivity

@@ -71,7 +71,7 @@ AI 正在改變所有產業。無論你是什麼背景，掌握 AI 都能：
 
 學習 AI 的路上，這些資源可以幫你走得更遠：
 
-- [AI 入門組合 - 提示詞庫 + 教學課程](/blog/ai-starter/) — 零基礎最佳起點
+- [Ship With AI](/blog/ship-with-ai/) — 四小時無程式碼課程（英文）
 - [Ship With AI - 4 小時實作課程](/blog/ship-with-ai/) — 快速掌握 AI 自動化核心
 - [AI Prompt 庫 - 95+ 高質量提示詞](/blog/ai-prompt-library/) — 提示詞工具集
 - [How I Built a 10-Product Digital Business Using Only AI Agents](/blog/ai-agents-digital-business-case-study/) — AI 創業案例研究

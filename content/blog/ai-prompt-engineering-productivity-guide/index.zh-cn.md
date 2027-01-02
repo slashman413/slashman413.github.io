@@ -146,7 +146,7 @@ tags: [prompts, ai, productivity, chatgpt, claude, tools]
 3. **测试** — 在信任每个模板前，用 2–3 种变体运行。
 4. **版本** — 当模型更新改变行为，在模板上注记。
 
-这正是 [AI Prompt Library](/blog/ai-prompt-library/) 产品：95+ 依工作组织的提示——写作、分析、程序撰写、营销——经过测试与模板化，让你从库开始而不是空白框。[AI Starter](/blog/ai-starter/) 组合把它与教授底层方法的课程配对。
+这正是 [AI Prompt Library](/blog/ai-prompt-library/) 产品：95+ 依工作组织的提示——写作、分析、程序撰写、营销——经过测试与模板化，让你从库开始而不是空白框。[Ship With AI](/blog/ship-with-ai/) 课程则教授底层方法。
 
 ## 提示卫生：系统提示、记忆与重用
 
@@ -185,5 +185,5 @@ tags: [prompts, ai, productivity, chatgpt, claude, tools]
 **相关：**
 - [AI Prompt Library](/blog/ai-prompt-library/) — 95+ 依工作组织的已测试提示
 - [AI 生产力工具包](/blog/ai-productivity-toolkit-guide/) — 50+ 提示加工作流模板
-- [AI Starter](/blog/ai-starter/) — 提示库 + 课程组合
+- [Ship With AI](/blog/ship-with-ai/) — 四小时无代码课程
 - [生产力主题中心](/categories/productivity/) — 所有生产力指南与工具

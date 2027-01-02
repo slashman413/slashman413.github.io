@@ -145,11 +145,11 @@ A quieter break came earlier. The normalizer filled `budget_band` with `10k_to_2
 2. Route contradictions to a `needs_review` path and treat that folder as a hard gate in front of the proposal queue.
 3. Split your proposal template into seven sections and mark sections 5, 6 and 7 as human-only. Do not let a generated fee paragraph reach a client.
 4. Implement all three stop rules from the table above, and log the deciding query and message id with every send. Without the log, the stop condition is a guess.
-5. Run the cadence in dry-run mode for two weeks before it sends anything: write the messages you would have sent into the digest instead. If you are starting from no technical background, the AI Developer Stack Bundle ($79, one-time) is the entry-level course plus a prompt library — it will not build this pipeline for you, but it is the cheapest way to get the vocabulary before you wire anything to a live client inbox.
+5. Run the cadence in dry-run mode for two weeks before it sends anything: write the messages you would have sent into the digest instead. If you are starting from no technical background, Ship With AI ($39, one-time) is a four-hour no-code course. It will not build this pipeline for you, but it covers the vocabulary before you wire anything to a live client inbox.
 
-## Get AI Starter Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=solo-consultant-intake-follow-up) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-starter/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=solo-consultant-intake-follow-up) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

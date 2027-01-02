@@ -132,11 +132,11 @@ Two ways people skip ahead and regret it. First, fine-tuning to add facts: the m
 4. Enforce structured output with a schema before you consider fine-tuning. Format drift is a prompting problem far more often than a training problem.
 5. Add retrieval only once you have confirmed the fact is missing from context, and log the retrieved chunks so failures stay diagnosable. If you are wiring that pipeline for the first time, the [ultimate AI automation guide](/blog/ultimate-ai-automation-guide-2026/) walks through a working setup.
 
-If you would rather start from a working baseline than a blank file, the AI Developer Stack Bundle is $199 one-time and bundles a prompt library, agent framework, deployment tooling and tutorials that are pre-configured to work together. It does not decide which lever you need, but it removes the setup tax once you have.
+If you would rather start from a working baseline than a blank file, the Everything Bundle is $149 one-time and includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit. They are separate products, not a pre-integrated stack. It does not decide which lever you need.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=prompting-retrieval-fine-tuning-cheapest-fix) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=prompting-retrieval-fine-tuning-cheapest-fix) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

@@ -157,11 +157,11 @@ If a task has a fixed input, a deterministic transformation, and zero branching 
 
 ## Get Started
 
-The Grill-Me specification engine is the open-source domain core of [AI Workflow Builder](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb) (MIT license, zero framework dependencies in the spec layer) and integrates cleanly with the broader [AI Developer Stack](/blog/ai-dev-stack/).
+The Grill-Me specification engine is the open-source domain core of [AI Workflow Builder](https://slashmaster6.gumroad.com/l/amwkf?utm_source=blog&utm_medium=seo&utm_campaign=aiwb) (MIT license, zero framework dependencies in the spec layer) and fits the spec layer of a broader [AI developer stack](/blog/ai-dev-stack/).
 
 **Related guides in the Spec-Driven & Developer CLI cluster:**
 - [Slash Commands for Developers: Custom Command Guide (2026)](/blog/slash-commands-for-developers-guide-2026/) — Package `/grill-me` as a project slash command in Claude Code, Cursor, Gemini CLI, or Codex
 - [From One Sentence to a Runnable Workflow: A Refund Triage Spec](/blog/one-sentence-to-runnable-workflow/) — See how a specification compiles into typed inputs, outputs, and dead-letter queues
 - [How to Design Multi-Agent AI Workflows: From Prompt to Verified DAG](/blog/designing-multi-agent-ai-workflows-guide/) — Static DAG validation after Grill-Me completes
 - [Build Your First AI Workflow with AI Workflow Builder: Complete Tutorial](/blog/ai-workflow-builder-tutorial/) — Step-by-step walkthrough from prompt to GitHub repo
-- [Best AI Developer Stack Toolkit for Builders in 2026](/blog/ai-dev-stack/) — Complete prompt, framework, and deployment toolchain
+- [AI Developer Stack Guide (2026)](/blog/ai-dev-stack/) — Every layer compared, from specs to deployment

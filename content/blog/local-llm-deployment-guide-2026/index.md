@@ -340,4 +340,4 @@ If you want all of these systemd units, dual-model `vLLM` configs, memory-planni
 - [Local LLMs in 2026: Workload Benchmarks & Cloud Break-Even Math](/blog/local-llms-2026-running-own-hardware-bppdqp/) — Model matrix across Qwen, Llama, and DeepSeek
 - [Self-Hosted AI in 2026: The Complete Stack for Solopreneurs](/blog/self-hosted-ai-solopreneurs/) — TCO economics, Open WebUI + n8n + backup routines
 - [DGX Spark Deployment Kit Review](/blog/dgx-spark-kit/) — Pre-packaged systemd units, health checks, and tuning scripts
-- [AI Developer Stack Bundle](/blog/ai-dev-stack/) — Complete AI development and deployment toolchain
+- [AI Developer Stack Guide](/blog/ai-dev-stack/) — Every layer compared, from coding agents to deployment

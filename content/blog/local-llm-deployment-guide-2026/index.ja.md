@@ -136,5 +136,5 @@ Qwenクラスモデルは本サイトの読者にとって特別な言及に値�
 **関連：**
 - [DGX SparkでのLLMセルフホスティング](/ja/blog/self-hosting-llm-dgx-spark-complete-guide/) — ゼロからサービングまでの完全な本番スタック
 - [DGX Spark Deployment Kit](/ja/blog/dgx-spark-kit/) — デプロイスクリプトとsystemd設定
-- [AI Dev Stack](/ja/blog/ai-dev-stack/) — 完全なAI開発ツールチェーン
+- [AI開発スタックガイド](/blog/ai-dev-stack/)（英語）— 各レイヤーの比較
 - [開発者ツールトピックハブ](/ja/categories/developer-tools/) — すべての開発者ツールガイド

@@ -147,11 +147,11 @@ Plan around the asymmetry. Model and framework reverts are cheap because they ar
 4. Add the lock-file diff to your review checklist: a prompt or model change without a matching lock-file change gets sent back.
 5. Swap the smallest layer first, usually the model ID, and leave the prompt set untouched for a week before you change that too.
 
-If you would rather start from pieces that are already pinned to each other, the AI Developer Stack Bundle ($79, one-time) is a prompt library, agent framework, deployment tooling and tutorials pre-configured to work together, available at https://slashmaster6.gumroad.com/l/everything-bundle. The routine above still applies to it: the bundle removes the setup work, not the need to test your own seams.
+If you would rather start from finished pieces, the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit, available at https://slashmaster6.gumroad.com/l/everything-bundle. They are separate products, not a pre-integrated stack. The routine above still applies: you need to test your own seams.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=upgrade-one-layer-ai-stack) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=upgrade-one-layer-ai-stack) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

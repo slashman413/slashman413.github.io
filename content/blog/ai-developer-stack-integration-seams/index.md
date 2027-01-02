@@ -133,11 +133,11 @@ The failure modes this prevents are boring and expensive. A renamed variable rai
 2. **Add `stack lock` and `stack check` to CI this week.** Non-zero exit on drift. It costs an afternoon and removes a class of "works locally" bugs.
 3. **Make prompt identity explicit.** `id@version`, passed into every run and recorded in logs. If you cannot answer which prompt version produced an output, fix that first.
 4. **Pick one handoff strategy per environment and declare it.** Runtime lookup in staging, compiled prompts in production, is fine when the config says so.
-5. **If you want a fixed reference point, the AI Developer Stack Bundle ($79, one-time) packages a prompt library, agent framework, deployment tooling and tutorials that are pre-configured to work together.** Read it for the seams, not the feature list: the useful part is seeing which integration decisions were already made, and where you would override them.
+5. **If you want finished pieces to study, the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit.** They are separate products, not a pre-integrated stack. Read each one for the decisions it already made, and note where you would override them.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-developer-stack-integration-seams) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=ai-developer-stack-integration-seams) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

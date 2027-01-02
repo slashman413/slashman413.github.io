@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Fail when a page states a product price that differs from Gumroad.
 
-Two checks:
+Three checks:
   1. data/products.yaml  vs the live Gumroad catalogue (needs GUMROAD_TOKEN;
      skipped with a notice when the token is absent, e.g. on fork PRs).
   2. every price printed next to a product name in content/ and static/llms.txt
      vs data/products.yaml.
+  3. no page names a retired product, and the Everything Bundle count and value
+     match its live Gumroad members.
 
 Usage:
   python3 scripts/check_product_prices.py            # report, exit 1 on mismatch
@@ -33,7 +35,7 @@ RULES = {
         r"DGX Spark (?:LLM )?(?:Deployment )?Kit|DGX Spark (?:LLM )?部署套件|DGX Spark Dual-Model Kit|/l/bppdqp",
         {"390"},
     ),
-    "ai-dev-stack": (r"AI Developer Stack(?: Bundle)?|Everything Bundle|/l/everything-bundle|/l/nulyms", {"15"}),
+    "everything-bundle": (r"Everything Bundle|/l/everything-bundle|/l/cygmxp", {"600"}),
     "ai-workflow-builder": (r"AI Workflow Builder|/l/amwkf|/l/ai-workflow-builder", {"0", "8"}),
 }
 # Coupon prices count only when the coupon is named on the same line.
@@ -118,6 +120,46 @@ def check_prompt_counts():
     return bad
 
 
+# Products that are no longer sold. No page may name or link to them.
+RETIRED = re.compile(
+    r"AI Developer Stack Bundle|AI Starter Bundle|Feishu(?: \(Lark\))? Template Marketplace|S[Aa][Aa]S Starter Kit"
+    r"|/blog/(?:ai-starter|feishu-templates)/"
+    r"|gumroad\.com/l/(?:ai-dev-stack|nulyms|ai-starter-bundle|lapcqb|feishu-templates|xohjh|cowork-pro|xfhfps"
+    r"|saas-starter|kuvajr)(?![\w-])")
+# What the Everything Bundle holds. Keep in step with Gumroad; check_bundle() compares them.
+BUNDLE_COUNT, BUNDLE_VALUE = 10, 600
+BUNDLE_COUNT_RX = re.compile(r"\b(\d+) (?:separate |one-time )?products")
+
+
+def check_retired():
+    bad = []
+    for f in page_files() + [os.path.join(ROOT, "data/products.yaml")]:
+        for n, line in enumerate(open(f, encoding="utf-8"), 1):
+            for m in RETIRED.finditer(line):
+                bad.append(f"{os.path.relpath(f, ROOT)}:{n}: mentions retired product: {m.group(0)}")
+            if "Everything Bundle" in line:
+                for m in BUNDLE_COUNT_RX.finditer(line):
+                    if int(m.group(1)) != BUNDLE_COUNT:
+                        bad.append(f"{os.path.relpath(f, ROOT)}:{n}: Everything Bundle has {BUNDLE_COUNT} products, "
+                                   f"page says {m.group(1)}")
+    return bad
+
+
+def check_bundle(token, live):
+    """Members of the live bundle: all published, and matching BUNDLE_COUNT / BUNDLE_VALUE."""
+    pid = urllib.parse.quote(live["everything-bundle"]["id"], safe="")
+    url = f"https://api.gumroad.com/v2/products/{pid}?access_token=" + urllib.parse.quote(token)
+    members = json.load(urllib.request.urlopen(url, timeout=30))["product"]["bundle_products"]
+    by_id = {p["id"]: p for p in live.values()}
+    bad = [f"Gumroad: Everything Bundle contains unavailable product {m['product_id']}"
+           for m in members if not by_id.get(m["product_id"], {}).get("published")]
+    value = sum(by_id[m["product_id"]]["price"] for m in members if m["product_id"] in by_id) / 100
+    if (len(members), value) != (BUNDLE_COUNT, BUNDLE_VALUE):
+        bad.append(f"Gumroad: Everything Bundle holds {len(members)} products worth ${value:g}, "
+                   f"site says {BUNDLE_COUNT} worth ${BUNDLE_VALUE}")
+    return bad
+
+
 def fetch_gumroad(token):
     out, key = {}, None
     while True:
@@ -170,12 +212,13 @@ def main():
     missing = set(RULES) ^ set(products)
     if missing:
         sys.exit(f"RULES and data/products.yaml disagree on: {sorted(missing)}")
-    bad = check_pages(products) + check_prompt_counts()
+    bad = check_pages(products) + check_prompt_counts() + check_retired()
     token = os.environ.get("GUMROAD_TOKEN", "").strip()
     if "--offline" in sys.argv or not token:
         print("note: GUMROAD_TOKEN not set or --offline — live Gumroad comparison skipped")
     else:
-        bad += check_gumroad(products, fetch_gumroad(token))
+        live = fetch_gumroad(token)
+        bad += check_gumroad(products, live) + check_bundle(token, live)
     for b in bad:
         print(f"::error::{b}" if os.environ.get("GITHUB_ACTIONS") else b)
     print(f"{len(page_files())} pages checked, {len(bad)} mismatch(es)")

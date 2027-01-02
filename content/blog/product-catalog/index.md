@@ -33,8 +33,8 @@ One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.
 
 - **[DGX Spark Deployment Kit — $79](https://slashmaster6.gumroad.com/l/bppdqp)**
   Run two LLMs on one DGX Spark (GB10) without OOM-killing it: the configs and a 9-incident playbook from a GB10 serving a vLLM + SGLang pair.
-- **[Everything Bundle — $199](https://slashmaster6.gumroad.com/l/everything-bundle)**
-  14 one-time products in one purchase. Subscriptions such as Cowork Pro are not included.
+- **[Everything Bundle — $149](https://slashmaster6.gumroad.com/l/everything-bundle)**
+  10 one-time products in one purchase ($600 bought separately). See [what it contains](#whats-in-the-everything-bundle). Subscriptions such as Cowork Pro are not included.
 
 ## Finance & dashboards
 
@@ -45,6 +45,25 @@ One page, every live product on [slashmaster6.gumroad.com](https://slashmaster6.
 
 - **[AI Practical Course (zh-TW) — $69](https://slashmaster6.gumroad.com/l/vzalgb)**
   傳統中文 AI 課程：4 modules, 17 practical lessons, from zero to advanced — the same practical, build-along approach as the English courses, fully in Traditional Chinese.
+
+## What's in the Everything Bundle {#whats-in-the-everything-bundle}
+
+The [Everything Bundle](https://slashmaster6.gumroad.com/l/everything-bundle) costs **$149** and holds these 10 one-time products. Bought separately they cost $600. They are separate downloads, not one integrated system.
+
+| Product | Price on its own |
+|---|---|
+| [AI Workflow Builder](https://slashmaster6.gumroad.com/l/ai-workflow-builder) | $99 |
+| [KDP AI Publishing Pipeline](https://slashmaster6.gumroad.com/l/qavddz) | $99 |
+| [DGX Spark Deployment Kit](https://slashmaster6.gumroad.com/l/bppdqp) | $79 |
+| [Faceless YouTube Automation Kit](https://slashmaster6.gumroad.com/l/ijnepe) | $79 |
+| [AI Practical Course (zh-TW)](https://slashmaster6.gumroad.com/l/vzalgb) | $69 |
+| [TapPay integration pack (zh-TW)](https://slashmaster6.gumroad.com/l/tsggkw) | $49 |
+| [AI Prompt Library (zh-TW)](https://slashmaster6.gumroad.com/l/diwoc) | $39 |
+| [Ship With AI](https://slashmaster6.gumroad.com/l/ship-with-ai) | $39 |
+| [ETF Dashboard](https://slashmaster6.gumroad.com/l/etf-dashboard) | $29 |
+| [Automation: 2 People Chat News](https://slashmaster6.gumroad.com/l/njserv) | $19 |
+
+New one-time digital products first released within 12 months after your purchase are included. Subscriptions and services are not. If you need only one or two of these, buying them on their own costs less.
 
 ## Start free before you buy
 

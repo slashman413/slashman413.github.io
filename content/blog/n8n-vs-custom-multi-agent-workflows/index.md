@@ -39,7 +39,7 @@ Here's the short answer, then the long one:
 - LLM calls are wrapped with **retries, fallbacks and output validation**,
 - the whole thing lives in **Git**, runs in **CI**, and is executed by whatever scheduler you already have (cron, a queue, GitHub Actions, a task server).
 
-You don't need a framework for this. LangGraph, CrewAI or AutoGen can help (we compared them in [AI agent frameworks 2026](/blog/ai-agent-frameworks-2026-comparison-nulyms/)), but plenty of solid production workflows are 400 lines of plain Python plus a JSON schema per agent.
+You don't need a framework for this. LangGraph, CrewAI or AutoGen can help (we compared them in the [AI developer stack guide](/blog/ai-dev-stack/)), but plenty of solid production workflows are 400 lines of plain Python plus a JSON schema per agent.
 
 The difference isn't "no-code vs code". n8n has code nodes and custom code can have a UI. The difference is **where the source of truth lives**: in a runtime's database and canvas, or in a repository of plain text files.
 

@@ -226,4 +226,4 @@ Yes. Because the generated workflow uses standard OpenAI-compatible endpoints pe
 - **Try the free interactive sample:** [Interactive AI Workflow Builder Sample](/workflow-builder-sample/)
 - **Compare top platforms:** [6 Best AI Workflow Builders in 2026 (Tested & Compared)](/blog/ai-workflow-builder/)
 - **Download ready-to-run JSON workflows:** [8 Free AI Workflow Templates (2026)](/blog/free-ai-workflow-templates/)
-- **Explore the full Slashman catalogue:** [Slashman Tools Products Hub](/products/) or get the [AI Workflow Builder ($99)](https://slashmaster6.gumroad.com/l/ai-workflow-builder) / [AI Developer Stack Bundle ($199)](/blog/ai-dev-stack/).
+- **Explore the full Slashman catalogue:** [Slashman Tools Products Hub](/products/) or get the [AI Workflow Builder ($99)](https://slashmaster6.gumroad.com/l/ai-workflow-builder) / [Everything Bundle ($149)](/blog/product-catalog/).

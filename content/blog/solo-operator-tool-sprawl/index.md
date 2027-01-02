@@ -139,13 +139,13 @@ The `replaces` field does the real work. A tool with an empty `replaces` field i
 - **Cancel or export anything with no exit path.** Either you can pull the data out or you schedule the migration. Leaving it undecided is how sprawl compounds.
 - **Move one piece of glue out of a UI and into a script you own.** Start with the job that breaks most often. One dispatcher, one log format, one alert channel.
 - **Set a quarterly review.** Put the `review_on` dates on a calendar entry, not just in the file. The script only helps if something runs it.
-- **If you're starting from zero and the real blocker is not knowing what to automate yet,** work through the basics before buying infrastructure. We publish an [AI Developer Stack Bundle](/blog/ai-dev-stack/) — the foundation framework, deployment configs plus prompt library, $79 one-time, alongside our [DGX Spark Deployment Kit](/blog/dgx-spark-kit/) and full [Slashman Tools product catalog](/products/).
+- **If you're starting from zero and the real blocker is not knowing what to automate yet,** work through the basics before buying infrastructure. We publish [Ship With AI](/blog/ship-with-ai/), a four-hour no-code course ($39 one-time), and list everything else in the [Slashman Tools product catalog](/products/).
 
 For the wider picture of how these pieces fit together once the stack is small, the [complete framework walkthrough](/blog/ultimate-ai-automation-guide-2026/) is the longer read.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=solo-operator-tool-sprawl) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=solo-operator-tool-sprawl) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

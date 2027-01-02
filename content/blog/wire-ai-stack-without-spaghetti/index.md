@@ -154,11 +154,11 @@ Three symptoms mean the seam has already moved: a prompt that grows an `if` bloc
 2. Rename one prompt file to the `<task>.<variant>.v<N>.md` pattern and add the matching frontmatter `id`. Do it for the one prompt you edit most, not all of them at once.
 3. Move every retry, fallback and tool call out of prompt text and into the agent module, then delete the instruction from the file.
 4. Add `prompts_required` to your deploy config and make the build fail when a referenced prompt version is missing.
-5. If you would rather start from a stack that already keeps these layers apart, the AI Developer Stack Bundle ($79, one-time) bundles a prompt library, agent framework, deployment tooling and tutorials pre-configured to work together; it is a download from https://slashmaster6.gumroad.com/l/everything-bundle. For the wider picture of where automation fits, the [automation guide](/blog/ultimate-ai-automation-guide-2026/) is a reasonable next read.
+5. If you would rather start from finished pieces, the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit; it is a download from https://slashmaster6.gumroad.com/l/everything-bundle. They are separate products, not a pre-integrated stack. For the wider picture of where automation fits, the [automation guide](/blog/ultimate-ai-automation-guide-2026/) is a reasonable next read.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=wire-ai-stack-without-spaghetti) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=slashmantools&utm_medium=blog-article&utm_campaign=wire-ai-stack-without-spaghetti) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

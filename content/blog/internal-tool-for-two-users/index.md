@@ -132,11 +132,11 @@ Most triggers are "another person" or "another writer." Two users keeps both cou
 4. Reduce deploys to one command with one variable. If shipping takes more than a minute, you will batch changes and lose the ability to revert one.
 5. Make apply irreversible-proof: require a reason string and append an immutable row before the value changes. That habit replaces most of the audit UI you would otherwise build.
 
-If the job your tool does turns out to be AI-shaped — classifying supplier files, extracting line items, normalizing messy columns — the AI Developer Stack Bundle ($79, one-time) collects a prompt library, an agent framework, deployment tooling and tutorials that are pre-configured to work together, which saves the week you would otherwise spend wiring four unrelated repos into one deploy path.
+If the job your tool does turns out to be AI-shaped — classifying supplier files, extracting line items, normalizing messy columns — the Everything Bundle ($149, one-time) includes the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit. They are separate products, not a pre-integrated stack.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=internal-tool-for-two-users) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=internal-tool-for-two-users) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 

@@ -31,22 +31,7 @@ A pre-wired bundle shortens the first run because the pieces are already expecte
 
 A DIY stack gives you control, but the first run is a sequence of integration tasks. You choose the prompt store, agent runtime, deployment target, and test harness. Each choice adds configuration. The work is not only writing code; it is making the layers agree on inputs, outputs, error handling, and observability.
 
-For example, our own [AI Developer Stack Bundle](https://slashmaster6.gumroad.com/l/everything-bundle) is not a hosted repo you clone. It is a single download from Gumroad, `ai-developer-stack-bundle.zip` (about 160 KB), and it unpacks to three folders:
-
-```text
-nulyms_bundle/
-├── BUNDLE-README.md     # start here: how the three parts fit together
-├── LICENSE
-├── cowork-pro/          # orchestration docs: QUICKSTART, SETUP_GUIDE, API_REFERENCE, workflows/*.json
-├── saas-starter-kit/    # Next.js + Tailwind landing-page starter with a Cloudflare Pages workflow
-└── dgx-spark-kit/       # vLLM-on-DGX-Spark setup guide, systemd/watchdog configs, deploy.sh
-```
-
-For a first run, unzip it, read `BUNDLE-README.md`, and then work through each part's own guide. In `saas-starter-kit/` that means `pnpm install` and `pnpm dev`. For Cowork Pro, follow `cowork-pro/QUICKSTART.md`. For the DGX Spark kit, follow `dgx-spark-kit/docs/SETUP-GUIDE.md`.
-
-A DIY setup often starts the same way, but then adds separate repositories or packages for prompts, agents, and deployment. If you need a demo in a week, the bundle is usually easier. If you need a stack that matches an existing service mesh, data governance rule, or custom model router, DIY may be the only path that avoids rework.
-
-The difference is not just install time. It is also how much you must verify after the first run. A bundle may pass a health check while still missing the exact prompt evaluation you need for your product. A DIY stack may start slower, but you can add the missing checks during setup instead of discovering them after launch.
+For example, our own [Everything Bundle](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=bundle-vs-diy-ai-dev-stack) is not a pre-wired stack. It is one Gumroad download that holds 10 separate products, each with its own README and setup steps. Buying it saves money on the parts, but you still do the wiring between them.
 
 ## What breaks when one layer updates
 
@@ -110,11 +95,11 @@ Do these this week:
 2. Pick one failure test. Change one prompt field, one agent hook, or one deployment env var, and see how the system reacts. This tells you how much integration code you actually own.
 3. Decide your maintenance owner. If no one owns the glue, prefer a bundle or a smaller stack. If a platform owner exists, DIY can be safer.
 4. Compare the two paths with a one-page note. Record time-to-working assumptions, update risks, and the tools you would keep or discard.
-5. If you want a pre-wired starting point, note that the AI Developer Stack Bundle is a $199 one-time bundle for developers building AI products: prompt library, agent framework, deployment tooling and tutorials, pre-configured to work together.
+5. If you want a pre-wired starting point, note that our Everything Bundle ($149, one-time) is a collection, not a pre-wired stack. Its 10 separate products include the AI Workflow Builder, the AI Prompt Library and the DGX Spark Deployment Kit.
 
-## Get AI Developer Stack Bundle
+## Get the Everything Bundle
 
-[**AI Developer Stack Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=bundle-vs-diy-ai-dev-stack) — **$199**, one-time payment, instant download. See the full breakdown on the [review page](/blog/ai-dev-stack/).
+[**Everything Bundle**](https://slashmaster6.gumroad.com/l/everything-bundle?utm_source=blog&utm_medium=article&utm_campaign=bundle-vs-diy-ai-dev-stack) — **$149**, one-time payment, instant download. It holds 10 products that cost $600 bought separately. See [the full list](/blog/product-catalog/#whats-in-the-everything-bundle).
 
 ## Related reading
 
