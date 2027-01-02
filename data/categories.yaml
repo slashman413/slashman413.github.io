@@ -14,7 +14,7 @@
 # Four pillars (per content-architecture brief):
 #   1. AI Automation    → Cowork Pro, AI tools guides, automation series
 #   2. Investment       → ETF Dashboard, investing guides
-#   3. Developer Tools  → SaaS Starter, DGX Spark, developer tooling
+#   3. Developer Tools  → DGX Spark, developer tooling
 #   4. Productivity     → AI Prompt Library, productivity guides
 
 - slug: ai-automation
@@ -31,7 +31,7 @@
 
 - slug: developer-tools
   title: "Developer Tools"
-  description: "Ship software faster: SaaS boilerplates, local LLM deployment, GPU workstations, and AI development stacks."
+  description: "Ship software faster: local LLM deployment, GPU workstations, and AI development stacks."
   products: [dgx-spark-kit, ai-dev-stack]
   tags: [llm, deployment, self-hosting, dgx, vllm, gpu, saas, nextjs, development, boilerplate, nvidia, qwen, code]
 

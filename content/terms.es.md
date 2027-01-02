@@ -19,7 +19,7 @@ comodidad. Las herramientas gratuitas no requieren
 cuenta ni pago. También vendemos productos digitales, descritos en la sección 1A.</p>
 
 <h2>1A. Productos de pago</h2>
-<p>Las descargas digitales, como SaaS Starter, el kit de despliegue para DGX Spark y la biblioteca de prompts de IA, son
+<p>Las descargas digitales, como el kit de despliegue para DGX Spark y la biblioteca de prompts de IA, son
 compras únicas. Cowork Pro es una suscripción mensual. Gumroad gestiona el pago de estos productos y nunca recibimos el
 número completo de tu tarjeta. TWSE Premium es una suscripción que se vende a través de Ko-fi.</p>
 <p>El precio que pagas es el que aparece al finalizar la compra. Cada página de producto indica qué incluye.</p>

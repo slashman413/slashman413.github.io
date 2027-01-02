@@ -10,7 +10,7 @@ lastmod: 2027-01-02
 <p><strong>Slashman Tools</strong> (<a href="https://slashmantools.us/">slashmantools.us</a>) es un proyecto de software
 de una sola persona con base en Taiwán, a cargo de <a href="https://github.com/slashman413">slashman413 en GitHub</a>.
 Publica herramientas gratuitas para el navegador y guías de primera mano, y vende en Gumroad unos pocos productos para
-desarrolladores, como <a href="/saas/">SaaS Starter</a>, el <a href="/es/blog/dgx-spark-kit/">kit de despliegue para DGX Spark</a> y la
+desarrolladores, como el <a href="/es/blog/dgx-spark-kit/">kit de despliegue para DGX Spark</a> y la
 <a href="/es/blog/ai-prompt-library/">biblioteca de prompts de IA</a>. Consulta <a href="/es/products/">todos los productos</a>.</p>
 
 <h2>Nuestra misión</h2>

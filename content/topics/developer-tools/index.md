@@ -1,6 +1,6 @@
 ---
 title: "Developer Tools"
-description: "Ship software faster: SaaS boilerplates, local LLM deployment, GPU workstations, and AI development stacks. Practical engineering guides for builders."
+description: "Ship software faster: local LLM deployment, GPU workstations, and AI development stacks. Practical engineering guides for builders."
 category: developer-tools
 ---
 

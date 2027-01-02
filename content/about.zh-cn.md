@@ -9,7 +9,7 @@ lastmod: 2027-01-02
 
 <p><strong>Slashman Tools</strong>（<a href="https://slashmantools.us/">slashmantools.us</a>）是位于台湾的一人软件项目，由
 <a href="https://github.com/slashman413">GitHub 上的 slashman413</a> 开发与维护。本站提供免费的浏览器工具与第一手实操指南，
-并通过 Gumroad 销售少量开发者产品，包括 <a href="/saas/">SaaS Starter</a>、<a href="/zh-cn/blog/dgx-spark-kit/">DGX Spark 部署套件</a>与
+并通过 Gumroad 销售少量开发者产品，包括 <a href="/zh-cn/blog/dgx-spark-kit/">DGX Spark 部署套件</a>与
 <a href="/zh-cn/blog/ai-prompt-library/">AI 提示词库</a>。查看<a href="/zh-cn/products/">所有产品</a>。</p>
 
 <h2>我们的使命</h2>
