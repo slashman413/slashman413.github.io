@@ -30,7 +30,7 @@ sitemap:
 
 # Reseña del paquete AI Developer Stack 2026: el kit completo para principiantes que aprenden IA
 
-> **Actualización, enero de 2027:** Este paquete ya no se vende por separado. Los enlaces de esta página llevan al **Everything Bundle de $199**, con 15 productos de pago único. No incluye suscripciones como Cowork Pro.
+> **Actualización, enero de 2027:** Este paquete ya no se vende por separado. Los enlaces de esta página llevan al **Everything Bundle de $199**, con 14 productos de pago único. No incluye suscripciones como Cowork Pro.
 
 
 Empezar con la IA en 2026 es abrumador: decenas de herramientas, tutoriales interminables y ninguna ruta clara de «curioso» a «competente». El **paquete AI Developer Stack** lo resuelve con un paquete curado —un curso de fundamentos, una biblioteca de 95+ prompts y guías prácticas— diseñado para llevar a un principiante absoluto a habilidades reales de IA en una sola compra. Aquí tienes nuestra reseña práctica del paquete de **$199**.

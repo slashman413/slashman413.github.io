@@ -30,7 +30,7 @@ sitemap:
 
 # AI Developer Stack Bundle Review 2026: The Complete Beginner Kit for Learning AI
 
-> **Update, January 2027:** This bundle is no longer sold on its own. The links on this page lead to the **$199 Everything Bundle**, which contains 15 one-time products. Subscriptions such as Cowork Pro are not included.
+> **Update, January 2027:** This bundle is no longer sold on its own. The links on this page lead to the **$199 Everything Bundle**, which contains 14 one-time products. Subscriptions such as Cowork Pro are not included.
 
 
 Starting with AI in 2026 is overwhelming: dozens of tools, endless tutorials, and no clear path from "curious" to "competent." The **AI Developer Stack Bundle** solves that with a curated package — a foundation course, a 95+ prompt library, and practical guides — designed to take a complete beginner to real AI skills in one purchase. Here is our hands-on review of the **$199** bundle.

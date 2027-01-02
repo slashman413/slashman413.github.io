@@ -31,7 +31,7 @@ sitemap:
   changefreq: monthly
 ---
 
-> **2027 年 1 月更新：** 这个组合包已不再单独销售。本页链接会导向 **$199 的 Everything Bundle**，内含 15 项一次性购买的产品，不含 Cowork Pro 等订阅服务。
+> **2027 年 1 月更新：** 这个组合包已不再单独销售。本页链接会导向 **$199 的 Everything Bundle**，内含 14 项一次性购买的产品，不含 Cowork Pro 等订阅服务。
 
 <div class="product-landing">
   <p class="lead">AI 新手入门最常卡在“不知道从哪里开始”。这页先给你一条不用花钱也能照走的 <strong>30 天 AI 新手学习路径</strong>，再说明 AI 入门组合（提示词库＋系统教学）适合谁、能帮你省下哪些摸索时间。</p>
